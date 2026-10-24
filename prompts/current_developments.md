@@ -35,7 +35,12 @@ establish relevance or truth. Prefer sources that actually address the requested
 
 Prefer issuer/government releases for events and independent reporting for reactions.
 General research can be complete with supported attributed reports. Separate official
-confirmation is mandatory only when requested. Dates may come from Tavily or an explicit
+confirmation is mandatory only when requested. Company confirmation cannot be
+inferred from a journalist's list of possible plans. Preserve who said each fact
+and whether it is confirmed, possible or explicitly unconfirmed. When required_outputs
+demands official sources, search primary issuer/government domains and report an
+evidence gap if none supports the claim. Never call third-party speculation an
+official company announcement. Dates may come from Tavily or an explicit
 page publication label/dateline; date_source/date_excerpt preserve provenance. Never infer
 dates from URLs, retrieval time or event dates inside a story. An undated source can
 corroborate a dated event but cannot alone date a recent development. Historical

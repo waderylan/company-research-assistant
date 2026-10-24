@@ -27,12 +27,17 @@ async def run(args):
         if not {'generation_profile', 'profiles', 'policy'} <= runtime.keys():
             raise RuntimeError('Endpoint is not the intended application runtime')
         (args.output / 'runtime.json').write_text(json.dumps(runtime, indent=2), encoding='utf-8')
-        for case in cases:
+        semaphore = asyncio.Semaphore(args.concurrency)
+        async def capture(case):
+            async with semaphore:
+                await capture_one(case)
+
+        async def capture_one(case):
             if case['kind'] != 'chat':
-                continue
+                return
             target = args.output / (case['id'] + '.json')
             if target.exists():
-                continue
+                return
             request = {'question': case['prompt'], 'companies': case.get('companies') or ['QCOM'],
                        'years': case.get('years') or [2024, 2025]}
             try:
@@ -66,6 +71,7 @@ async def run(args):
                         'bytes': len(inspected.content), 'content_type': inspected.headers.get('content-type')})
             target.write_text(json.dumps(row, indent=2), encoding='utf-8')
             print(case['id'], row.get('seconds'), (row.get('terminal') or {}).get('data', {}).get('status'), flush=True)
+        await asyncio.gather(*(capture(case) for case in cases))
     if args.browser:
         async with async_playwright() as p:
             browser = await p.chromium.launch()
@@ -86,6 +92,13 @@ async def run(args):
                     await route.fulfill(content_type='text/event-stream', body=frames)
                 await page.route('**/api/chat', replay)
                 await page.locator('#question').fill(case['prompt'])
+                validation = await page.locator('#question').evaluate('(e) => ({valid:e.checkValidity(), message:e.validationMessage})')
+                if not validation['valid']:
+                    row['browser_replay'] = {'evidence_kind': 'actual browser input validation', 'validation': validation,
+                        'ask_enabled': await page.locator('#ask').is_enabled(), 'errors': list(errors)}
+                    source.write_text(json.dumps(row, indent=2), encoding='utf-8')
+                    await page.unroute('**/api/chat', replay)
+                    continue
                 await page.locator('#ask').click()
                 await page.wait_for_function("!document.getElementById('ask').disabled", timeout=30000)
                 row['browser_replay'] = {'answer': await page.locator('#answer').inner_text(),
@@ -104,4 +117,5 @@ if __name__ == '__main__':
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--profile', choices=['codex', 'api'], default='codex')
     parser.add_argument('--browser', action='store_true')
+    parser.add_argument('--concurrency', type=int, choices=[1, 2], default=2)
     asyncio.run(run(parser.parse_args()))

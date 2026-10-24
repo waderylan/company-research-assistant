@@ -17,6 +17,7 @@ class Output(BaseModel):
     model_config = ConfigDict(extra="forbid")
     kind: Literal["financial_inputs", "checked_calculations", "filing_explanation", "risk_changes", "current_developments", "public_reaction", "official_update", "capabilities", "unsupported"]
     description: str = Field(min_length=1, max_length=350)
+    source_requirement: Literal["any", "official"] = "any"
     timeframe: Literal["recent", "since_filing", "reaction", "specified"] | None = None
     year: int | None = Field(default=None, ge=2020, le=2100)
     start_date: str | None = None
@@ -136,6 +137,8 @@ async def coverage(question, outputs, answer, sources, model_stream, emit, *, ro
         valid = output["kind"] == "capabilities" or bool(ids) and all(s in sources and s in cited for s in ids)
         if output["kind"] in ("current_developments", "public_reaction", "official_update"):
             valid = valid and any(s.startswith("W") for s in ids)
+            if output.get("source_requirement") == "official" or output["kind"] == "official_update":
+                valid = valid and any(sources[s].get("source_tier") == "official" for s in ids if s in sources)
         row["addressed"] = row.get("addressed") is True and valid
         if not row.get("addressed") or not valid:
             missing.append(output["description"] + ": " + (row.get("missing") or "Not supported in the answer"))

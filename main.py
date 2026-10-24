@@ -244,6 +244,10 @@ async def chat(
     selected_profile = question.generation_profile or os.getenv("GENERATION_PROFILE", "codex")
     if selected_profile == "codex" and os.getenv("K_SERVICE"):
         raise HTTPException(400, "Codex subscription generation is local only")
+    if question.generation_profile is not None and services.model_stream is None:
+        available = {p['id'] for p in runtime_profile()['profiles'] if p['available']}
+        if selected_profile not in available:
+            raise HTTPException(400, "Selected generation profile is unavailable on this server. Check /api/runtime for available profiles.")
     model_stream = services.model_stream or partial(generation_stream, profile=selected_profile)
 
     async def response():

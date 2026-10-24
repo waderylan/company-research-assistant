@@ -36,6 +36,19 @@ def test_search_and_extract_share_identity_and_keep_the_supplied_publication_dat
     assert tools.sources['W1']['tool'] == 'tavily_extract'
 
 
+def test_official_only_outputs_do_not_register_third_party_speculation():
+    state = {**STATE, 'request_plan': {'timeframe': 'recent', 'outputs': [
+        {'id': 'R1', 'kind': 'current_developments', 'source_requirement': 'official'}]}}
+    tools = LiveTools(state, frozen())
+    snapshot = {'retrieved_at': FIXTURE['retrieved_at'], 'snapshot_id': 'authority-fixture',
+        'tool': 'tavily_search', 'payload': {'structuredContent': {'results': [
+            {'url': 'https://reporting.example/possibilities', 'title': 'Possible NVIDIA plans', 'content': 'NVIDIA has not confirmed possible plans.'},
+            {'url': 'https://nvidia.com/news/confirmed', 'title': 'NVIDIA announcement', 'content': 'NVIDIA announces a product.'}]}}}
+    result = tools.register(snapshot, ['NVDA'])
+    assert len(result['sources']) == 1 and result['sources'][0]['source_tier'] == 'official'
+    assert set(tools.sources) == {'W1'} and len(tools.identifiers) == 1
+
+
 def test_historical_reactions_use_the_selected_release_while_recent_ignores_fiscal_controls():
     from datetime import datetime, timezone, timedelta
     state = {'companies': ['QCOM'], 'years': [2024, 2025]}

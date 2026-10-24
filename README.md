@@ -93,7 +93,7 @@ uv run --locked python scripts/verify_ragas_report.py docs/milestones/experience
 
 ## Live sources
 
-**MCP tool sharing (graded):** Current Developments, Filings Research and Risk Summary invoke the same Tavily Remote MCP `tavily_search` tool in different contexts. Risk Summary uses it for registered findings only with `RISK_LIVE_CHECK=on` (default off). Exercise sharing with a risk comparison plus current developments, or a full five-agent request with an official-update clause and Risk opt-in to exercise all three callers. Each call appears as `node=live_mcp` with its agent, server and tool. Live calls need `TAVILY_API_KEY` and provider access. [Rationale](docs/architecture.md#mcp-tool-sharing); [M12 comparison](docs/milestones/risk-live-check/README.md).
+**MCP tool sharing (graded):** Current Developments, Filings Research and Risk Summary invoke the same Tavily Remote MCP `tavily_search` tool in different contexts. Risk Summary uses it for registered findings only with `RISK_LIVE_CHECK=on` (default off). Exercise the default sharing policy with a specific official-update check plus separate current developments: Research and Current Developments share search. A full five-agent request with an official-update clause and Risk opt-in can exercise all three callers. Each call appears as `node=live_mcp` with its agent, server and tool. Live calls need `TAVILY_API_KEY` and provider access. [Rationale](docs/architecture.md#mcp-tool-sharing); [M12 comparison](docs/milestones/risk-live-check/README.md).
 
 Copy `.env.example` to ignored `.env` and supply `TAVILY_API_KEY` from your Tavily account. The key stays in the runtime environment. Live mode is the default when a key exists; set `LIVE_MODE=off` to disable acquisition or `LIVE_MODE=frozen` to replay recorded snapshots without new calls. `LIVE_CACHE` defaults to `artifacts/live/cache` and `LIVE_LEDGER` to `artifacts/live/usage.sqlite3`.
 
@@ -159,11 +159,13 @@ foreach ($secretName in @('hw2-nebius','hw2-nvidia','hw2-tavily')) {
   gcloud secrets add-iam-policy-binding $secretName --member="serviceAccount:$runtimeIdentity" --role=roles/secretmanager.secretAccessor
 }
 $imageUri="${env:GCP_REGION}-docker.pkg.dev/${env:GCP_PROJECT_ID}/hw2/company-research:v1"
-gcloud builds submit --tag $imageUri .
+gcloud builds submit --ignore-file=.gcloudignore --tag $imageUri .
 gcloud run deploy $env:CLOUD_RUN_SERVICE --image=$imageUri --region=$env:GCP_REGION --platform=managed --allow-unauthenticated --service-account=$runtimeIdentity --set-env-vars=GENERATION_PROFILE=api,RISK_LIVE_CHECK=off --set-secrets=NEBIUS_API_KEY=hw2-nebius:latest,NVIDIA_API_KEY=hw2-nvidia:latest,TAVILY_API_KEY=hw2-tavily:latest --memory=2Gi --cpu=2 --concurrency=2 --timeout=900 --min-instances=0 --max-instances=1
 ```
 
 The single-instance setting is an initial validation configuration, not proof of artifact persistence or aggregate NVIDIA pacing. M14 owns the resource/retention decision and public-service tests. Configure Cloud Billing budgets/alerts and monitor all four providers; alerts are operational controls, not application spend stops.
+
+`.gcloudignore` explicitly includes the prepared runtime data despite Git ignoring it. Inspect the local upload list with `gcloud meta list-files-for-upload .` before a remote build; it reads `.gcloudignore` and must include the manifest, raw originals, prepared text and `chroma_index/active.json`, and exclude credentials. `.dockerignore` applies again inside the submitted build context.
 
 ## Submission export
 

@@ -431,7 +431,9 @@ def cooperative_graph(
         writer({"type": "trace", "data": {"agent": "Supervisor", "node": "scope_tier", "tier": tier, "reason": semantic.get("scope_reason", error or "Indexed filing scope"), "companies": companies}})
         if not error and tier == "indexed" and os.getenv("REQUEST_PLANNER", "semantic") == "semantic":
             historical = not semantic or any(o["kind"] in ("financial_inputs", "checked_calculations", "filing_explanation", "risk_changes") for o in semantic["outputs"])
-            error = scope_error(state["question"], companies, state["years"], index.coverage(), check_years=historical)
+            filing_question = "\n".join(o["description"] for o in semantic.get("outputs", []) if o["kind"] in ("financial_inputs", "checked_calculations", "filing_explanation", "risk_changes")) if semantic else state["question"]
+            filing_question += "\n" + " ".join(re.findall(r"\bFY\s*(?:20\d\d|2\d)\b", state["question"], re.I))
+            error = scope_error(filing_question, companies, state["years"], index.coverage(), check_years=historical)
         # Preserve the supported annual component boundary.
         period_gap = None
         capability_gaps = list(planning_gap)

@@ -101,6 +101,7 @@ class LiveTools:
         self.identifiers = {}
         kinds = {"official_update"} if agent == "Filings Research" else {"current_developments", "public_reaction"}
         self.outputs = [o for o in state.get("request_plan", {}).get("outputs", []) if o["kind"] in kinds]
+        self.official_only = agent == "Current Developments" and bool(self.outputs) and all(o.get("source_requirement") == "official" for o in self.outputs)
         self.output_windows = {o["id"]: research_windows(state, o) for o in self.outputs} if windows is None else {}
         self.windows = next(iter(self.output_windows.values()), research_windows(state)) if windows is None else windows
         self.offset = max([state.get("live_offset", 0), *[int(s[1:]) for s in state.get("analysis_sources", {}) if re.fullmatch(r"W\d+", s)]])
@@ -144,8 +145,10 @@ class LiveTools:
             freshness = "fresh" if age is not None and 0 <= age <= 90 * 86400 else "dated" if age is not None else "undated"
             matched = [c for c in companies if re.search(company_pattern(c), title + " " + text, re.I)]
             company = ",".join(matched or companies) if len(companies) == 1 or matched else None
-            sid = self.identifiers.setdefault(identity, f"W{self.offset + len(self.sources) + 1}")
             tier = source_tier(url, raw, company)
+            if self.official_only and tier != "official":
+                continue
+            sid = self.identifiers.setdefault(identity, f"W{self.offset + len(self.sources) + 1}")
             observation = {"snapshot_id": snapshot["snapshot_id"], "tool": snapshot["tool"], "text": text, "text_sha256": digest(text.encode()), "source_tier": tier, "retrieved_at": snapshot["retrieved_at"], **observed_date, "date_snapshot_id": snapshot["snapshot_id"] if observed_date["published_date"] else None}
             observations = [*previous.get("observations", [])]
             if not any(o["snapshot_id"] == observation["snapshot_id"] and o["text_sha256"] == observation["text_sha256"] for o in observations):

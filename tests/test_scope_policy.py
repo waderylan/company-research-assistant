@@ -61,3 +61,24 @@ async def test_planner_failure_cannot_answer_for_the_wrong_issuer(monkeypatch):
     result = [e async for e in events(Index(), 'Research an issuer outside the selected corpus', ['QCOM'], [2025], model_stream=model, worker_overrides={'research': forbidden, 'data': forbidden})]
     assert any(e['type'] == 'trace' and e['data'].get('node') == 'planner_failure' for e in result)
     assert result[-1]['data']['status'] == 'needs_clarification'
+
+
+@pytest.mark.asyncio
+async def test_calendar_web_year_does_not_reject_supported_filing_year(monkeypatch):
+    monkeypatch.setenv('REQUEST_PLANNER', 'semantic')
+    calls = []
+    async def model(prompt, tools, handler, **kwargs):
+        if kwargs['agent'] == 'Request Planner':
+            handler('submit_plan', {'outputs': [
+                {'kind': 'filing_explanation', 'description': 'Explain QCOM FY2025 business'},
+                {'kind': 'unsupported', 'description': 'Events in calendar 2035 are in the future'}],
+                'timeframe': 'specified', 'start_date': '2035-01-01', 'end_date': '2035-12-31'})
+        else:
+            raise TimeoutError('Review fixture intentionally unavailable')
+        yield {'type': 'token', 'data': ''}
+    async def research(state, emit):
+        calls.append(state['years'])
+        return {'answer': 'Historical task preserved; no future events established.', 'research_sources': {}}
+    result = [e async for e in events(Index(), 'Explain QCOM FY2025 and calendar 2035 developments', ['QCOM'], [2025], model_stream=model, worker_overrides={'research': research})]
+    assert calls == [[2025]]
+    assert not any(e['type'] == 'answer' and 'Select the requested years' in e['data'] for e in result)

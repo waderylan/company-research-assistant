@@ -208,6 +208,11 @@ def scope_error(question, companies, years, coverage, *, check_years=True):
     if missing:
         return f"Unsupported coverage: {missing}. Available fiscal years: {coverage}."
     if check_years and mentioned_years(question) - set(years):
+        requested = mentioned_years(question) - set(years)
+        unavailable = {c: sorted(y for y in requested if y not in coverage.get(c, [])) for c in companies}
+        unavailable = {c: ys for c, ys in unavailable.items() if ys}
+        if unavailable:
+            return f"Requested fiscal years are unavailable in the indexed corpus: {unavailable}. Available fiscal years: {coverage}. No figures for those unavailable periods are verified."
         return f"Selected fiscal years: {years}. Your question asks about {sorted(mentioned_years(question))}. Select the requested years; fiscal labels can differ from calendar dates."
     requested = mentioned_companies(question)
     if set(requested) - set(companies):

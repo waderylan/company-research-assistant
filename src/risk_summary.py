@@ -278,7 +278,8 @@ async def risk_turn(index, state, writer, *, model_stream=codex_stream, emit_ans
     gaps = tools.prepare() if annual_comparison else []
     if re.search(r"\bamend\w*\b|10-K/A", state["question"], re.I):
         gaps += tools.prepare_amendments()
-    if annual_comparison and len(set(state["years"])) < 2:
+    from src.request_routing import risk_comparison_request
+    if annual_comparison and len(set(state["years"])) < 2 and risk_comparison_request(assigned_question(state, "risk_changes")):
         gaps.append("Risk change comparison needs two selected fiscal years; one annual inventory cannot establish change")
     if quarterly:
         quarter_numbers = {int(q) for q in re.findall(r"\bQ([1-4])\b", state["question"], re.I)}

@@ -235,3 +235,15 @@ async def test_mixed_annual_and_quarter_requests_prepare_both_inventories():
         yield {"type": "token", "data": f"Annual comparison [{pair['before']}][{pair['after']}]."}
     result = await risk_turn(index, dict(companies=["AMD"], years=[2024, 2025], question="Review annual changes between FY2024 and FY2025 and FY2025 Q3 updates"), lambda e: None, model_stream=model)
     assert not result["partial"] and result["risk_changes"]
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize('comparison', [False, True])
+async def test_single_year_summary_does_not_require_a_comparison(comparison):
+    async def model(prompt, schemas, handler, **kwargs):
+        handler('report_outcome', {'status': 'complete', 'missing': []})
+        yield {'type': 'token', 'data': 'Filed risk warning [S1].'}
+    question = 'Compare AMD FY2025 risk changes' if comparison else 'Summarize AMD FY2025 risks'
+    result = await risk_turn(RiskIndex(), {'companies': ['AMD'], 'years': [2025], 'question': question}, lambda e: None, model_stream=model)
+    assert result['partial'] is comparison
+    assert bool(result['missing_outputs']) is comparison
