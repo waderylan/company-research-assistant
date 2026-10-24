@@ -80,27 +80,25 @@ async def test_capability_discussion_of_prices_is_not_a_price_request(monkeypatc
 
 
 @pytest.mark.asyncio
-async def test_final_grounding_can_reject_a_claim_that_coverage_missed(monkeypatch):
+async def test_final_answer_keeps_existing_coverage_without_an_extra_reviewer(monkeypatch):
     monkeypatch.setenv('REQUEST_PLANNER','semantic')
-    monkeypatch.setenv('ANSWER_GROUNDING','on')
+    roles = []
     class Index:
         def coverage(self): return {'QCOM':[2025]}
     async def model(prompt, tools, handler, **kwargs):
+        roles.append(kwargs['agent'])
         if kwargs['agent']=='Request Planner':
             handler('submit_plan',{'outputs':[{'kind':'filing_explanation','description':'Explain demand'}], 'timeframe':'recent','start_date':None,'end_date':None})
         elif kwargs['agent']=='Answer Reviewer':
             handler('submit_coverage',{'results':[{'id':'R1','addressed':True,'citations':['S1'],'missing':''}], 'missing_requests':[],'unsupported_claims':[]})
         else:
-            payload=json.loads(prompt.rsplit('\n',1)[1])
-            handler('submit_grounding',{'checks':[{'unit_id':u['unit_id'],
-                'verdict':'supported' if u['text'].startswith('Demand') else 'unsupported',
-                'quotes':[{'source_id':'S1','text':'Demand grew.'}] if u['text'].startswith('Demand') else [],
-                'reason':'Fixture verdict, not a live semantic accuracy measurement'} for u in payload['answer_units']]})
+            pytest.fail('Unexpected additional reviewer')
         yield {'type':'token','data':''}
     async def research(state,emit):
-        return {'answer':'Demand grew. [S1]\n\nThe company confirmed a launch. [S1]',
-            'research_sources':{'S1':{'source_id':'S1','kind':'filing_passage','company':'QCOM','text':'Demand grew.','text_sha256':'a'*64}}}
+        return {'answer':'Demand grew. [S1]\n\nSupply remained constrained. [S1]',
+            'research_sources':{'S1':{'source_id':'S1','kind':'filing_passage','company':'QCOM','text':'Demand grew. Supply remained constrained.','text_sha256':'a'*64}}}
     captured=[e async for e in events(Index(),'Explain Qualcomm demand',['QCOM'],[2025],model_stream=model,worker_overrides={'research':research})]
     answer=next(e['data'] for e in reversed(captured) if e['type']=='answer')
-    assert 'Demand grew.' in answer and 'confirmed a launch' not in answer
-    assert captured[-1]['data']['status']=='partial'
+    assert roles == ['Request Planner', 'Answer Reviewer']
+    assert answer == 'Demand grew. [S1]\n\nSupply remained constrained. [S1]'
+    assert captured[-1]['data']['status']=='completed'

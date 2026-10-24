@@ -245,8 +245,6 @@
       .agent-call::before { content: ""; position: absolute; left: 9px; top: 17px; width: 8px; height: 8px; background: var(--agent); border-radius: 50%; }
       .agent-call[aria-expanded="true"] { border-color: var(--agent); background: white; }
       .agent-name { font-size: 13px; font-weight: 600; color: var(--agent); }
-      .agent-model { grid-column: 1 / -1; overflow-wrap: anywhere; color: #43534e; }
-      #scope-banner { grid-column: 1 / -1; margin: 0; color: #43534e; font-size: 13px; }
       .agent-status { grid-column: 2; grid-row: 1; font-size: 10px; font-weight: 450; color: #64716b; }
       .agent-duration { grid-column: 3; grid-row: 1; font-size: 11px; min-width: 35px; text-align: right; }
       [data-status="running"] .agent-call { background: white; border-color: #c6d0c8; box-shadow: 0 2px 8px #26333108; }
@@ -308,10 +306,9 @@
         <p id="selection" class="sr-only" aria-live="polite"></p>
         <div class="query">
         <label for="question">Research question</label
-        ><textarea id="question" required minlength="1" aria-describedby="question-limit">
+        ><textarea id="question" required minlength="1">
 What has happened at the selected companies since their latest filings? Cite dated sources.</textarea
         >
-        <small id="question-limit">1–2000 characters. Longer requests stay in the editor so you can shorten them.</small>
         <div id="examples" aria-label="Research examples">
           <button type="button" data-question="What has happened at the selected companies since their latest filings? Cite dated sources.">Current developments</button>
           <button type="button" data-question="Is the export-control risk in the latest annual filing still current? Check for an official update.">Check an official update</button>
@@ -320,7 +317,8 @@ What has happened at the selected companies since their latest filings? Cite dat
         </div>
         <label for="generation-profile">Models</label>
         <select id="generation-profile" disabled aria-label="Generation models">
-          <option value="">Loading available models</option>
+          <option value="codex">Codex</option>
+          <option value="api">Hosted (NVIDIA + Nebius)</option>
         </select>
         <div class="actions"><button id="ask" type="submit">Research</button>
         <button id="stop" type="button" disabled>Stop</button
@@ -329,7 +327,6 @@ What has happened at the selected companies since their latest filings? Cite dat
         </div>
       </form>
       <div class="layout">
-        <p id="scope-banner">Filing-grounded research: NVIDIA, AMD, Intel and Qualcomm. Other public companies: web-only updates, without filing-derived figures, ratios or quotations. Each request is self-contained; include the company and period.</p>
         <section class="panel" id="activity-panel" hidden aria-label="Agent activity">
           <div class="activity-heading"><h2>Activity</h2><span id="agent-elapsed"></span></div>
           <span id="agent-announcement" class="sr-only" role="status"></span>

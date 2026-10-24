@@ -1,0 +1,25 @@
+{
+  "pre_m15_styles": true,
+  "pre_m15_answer_renderer": true,
+  "pre_m15_activity_script": true,
+  "pre_m15_provider_policy": true,
+  "http_status": 200,
+  "default_profile": "codex",
+  "removed_widgets_absent": true,
+  "browser_errors": [],
+  "live_model_calls": 0,
+  "user_direction": "Remove the added grounding reviewer and restore the previous UI appearance",
+  "baseline_revision": "8a5ce3f",
+  "targeted_tests": "43 passed: grader contracts, providers, agent activity and Markdown browser tests",
+  "removed": [
+    "src/claim_grounding.py",
+    "prompts/claim_grounding.md",
+    "tests/test_claim_grounding.py",
+    "scripts/diagnose_grounding.py"
+  ],
+  "existing_coverage_and_citation_checks_retained": true,
+  "backend_scope_financial_recovery_and_three_year_support_retained": true,
+  "screenshot": "artifacts/m15/ui-restored.png",
+  "paid_provider_calls": 0,
+  "tavily_calls": 0
+}

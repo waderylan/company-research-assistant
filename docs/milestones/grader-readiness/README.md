@@ -83,6 +83,10 @@ Handled by [M14](../deployment/README.md): creating or changing any Cloud Run se
 - Draft deploy and cost text for M14 to verify against a real deployment.
 - `PROCESS_LOG.md` remains Rylan Wade's own 200–300-word reflection. The implementing agent only reminds him; it does not draft it.
 
+## Subsequent user direction — 2026-10-24
+
+Rylan Wade rejects the extra grounding reviewer and the M15 appearance changes. The extra reviewer, its fallback table, prompt, model route and configuration flag are removed. The pre-M15 styling, answer renderer and compact activity cards are retained; scope banner, extra model rows and input-help row are removed. Provider/model/rationale remain in the existing expandable details and trace. This direction supersedes the banner and primary-model-row requirements above. Functional scope, input validation and three-year support remain.
+
 ## Selected decisions — 2026-10-24
 
 - **D1 Scope:** unindexed public companies receive qualitative Current Developments web-only answers labeled in the first sentence as not filing-grounded, without filing-derived figures, ratios or quotations. Off-domain requests receive a coverage redirect and examples. Greetings and capability descriptions use local facts; prior-turn-dependent requests ask for company and period. Traces record tier and reason.

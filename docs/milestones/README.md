@@ -14,7 +14,7 @@ This is the authoritative order and status. Completed records describe verified 
 | M8 | [Buy-Side Analyst (removed)](buy-side-analyst/README.md) | Removed; evidence retained |
 | M9 | [Supervisor cooperation](supervisor/README.md) | Verified locally; two independent reviews completed |
 | M10 | [Current Developments](current-developments/README.md) | Verified locally; usefulness review passed |
-| M11 | [Provider routing](provider-routing/README.md) | Policy m11-v3 adds final grounding and coverage routes; recorded m11-v2 workflows retain their original partial results |
+| M11 | [Provider routing](provider-routing/README.md) | Policy m11-v2; recorded workflows retain their original partial results |
 | M12 | [Risk Summary live check: implement and compare](risk-live-check/README.md) | Verified locally; Research retained, Risk finding searches opt-in |
 | M13 | [Experience and evaluation](experience-evaluation/README.md) | Static RAGAS implemented and measured; broader experience/agent checks remain |
 | M14 | [Deployment and submission](deployment/README.md) | Planned |

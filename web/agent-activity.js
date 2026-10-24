@@ -154,12 +154,6 @@ class AgentActivity {
       status.className = "agent-status";
       status.textContent = AgentActivity.statuses[call.status] || call.status;
       button.append(name, time, status);
-      for (const model of call.models || []) {
-        const route = document.createElement("small");
-        route.className = "agent-model";
-        route.textContent = [model.provider, model.model].filter(Boolean).join(" · ");
-        button.append(route);
-      }
       item.append(button);
       this.list.append(item);
 

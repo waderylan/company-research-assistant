@@ -64,23 +64,11 @@ def test_routing_uses_task_complexity_and_independent_review():
     assert route(RoutingContext(phase="planner",companies=4),agent="Request Planner",input_bound=500).model==DEEPSEEK
     assert route(RoutingContext(output="financial_inputs"),agent="Financial Data",input_bound=500).model==SUPER
     assert route(RoutingContext(phase="reviewer"),agent="Answer Reviewer",input_bound=500).model==SUPER
-    assert route(RoutingContext(phase="reviewer",companies=2,years=2),agent="Answer Reviewer",input_bound=500).model==SUPER
+    assert route(RoutingContext(phase="reviewer",companies=2,years=2),agent="Answer Reviewer",input_bound=500).model==DEEPSEEK
     assert route(RoutingContext(phase="reviewer"),agent="Answer Reviewer",input_bound=65000).model==DEEPSEEK
-    assert route(RoutingContext(phase="grounding"),agent="Grounding Reviewer",input_bound=500).model==DEEPSEEK
     for context in (RoutingContext(companies=2),RoutingContext(years=2),RoutingContext(source_conflict=True),RoutingContext(output="risk_changes"),RoutingContext(evidence_kinds=("S","F"))):
         assert route(context,agent="Filings Research",input_bound=500).model==DEEPSEEK
     assert route(RoutingContext(),agent="Filings Research",input_bound=65000).model==DEEPSEEK
-
-
-@pytest.mark.asyncio
-async def test_grounding_structured_submission_finishes_in_one_provider_round(api):
-    from src.claim_grounding import GroundingReview
-    from src.request_plan import structured
-    value={'checks':[{'unit_id':'U0001','verdict':'supported','quotes':[{'source_id':'S1','text':'Supported fact'}],'reason':'Fixture exact quote'}]}
-    requests=api(lambda request: tool('submit_grounding',value))
-    result=await structured('Check one factual unit','submit_grounding',GroundingReview.model_json_schema(),
-        generation.stream,lambda e:None,agent='Grounding Reviewer',context=RoutingContext(phase='grounding'))
-    assert result==value and len(requests)==1
 
 
 def test_shared_nvidia_pacing_window_and_unlimited_recorded_usage(tmp_path):

@@ -15,27 +15,24 @@ Owner: Rylan Wade. The [milestone index](../README.md) owns status and order.
 | [generation_tools.py](../../../src/generation_tools.py) | JSON Schema validation, serial execution and completion budget |
 | [provider_limits.py](../../../src/provider_limits.py) | NVIDIA rate pacing and recorded usage; no spend stops |
 
-The supervisor supplies typed context through its bounded handler. Planner, coverage reviewer and final source-grounding reviewer receive their phase and activity explicitly. Each request owns its context; there are no mutable routing globals. Injectable streams remain usable by deterministic tests. [Architecture](../../architecture.md#request-and-evidence) owns evidence validation, review bounds and partial-result behavior.
+The supervisor supplies typed context through its bounded handler. Planner and the existing coverage reviewer receive their phase and activity explicitly. Each request owns its context; there are no mutable routing globals. Injectable streams remain usable by deterministic tests. [Architecture](../../architecture.md#request-and-evidence) owns evidence validation, review bounds and partial-result behavior.
 
 The browser Models selector and optional HTTP `generation_profile` field select Codex or hosted generation per request. The server environment supplies the default. Both profiles emit the same model-route interface to activity details, retaining the exact models actually used. Concurrent selections remain isolated; the selector locks during streaming.
 
 ## Models and routing
 
-Policy `m11-v3` identifies the serving organization separately from the publisher. It retains `m11-v2` worker rules, adds a final source-grounding route and selects coverage review by context size before worker complexity rules. M11's recorded acceptance below remains historical `m11-v2` evidence; it does not measure these review changes. Normal hosted routes use two serving providers.
+Policy `m11-v2` identifies the serving organization separately from the publisher. Normal supported requests exercise two serving providers.
 
 | Condition, in precedence order | Serving provider / model | Rationale |
 | --- | --- | --- |
 | Local capability shortcut | No generation | Implemented local facts |
 | Request Planner | Nebius / `deepseek-ai/DeepSeek-V4-Flash-0731` | Reasoning model; planning errors cascade to every worker |
-| Final source grounding | Nebius / DeepSeek | Source qualifications, compound claims and event timing require reasoning beyond citation identity |
-| Answer Reviewer: input bound over 64,000 | Nebius / DeepSeek | Larger context for requested-output coverage |
-| Other Answer Reviewer | NVIDIA / `nvidia/nemotron-3.5-super-vl-120b-a12b` | Free independent bounded coverage check; entailment is checked separately |
 | Multiple companies/years, amendment conflict, mixed evidence kinds, or input bound over 64,000 | Nebius / DeepSeek | Larger evidence set or comparison |
 | Assigned filing explanation, checked calculation, risk change, current development, reaction or official update | Nebius / DeepSeek | Grounded synthesis and tool orchestration |
-| Other financial lookup | NVIDIA / Super | Free grounded response and citation compliance |
+| Other review and financial lookup | NVIDIA / `nvidia/nemotron-3.5-super-vl-120b-a12b` | Free grounded response and citation compliance |
 | Other supported work | NVIDIA / Super | Free specialist synthesis |
 
-DeepSeek V4 Flash handles planning and multi-step evidence work because it reasons before acting; the recorded M11 price is $0.14/M input and $0.28/M output. Super supplies narrow financial answers and bounded coverage review. Final grounding uses a separate DeepSeek invocation; independent review does not require another publisher. NVIDIA grounding diagnostics missed source qualifications and produced malformed structured output, motivating the capability route without establishing an accuracy guarantee. Coverage review precedes company/year and mixed-evidence worker rules, so bounded multi-company coverage can use NVIDIA. [Architecture](../../architecture.md#generation-routing) describes the current contract and [dashboards](#provider-dashboards) support price/access checks before large runs.
+DeepSeek V4 Flash handles planning and multi-step evidence work; the recorded M11 price is $0.14/M input and $0.28/M output. Super supplies narrow financial answers and simple review. Complex review uses DeepSeek under the same evidence/context rules. [Architecture](../../architecture.md#generation-routing) describes the current contract and [dashboards](#provider-dashboards) support price/access checks before large runs.
 
 Super disables thinking using `chat_template_kwargs.enable_thinking=false`, with a 2,048-token planner fallback cap and 4,096 otherwise. DeepSeek reasons; its `reasoning_content` is never streamed or replayed. Reasoning tokens count toward completion limits, so DeepSeek caps are 16,384 for planning and 32,768 otherwise. Acceptance calls use at most 3,882 completion tokens; the caps are a deliberate grading-reliability margin beyond expected use, bounded by invocation deadlines. The complete serialized history, schemas and tool results are bounded conservatively by UTF-8 bytes plus framing allowance before every continuation. Configured context ceilings are 1,024,000 for DeepSeek and 1,048,576 for Super; these are endpoint limits, not measured large-context accuracy. Oversized DeepSeek context can use Super once; evidence is never silently truncated.
 

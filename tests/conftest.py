@@ -6,9 +6,6 @@ import pytest
 @pytest.fixture(autouse=True)
 def frozen_live(monkeypatch, tmp_path):
     monkeypatch.setenv("REQUEST_PLANNER", "rules")
-    # Legacy handwritten model fixtures implement plan/coverage only. Dedicated
-    # grounding tests enable and exercise the new structured review contract.
-    monkeypatch.setenv('ANSWER_GROUNDING', 'off')
     monkeypatch.setenv("GENERATION_PROFILE", "codex")
     monkeypatch.setenv("PROVIDER_LEDGER", str(tmp_path / "providers.sqlite3"))
     monkeypatch.setenv("LIVE_MODE", "frozen")
