@@ -134,6 +134,15 @@ def test_outcome_rejects_inconsistent_completion_and_preserves_missing_outputs()
     assert tools("inspect_source", {}) == {"delegated": "inspect_source"}
 
 
+def test_registered_citation_annotations_preserve_prose_and_reject_unknown_ids():
+    text = 'Filed fact [S1, see the comparative passage at S2].'
+    answer, refs = checked_answer(text, {'S1': {}, 'S2': {}}, lambda e: None)
+    assert answer == 'Filed fact ([S1], see the comparative passage at [S2]).'
+    assert refs == {'S1', 'S2'}
+    _, refs = checked_answer(text, {'S1': {}}, lambda e: None)
+    assert 'invalid_citation_range' in refs
+
+
 def test_cash_conversion_is_independently_checked_and_rejects_invalid_basis():
     sources = {
         "F1": source(7709000000, "operating_cash_flow"),

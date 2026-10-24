@@ -18,6 +18,7 @@ class Output(BaseModel):
     kind: Literal["financial_inputs", "checked_calculations", "filing_explanation", "risk_changes", "current_developments", "public_reaction", "official_update", "capabilities", "unsupported"]
     description: str = Field(min_length=1, max_length=350)
     source_requirement: Literal["any", "official"] = "any"
+    request_span: str | None = Field(default=None, max_length=2000)
     timeframe: Literal["recent", "since_filing", "reaction", "specified"] | None = None
     year: int | None = Field(default=None, ge=2020, le=2100)
     start_date: str | None = None
@@ -86,6 +87,8 @@ async def decompose(state, model_stream, emit):
         if scope.get("start_date") and scope.get("end_date") and scope["start_date"] > scope["end_date"]:
             raise ValueError("Research dates are reversed")
     for number, output in enumerate(plan["outputs"], 1):
+        if output.get("request_span") and output["request_span"] not in state["question"]:
+            raise ValueError("Requested-output span must quote the original question")
         output["id"] = f"R{number}"
     return plan
 

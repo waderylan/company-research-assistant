@@ -60,6 +60,18 @@ async def test_request_checklist_and_completion_are_separate_from_citation_regis
 
 
 @pytest.mark.asyncio
+async def test_request_validation_reason_is_readable_and_form_recovers(page):
+    async def rejected(route):
+        await route.fulfill(status=422, json={'detail': [{'msg': 'String should have at most 2000 characters'}]})
+    await page.route('**/api/chat', rejected)
+    await page.locator('#question').fill('A valid question used to exercise server validation.')
+    await page.locator('#ask').click()
+    await page.wait_for_function("document.getElementById('status').textContent.includes('2000 characters')")
+    assert await page.locator('#ask').is_enabled()
+    assert await page.locator('#stop').is_disabled()
+
+
+@pytest.mark.asyncio
 async def test_markdown_streams_and_replaces_answers_with_normal_formatting(page):
     await page.evaluate("""() => event('token', '# Overview\\n\\n**Strong** and *emphasis* with `EPS`.\\n\\n- First\\n  - Nested\\n\\n1. Ordered\\n\\n> Dated evidence\\n\\n```python\\nvalue = 180\\n```\\n\\n| Company | Price |\\n|---|---:|\\n| QCOM | **150.25** |')""")
     await page.wait_for_selector("#answer table strong")

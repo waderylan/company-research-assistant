@@ -733,7 +733,13 @@ What has happened at the selected companies since their latest filings? Cite dat
             }),
             signal: controller.signal,
           });
-          if (!response.ok) throw Error("Request rejected: " + response.status);
+          if (!response.ok) {
+            const problem = await response.json().catch(() => ({}));
+            const detail = Array.isArray(problem.detail)
+              ? problem.detail.map((item) => item.msg).filter(Boolean).join("; ")
+              : typeof problem.detail === "string" ? problem.detail : "Please retry.";
+            throw Error(`Request rejected (${response.status}): ${detail.slice(0, 300)}`);
+          }
           const reader = response.body.getReader(),
             decoder = new TextDecoder();
           let pending = "";

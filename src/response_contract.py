@@ -78,6 +78,12 @@ def normalize_citations(answer, registered):
         return match.group(0)
 
     def group(match):
+        # Some models put a source explanation inside the citation bracket.
+        # Preserve that prose while normalizing only existing trusted IDs.
+        annotated = re.findall(r"\b[SFCW][1-9]\d{0,5}\b", match[1])
+        prose = re.sub(r"\b[SFCW]\d+\b", "", match[1])
+        if annotated and re.search(r"[A-Za-z]{2,}", prose) and all(sid in registered for sid in annotated):
+            return "(" + re.sub(r"\b[SFCW][1-9]\d{0,5}\b", lambda m: "[" + m[0] + "]", match[1]) + ")"
         parts = re.split(r"\s*[,;]\s*", match[1])
         result = []
         for part in parts:

@@ -89,7 +89,10 @@ async def run(args):
                 await page.locator('#year').select_option(list(map(str, row['request']['years'])))
                 frames = ''.join('event: '+e['type']+'\ndata: '+json.dumps(e['data'])+'\n\n' for e in row['events'])
                 async def replay(route):
-                    await route.fulfill(content_type='text/event-stream', body=frames)
+                    if row.get('http_status', 200) >= 400:
+                        await route.fulfill(status=row['http_status'], content_type='application/json', body=row['http_response'])
+                    else:
+                        await route.fulfill(content_type='text/event-stream', body=frames)
                 await page.route('**/api/chat', replay)
                 await page.locator('#question').fill(case['prompt'])
                 validation = await page.locator('#question').evaluate('(e) => ({valid:e.checkValidity(), message:e.validationMessage})')
