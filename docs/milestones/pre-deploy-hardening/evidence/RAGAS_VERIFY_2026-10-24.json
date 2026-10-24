@@ -1,0 +1,287 @@
+{
+  "checked_at": "2026-10-24T23:43:35.504070+00:00",
+  "method": "Recorded structured judgments and pinned local embeddings; no model/API calls",
+  "verified_metric_values": 16,
+  "tolerance": 1e-06,
+  "checks": [
+    {
+      "cohort": "hosted_heldout_m15",
+      "id": "ragas_holdout_01",
+      "metric": "context_recall",
+      "recorded": 1.0,
+      "recomputed": 1.0,
+      "attributed_reference_statements": 4,
+      "reference_statements": 4
+    },
+    {
+      "cohort": "hosted_heldout_m15",
+      "id": "ragas_holdout_01",
+      "metric": "answer_relevancy",
+      "recorded": 0.7867616693341769,
+      "recomputed": 0.7867615818977356,
+      "generated_questions": [
+        "When did AMD complete its acquisition of ZT Systems, what was the consideration, and what was the status of the manufacturing business sale?",
+        "When did AMD complete its acquisition of ZT Systems, what was the consideration, and had the manufacturing business sale been completed by the FY2025 first-quarter end?",
+        "When did AMD complete its acquisition of ZT Systems, what consideration did it pay, and what was the status of the manufacturing business sale?"
+      ],
+      "cosine_similarities": [
+        0.7581503391265869,
+        0.8478865623474121,
+        0.7542479634284973
+      ],
+      "noncommittal": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "cohort": "hosted_heldout_m15",
+      "id": "ragas_holdout_01",
+      "metric": "faithfulness",
+      "recorded": 0.9166666666666666,
+      "recomputed": 0.9166666666666666,
+      "supported_statements": 11,
+      "total_statements": 12,
+      "rejected_statements": [
+        {
+          "statement": "The ZT Systems acquisition closed on March 31, 2025, one day after the March 29, 2025 quarter-end.",
+          "reason": "March 31 is two days after March 29, not one day after.",
+          "verdict": 0
+        }
+      ]
+    },
+    {
+      "cohort": "hosted_heldout_m15",
+      "id": "ragas_holdout_01",
+      "metric": "context_precision",
+      "recorded": 0.99999999998,
+      "recomputed": 0.99999999998,
+      "relevant_contexts": 5,
+      "retrieved_contexts": 9,
+      "verdicts": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "cohort": "hosted_heldout_m15",
+      "id": "ragas_holdout_02",
+      "metric": "context_recall",
+      "recorded": 1.0,
+      "recomputed": 1.0,
+      "attributed_reference_statements": 4,
+      "reference_statements": 4
+    },
+    {
+      "cohort": "hosted_heldout_m15",
+      "id": "ragas_holdout_02",
+      "metric": "answer_relevancy",
+      "recorded": 0.6592090036209824,
+      "recomputed": 0.6592089533805847,
+      "generated_questions": [
+        "Under what conditions might Intel pause or discontinue Intel 14A and successor nodes, and what manufacturing and financial consequences could follow?",
+        "Under what conditions might Intel pause or discontinue Intel 14A and successor process nodes, and what consequences could follow?",
+        "Under what conditions might Intel pause or discontinue Intel 14A and successor process technologies, and what potential consequences has it disclosed?"
+      ],
+      "cosine_similarities": [
+        0.6706970930099487,
+        0.6085716485977173,
+        0.6983581185340881
+      ],
+      "noncommittal": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "cohort": "hosted_heldout_m15",
+      "id": "ragas_holdout_02",
+      "metric": "faithfulness",
+      "recorded": 1.0,
+      "recomputed": 1.0,
+      "supported_statements": 18,
+      "total_statements": 18,
+      "rejected_statements": []
+    },
+    {
+      "cohort": "hosted_heldout_m15",
+      "id": "ragas_holdout_02",
+      "metric": "context_precision",
+      "recorded": 0.8736394557698324,
+      "recomputed": 0.8736394557698324,
+      "relevant_contexts": 7,
+      "retrieved_contexts": 8,
+      "verdicts": [
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "cohort": "hosted_heldout_m15",
+      "id": "ragas_holdout_03",
+      "metric": "context_recall",
+      "recorded": 1.0,
+      "recomputed": 1.0,
+      "attributed_reference_statements": 4,
+      "reference_statements": 4
+    },
+    {
+      "cohort": "hosted_heldout_m15",
+      "id": "ragas_holdout_03",
+      "metric": "answer_relevancy",
+      "recorded": 0.8737877852544534,
+      "recomputed": 0.8737878203392029,
+      "generated_questions": [
+        "How do NVIDIA indirect customers differ from Qualcomm QTL licensees in their commercial relationships?",
+        "How does NVIDIA's definition of an indirect customer differ from Qualcomm's QTL licensee relationship in their FY2025 10-K filings?",
+        "How does an NVIDIA indirect customer differ from a Qualcomm QTL licensee in their FY2025 10-K disclosures?"
+      ],
+      "cosine_similarities": [
+        0.8492456078529358,
+        0.8941740393638611,
+        0.877943754196167
+      ],
+      "noncommittal": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "cohort": "hosted_heldout_m15",
+      "id": "ragas_holdout_03",
+      "metric": "faithfulness",
+      "recorded": 0.9090909090909091,
+      "recomputed": 0.9090909090909091,
+      "supported_statements": 20,
+      "total_statements": 22,
+      "rejected_statements": [
+        {
+          "statement": "A Qualcomm QTL licensee does not buy chips from Qualcomm at all.",
+          "reason": "The context describes patent licensing but does not preclude licensees from also buying Qualcomm chips.",
+          "verdict": 0
+        },
+        {
+          "statement": "A QTL licensee may manufacture products competing with Qualcomm’s QCT semiconductor business.",
+          "reason": "The context does not establish that QTL licensees manufacture semiconductor products competing with QCT.",
+          "verdict": 0
+        }
+      ]
+    },
+    {
+      "cohort": "hosted_heldout_m15",
+      "id": "ragas_holdout_03",
+      "metric": "context_precision",
+      "recorded": 0.5019068233282247,
+      "recomputed": 0.5019068233282247,
+      "relevant_contexts": 7,
+      "retrieved_contexts": 11,
+      "verdicts": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "cohort": "hosted_heldout_m15",
+      "id": "ragas_holdout_04",
+      "metric": "context_recall",
+      "recorded": 0.8,
+      "recomputed": 0.8,
+      "attributed_reference_statements": 4,
+      "reference_statements": 5
+    },
+    {
+      "cohort": "hosted_heldout_m15",
+      "id": "ragas_holdout_04",
+      "metric": "answer_relevancy",
+      "recorded": 0.6835441947297168,
+      "recomputed": 0.6835441589355469,
+      "generated_questions": [
+        "What are NVIDIA’s FY2024 operating segments, what businesses do they include, and what drove their revenue growth?",
+        "What are NVIDIA’s FY2024 operating segments, what businesses do they include, and what drove their revenue growth?",
+        "What are NVIDIA’s FY2024 operating segments, what businesses do they include, and what drove their revenue growth?"
+      ],
+      "cosine_similarities": [
+        0.6835441589355469,
+        0.6835441589355469,
+        0.6835442185401917
+      ],
+      "noncommittal": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "cohort": "hosted_heldout_m15",
+      "id": "ragas_holdout_04",
+      "metric": "faithfulness",
+      "recorded": 0.7894736842105263,
+      "recomputed": 0.7894736842105263,
+      "supported_statements": 15,
+      "total_statements": 19,
+      "rejected_statements": [
+        {
+          "statement": "NVIDIA’s Graphics segment revenue was $5,846 million in FY2024.",
+          "reason": "The 5,846 figure appears in an operating income table fragment, not an established Graphics revenue table.",
+          "verdict": 0
+        },
+        {
+          "statement": "NVIDIA’s Graphics segment revenue was $4,552 million in FY2023.",
+          "reason": "The 4,552 figure appears in an operating income table fragment, not an established Graphics revenue table.",
+          "verdict": 0
+        },
+        {
+          "statement": "NVIDIA’s total revenue was $32,972 million in FY2024.",
+          "reason": "The 32,972 total belongs to the operating income table fragment and is not established as total revenue.",
+          "verdict": 0
+        },
+        {
+          "statement": "NVIDIA’s total revenue was $4,224 million in FY2023.",
+          "reason": "The 4,224 total belongs to the operating income table fragment and is not established as total revenue.",
+          "verdict": 0
+        }
+      ]
+    },
+    {
+      "cohort": "hosted_heldout_m15",
+      "id": "ragas_holdout_04",
+      "metric": "context_precision",
+      "recorded": 0.99999999998,
+      "recomputed": 0.99999999998,
+      "relevant_contexts": 5,
+      "retrieved_contexts": 5,
+      "verdicts": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  ]
+}

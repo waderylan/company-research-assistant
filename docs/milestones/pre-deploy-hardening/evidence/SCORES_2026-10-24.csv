@@ -1,0 +1,5 @@
+cohort,id,faithfulness,answer_relevancy,context_precision,context_recall,score_status,total_seconds,retrieval_seconds,model_wait_seconds_excluding_tools,answer_token_ttft_seconds,context_count,partial,api_cost_estimate_usd
+hosted_heldout_m15,ragas_holdout_01,0.9166666666666666,0.7867616693341769,0.99999999998,1.0,scored,12.005,0.427,11.564,10.393,9,False,0
+hosted_heldout_m15,ragas_holdout_02,1.0,0.6592090036209824,0.8736394557698324,1.0,scored,12.05,0.139,11.908,7.233,8,False,0
+hosted_heldout_m15,ragas_holdout_03,0.9090909090909091,0.8737877852544534,0.5019068233282247,1.0,scored,10.551,0.194,10.353,8.93,11,False,0.00363454
+hosted_heldout_m15,ragas_holdout_04,0.7894736842105263,0.6835441947297168,0.99999999998,0.8,scored,12.916,0.194,12.719,11.017,5,True,0

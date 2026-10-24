@@ -1,6 +1,6 @@
 # Evaluation
 
-Static Filings Research has measured RAGAS results dated 2026-10-22. This report separates direct native worker runs, hosted worker runs, deterministic/container checks and earlier full-application evidence. Cloud Run cold/warm results remain pending.
+Static Filings Research has measured RAGAS results dated 2026-10-22. This report separates direct native worker runs, hosted worker runs, deterministic/container checks and earlier full-application evidence. Cloud Run cold/warm results remain pending. The tables under "Static RAGAS results" are the **earlier 2026-10-22 run**; the [2026-10-24 hosted rerun](#hosted-ragas-rerun-with-policy-m11-v3-2026-10-24) uses the final routing and is reported next to them.
 
 ## Static RAGAS results
 
@@ -38,6 +38,24 @@ Case questions, source excerpts and atomic reference facts are in the [developme
 | ragas_holdout_04 | 1.0000 / 1.0000 | 0.7927 / 0.8205 | 1.0000 / 1.0000 | 1.0000 / 1.0000 |
 
 The [published held-out fixture](../tests/fixtures/ragas_heldout.json) covers AMD acquisition/disposition timing, Intel's conditional 14A plan, NVIDIA/Qualcomm customer definitions and NVIDIA segment reporting. It was withheld from implementation decisions until all four native captures completed. These questions are now public regression cases; future tuning on them needs a new held-out set.
+
+## Hosted RAGAS rerun with policy m11-v3 (2026-10-24)
+
+The four hosted held-out questions were captured again with `--profile api` and scored by the unchanged procedure: same [held-out fixture](../tests/fixtures/ragas_heldout.json), [reference errata](../tests/fixtures/ragas_reference_errata.json), RAGAS 0.4.3 metrics, Codex subscription judge and local ONNX embeddings. No prompt, fixture or judge was changed to move a number. Routing policy `m11-v3` served the 22 generation rounds: 19 on NVIDIA `nvidia/nemotron-3.5-super-vl-120b-a12b` (direct Research and Financial Data rows) and 3 on Nebius `deepseek-ai/DeepSeek-V4-Flash-0731` (multi-scope rows). This direct-worker path has no answer review, so Gemini is not exercised here. The product code differs from the 2026-10-22 freeze (planner scope handling and routing), so the earlier freeze record does not apply to this run. The independent source review was not repeated.
+
+| Cohort | n per metric | Faithfulness | Answer relevance | Context precision | Context recall |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Hosted held-out, earlier run (2026-10-22) | 4 | 1.0000 | 0.8353 | 0.8025 | 1.0000 |
+| Hosted held-out, m11-v3 rerun (2026-10-24) | 4 | 0.9038 | 0.7508 | 0.8439 | 0.9500 |
+
+| Held-out case | Faithfulness, earlier / rerun | Relevance | Precision | Recall |
+| --- | ---: | ---: | ---: | ---: |
+| ragas_holdout_01 | 1.0000 / 0.9167 | 0.8869 / 0.7868 | 1.0000 / 1.0000 | 1.0000 / 1.0000 |
+| ragas_holdout_02 | 1.0000 / 1.0000 | 0.7583 / 0.6592 | 0.7155 / 0.8736 | 1.0000 / 1.0000 |
+| ragas_holdout_03 | 1.0000 / 0.9091 | 0.8755 / 0.8738 | 0.4943 / 0.5019 | 1.0000 / 1.0000 |
+| ragas_holdout_04 | 1.0000 / 0.7895 | 0.8205 / 0.6835 | 1.0000 / 1.0000 | 1.0000 / 0.8000 |
+
+The rerun scores lower on faithfulness (−0.0962), answer relevance (−0.0845) and context recall (−0.0500) and higher on context precision (+0.0414). With n=4 and one generation per question these differences are not statistically meaningful; model sampling alone can move them, and the judge rates the same four questions with new answers. All 16 metric values are present; none is replaced with zero. Four captured question-runs cost an estimated $0.0036 in token-based hosted estimates. The [full report](milestones/pre-deploy-hardening/evidence/RAGAS_2026-10-24.json), [CSV](milestones/pre-deploy-hardening/evidence/SCORES_2026-10-24.csv) and [arithmetic replay](milestones/pre-deploy-hardening/evidence/RAGAS_VERIFY_2026-10-24.json) (16 values recomputed, zero model calls) hold the answers, judgments and timings.
 
 ## Dataset and run boundaries
 
