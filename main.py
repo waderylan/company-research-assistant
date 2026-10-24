@@ -68,7 +68,7 @@ class Question(BaseModel):
     model_config = ConfigDict(str_strip_whitespace=True)
     question: str = Field(min_length=1, max_length=2000)
     companies: list[str] = Field(min_length=1, max_length=4)
-    years: list[int] = Field(min_length=1, max_length=2)
+    years: list[int] = Field(min_length=1, max_length=3)
     generation_profile: GenerationProfile | None = None
 
 

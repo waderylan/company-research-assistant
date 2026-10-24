@@ -156,6 +156,9 @@ def validate_results(rows, sources, *, scenario=None):
         ):
             raise ValueError("Incorrect number of calculation inputs")
         current = inputs[0]
+        cross_metric_difference = (
+            row.kind == "difference" and current["metric"] != inputs[1]["metric"]
+        )
         metadata = {
             k: current[k]
             for k in (
@@ -344,6 +347,22 @@ def validate_results(rows, sources, *, scenario=None):
                 else "net_margin" if numerator["metric"] == "net_income" else "operating_margin",
             )
             formula = f"{row.inputs[0]} / {row.inputs[1]} * 100"
+        elif cross_metric_difference:
+            other = inputs[1]
+            comparable(current, other, sources, same_interval=True)
+            if (
+                any(sid not in sources for sid in row.inputs)
+                or current["unit"] != "USD"
+                or other["unit"] != "USD"
+                or current["fiscal_start"] != other["fiscal_start"]
+                or current["fiscal_end"] != other["fiscal_end"]
+            ):
+                raise ValueError(
+                    "Cross-metric differences require original USD observations for the same fiscal interval"
+                )
+            expected = values[0] - values[1]
+            metadata["metric"] = current["metric"] + "_minus_" + other["metric"]
+            formula = f"{row.inputs[0]} - {row.inputs[1]}"
         elif row.kind == "quarter":
             previous = inputs[1]
             comparable(current, previous, sources, cumulative=True)
@@ -441,7 +460,9 @@ def validate_results(rows, sources, *, scenario=None):
         label = f"{metadata['company']} FY{metadata['fiscal_year']}{period_label} {metric_label}"
         if any(s.get("evidence_kind", "").startswith("synthetic") for s in inputs):
             label += " (synthetic fixture)"
-        if row.kind in ("growth", "difference"):
+        if row.kind == "growth" or (
+            row.kind == "difference" and not cross_metric_difference
+        ):
             prior_period = (
                 "" if inputs[1]["period"] == "FY" else " " + inputs[1]["period"]
             )

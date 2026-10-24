@@ -28,7 +28,7 @@ class ToolConversation:
         self.wire_tools = [{"type": "function", "function": {
             "name": tool["name"], "description": tool.get("description", ""),
             "parameters": tool["inputSchema"]}} for tool in tools]
-        self.structured = len(tools) == 1 and tools[0]["name"] in ("submit_plan", "submit_coverage")
+        self.structured = len(tools) == 1 and tools[0]["name"] in ("submit_plan", "submit_coverage", "submit_grounding")
         self.reports_outcome = "report_outcome" in self.schemas
         self.calls = self.denied = 0
         self.seen_ids = set()

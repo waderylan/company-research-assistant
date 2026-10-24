@@ -1,6 +1,7 @@
 """Dated live sources, bounded discovery, and a distinct Current Developments worker."""
 
 import asyncio
+import copy
 import json
 import re
 from concurrent.futures import ThreadPoolExecutor
@@ -116,7 +117,18 @@ class LiveTools:
         result["observations"] = [wrapped(row) for row in source.get("observations", [])]
         return result
 
-    def register(self, snapshot, companies):
+    def search_schema(self):
+        schema = copy.deepcopy(SEARCH_TOOL)
+        properties = schema['inputSchema']['properties']
+        if self.output_windows:
+            properties['output_id']['enum'] = list(self.output_windows)
+            if len(self.output_windows) > 1:
+                schema['inputSchema']['required'].append('output_id')
+        else:
+            properties.pop('output_id', None)
+        return schema
+
+    def register(self, snapshot, companies, output_id=None):
         body = payload_body(snapshot["payload"])
         result = []
         for row in body.get("results", []):
@@ -148,12 +160,28 @@ class LiveTools:
             tier = source_tier(url, raw, company)
             if self.official_only and tier != "official":
                 continue
+            eligible = []
+            if self.outputs and self.agent == 'Current Developments':
+                for output in self.outputs:
+                    oid = output['id']
+                    if output_id is not None and oid != output_id:
+                        continue
+                    if output.get('source_requirement') == 'official' and tier != 'official':
+                        continue
+                    window = self.output_windows[oid]
+                    if published_at and any(window[c]['start_date'] <= published_at.date().isoformat() <= window[c]['end_date'] for c in companies):
+                        eligible.append(oid)
+                    elif not published_at and output['kind'] == 'public_reaction' and not any(date_bounds(self.state.get('request_plan', {}), output).values()):
+                        eligible.append(oid)
+                if not eligible:
+                    continue
             sid = self.identifiers.setdefault(identity, f"W{self.offset + len(self.sources) + 1}")
             observation = {"snapshot_id": snapshot["snapshot_id"], "tool": snapshot["tool"], "text": text, "text_sha256": digest(text.encode()), "source_tier": tier, "retrieved_at": snapshot["retrieved_at"], **observed_date, "date_snapshot_id": snapshot["snapshot_id"] if observed_date["published_date"] else None}
             observations = [*previous.get("observations", [])]
             if not any(o["snapshot_id"] == observation["snapshot_id"] and o["text_sha256"] == observation["text_sha256"] for o in observations):
                 observations.append(observation)
             source = {"source_id": sid, "kind": "live_source", "company": company, "url": sanitized(url), "canonical_url": identity, "publisher": publisher, "title": title, "source_tier": "official" if previous.get("source_tier") == "official" else tier, **date_info, "date_snapshot_id": date_snapshot, "retrieved_at": snapshot["retrieved_at"], "freshness": freshness, "text": text, "text_sha256": digest(text.encode()), "snapshot_id": snapshot["snapshot_id"], "tool": snapshot["tool"], "agent": self.agent, "inspection_url": "/api/live/" + snapshot["snapshot_id"], "observations": observations}
+            source['output_ids'] = sorted(set(eligible) | set(previous.get('output_ids', [])))
             if previous and previous["tool"] == "tavily_extract" and (not extracted or len(previous["text"]) > len(text)):
                 source.update({k: previous[k] for k in ("text", "text_sha256", "snapshot_id", "tool", "inspection_url", "retrieved_at", "title", "url")})
             self.sources[sid] = source
@@ -181,6 +209,8 @@ class LiveTools:
                 raise ValueError("Filings Research verification uses topic=general")
             tool_name, arguments = "tavily_search", search_arguments(companies, args["query"], topic)
             if self.state.get("request_plan"):
+                if len(self.output_windows) > 1 and 'output_id' not in args:
+                    raise ValueError('Choose the requested output_id so research windows remain separate')
                 if "output_id" in args and args["output_id"] not in self.output_windows:
                     raise ValueError("Search output_id exceeds assigned outputs")
                 windows = self.output_windows.get(args.get("output_id"), self.windows)
@@ -205,7 +235,7 @@ class LiveTools:
             message = "Live search is temporarily unavailable: " + sanitized(snapshot["error"]) + ". Filing evidence remains available for indexed companies."
             (self.warnings if self.state.get("request_plan") else self.missing).append(message)
             return {"error": message}
-        return self.register(snapshot, companies)
+        return self.register(snapshot, companies, args.get('output_id') if name == 'search_web' else None)
 
     def flush(self, emit):
         while self.events:
@@ -230,7 +260,7 @@ async def current_turn(state, emit, *, gateway=None, model_stream=codex_stream, 
     prompt = (ROOT / "prompts/current_developments.md").read_text(encoding="utf-8") + "\nRequest: " + json.dumps({"question": assigned_question(state, "current_developments", "public_reaction"), "companies": state["companies"], "filing_anchors": anchor, "research_windows": tools.windows, "output_windows": tools.output_windows, "required_outputs": tools.outputs, "handoff_role_note": state.get("handoff_role_note"), "handed_off_evidence": state.get("analysis_sources", {})})
     if state.get("scope_tier") == "web_only":
         prompt += "\nWEB-ONLY SCOPE: This company's filings are not indexed. Give a dated qualitative public-company update with W citations. Do not give filing-derived figures, financial ratios or quotations, or claim filing grounding. Do not answer the financial extraction part of the question from memory. State that limitation explicitly."
-    async with aclosing(model_stream(prompt, [*TOOLS, OUTCOME_TOOL], outcome, agent="Current Developments", reason="Discover dated developments after the collected filing anchors through Tavily Remote MCP")) as stream:
+    async with aclosing(model_stream(prompt, [tools.search_schema(), *TOOLS[1:], OUTCOME_TOOL], outcome, agent="Current Developments", reason="Discover dated developments after the collected filing anchors through Tavily Remote MCP")) as stream:
         async for event in stream:
             tools.flush(emit)
             if event["type"] == "token":
@@ -239,6 +269,10 @@ async def current_turn(state, emit, *, gateway=None, model_stream=codex_stream, 
                     continue
             emit(event)
     tools.flush(emit)
+    if tools.outputs:
+        labels = {'public_reaction': 'Outside reactions', 'current_developments': 'Current developments'}
+        lines = [labels[o['kind']] + ': ' + '; '.join(f"{c} {w['start_date']} through {w['end_date']}" for c,w in tools.output_windows[o['id']].items()) for o in tools.outputs]
+        answer = 'Requested research windows:\n' + '\n'.join('- '+line for line in lines) + '\n\n' + answer
     registered = {**state.get("analysis_sources", {}), **tools.sources}
     answer, cited = checked_answer(answer, registered, emit if emit_answer else lambda e: None)
     missing = [*tools.missing, *outcome.missing, *freshness_gaps(answer, registered)]
@@ -272,4 +306,4 @@ async def current_turn(state, emit, *, gateway=None, model_stream=codex_stream, 
         emit({"type": "sources", "data": [registered[s] for s in sorted(cited & registered.keys())]})
     if tools.warnings:
         emit({"type": "trace", "data": {"agent": "Current Developments", "node": "usage_warning", "warnings": tools.warnings}})
-    return {"answer": answer, "current_answer": answer, "live_sources": tools.sources, "partial": bool(missing), "missing_outputs": list(dict.fromkeys(missing)), "reported_missing_outputs": outcome.missing, "citation_verified": bool(cited & registered.keys())}
+    return {"answer": answer, "current_answer": answer, "live_sources": tools.sources, "live_windows": tools.output_windows, "partial": bool(missing), "missing_outputs": list(dict.fromkeys(missing)), "reported_missing_outputs": outcome.missing, "citation_verified": bool(cited & registered.keys())}

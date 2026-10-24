@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import re
 from contextlib import aclosing
+from copy import deepcopy
 
 from src.generation import stream as codex_stream
 from src.task_scope import assigned_question
@@ -138,6 +139,73 @@ class FinancialTools:
         }
 
 
+def recover_observations(initial, selections, state, outcome, reason):
+    """Render only the initial store facts; model text cannot establish inputs.
+
+    Completeness means every selected company/year/period/basis/metric has an
+    available original observation, with no store or explicitly reported gaps.
+    This assesses Financial Data's inputs, not downstream calculations.
+    """
+    fields = ("company", "fiscal_year", "period", "basis", "metric")
+    sources = {row["source_id"]: row for row in initial["sources"]}
+    available = {
+        tuple(row[key] for key in fields)
+        for row in sources.values()
+        if row.get("status") == "available"
+    }
+    gaps = list(initial["gaps"])
+    for selection in selections:
+        for company in [selection["company"]] if selection.get("company") else state["companies"]:
+            for year in [selection["year"]] if selection.get("year") else state["years"]:
+                for metric in selection.get("metrics", METRICS):
+                    key = (company, year, selection.get("period", "FY"), selection.get("basis", "annual"), metric)
+                    if key not in available and not any(tuple(g.get(k) for k in fields) == key for g in gaps):
+                        gaps.append(dict(zip(fields, key), status="missing"))
+    missing = [
+        f"{row.get('status', 'missing')} financial input: "
+        + " ".join(str(row.get(key, "unspecified")) for key in fields)
+        for row in gaps
+    ]
+    # The default unconfirmed model outcome is replaced by the mechanical input
+    # coverage check. An actual model-reported gap remains unresolved.
+    reported = outcome.missing if outcome.status is not None else []
+    missing = list(dict.fromkeys([*state.get("missing_outputs", []), *reported, *missing]))
+    partial = bool(state.get("partial")) or bool(missing)
+
+    def cell(value):
+        return str(value).replace("|", "\\|").replace("\n", " ")
+
+    lines = [
+        "Original-report financial observations:",
+        "| Company | Fiscal year | Period / basis | Dates | Metric | Value / unit | Status | Source |",
+        "| --- | --- | --- | --- | --- | --- | --- | --- |",
+    ]
+    qualifications = []
+    for sid, row in sources.items():
+        values = [row["company"], row["fiscal_year"], f"{row['period']} / {row['basis']}",
+                  f"{row['start']} through {row['end']}", row["metric"],
+                  f"{row['value']} {row['unit']}", row["status"], f"[{sid}]"]
+        lines.append("| " + " | ".join(cell(value) for value in values) + " |")
+        notes = [*row.get("warnings", [])]
+        if row.get("evidence_kind"):
+            notes.append("Evidence kind: " + row["evidence_kind"])
+        if row.get("formula"):
+            notes.append("Derivation: " + row["formula"])
+        if row.get("status") != "available":
+            notes.append("Conflicting observation; ineligible for arithmetic")
+        if notes:
+            qualifications.append("- " + "; ".join(cell(note) for note in notes) + f" [{sid}]")
+    lines.extend(["", *qualifications])
+    if missing:
+        lines.extend(["", "Unresolved inputs:", *("- " + item for item in missing)])
+    recovery = {"agent": "Financial Data", "node": "financial_evidence_recovery",
+                "reason": reason, "source_ids": list(sources),
+                "status": "partial" if partial else "complete", "missing_outputs": missing}
+    return {"answer": "\n".join(lines), "financial_sources": sources,
+            "partial": partial, "missing_outputs": missing,
+            "reported_missing_outputs": reported, "recovery": recovery}
+
+
 async def financial_turn(
     store, state, writer, *, model_stream=codex_stream, emit_answer=True, prefetch=None
 ):
@@ -154,10 +222,14 @@ async def financial_turn(
             "answer": "",
         }
     initial = {"sources": [], "gaps": []}
-    for selection in prefetch if prefetch is not None else [filters]:
+    selections = deepcopy(prefetch if prefetch is not None else [filters])
+    for selection in selections:
         result = tools("query_financials", selection)
         initial["sources"].extend(result["sources"])
         initial["gaps"].extend(result["gaps"])
+    # Tools expose mutable response objects. Preserve the original scoped facts
+    # before any model tool invocation can modify or supplement the registry.
+    original = deepcopy(initial)
     writer(
         {
             "type": "tool",
@@ -203,42 +275,59 @@ async def financial_turn(
             else ""
         )
     )
-    answer, calls = "", 0
-    async with aclosing(
-        model_stream(
-            prompt,
-            [*TOOLS, OUTCOME_TOOL],
-            outcome,
-            agent="Financial Data",
-            reason="Select source-linked financial observations with exact fiscal intervals and original accessions",
-        )
-    ) as stream:
-        async for event in stream:
-            if event["type"] == "token":
-                answer += event["data"]
-                if not emit_answer:
+    answer, calls, failure = "", 0, None
+    try:
+        async with aclosing(
+            model_stream(
+                prompt,
+                [*TOOLS, OUTCOME_TOOL],
+                outcome,
+                agent="Financial Data",
+                reason="Select source-linked financial observations with exact fiscal intervals and original accessions",
+            )
+        ) as stream:
+            async for event in stream:
+                if event["type"] == "token":
+                    answer += event["data"]
+                    if emit_answer:
+                        writer(event)
                     continue
-            if event["type"] == "tool":
-                calls += 1
-            writer(event)
-    answer, cited = checked_answer(
-        answer, tools.sources, writer if emit_answer else lambda e: None
-    )
+                if event["type"] == "answer":
+                    answer = event["data"]
+                    if emit_answer:
+                        writer(event)
+                    continue
+                if event["type"] == "sources":
+                    continue
+                if event["type"] == "tool":
+                    calls += 1
+                writer(event)
+    except (RuntimeError, TimeoutError) as error:
+        # Recover only after a bounded generation attempt; cancellation remains
+        # a BaseException and propagates to the request/transport cleanup.
+        failure = "model_exception:" + type(error).__name__
+    draft = answer
+    answer, cited = checked_answer(answer, tools.sources, lambda e: None)
     if (
-        not calls
+        failure
+        or not calls
         or tools.successful_calls <= initial_calls
         or not cited
         or cited - tools.sources.keys()
     ):
-        writer(
-            {
-                "type": "error",
-                "data": "Financial answer lacks verified observation citations or tool use",
-            }
+        result = recover_observations(
+            original, selections, state, outcome,
+            failure or "invalid_observation_citations_or_tool_use",
         )
-        return {"answer": answer, "error": "Financial evidence validation failed"}
+        writer({"type": "trace", "data": result["recovery"]})
+        if emit_answer:
+            writer({"type": "answer", "data": result["answer"]})
+            writer({"type": "sources", "data": list(result["financial_sources"].values())})
+        return result
     cited_sources = [tools.sources[s] for s in sorted(cited, key=lambda s: int(s[1:]))]
     if emit_answer:
+        if answer != draft:
+            writer({"type": "answer", "data": answer})
         writer({"type": "sources", "data": cited_sources})
     conflicts = [source for source in tools.sources.values() if source.get("status") == "conflicting"]
     conflict_gaps = ["Unresolved conflicting financial observation: " + source["company"] + " FY" + str(source["fiscal_year"]) + " " + source["metric"] for source in conflicts]

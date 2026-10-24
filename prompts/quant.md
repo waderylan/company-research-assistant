@@ -57,6 +57,11 @@ Kinds:
   are valid. Never substitute total consolidated income for parent-attributable income.
 - difference: [new, old], new - old, matching metric/basis/company and ordered
   non-overlapping intervals. Margin differences use percentage points.
+  For distinct metrics, [left, right] may instead subtract two original USD F
+  observations for the same company and exact fiscal interval, accounting basis,
+  and original-report revision basis. Preserve signed values: left - right.
+  Label this as left metric minus right metric in USD, never a margin, growth rate,
+  or year-over-year change. Earlier C rows cannot supply this cross-metric operation.
 - quarter: [current cumulative, previous cumulative], current - previous, matching
   company, metric, USD, fiscal year/start, original revision basis, and adjacent periods.
   Q2-only cash flow uses Q2 YTD minus Q1 YTD; Q3 uses Q3 YTD minus Q2 YTD;

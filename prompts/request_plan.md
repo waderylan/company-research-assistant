@@ -25,6 +25,8 @@ Use redirect for off-domain tasks or requests with no supported research output.
 Use clarification for a question whose meaning depends on a prior turn (unresolved
 pronouns, "the other one", "did it improve", omitted earlier assumptions). A
 selected company or year cannot recover the missing comparison or prior task.
+Redirect and clarification plans may have outputs=[]: do not invent a research
+task merely to request clarification or explain scope.
 Capabilities are local and use indexed with a capabilities output.
 For each output set source_requirement=official when the user specifically asks
 for official announcements, company confirmation or official verification.

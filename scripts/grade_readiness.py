@@ -39,9 +39,9 @@ async def run(args):
             if target.exists():
                 return
             request = {'question': case['prompt'], 'companies': case.get('companies') or ['QCOM'],
-                       'years': case.get('years') or [2024, 2025]}
+                       'years': case.get('years') or [2024, 2025], 'generation_profile': args.profile}
             try:
-                row = await capture_turn(client, **request, include_events=True, generation_profile=args.profile)
+                row = await capture_turn(client, **request, include_events=True)
             except Exception as error:
                 response = getattr(error, 'response', None)
                 row = {'error': str(error), 'answer': '', 'events': [],

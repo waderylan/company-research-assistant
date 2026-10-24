@@ -379,6 +379,8 @@ def cooperative_graph(
                     clarification = tier == "clarification"
                     error = SELF_CONTAINED if clarification else SCOPE_HELP
                 kinds = {o["kind"] for o in semantic["outputs"]}
+                if kinds == {"capabilities"}:
+                    price_gap = False
                 if "capabilities" in kinds and not capability:
                     capability = capability_request("What can this system do?")
                 forbidden = web_prohibited(state["question"])
@@ -898,16 +900,20 @@ def cooperative_graph(
         review = {}
         if state.get("capability_answer") and (task.plan or task.missing_inputs):
             answer = state["capability_answer"] + "\n\n" + answer
-        if state.get("request_plan") and (answers or state.get("capability_answer")) and not state.get("error"):
+        local_capabilities = bool(state.get('capability_answer')) and bool(state.get('request_plan', {}).get('outputs')) and all(o['kind'] == 'capabilities' for o in state['request_plan']['outputs'])
+        if local_capabilities and not state.get('error'):
+            review = {'results': [{'id': o['id'], 'addressed': True, 'citations': [], 'missing': ''} for o in state['request_plan']['outputs']], 'missing': [], 'unsupported_claims': []}
+            writer({'type': 'trace', 'data': {'agent': 'Supervisor', 'node': 'answer_coverage', 'reason': 'Implemented capability facts are supplied locally', **review}})
+        if state.get("request_plan") and (answers or state.get("capability_answer")) and not state.get("error") and not local_capabilities:
             from src.request_plan import coverage, remove_unsupported
             writer({"type": "activity", "data": {"id": "review", "agent": "Answer Reviewer", "status": "running", "task": "Check answer"}})
             review_status = "failed"
             try:
-                review = await coverage(state.get("original_question", state["question"]), state["request_plan"]["outputs"], answer, state.get("evidence", {}), model_stream, writer, routing_context=RoutingContext.from_state(state, activity_id="review", phase="reviewer"), risk_live_checks=state.get("risk_live_checks"))
+                review = await coverage(state.get("original_question", state["question"]), state["request_plan"]["outputs"], answer, state.get("evidence", {}), model_stream, writer, routing_context=RoutingContext.from_state(state, activity_id="review", phase="reviewer"), risk_live_checks=state.get("risk_live_checks"), research_windows=state.get('live_windows'))
                 answer = remove_unsupported(answer, review["unsupported_claims"])
                 if review["unsupported_claims"]:
                     removed = review["unsupported_claims"]
-                    review = await coverage(state.get("original_question", state["question"]), state["request_plan"]["outputs"], answer, state.get("evidence", {}), model_stream, writer, routing_context=RoutingContext.from_state(state, activity_id="review", phase="reviewer"), risk_live_checks=state.get("risk_live_checks"))
+                    review = await coverage(state.get("original_question", state["question"]), state["request_plan"]["outputs"], answer, state.get("evidence", {}), model_stream, writer, routing_context=RoutingContext.from_state(state, activity_id="review", phase="reviewer"), risk_live_checks=state.get("risk_live_checks"), research_windows=state.get('live_windows'))
                     # One bounded repair pass. If a second check finds more unsupported
                     # claims, remove them and retain the partial outcome.
                     answer = remove_unsupported(answer, review["unsupported_claims"])
@@ -925,6 +931,33 @@ def cooperative_graph(
             if task.missing_inputs and status == "completed":
                 status = "partial"
             writer({"type": "activity", "data": {"id": "review", "agent": "Answer Reviewer", "status": review_status}})
+        if answers and state.get('evidence') and state.get('request_plan') and not state.get('error') and os.getenv('ANSWER_GROUNDING', 'on') != 'off':
+            from src.claim_grounding import review_grounding, answer_units, trusted_request_context
+            writer({'type': 'activity', 'data': {'id': 'grounding', 'agent': 'Grounding Reviewer', 'status': 'running', 'task': 'Check each claim against exact source quotes'}})
+            context = RoutingContext.from_state(state, activity_id='grounding', phase='grounding', output='grounding_large' if len(answer_units(answer)) > 30 else 'grounding')
+            grounding = await review_grounding(state.get('original_question', state['question']), answer, state['evidence'], model_stream, writer,
+                routing_context=context, trusted_context=trusted_request_context(state['evidence'], research_windows=state.get('live_windows'), outputs=state['request_plan']['outputs']))
+            answer = grounding['answer']
+            review['grounding'] = grounding
+            if not grounding['complete']:
+                task.missing_inputs.append('Final source grounding is incomplete; unsupported or unverifiable statements were removed.')
+                status = 'partial'
+                for row in review.get('results', []):
+                    row['addressed'] = False
+                    row['missing'] = row.get('missing') or 'Some statements require further source grounding'
+                if review.get('results'):
+                    writer({'type': 'trace', 'data': {'agent': 'Supervisor', 'node': 'answer_coverage', 'results': review['results'], 'missing': task.missing_inputs}})
+            if not answer:
+                # Structured numeric evidence remains independently checked even
+                # when narrative verification is unavailable.
+                rows = []
+                def cell(value):
+                    return str(value).replace('|', '\\|').replace('\n', ' ')
+                for sid, source in state['evidence'].items():
+                    if sid.startswith(('F','C')) and source.get('value') is not None and source.get('status', 'available') == 'available':
+                        rows.append('| ' + ' | '.join(cell(v) for v in (source.get('company'), source.get('fiscal_year'), source.get('metric'), source['value'], source.get('unit'), f'[{sid}]')) + ' |')
+                answer = ('Verified observations and calculations:\n| Company | Fiscal year | Measure | Value | Unit | Source |\n| --- | --- | --- | --- | --- | --- |\n' + '\n'.join(rows)) if rows else 'No final narrative passed source grounding. The source evidence remains inspectable; please retry.'
+            writer({'type': 'activity', 'data': {'id': 'grounding', 'agent': 'Grounding Reviewer', 'status': 'completed' if grounding['complete'] else 'partial'}})
         task.terminal = status
         if state.get("scope_tier") == "web_only":
             from src.scope_policy import WEB_LABEL

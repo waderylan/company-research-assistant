@@ -43,7 +43,7 @@ def test_official_only_outputs_do_not_register_third_party_speculation():
     snapshot = {'retrieved_at': FIXTURE['retrieved_at'], 'snapshot_id': 'authority-fixture',
         'tool': 'tavily_search', 'payload': {'structuredContent': {'results': [
             {'url': 'https://reporting.example/possibilities', 'title': 'Possible NVIDIA plans', 'content': 'NVIDIA has not confirmed possible plans.'},
-            {'url': 'https://nvidia.com/news/confirmed', 'title': 'NVIDIA announcement', 'content': 'NVIDIA announces a product.'}]}}}
+            {'url': 'https://nvidia.com/news/confirmed', 'title': 'NVIDIA announcement', 'content': 'NVIDIA announces a product.', 'published_date': FIXTURE['results'][0]['published_date']}]}}}
     result = tools.register(snapshot, ['NVDA'])
     assert len(result['sources']) == 1 and result['sources'][0]['source_tier'] == 'official'
     assert set(tools.sources) == {'W1'} and len(tools.identifiers) == 1
@@ -73,6 +73,22 @@ def test_output_windows_keep_historical_reactions_separate_from_recent_updates()
         assert {k: arguments[k] for k in ("start_date", "end_date")} == tools.output_windows[output]["QCOM"]
     with pytest.raises(ValueError, match="output_id"):
         tools("search_web", {"companies": ["QCOM"], "query": "Qualcomm update", "output_id": "R99"})
+
+
+def test_live_sources_cannot_cross_requested_publication_windows():
+    state = {'companies':['QCOM'],'years':[2025],'question':'Separate the requested windows',
+        'request_plan':{'timeframe':'specified','outputs':[
+            {'id':'R1','kind':'public_reaction','timeframe':'specified','start_date':'2026-01-01','end_date':'2026-01-31'},
+            {'id':'R2','kind':'current_developments','timeframe':'specified','start_date':'2026-10-01','end_date':'2026-10-20'}]}}
+    tools=LiveTools(state,frozen())
+    snapshot={'snapshot_id':'window-fixture','retrieved_at':FIXTURE['retrieved_at'],'tool':'tavily_search',
+        'payload':{'structuredContent':{'results':[{'url':'https://reporting.example/qcom','title':'Qualcomm retrospective',
+            'content':'Qualcomm earlier event recap.','published_date':'2026-10-17'}]}}}
+    assert not tools.register(snapshot,['QCOM'],'R1')['sources']
+    result=tools.register(snapshot,['QCOM'],'R2')
+    assert result['sources'][0]['output_ids']==['R2']
+    assert tools.search_schema()['inputSchema']['properties']['output_id']['enum']==['R1','R2']
+    assert 'output_id' in tools.search_schema()['inputSchema']['required']
 
 
 def test_explicit_windows_override_reaction_defaults_and_validate_scope():

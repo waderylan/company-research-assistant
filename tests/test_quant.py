@@ -86,6 +86,52 @@ def sources():
 GROWTH = "results=[{'label':'growth','kind':'growth','inputs':['F2','F1'],'value':(values['F2']/values['F1']-1)*100}]"
 
 
+GAP = "results=[{'label':'Cash flow minus operating income','kind':'difference','inputs':['F7','F5'],'value':values['F7']-values['F5']}]"
+
+
+def test_same_interval_cross_metric_difference_preserves_sign_and_recomputes(sources):
+    row = validate_results(run_isolated(GAP, sources), sources)[0]
+    assert row["value"] == "45" and row["unit"] == "USD"
+    assert row["metric"] == "operating_cash_flow_minus_operating_income"
+    assert row["label"] == "AMD FY2025 operating cash flow minus operating income"
+    assert row["formula"] == "F7 - F5" and row["source_ids"] == ["F5", "F7"]
+    reverse = GAP.replace("['F7','F5']", "['F5','F7']").replace(
+        "values['F7']-values['F5']", "values['F5']-values['F7']"
+    )
+    assert validate_results(run_isolated(reverse, sources), sources)[0]["value"] == "-45"
+    wrong = GAP.replace("values['F7']-values['F5']", "values['F7']+values['F5']")
+    with pytest.raises(ValueError, match="recomputation"):
+        validate_results(run_isolated(wrong, sources), sources)
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        {"company": "NVDA"},
+        {"start": "2025-01-01"},
+        {"basis": "quarter", "period": "Q4"},
+        {"fiscal_year": 2024},
+        {"unit": "EUR"},
+        {"revision_basis": "latest"},
+        {"accounting_basis": "adjusted"},
+        {"conflicting_comparatives": [{"filed": "2026-02-03", "value": -14}]},
+    ],
+)
+def test_cross_metric_difference_rejects_incompatible_observations(sources, change):
+    sources["F5"].update(change)
+    with pytest.raises(ValueError):
+        validate_results(run_isolated(GAP, sources), sources)
+
+
+def test_cross_metric_difference_rejects_derived_inputs(sources):
+    code = (
+        "results=[{'label':'Cash flow','kind':'value','inputs':['F7'],'value':values['F7']},"
+        + GAP.removeprefix("results=[").replace("['F7','F5']", "['C1','F5']")
+    )
+    with pytest.raises(ValueError, match="original USD observations"):
+        validate_results(run_isolated(code, sources), sources)
+
+
 def test_generated_growth_margins_cash_flow_and_percentage_point_lineage(sources):
     code = """
 growth = (values['F2'] / values['F1'] - 1) * 100
@@ -353,8 +399,12 @@ async def test_graph_hands_data_to_quant_without_streaming_intermediate_answer(
     roles.clear()
 
     async def failed_data(*args, **kwargs):
-        roles.append(kwargs["agent"])
-        yield {"type": "token", "data": "Unverified inputs [F99]."}
+        if kwargs['agent'] == 'Financial Data':
+            roles.append(kwargs['agent'])
+            yield {'type': 'token', 'data': 'Unverified inputs [F99].'}
+        else:
+            async for event in model(*args, **kwargs):
+                yield event
 
     failed = [
         e
@@ -367,9 +417,10 @@ async def test_graph_hands_data_to_quant_without_streaming_intermediate_answer(
             model_stream=failed_data,
         )
     ]
-    assert roles == ["Financial Data"]
-    assert failed[-1]["data"]["status"] == "failed"
-    assert not any(e["type"] == "artifacts" for e in failed)
+    assert roles == ["Financial Data", "Financial Analysis / Quant"]
+    assert failed[-1]["data"]["status"] == "completed"
+    assert any(e["type"] == "artifacts" for e in failed)
+    assert all('F99' not in e['data'] for e in failed if e['type'] in ('answer','token'))
 
 
 def component_sources():

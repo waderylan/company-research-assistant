@@ -68,6 +68,7 @@ class State(TypedDict, total=False):
     live_intent: str
     current_answer: str
     live_sources: dict
+    live_windows: dict
     risk_sources: dict
     risk_changes: list[dict]
     risk_live_checks: list[dict]
@@ -233,7 +234,7 @@ async def research_turn(index, state, writer, *, model_stream=codex_stream, gate
     )
     live = None
     if state.get("live_check") and state.get("live_intent") in ("verify", "developments"):
-        from src.current_developments import LiveTools, SEARCH_TOOL
+        from src.current_developments import LiveTools
         from src.live_mcp import LiveGateway
         live = LiveTools(state, gateway or LiveGateway(), agent="Filings Research")
 
@@ -331,13 +332,14 @@ async def research_turn(index, state, writer, *, model_stream=codex_stream, gate
     prompt = await pipeline.ainvoke({**state, "question": assigned_question(state, "filing_explanation", "official_update")})
     if live:
         prompt += "\nLive verification: Use at most one search_web call with topic=general to check whether an official company or SEC source updates the specific filed statement. Report the filed statement with its S citation first, then the update or absence of a found official update with a W citation. Only official-tier W sources establish an update; if results are third-party only, say no official update found. W never replaces S for filed content. Do not list developments or calculate. Omit market prices, multiples and analyst estimates even if returned."
+        prompt += '\nAssigned official-update outputs and windows: ' + json.dumps({'outputs': live.outputs, 'output_windows': live.output_windows})
     writer({"type": "evidence", "data": {"sources": list(sources.sources.values())}})
     if not sources.sources and not analysis_sources:
         return {"answer": "No verified filing evidence is available for the selected request.", "partial": True, "coverage_gap": True, "missing_outputs": ["Original filing retrieval returned no passages; no reported values or risk conclusions are verified."], "research_sources": {}, "citation_verified": False}
     answer = ""
     exhausted = False
     async with aclosing(
-        model_stream(prompt, [*TOOLS, *([SEARCH_TOOL] if live else []), OUTCOME_TOOL], outcome)
+        model_stream(prompt, [*TOOLS, *([live.search_schema()] if live else []), OUTCOME_TOOL], outcome)
     ) as model_events:
         async for event in model_events:
             if live:

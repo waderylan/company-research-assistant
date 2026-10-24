@@ -26,6 +26,7 @@ def observation(path):
         'cost_estimate': {'generation_usd': str(cost) if usage else None,
             'basis': 'reported provider token usage; excludes subscription, cloud and unreported failed attempts',
             'unknown_usage_rounds': sum(x.get('cost_usd') is None for x in usage),
+            'unreported_attempts': len({(x.get('invocation_id'),x.get('round'),x.get('provider')) for x in routes} - {(x.get('invocation_id'),x.get('round'),x.get('provider')) for x in usage}),
             'tavily_estimated_credits': credits},
         'sources': [{k:s.get(k) for k in ('source_id','company','fiscal_year','kind','inspection_url','document_id','chunk_id','text_sha256','source_tier','published_date','snapshot_id','value','unit','formula')} for s in row.get('sources',[])],
         'source_checks': row.get('source_checks'), 'browser': row.get('browser_replay'),

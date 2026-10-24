@@ -1,5 +1,7 @@
 """Shared tool-argument normalization for every generation transport."""
 
+import json
+
 NULL_WORDS = {"null", "none", "nil"}
 
 
@@ -23,6 +25,19 @@ def absent_values(value, schema, root):
     non-nullable fields are left for schema validation to report.
     """
     schema = resolve(schema, root)
+    branches = [schema, *schema.get("anyOf", []), *schema.get("oneOf", [])]
+    container_types = {resolve(branch, root).get("type") for branch in branches
+                       if isinstance(resolve(branch, root).get("type"), str)} & {"array", "object"}
+    # Some endpoints encode a nested JSON container as a string. Decode only
+    # where the declared schema requires that container, never free-form text.
+    if isinstance(value, str) and container_types and not any(resolve(b, root).get("type") == "string" for b in branches):
+        try:
+            decoded = json.loads(value)
+        except (ValueError, TypeError):
+            pass
+        else:
+            if isinstance(decoded, list) and "array" in container_types or isinstance(decoded, dict) and "object" in container_types:
+                value = decoded
     for branch in schema.get("anyOf", []) + schema.get("oneOf", []):
         branch = resolve(branch, root)
         if (isinstance(value, dict) and branch.get("type") == "object") or (isinstance(value, list) and branch.get("type") == "array"):

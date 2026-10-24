@@ -265,7 +265,9 @@ async def test_financial_worker_uses_distinct_tools_and_rejects_unregistered_cit
     result = await financial_turn(
         financial_store, state, lambda e: None, model_stream=invented
     )
-    assert result["error"] == "Financial evidence validation failed"
+    assert 'error' not in result and 'F99' not in result['answer']
+    assert result['financial_sources']['F1']['value'] == 38962000000
+    assert result['recovery']['node'] == 'financial_evidence_recovery'
 
 
 @pytest.mark.asyncio

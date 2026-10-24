@@ -2,7 +2,7 @@
 from dataclasses import asdict, dataclass
 from src import provider_models
 from src.generation_context import RoutingContext
-POLICY = "m11-v2"
+POLICY = "m11-v3"
 
 
 @dataclass(frozen=True)
@@ -24,10 +24,14 @@ def route(context: RoutingContext, *, agent: str, input_bound: int) -> Route:
                     len(context.evidence_kinds) > 1 or input_bound > 64000)
     if context.phase == "planner" or agent == "Request Planner":
         return reasoning("structured_plan", "Planning errors cascade to every worker; decompose with the reasoning model")
+    if context.phase == 'grounding':
+        return reasoning('source_entailment', 'Source dates, qualifications and compound claims require reasoning beyond citation identity and coverage')
+    if agent == "Answer Reviewer" or context.phase == "reviewer":
+        if input_bound > 64000:
+            return reasoning('coverage_context', 'Large source context requires the reasoning model for full-request coverage')
+        return fallback("Independent bounded coverage check uses the free model; final source entailment is checked separately")
     if complex_task:
         return reasoning("complex_evidence", "Comparison, source conflict, risk alignment, mixed evidence, or large context")
-    if agent == "Answer Reviewer" or context.phase == "reviewer":
-        return fallback("Independent review of the original request and cited evidence")
     if agent == "Financial Data" or context.output in ("financial_inputs", "narrow_lookup"):
         return fallback("Source-linked financial answers need the larger free model for citation compliance")
     return fallback("Grounded specialist synthesis and tool orchestration on the free model")

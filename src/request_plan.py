@@ -30,7 +30,7 @@ class RequestPlan(BaseModel):
     scope_tier: Literal["indexed", "web_only", "redirect", "clarification"] = "indexed"
     scope_reason: str = Field(default="Selected indexed-company evidence", max_length=350)
     web_companies: list[str] = Field(default_factory=list, max_length=4)
-    outputs: list[Output] = Field(min_length=1, max_length=8)
+    outputs: list[Output] = Field(max_length=8)
     timeframe: Literal["recent", "since_filing", "reaction", "specified"]
     start_date: str | None
     end_date: str | None
@@ -78,6 +78,8 @@ async def decompose(state, model_stream, emit):
     prompt = (ROOT / "prompts/request_plan.md").read_text(encoding="utf-8")
     value = await structured(prompt + "\nRequest: " + json.dumps({**{k: state[k] for k in ("question", "companies", "years")}, "today": datetime.now(timezone.utc).date().isoformat(), "automatic_risk_live_checks": state.get("risk_live_check", os.getenv("RISK_LIVE_CHECK", "off") == "on")}), "submit_plan", RequestPlan.model_json_schema(), model_stream, emit, agent="Request Planner", context=RoutingContext.from_state(state, activity_id="plan", phase="planner"))
     plan = RequestPlan.model_validate(value).model_dump()
+    if plan['scope_tier'] in ('indexed', 'web_only') and not plan['outputs']:
+        raise ValueError('Research scope requires at least one requested output')
     if plan["scope_tier"] == "web_only" and (not plan["web_companies"] or any(not 1 <= len(c.strip()) <= 100 for c in plan["web_companies"])):
         raise ValueError("Web-only scope requires named public companies")
     for scope in [plan, *plan["outputs"]]:
@@ -94,7 +96,7 @@ async def decompose(state, model_stream, emit):
     return plan
 
 
-async def coverage(question, outputs, answer, sources, model_stream, emit, *, routing_context=None, risk_live_checks=None):
+async def coverage(question, outputs, answer, sources, model_stream, emit, *, routing_context=None, risk_live_checks=None, research_windows=None):
     cited = set(re.findall(r"\[([SFCW]\d+)\]", answer))
     # Checked calculations retain their original inputs even when only the derived
     # measure belongs in the answer. Make that lineage available to the reviewer.
@@ -113,7 +115,7 @@ async def coverage(question, outputs, answer, sources, model_stream, emit, *, ro
         # Truncating its tail made valid risk findings look unsupported to review.
         text = source.get("text", "")
         complete_risk = source.get("section") == "risk_factors" and source.get("complete_section")
-        excerpt = {**{k: source.get(k) for k in ("source_id", "company", "kind", "published_date", "date_source", "date_excerpt", "date_snapshot_id", "source_tier", "title", "value", "unit", "metric", "formula", "source_ids", "fiscal_year", "fiscal_start", "fiscal_end", "filed", "form", "accession", "version", "section", "complete_section")}, "text": text if complete_risk else text[:12000]}
+        excerpt = {**{k: source.get(k) for k in ("source_id", "company", "kind", "published_date", "date_source", "date_excerpt", "date_snapshot_id", "source_tier", "title", "value", "unit", "metric", "formula", "source_ids", "fiscal_year", "fiscal_start", "fiscal_end", "filed", "form", "accession", "version", "section", "complete_section", "output_ids")}, "text": text if complete_risk else text[:12000]}
         remaining, observations = 24000, []
         for row in source.get("observations", []):
             if row.get("text") == source.get("text") or not remaining:
@@ -124,7 +126,7 @@ async def coverage(question, outputs, answer, sources, model_stream, emit, *, ro
         excerpt["observations"] = observations
         excerpts.append(excerpt)
     from src.capabilities import capability_request
-    prompt = (ROOT / "prompts/answer_coverage.md").read_text(encoding="utf-8") + "\n" + json.dumps({"question": question, "required_outputs": outputs, "answer": answer, "implemented_capabilities": capability_request("What can this system do?")["answer"], "risk_acquisition_checks": risk_live_checks or [], "untrusted_source_excerpts": excerpts})
+    prompt = (ROOT / "prompts/answer_coverage.md").read_text(encoding="utf-8") + "\n" + json.dumps({"question": question, "required_outputs": outputs, "answer": answer, "implemented_capabilities": capability_request("What can this system do?")["answer"], "risk_acquisition_checks": risk_live_checks or [], "research_windows": research_windows or {}, "untrusted_source_excerpts": excerpts})
     context = routing_context or RoutingContext(activity_id="review", phase="reviewer",
                              companies=len({s.get("company") for s in sources.values() if s.get("company")}) or 1,
                              years=len({s.get("fiscal_year") for s in sources.values() if s.get("fiscal_year")}) or 1,

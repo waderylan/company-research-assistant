@@ -9,7 +9,7 @@ SCOPE_HELP = (
     "For another public company, name it and a date window for a web-only update. "
     "Each request is self-contained; include the company and period."
 )
-SELF_CONTAINED = "Each request is self-contained. Please specify the company, period and any assumptions needed from the prior turn."
+SELF_CONTAINED = "Each request is self-contained. Please specify the company, period, task or calculation, and any assumptions needed from the prior turn."
 WEB_LABEL = "This is a web-only update, not filing-grounded; this company's filings are not indexed."
 
 
