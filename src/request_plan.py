@@ -25,6 +25,9 @@ class Output(BaseModel):
 
 class RequestPlan(BaseModel):
     model_config = ConfigDict(extra="forbid")
+    scope_tier: Literal["indexed", "web_only", "redirect", "clarification"] = "indexed"
+    scope_reason: str = Field(default="Selected indexed-company evidence", max_length=350)
+    web_companies: list[str] = Field(default_factory=list, max_length=4)
     outputs: list[Output] = Field(min_length=1, max_length=8)
     timeframe: Literal["recent", "since_filing", "reaction", "specified"]
     start_date: str | None
@@ -71,8 +74,10 @@ async def structured(prompt, name, schema, model_stream, emit, *, agent, context
 
 async def decompose(state, model_stream, emit):
     prompt = (ROOT / "prompts/request_plan.md").read_text(encoding="utf-8")
-    value = await structured(prompt + "\nRequest: " + json.dumps({**{k: state[k] for k in ("question", "companies", "years")}, "today": datetime.now(timezone.utc).date().isoformat(), "automatic_risk_live_checks": state.get("risk_live_check", os.getenv("RISK_LIVE_CHECK", "on") != "off")}), "submit_plan", RequestPlan.model_json_schema(), model_stream, emit, agent="Request Planner", context=RoutingContext.from_state(state, activity_id="plan", phase="planner"))
+    value = await structured(prompt + "\nRequest: " + json.dumps({**{k: state[k] for k in ("question", "companies", "years")}, "today": datetime.now(timezone.utc).date().isoformat(), "automatic_risk_live_checks": state.get("risk_live_check", os.getenv("RISK_LIVE_CHECK", "off") == "on")}), "submit_plan", RequestPlan.model_json_schema(), model_stream, emit, agent="Request Planner", context=RoutingContext.from_state(state, activity_id="plan", phase="planner"))
     plan = RequestPlan.model_validate(value).model_dump()
+    if plan["scope_tier"] == "web_only" and (not plan["web_companies"] or any(not 1 <= len(c.strip()) <= 100 for c in plan["web_companies"])):
+        raise ValueError("Web-only scope requires named public companies")
     for scope in [plan, *plan["outputs"]]:
         for key in ("start_date", "end_date"):
             if scope.get(key):

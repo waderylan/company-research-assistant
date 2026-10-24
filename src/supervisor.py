@@ -333,19 +333,24 @@ def cooperative_graph(
         request_plan: dict
         coverage_review: dict
         original_question: str
+        scope_tier: str
+        scope_reason: str
 
     async def plan(state):
         writer = recorded_writer
         writer({"type": "activity", "data": {"id": "plan", "agent": "Supervisor", "status": "running", "task": "Plan"}})
         from src.capabilities import capability_request
+        from src.scope_policy import greeting, SCOPE_HELP, SELF_CONTAINED
         original_question = state["question"]
         capability = capability_request(state["question"])
-        mixed_capability = bool(re.search(r"\b(?:and|then|also)\b", original_question, re.I)) and os.getenv("REQUEST_PLANNER", "semantic") == "semantic"
-        if capability and not capability["question"] and not mixed_capability:
+        if greeting(original_question):
+            capability = {"answer": "Hello. " + SCOPE_HELP, "question": ""}
+        if capability and not capability["question"]:
             task = TaskState(plan=[], requested_outputs=["system_capabilities"], required_workers=[], completed_outputs=["system_capabilities"])
             writer({"type": "trace", "data": {"agent": "Supervisor", "node": "capabilities", "decision": "local_capability_answer", "reason": "Describe implemented behavior without model generation acquisition", "task": task.model_dump()}})
             writer({"type": "activity", "data": {"id": "plan", "agent": "Supervisor", "status": "completed"}})
-            return {"capability_answer": capability["answer"], "task": task.model_dump(), "evidence": {}, "worker_answers": {}, "error": "", "current": 0}
+            writer({"type": "trace", "data": {"agent": "Supervisor", "node": "scope_tier", "tier": "local", "reason": "Greeting or implemented capability description"}})
+            return {"capability_answer": capability["answer"], "task": task.model_dump(), "evidence": {}, "worker_answers": {}, "error": "", "current": 0, "scope_tier": "local"}
         if capability and capability["question"]:
             state = {**state, "question": capability["question"]}
         from src.request_routing import excluded_companies, mentioned_companies, mentioned_years
@@ -355,6 +360,8 @@ def cooperative_graph(
         error = scope_error(
             state["question"], companies, state["years"], index.coverage(), check_years=os.getenv("REQUEST_PLANNER", "semantic") != "semantic"
         )
+        if any(c not in index.coverage() for c in companies) and os.getenv("REQUEST_PLANNER", "semantic") == "semantic":
+            error = ""
         if clarification:
             error = "Each request is self-contained. Specify the company, fiscal comparison years and any assumptions from the previous conversation; UI defaults cannot recover that context."
         intent, price_gap = live_intent(state["question"]), price_request(state["question"])
@@ -365,6 +372,12 @@ def cooperative_graph(
             from src.request_routing import web_prohibited
             try:
                 semantic = await decompose({**state, "question": original_question, "companies": companies}, model_stream, writer)
+                tier = semantic.get("scope_tier", "indexed")
+                if tier == "web_only":
+                    companies = semantic["web_companies"]
+                elif tier in ("redirect", "clarification"):
+                    clarification = tier == "clarification"
+                    error = SELF_CONTAINED if clarification else SCOPE_HELP
                 kinds = {o["kind"] for o in semantic["outputs"]}
                 if "capabilities" in kinds and not capability:
                     capability = capability_request("What can this system do?")
@@ -391,9 +404,32 @@ def cooperative_graph(
                     step.depends_on = [worker for worker in step.depends_on if any(t.worker == worker for t in tasks)]
                 planning_gap.extend(o["description"] for o in semantic["outputs"] if o["kind"] == "unsupported" and not price_gap)
                 writer({"type": "trace", "data": {"agent": "Supervisor", "node": "request_understanding", "plan": semantic, "reason": "Preserve every requested output independently of worker selection"}})
-            except Exception:
-                planning_gap.append("The complete request could not be checked; the answer covers the recognized filing tasks only.")
-        if not error and os.getenv("REQUEST_PLANNER", "semantic") == "semantic":
+            except Exception as failure:
+                # Without semantic scope, selected controls cannot safely stand in
+                # for an explicitly named issuer or a live-only request.
+                clarification = True
+                error = "Request planning is temporarily unavailable. Please retry the self-contained request with its company and period; no company-specific answer was generated."
+                tasks = []
+                semantic = {"scope_tier": "clarification", "scope_reason": "Semantic scope could not be verified", "outputs": []}
+                writer({"type": "trace", "data": {"agent": "Supervisor", "node": "planner_failure", "reason": "Scope verification failed; do not substitute UI defaults", "cause": type(failure).__name__}})
+        tier = semantic.get("scope_tier", "indexed")
+        if tier == "web_only":
+            from src.request_routing import web_prohibited
+            if web_prohibited(original_question):
+                error = "This company's filings are not indexed and web acquisition is disabled. " + SCOPE_HELP
+                tasks = []
+            else:
+                intent = "developments"
+                tasks = [Task(worker="current", output="current_developments", reason="Unindexed public company: web-only update; no filing-derived facts")]
+                for output in semantic["outputs"]:
+                    output["kind"] = "current_developments"
+                    if output.get("timeframe") in ("reaction", "since_filing"):
+                        output["timeframe"] = "recent"
+                if semantic.get("timeframe") in ("reaction", "since_filing"):
+                    semantic["timeframe"] = "recent"
+                planning_gap = []
+        writer({"type": "trace", "data": {"agent": "Supervisor", "node": "scope_tier", "tier": tier, "reason": semantic.get("scope_reason", error or "Indexed filing scope"), "companies": companies}})
+        if not error and tier == "indexed" and os.getenv("REQUEST_PLANNER", "semantic") == "semantic":
             historical = not semantic or any(o["kind"] in ("financial_inputs", "checked_calculations", "filing_explanation", "risk_changes") for o in semantic["outputs"])
             error = scope_error(state["question"], companies, state["years"], index.coverage(), check_years=historical)
         # Preserve the supported annual component boundary.
@@ -448,7 +484,7 @@ def cooperative_graph(
                     "decision": "needs_clarification" if clarification else "coverage_gap"
                     if error
                     else " → ".join(NAMES[t.worker] for t in tasks),
-                    "reason": base.reason,
+                    "reason": semantic.get("scope_reason", base.reason) if tier != "indexed" else base.reason,
                     "companies": companies,
                     "selected_companies": state["companies"],
                     "years": state["years"],
@@ -482,6 +518,8 @@ def cooperative_graph(
             **asdict(base),
             "live_intent": intent,
             "request_plan": semantic,
+            "scope_tier": tier,
+            "scope_reason": semantic.get("scope_reason", "Indexed filing scope"),
             "question": state["question"],
             "original_question": original_question,
             "capability_answer": capability["answer"] if capability else "",
@@ -883,6 +921,9 @@ def cooperative_graph(
                 status = "partial"
             writer({"type": "activity", "data": {"id": "review", "agent": "Answer Reviewer", "status": review_status}})
         task.terminal = status
+        if state.get("scope_tier") == "web_only":
+            from src.scope_policy import WEB_LABEL
+            answer = WEB_LABEL + "\n\n" + answer
         if task.missing_inputs and status in ("partial", "coverage_gap", "needs_clarification"):
             answer += "\n\nUnresolved outputs:\n" + "\n".join("- " + gap for gap in task.missing_inputs[:12])
         writer({"type": "answer", "data": answer})

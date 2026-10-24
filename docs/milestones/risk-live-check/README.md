@@ -1,12 +1,12 @@
 # M12 — Risk Summary live check: implement and compare
 
-Owner: Rylan Wade. The [milestone index](../README.md) owns status and order. Both additional Tavily uses remain available until Rylan Wade selects Research, Risk Summary, or both.
+Owner: Rylan Wade. The [milestone index](../README.md) owns status and order. Rylan Wade selected Research official-update checks with Risk per-finding searches opt-in during M15 on 2026-10-24. The dated comparison retains its original default-on configuration.
 
 The [dated comparison](evidence/COMPARISON_2026-10-22.md) explains user value, paired outcomes, overhead, refinements and limits. [Application evidence](evidence/APPLICATION_2026-10-22.json) and [independent review](evidence/REVIEW_2026-10-22.json) retain the original twelve frozen captures. [Hosted checks](evidence/HOSTED_2026-10-22.json), [browser replay](evidence/BROWSER_2026-10-22.json), [development review](evidence/DEVELOPMENT_2026-10-22.json) and [post-comparison date validation](evidence/DATE_VALIDATION_2026-10-22.json) remain distinct.
 
 ## Outcome
 
-Risk Summary automatically checks every registered risk finding for post-filing context through the same Tavily Remote MCP `tavily_search` tool as Current Developments and Filings Research. This includes added, changed, removed, relocated and unchanged wording. Stable disclosure can describe an exposure that later occurs. A risk request needs no separate live-news clause to trigger the check. No-web/filings-only requests suppress it.
+When opted in, Risk Summary checks every registered risk finding for post-filing context through the same Tavily Remote MCP `tavily_search` tool as Current Developments and Filings Research. This includes added, changed, removed, relocated and unchanged wording. Stable disclosure can describe an exposure that later occurs. Normal operation defaults to `RISK_LIVE_CHECK=off`; `on` explicitly enables per-finding acquisition. Requested post-filing context remains available through Current Developments when automatic checks are off. No-web/filings-only requests suppress it.
 
 ## Dependencies
 
@@ -21,14 +21,14 @@ Risk Summary automatically checks every registered risk finding for post-filing 
 - Separate W evidence retains publication basis, publisher, tier, snapshot and hash. Only dated in-window candidates enter the risk follow-up. Publication after filing does not prove the event occurred after filing; reported events, ongoing exposure, mitigation and realized consequences remain distinct. W never changes the filed classification.
 - Empty/undated results produce an honest bounded no-finding statement. Acquisition failures preserve filing comparisons and retain an explicit live gap. Neither implies the risk did not occur.
 - The shared gateway, credential, ledger, scrubber, source inspector and `live_mcp` trace serve all three callers. Agent activity details display the actual server/tool. The browser's “Compare risk changes” example preserves company/year selections.
-- `RISK_LIVE_CHECK=on` is the default; `off` supplies the matched Research baseline. Planning preserves an explicitly requested materialization check through Current Developments when the automatic Risk check is off. Broad news/reactions remain separate outputs in either configuration.
+- `RISK_LIVE_CHECK=off` is the selected default; `on` reproduces the matched both-callers variant. Planning preserves an explicitly requested materialization check through Current Developments when the automatic Risk check is off. Broad news/reactions remain separate outputs in either configuration.
 
 ## Comparison and handoff
 
 - Matched cases cover risk comparisons, specific official updates and full five-agent workflows. An independent subagent authors sealed cases and reviews the resulting answers against actual returned evidence after capture.
 - Capture records actual answers, trace-attributed calls, source inspections, runtime hashes, total/first-answer-token time and estimated credits. A two-credit-per-uncached-tool estimate is not an account bill. Shared ledger deltas can include concurrent runs; request traces own attribution.
 - Research tests whether an official source updates a particular filed statement. Risk Summary connects each registered disclosure comparison to later dated events or continuing exposure. The comparison judges useful incremental information rather than rewarding call counts.
-- Rylan Wade selects which uses to keep after reviewing the comparison. No caller is removed in this milestone.
+- Research verification is retained. Risk acquisition is opt-in, not removed. There is no provider or Tavily spend ceiling in code.
 
 ```powershell
 uv run --locked pytest -q

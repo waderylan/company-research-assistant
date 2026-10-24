@@ -23,7 +23,7 @@ Try:
 - “Explain Qualcomm's revenue change from the filings, then research how outside commentators reacted.” Select QCOM and FY2024–FY2025; the answer separates filing drivers from reactions around the selected annual release.
 - “Compare reactions to Qualcomm's FY2024 and FY2025 results, then tell me what's new lately.” Select both years; each research output retains its own timeframe.
 - “Is the export-control risk in the latest annual filing still current? Check for an official update.” This example preserves the selected companies.
-- “Compare Qualcomm's customer-concentration risk between FY2024 and FY2025.” Select QCOM and both years. Risk Summary automatically checks every registered finding for dated post-filing context; the browser's “Compare risk changes” example preserves the selected companies and years.
+- “Compare Qualcomm's customer-concentration risk between FY2024 and FY2025.” Select QCOM and both years. Risk Summary uses filing evidence by default; explicitly request post-filing context for Current Developments or opt into automatic checks with `RISK_LIVE_CHECK=on`; the browser's “Compare risk changes” example preserves the selected companies and years.
 - “What can this system do, and what does each agent do?” Capability answers use local descriptions without web research. Recognized pure capability questions need no model generation; semantic variants use the request planner/reviewer with the same descriptions.
 - “How much of Qualcomm's FY2025 revenue came from automotive?”
 - “Show Qualcomm FY2024 and FY2025 GAAP revenue, gross profit, operating income, and operating cash flow, then compare them.” Select QCOM and both years.
@@ -41,11 +41,15 @@ uv run --locked python scripts/quant.py replay BUNDLE_ID
 uv run --locked pytest -q
 ```
 
-Use `--help` on each script for additional commands. [M4](docs/milestones/local-container/README.md) describes the local container profile. [Milestones](docs/milestones/README.md) own status; formal evaluation and Cloud Run deployment remain pending.
+Use `--help` on each script for additional commands. [M4](docs/milestones/local-container/README.md) describes the local container profile. [Milestones](docs/milestones/README.md) own status; static filing RAGAS is measured; broader application and Cloud Run acceptance are separate.
 
 ## Generation providers
 
 The default `GENERATION_PROFILE=codex` uses the host subscription. For direct providers, copy `.env.example` to ignored `.env` and supply `NVIDIA_API_KEY` and `NEBIUS_API_KEY`. Select **Hosted (NVIDIA + Nebius)** in the browser Models control, or set `GENERATION_PROFILE=api` as the server default. Each request keeps its selection; model names and reasons share the existing activity details. Both providers are required for normal hosted routing. API mode never uses CLI authentication.
+
+The container defaults to `GENERATION_PROFILE=api`; the browser offers only profiles marked available by `GET /api/runtime`. Exact model IDs verified in M11 are NVIDIA `nvidia/nemotron-3.5-super-vl-120b-a12b` and Nebius `deepseek-ai/DeepSeek-V4-Flash-0731`. They are pinned in code, not configurable model-name environment variables. Local Codex requires an active subscription and authenticated CLI; hosted mode needs both provider keys. Tavily is a separate key for live research.
+
+Existing local measurements estimate **$0.0021 per static Research question** (four hosted runs) and **$0.10–$0.13 for a full five-agent workflow** in M11. These are token-based estimates, exclude unknown failed-attempt usage, Tavily, subscriptions and Google Cloud costs, and are not invoices or deployed-query measurements. [Evaluation](docs/evaluation.md#latency-providers-and-cost) owns measured costs and limits. Monitor **Nebius, NVIDIA, Tavily and Google Cloud usage/billing** during testing and operation; check account balances before large runs. [Provider dashboards](docs/milestones/provider-routing/README.md#provider-dashboards), [Tavily](https://app.tavily.com/), and [Google Cloud billing](https://console.cloud.google.com/billing) provide account visibility. No application code stops spending at a credit ceiling.
 
 [M11](docs/milestones/provider-routing/README.md) owns model IDs, prices, dashboard links and account limits. No code blocks spend; limits are instructions in [AGENTS.md](AGENTS.md). NVIDIA failures and its 40 requests/minute pacing reroute calls to DeepSeek on Nebius.
 
@@ -89,7 +93,7 @@ uv run --locked python scripts/verify_ragas_report.py docs/milestones/experience
 
 ## Live sources
 
-**MCP tool sharing (graded):** Current Developments, Filings Research and Risk Summary invoke the same Tavily Remote MCP `tavily_search` tool in different contexts. Risk Summary uses it automatically for every registered finding, including stable risks. Exercise sharing with a risk comparison plus current developments, or a full five-agent request with an official-update clause to exercise all three callers. Each call appears as `node=live_mcp` with its agent, server and tool. Live calls need `TAVILY_API_KEY` and provider access. [Rationale](docs/architecture.md#mcp-tool-sharing); [M12 comparison](docs/milestones/risk-live-check/README.md).
+**MCP tool sharing (graded):** Current Developments, Filings Research and Risk Summary invoke the same Tavily Remote MCP `tavily_search` tool in different contexts. Risk Summary uses it for registered findings only with `RISK_LIVE_CHECK=on` (default off). Exercise sharing with a risk comparison plus current developments, or a full five-agent request with an official-update clause and Risk opt-in to exercise all three callers. Each call appears as `node=live_mcp` with its agent, server and tool. Live calls need `TAVILY_API_KEY` and provider access. [Rationale](docs/architecture.md#mcp-tool-sharing); [M12 comparison](docs/milestones/risk-live-check/README.md).
 
 Copy `.env.example` to ignored `.env` and supply `TAVILY_API_KEY` from your Tavily account. The key stays in the runtime environment. Live mode is the default when a key exists; set `LIVE_MODE=off` to disable acquisition or `LIVE_MODE=frozen` to replay recorded snapshots without new calls. `LIVE_CACHE` defaults to `artifacts/live/cache` and `LIVE_LEDGER` to `artifacts/live/usage.sqlite3`.
 
@@ -113,10 +117,62 @@ uv run --locked python scripts/evaluate_usefulness.py --url http://127.0.0.1:808
 
 The capture command records actual answers/traces and the Tavily calls made since it started. `--dataset` accepts a JSON case list with `id`, `question`, `companies` and `years`; capture alone does not establish answer quality or a formal evaluation score.
 
-For matched M12 comparisons, start separate server processes with `RISK_LIVE_CHECK=off` (Research baseline) and `RISK_LIVE_CHECK=on` (both uses, the default). Explicit no-web requests suppress acquisition in either process. Run captures serially when comparing wall times and per-host usage:
+For matched M12 comparisons, start separate server processes with `RISK_LIVE_CHECK=off` (Research baseline) and `RISK_LIVE_CHECK=on` (both uses, opt-in). Explicit no-web requests suppress acquisition in either process. Run captures serially when comparing wall times and per-host usage:
 
 ```powershell
 uv run --locked python scripts/compare_risk_live.py --variant research=http://127.0.0.1:8093 --variant both=http://127.0.0.1:8092 --output artifacts/m12/comparison.json
 ```
 
 Generation defaults to the local Codex subscription; Tavily still uses real account credits. `--profile api` selects hosted generation for targeted compatibility checks. `--dataset` accepts the same case format; `--resume` skips completed variant/case pairs after validating the dataset/profile.
+
+## Self-contained local image
+
+Complete the local source collection, financial collection and index ingestion above before building. Rebuilding the corpus uses `uv run --locked python scripts/research.py ingest`; the current 46-document inventory produces **11,764 chunks**. `uv run --locked python scripts/research.py status` checks the active index. A changed inventory requires a new verified count rather than assuming this count.
+
+```powershell
+docker build -t hw2-local .
+uv run --locked python scripts/run_readiness_container.py --image hw2-local --name hw2-local --port 8087
+docker stop hw2-local
+```
+
+The launcher passes the three keys from environment/ignored `.env` by name; it uses no mounts. The image includes the public runtime corpus and originals, financial snapshots, Chroma index, ONNX embedding model, prompts and all browser assets. The model downloads and validates during build, not on the first request. No host subscription login is included. `PORT` defaults to 8080 and the application runs as UID 10001. `scripts/start_local_container.py` remains a separate development harness for mounted data and the optional local Codex bridge.
+
+## Cloud Run commands — draft for M14 verification
+
+These commands are submission instructions only; M15 does not execute them. M14 must verify them in a fresh project, add the resulting public URL, test cold/warm behavior and resolve shared artifact storage before deployment acceptance. Generated Quant bundles/live snapshots currently use instance-local files; a multi-instance service needs shared storage for reliable inspection/downloads.
+
+Requirements: Google Cloud CLI authenticated with `gcloud auth login`, a billing-enabled project, Docker/build access, and permission to enable APIs. The deploying principal needs Cloud Run Admin and Service Account User on the runtime service account; the build identity needs Artifact Registry write permission and its Cloud Build execution permissions. Secret Manager Admin (or narrower create/version permissions) provisions secrets; only the runtime service account needs Secret Accessor on the three named secrets. Replace the placeholder project/region/service values below. Store key files outside the repository.
+
+```powershell
+$env:GCP_PROJECT_ID='YOUR_PROJECT_ID'
+$env:GCP_REGION='us-west1'
+$env:CLOUD_RUN_SERVICE='company-research'
+gcloud config set project $env:GCP_PROJECT_ID
+gcloud services enable run.googleapis.com cloudbuild.googleapis.com artifactregistry.googleapis.com secretmanager.googleapis.com iam.googleapis.com
+gcloud artifacts repositories create hw2 --repository-format=docker --location=$env:GCP_REGION
+gcloud iam service-accounts create hw2-runtime --display-name='HW2 runtime'
+$runtimeIdentity="hw2-runtime@$env:GCP_PROJECT_ID.iam.gserviceaccount.com"
+gcloud secrets create hw2-nebius --replication-policy=automatic --data-file=PATH_TO_PRIVATE_NEBIUS_KEY_FILE
+gcloud secrets create hw2-nvidia --replication-policy=automatic --data-file=PATH_TO_PRIVATE_NVIDIA_KEY_FILE
+gcloud secrets create hw2-tavily --replication-policy=automatic --data-file=PATH_TO_PRIVATE_TAVILY_KEY_FILE
+foreach ($secretName in @('hw2-nebius','hw2-nvidia','hw2-tavily')) {
+  gcloud secrets add-iam-policy-binding $secretName --member="serviceAccount:$runtimeIdentity" --role=roles/secretmanager.secretAccessor
+}
+$imageUri="${env:GCP_REGION}-docker.pkg.dev/${env:GCP_PROJECT_ID}/hw2/company-research:v1"
+gcloud builds submit --tag $imageUri .
+gcloud run deploy $env:CLOUD_RUN_SERVICE --image=$imageUri --region=$env:GCP_REGION --platform=managed --allow-unauthenticated --service-account=$runtimeIdentity --set-env-vars=GENERATION_PROFILE=api,RISK_LIVE_CHECK=off --set-secrets=NEBIUS_API_KEY=hw2-nebius:latest,NVIDIA_API_KEY=hw2-nvidia:latest,TAVILY_API_KEY=hw2-tavily:latest --memory=2Gi --cpu=2 --concurrency=2 --timeout=900 --min-instances=0 --max-instances=1
+```
+
+The single-instance setting is an initial validation configuration, not proof of artifact persistence or aggregate NVIDIA pacing. M14 owns the resource/retention decision and public-service tests. Configure Cloud Billing budgets/alerts and monitor all four providers; alerts are operational controls, not application spend stops.
+
+## Submission export
+
+Commit the intended source first. This exporter reads **HEAD**, not uncommitted working files, and adds the prepared public runtime data so the exported directory can build the same image without mounts. For a smaller source-only archive use `--source-only` and run the setup/index commands before Docker build.
+
+```powershell
+uv export --frozen --no-dev --no-hashes --no-emit-project --output-file requirements.txt
+uv run --locked python scripts/export_submission.py --output artifacts/submission.zip
+Expand-Archive -LiteralPath artifacts/submission.zip -DestinationPath artifacts/submission-clean
+```
+
+The export excludes `.env`, `.codex-tmp/`, `artifacts/`, `AI_TRANSCRIPT.md`, Python caches and `__pycache__/`; it includes pinned `requirements.txt`, placeholder `.env.example` and a separate archive manifest. It includes the committed `PROCESS_LOG.md` unchanged. **Rylan Wade must write its 200–300 words total across four sections and commit it before the final submission export.** A template log and a missing public URL remain submission gaps.

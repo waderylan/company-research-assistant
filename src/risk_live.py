@@ -16,7 +16,7 @@ class RiskLiveChecks:
         self.state, self.risks = state, risk_tools
         self.web = LiveTools(state, gateway or LiveGateway(), agent="Risk Summary", windows={})
         self.checks, self.missing = [], []
-        self.enabled = state.get("risk_live_check", os.getenv("RISK_LIVE_CHECK", "on") != "off")
+        self.enabled = state.get("risk_live_check", os.getenv("RISK_LIVE_CHECK", "off") == "on")
         self.prohibited = web_prohibited(state["question"])
 
     def check(self, change, query=None):
@@ -47,7 +47,7 @@ class RiskLiveChecks:
         try:
             snapshot = run_live(self.web.gateway.fetch("tavily_search", arguments, request={"search_limit": 1, "extract_limit": 0}, agent="Risk Summary", emit=self.web.events.append, refresh=bool(re.search(r"\brefresh\b", self.state["question"], re.I))))
             if snapshot.get("error"):
-                return self.unavailable(row, "Risk live check unavailable: " + sanitized(snapshot["error"]))
+                return self.unavailable(row, "Live search is temporarily unavailable: " + sanitized(snapshot["error"]) + ". The filing comparison is retained.")
             result = self.web.register(snapshot, [new["company"]])
             eligible = [source for source in result["sources"] if (published := source_date(source.get("published_date"))) and window["start_date"] <= published.date().isoformat() <= window["end_date"]]
             row.update(status="results" if eligible else "no_dated_evidence", source_ids=[s["source_id"] for s in eligible], snapshot_id=snapshot["snapshot_id"], cache=snapshot.get("cache", False))

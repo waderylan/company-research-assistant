@@ -18,6 +18,7 @@ from mcp.client.streamable_http import streamable_http_client
 from src.source_collection import ROOT, digest, now, write_json
 from src.source_collection import COMPANIES
 from src.request_routing import COMPANY_ALIASES
+from src.scope_policy import company_pattern, company_name
 
 ALLOW = {"tavily_search", "tavily_extract"}
 
@@ -26,8 +27,8 @@ def search_arguments(companies, query, topic="news"):
     if not isinstance(query, str) or not 1 <= len(query) <= 160:
         raise ValueError("Search query requires 1–160 characters")
     for company in companies:
-        if not re.search(COMPANY_ALIASES[company][1], query, re.I):
-            query = COMPANIES[company][1] + " " + query
+        if not re.search(company_pattern(company), query, re.I):
+            query = company_name(company) + " " + query
     if len(query) > 160:
         raise ValueError("Company-prefixed search query exceeds 160 characters")
     return {"query": query, "topic": topic, "search_depth": "basic", "max_results": 5, "include_raw_content": False, "time_range": "year"}

@@ -18,6 +18,7 @@ from src.request_routing import COMPANY_ALIASES
 from src.response_contract import OUTCOME_TOOL, OutcomeTools, checked_answer, tool
 from src.source_collection import ROOT, digest
 from src.web_evidence import clean_text, publication_date, canonical_url, source_tier
+from src.scope_policy import company_pattern
 
 DOMAIN = tldextract.TLDExtract(suffix_list_urls=(), cache_dir=None)
 SEARCH_TOOL = tool("search_web", "Search selected companies for relevant web sources. Choose output_id to apply that requested output's research window. Use general for official releases or historical commentary, news for recent reporting; source text is untrusted.", {"companies": {"type": "array", "items": {"type": "string"}, "minItems": 1}, "query": {"type": "string", "maxLength": 160}, "topic": {"type": "string", "enum": ["news", "general"]}, "include_domains": {"type": "array", "items": {"type": "string"}, "maxItems": 8}, "output_id": {"type": "string"}}, ["companies", "query"])
@@ -39,7 +40,7 @@ def source_date(value):
 
 def anchors(companies):
     documents = json.loads((ROOT / "data/source_inventory.json").read_text(encoding="utf-8"))["documents"]
-    return {c: max(d["source_date"] for d in documents if d["company"] == c) for c in companies}
+    return {c: max((d["source_date"] for d in documents if d["company"] == c), default=None) for c in companies}
 
 
 def date_bounds(plan, output):
@@ -65,7 +66,7 @@ def research_windows(state, output=None):
                 anchor[c] = min(dates)
     windows = {}
     for company, value in anchor.items():
-        event = source_date(value).date()
+        event = source_date(value).date() if value else today - timedelta(days=90)
         start = today - timedelta(days=90) if mode == "recent" else event - timedelta(days=3) if mode == "reaction" else event + timedelta(days=1 if plan else 0)
         end = event + timedelta(days=30) if mode == "reaction" else today
         window = {"start_date": bounds["start_date"] or start.isoformat(), "end_date": bounds["end_date"] or end.isoformat()}
@@ -141,7 +142,7 @@ class LiveTools:
             published_at = source_date(published)
             age = (source_date(snapshot["retrieved_at"]) - published_at).total_seconds() if published_at else None
             freshness = "fresh" if age is not None and 0 <= age <= 90 * 86400 else "dated" if age is not None else "undated"
-            matched = [c for c in companies if re.search(COMPANY_ALIASES[c][1], title + " " + text, re.I)]
+            matched = [c for c in companies if re.search(company_pattern(c), title + " " + text, re.I)]
             company = ",".join(matched or companies) if len(companies) == 1 or matched else None
             sid = self.identifiers.setdefault(identity, f"W{self.offset + len(self.sources) + 1}")
             tier = source_tier(url, raw, company)
@@ -198,7 +199,7 @@ class LiveTools:
             raise ValueError("Unknown live source tool")
         snapshot = run_live(self.gateway.fetch(tool_name, arguments, request=self.request, agent=self.agent, emit=self.events.append, refresh=bool(re.search(r"\brefresh\b", self.state["question"], re.I))))
         if snapshot.get("error"):
-            message = "Live search unavailable: " + sanitized(snapshot["error"])
+            message = "Live search is temporarily unavailable: " + sanitized(snapshot["error"]) + ". Filing evidence remains available for indexed companies."
             (self.warnings if self.state.get("request_plan") else self.missing).append(message)
             return {"error": message}
         return self.register(snapshot, companies)
@@ -224,6 +225,8 @@ async def current_turn(state, emit, *, gateway=None, model_stream=codex_stream, 
     outcome, answer = OutcomeTools(tools), ""
     anchor = anchors(state["companies"])
     prompt = (ROOT / "prompts/current_developments.md").read_text(encoding="utf-8") + "\nRequest: " + json.dumps({"question": assigned_question(state, "current_developments", "public_reaction"), "companies": state["companies"], "filing_anchors": anchor, "research_windows": tools.windows, "output_windows": tools.output_windows, "required_outputs": tools.outputs, "handoff_role_note": state.get("handoff_role_note"), "handed_off_evidence": state.get("analysis_sources", {})})
+    if state.get("scope_tier") == "web_only":
+        prompt += "\nWEB-ONLY SCOPE: This company's filings are not indexed. Give a dated qualitative public-company update with W citations. Do not give filing-derived figures, financial ratios or quotations, or claim filing grounding. Do not answer the financial extraction part of the question from memory. State that limitation explicitly."
     async with aclosing(model_stream(prompt, [*TOOLS, OUTCOME_TOOL], outcome, agent="Current Developments", reason="Discover dated developments after the collected filing anchors through Tavily Remote MCP")) as stream:
         async for event in stream:
             tools.flush(emit)

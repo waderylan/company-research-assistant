@@ -12,7 +12,7 @@ from dotenv import load_dotenv
 from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 from dataclasses import dataclass
 from collections.abc import Callable, AsyncIterator
 from functools import partial
@@ -58,14 +58,15 @@ def runtime_profile():
     return {"generation_profile": os.getenv("GENERATION_PROFILE", "codex"),
             "profiles": [{"id": "codex", "label": "Codex", "available": local and bool(os.getenv("CODEX_BRIDGE_URL") or shutil.which("codex"))},
                          {"id": "api", "label": "Hosted (NVIDIA + Nebius)",
-                          "available": all(os.getenv(p + "_API_KEY") for p in ("NVIDIA", "NEBIUS"))}],
+                          "available": all(bool(os.getenv(p + "_API_KEY")) for p in ("NVIDIA", "NEBIUS"))}],
             "policy": provider_policy.POLICY,
             "models": list(provider_models.LIMITS),
             "provider_coordination": "local rate pacing and usage record"}
 
 
 class Question(BaseModel):
-    question: str = Field(min_length=3, max_length=2000)
+    model_config = ConfigDict(str_strip_whitespace=True)
+    question: str = Field(min_length=1, max_length=2000)
     companies: list[str] = Field(min_length=1, max_length=4)
     years: list[int] = Field(min_length=1, max_length=2)
     generation_profile: GenerationProfile | None = None

@@ -7,9 +7,14 @@
 !prompts/
 !prompts/*.md
 !web/
-!web/index.html
-!web/agent-activity.js
+!web/**
 !web/vendor/
 !web/vendor/*
 !data/
 !data/source_inventory.json
+!data/corpus/
+!data/corpus/**
+!data/financials/
+!data/financials/**
+!chroma_index/
+!chroma_index/**
