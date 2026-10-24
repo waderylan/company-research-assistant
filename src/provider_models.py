@@ -23,6 +23,16 @@ def gemini_prices(today=None):
     return (Decimal("0.00000075"), Decimal("0.00000375")) if introductory else (Decimal("0.0000015"), Decimal("0.0000075"))
 
 
+def limits(model, today=None):
+    """Limits with today's prices; Gemini's price changes on 2027-01-01 even inside a long-lived process."""
+    found = LIMITS[model]
+    if model == GEMINI:
+        from dataclasses import replace
+        from datetime import datetime, timezone
+        return replace(found, **dict(zip(("input_price", "output_price"), gemini_prices(today or datetime.now(timezone.utc).date()))))
+    return found
+
+
 LIMITS = {
     NVIDIA_SUPER: Limits(1048576, 2048, 4096),
     # Hidden reasoning tokens count toward completion limits and output cost; generous

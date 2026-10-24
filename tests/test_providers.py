@@ -506,3 +506,21 @@ async def test_recorded_gemini_stream_is_parsed_with_signature_and_hidden_thinki
     assert call["extra_content"]["google"]["thought_signature"] and result["finish_reason"] == "stop"
     usage = result["usage"]
     assert usage["completion_tokens"] == usage["total_tokens"] - usage["prompt_tokens"] > usage["visible_completion_tokens"]
+
+
+def test_blank_or_invalid_review_cap_keeps_the_default_instead_of_failing_every_review(monkeypatch):
+    from src import provider_policy
+    for value in ("", "many", "-5"):
+        monkeypatch.setenv("REVIEW_GEMINI_MAX_INPUT_TOKENS", value)
+        assert provider_policy.review_cap() >= 1
+    monkeypatch.setenv("REVIEW_GEMINI_MAX_INPUT_TOKENS", "")
+    assert provider_policy.review_cap() == 15000
+
+
+@pytest.mark.asyncio
+async def test_gemini_review_that_hits_its_output_limit_is_still_recorded_before_the_fallback(gemini_api):
+    def respond(request):
+        return gemini_review(finish="length") if request.url.host == GEMINI_HOST else tool("submit_coverage", {"ready": True})
+    gemini_api(respond)
+    _ = [e async for e in generation.stream("question", [REVIEW], Handler(), **REVIEWER)]
+    assert ProviderLedger().status()["gemini"]["calls"] == 1

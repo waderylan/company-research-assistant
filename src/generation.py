@@ -18,8 +18,11 @@ from src.provider_limits import LimitError, ProviderLedger
 
 
 REVIEW_DEADLINE_SECONDS = 20
-# Compatibility-endpoint thinking cap for the Gemini review; GEMINI_REVIEW_EFFORT= (empty) leaves default thinking.
-REVIEW_EFFORT = os.getenv("GEMINI_REVIEW_EFFORT", "low") or None
+
+
+def review_effort():
+    """Compatibility-endpoint thinking cap for the Gemini review; GEMINI_REVIEW_EFFORT= (empty) leaves default thinking."""
+    return os.getenv("GEMINI_REVIEW_EFFORT", "low") or None
 
 
 def wire_messages(messages, provider):
@@ -90,6 +93,7 @@ async def stream(prompt, tools, handler, *, model=None, timeout=180, agent="Fili
     def to_nebius(reason):
         """A Gemini review that fails, times out or returns an invalid structure is redone once on Nebius."""
         nonlocal selected
+        conversation.denied = 0
         blocked = selected.provider
         selected = provider_policy.reasoning("review_fallback", reason)
         del messages[2:]
@@ -102,7 +106,7 @@ async def stream(prompt, tools, handler, *, model=None, timeout=180, agent="Fili
         return not visible and not switched and bound + deepseek.output <= deepseek.context
     async with asyncio.timeout(timeout), provider_client.client() as http:
         for round_number in range(conversation.limit + 4):
-            limits = provider_models.LIMITS[selected.model]
+            limits = provider_models.limits(selected.model)
             output_limit = limits.planner_output if conversation.structured and agent == "Request Planner" else limits.output
             available = conversation.available()
             if conversation.complete:
@@ -123,8 +127,8 @@ async def stream(prompt, tools, handler, *, model=None, timeout=180, agent="Fili
                 payload["tool_choice"] = "none"
             if selected.provider == "nvidia":
                 payload.update(temperature=1.0, top_p=0.95, chat_template_kwargs={"enable_thinking": False})
-            if selected.provider == "gemini" and REVIEW_EFFORT:
-                payload["reasoning_effort"] = REVIEW_EFFORT
+            if selected.provider == "gemini" and review_effort():
+                payload["reasoning_effort"] = review_effort()
             bound = provider_client.input_bound(payload)
             if bound + output_limit > selected.context_limit:
                 if selected.provider == "nebius" and not visible:
@@ -192,6 +196,9 @@ async def stream(prompt, tools, handler, *, model=None, timeout=180, agent="Fili
                        "total_seconds": round(time.monotonic()-start, 3)}}
             except (LimitError, provider_client.ProviderError) as error:
                 if selected.provider == "gemini":
+                    # A call that ran to its output limit or deadline was billed even though no usage arrived.
+                    if getattr(error, "cause", None) and error.cause.startswith(("finish_", "deadline", "missing_done")):
+                        ledger.record("gemini", selected.model, request_id, maximum)
                     yield to_nebius(f"Gemini review failed ({error}); Nebius reviews")
                     continue
                 invalid_auth = isinstance(error, provider_client.ProviderError) and error.status in (401, 403)

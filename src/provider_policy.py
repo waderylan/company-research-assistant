@@ -4,8 +4,8 @@ from dataclasses import asdict, dataclass
 from src import provider_models
 from src.generation_context import RoutingContext
 POLICY = "m11-v3"
-# Gemini reviews inputs up to this many tokens; larger reviews go to the cheaper Nebius model.
-REVIEW_GEMINI_MAX_INPUT_TOKENS = int(os.getenv("REVIEW_GEMINI_MAX_INPUT_TOKENS", "15000"))
+# Gemini reviews inputs up to this many tokens (REVIEW_GEMINI_MAX_INPUT_TOKENS); larger reviews go to the cheaper Nebius model.
+REVIEW_GEMINI_MAX_INPUT_TOKENS = 15000
 BYTES_PER_TOKEN = 4  # input_bound is a UTF-8 byte bound; about four bytes per token estimates prompt size
 LARGE_INPUT_BOUND = 64000
 COMPLEX_OUTPUTS = ("risk_changes", "filing_explanation", "checked_calculations", "current_developments", "public_reaction", "official_update")
@@ -25,7 +25,11 @@ class Route:
 
 
 def review_cap():
-    return int(os.getenv("REVIEW_GEMINI_MAX_INPUT_TOKENS", str(REVIEW_GEMINI_MAX_INPUT_TOKENS)))
+    """Read at call time, after .env loading; an empty or invalid value keeps the default."""
+    try:
+        return max(1, int(os.getenv("REVIEW_GEMINI_MAX_INPUT_TOKENS") or REVIEW_GEMINI_MAX_INPUT_TOKENS))
+    except ValueError:
+        return REVIEW_GEMINI_MAX_INPUT_TOKENS
 
 
 def route(context: RoutingContext, *, agent: str, input_bound: int) -> Route:
@@ -49,7 +53,7 @@ def route(context: RoutingContext, *, agent: str, input_bound: int) -> Route:
 
 def review(input_bound: int) -> Route:
     """Cost by input size plus independence: a different provider checks small reviews, Nebius takes large ones."""
-    if os.getenv("REVIEW_PROVIDER", "gemini") == "nebius":
+    if os.getenv("REVIEW_PROVIDER", "gemini").strip().lower() == "nebius":
         return reasoning("review_nebius", "Review on Nebius: Gemini disabled by REVIEW_PROVIDER")
     if not os.getenv("GEMINI_API_KEY"):
         return reasoning("review_nebius", "Review on Nebius: Gemini key missing")
