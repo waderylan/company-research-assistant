@@ -246,6 +246,8 @@
       .agent-call[aria-expanded="true"] { border-color: var(--agent); background: white; }
       .agent-name { font-size: 13px; font-weight: 600; color: var(--agent); }
       .agent-status { grid-column: 2; grid-row: 1; font-size: 10px; font-weight: 450; color: #64716b; }
+      .agent-model { grid-column: 1 / -1; font-size: 10px; color: #64716b; overflow-wrap: anywhere; }
+      #routing-summary { margin: 8px 0 0; font-size: 12px; color: #64716b; }
       .agent-duration { grid-column: 3; grid-row: 1; font-size: 11px; min-width: 35px; text-align: right; }
       [data-status="running"] .agent-call { background: white; border-color: #c6d0c8; box-shadow: 0 2px 8px #26333108; }
       [data-status="running"] .agent-call::before { box-shadow: 0 0 0 4px color-mix(in srgb, var(--agent) 12%, transparent); }
@@ -342,6 +344,7 @@ What has happened at the selected companies since their latest filings? Cite dat
           <h2>Answer</h2>
           <ul id="request-coverage" hidden aria-label="Requested outputs"></ul>
           <div id="answer" aria-live="polite"></div>
+          <p id="routing-summary" aria-label="Routing summary"></p>
           <div id="sources"></div>
           <div id="artifacts"></div>
           <details>
@@ -616,8 +619,29 @@ What has happened at the selected companies since their latest filings? Cite dat
         );
         renderAnswer();
       }
+      const SHORT_AGENT = { "Request Planner": "Planner", "Filings Research": "Research", "Financial Data": "Data", "Financial Analysis / Quant": "Quant", "Risk Summary": "Risk", "Current Developments": "Current", "Answer Reviewer": "Review" };
+      const SHORT_PROVIDER = { nebius: "Nebius", nvidia: "NVIDIA", gemini: "Gemini" };
+      let routeSummary = [];
+      function routeLabel(route) {
+        const reason = route.reason || "";
+        if (route.rule === "independent_review") return "independent check, small input";
+        if (route.rule === "review_nebius") return /cap/.test(reason) ? "cost, large input" : /key missing/.test(reason) ? "Gemini key missing" : "Gemini disabled";
+        return route.rule === "grounded_synthesis" ? "cost" : "capability";
+      }
+      function noteRoute(data) {
+        const last = routeSummary[routeSummary.length - 1];
+        if (data.node === "provider_fallback") {
+          routeSummary.push({ agent: data.agent, provider: data.provider, label: "rerouted: " + String(data.reason || "provider failure").slice(0, 90) });
+        } else if (!(last && last.agent === data.agent && last.provider === data.provider && last.label.startsWith("rerouted"))
+          && !routeSummary.some((r) => r.agent === data.agent && r.provider === data.provider && r.label === routeLabel(data))) {
+          routeSummary.push({ agent: data.agent, provider: data.provider, label: routeLabel(data) });
+        }
+        $("routing-summary").textContent = routeSummary
+          .map((r) => `${SHORT_AGENT[r.agent] || r.agent} ${SHORT_PROVIDER[r.provider] || r.provider} (${r.label})`).join(" · ");
+      }
       function event(type, data) {
         activity.receive(type, data);
+        if (type === "trace" && (data.node === "provider_route" || data.node === "provider_fallback") && data.provider && data.agent) noteRoute(data);
         if (type === "activity") return;
         if (type === "trace" && data.node === "request_understanding") {
           $("request-coverage").hidden = false;
@@ -704,6 +728,8 @@ What has happened at the selected companies since their latest filings? Cite dat
         $("artifacts").replaceChildren();
         $("trace").textContent = "";
         $("scope-help").replaceChildren();
+        routeSummary = [];
+        $("routing-summary").textContent = "";
         $("request-coverage").replaceChildren();
         $("request-coverage").hidden = true;
         $("ask").disabled = true;
@@ -726,7 +752,15 @@ What has happened at the selected companies since their latest filings? Cite dat
             }),
             signal: controller.signal,
           });
-          if (!response.ok) throw Error("Request rejected: " + response.status);
+          if (!response.ok) {
+            // Show the server's reason (for example a validation message) next to the status code.
+            let detail = "";
+            try {
+              const body = await response.json();
+              detail = typeof body.detail === "string" ? body.detail : (body.detail || []).map((d) => d.msg).join("; ");
+            } catch {}
+            throw Error("Request rejected: " + response.status + (detail ? " — " + detail : ""));
+          }
           const reader = response.body.getReader(),
             decoder = new TextDecoder();
           let pending = "";

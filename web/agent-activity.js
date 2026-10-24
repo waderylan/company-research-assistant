@@ -83,7 +83,7 @@ class AgentActivity {
         call.models ??= [];
         if (!call.models.some((model) => model.provider === data.provider && model.model === data.model))
           call.models.push({provider: data.provider, model: data.model, reason: data.reason});
-        if (this.selected === call.id) this.renderDetails();
+        this.render();
       }
     } else if (type === "trace" && data.node === "live_mcp" && this.active) {
       const call = this.calls.get(this.active);
@@ -154,6 +154,12 @@ class AgentActivity {
       status.className = "agent-status";
       status.textContent = AgentActivity.statuses[call.status] || call.status;
       button.append(name, time, status);
+      if (call.models?.length) {
+        const models = document.createElement("span");
+        models.className = "agent-model";
+        models.textContent = call.models.map((model) => [model.provider, model.model].filter(Boolean).join(" · ")).join(" → ");
+        button.append(models);
+      }
       item.append(button);
       this.list.append(item);
 

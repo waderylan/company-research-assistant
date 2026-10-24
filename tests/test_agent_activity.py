@@ -137,3 +137,33 @@ async def test_activity_layout_fits_a_phone_and_uses_labeled_distinct_colors(pag
     await page.locator('#timeline summary').click()
     assert await page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     assert await page.locator('#activity-panel').evaluate('e => e.getBoundingClientRect().top') < await page.locator('.answer-panel').evaluate('e => e.getBoundingClientRect().top')
+
+
+@pytest.mark.asyncio
+async def test_cards_show_provider_model_and_routing_summary_with_reroute_reason(page):
+    await page.evaluate("""() => {
+      activity.start();
+      event('activity', {id:'plan',agent:'Request Planner',status:'running',elapsed_ms:0});
+      event('trace', {node:'provider_route',activity_id:'plan',agent:'Request Planner',provider:'nebius',model:'DeepSeek-V4-Flash',rule:'structured_plan',reason:'Capability'});
+      event('activity', {id:'w1',agent:'Filings Research',status:'running',elapsed_ms:10});
+      event('trace', {node:'provider_route',activity_id:'w1',agent:'Filings Research',provider:'nvidia',model:'nemotron',rule:'grounded_synthesis',reason:'Cost'});
+      event('trace', {node:'provider_route',activity_id:'w1',agent:'Filings Research',provider:'nvidia',model:'nemotron',rule:'grounded_synthesis',reason:'Cost'});
+      event('activity', {id:'review',agent:'Answer Reviewer',status:'running',elapsed_ms:20});
+      event('trace', {node:'provider_route',activity_id:'review',agent:'Answer Reviewer',provider:'gemini',model:'gemini-3.8-flash',rule:'independent_review',reason:'Small'});
+    }""")
+    assert await page.locator('.agent-call .agent-model').all_text_contents() == ['nebius · DeepSeek-V4-Flash', 'nvidia · nemotron', 'gemini · gemini-3.8-flash']
+    assert await page.locator('#routing-summary').inner_text() == 'Planner Nebius (capability) · Research NVIDIA (cost) · Review Gemini (independent check, small input)'
+    await page.evaluate("""event('trace', {node:'provider_fallback',activity_id:'review',agent:'Answer Reviewer',blocked_provider:'gemini',provider:'nebius',model:'DeepSeek-V4-Flash',reason:'Gemini review failed (HTTP 429); Nebius reviews'})""")
+    assert (await page.locator('#routing-summary').inner_text()).endswith('Review Nebius (rerouted: Gemini review failed (HTTP 429); Nebius reviews)')
+    await page.evaluate("activity.finish('stopped')")
+
+
+@pytest.mark.asyncio
+async def test_rejected_request_shows_the_server_reason(page):
+    async def reject(route):
+        await route.fulfill(status=422, content_type='application/json', body='{"detail":[{"msg":"String should have at least 3 characters"}]}')
+    await page.route('**/api/chat', reject)
+    await page.locator('#question').fill('abc')
+    await page.locator('#ask').click()
+    await page.wait_for_function("!document.getElementById('ask').disabled")
+    assert await page.locator('#status').inner_text() == 'Request rejected: 422 — String should have at least 3 characters'
