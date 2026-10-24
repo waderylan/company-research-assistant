@@ -9,6 +9,7 @@ Read only the pages needed for the task:
 | Find the next increment or its evidence | [Milestones](milestones/README.md) |
 | Inspect live research and its acceptance evidence | [Current Developments](milestones/current-developments/README.md) |
 | Assess test results and remaining evaluation | [Evaluation](evaluation.md) |
+| Review the pre-deployment probe results, image checks and spend | [M15](milestones/pre-deploy-hardening/README.md) |
 | Review exploratory questions or data-source options | [Research](research/README.md) |
 | Check assignment rules or supplied guidance | [Reference](reference/README.md) |
 

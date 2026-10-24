@@ -1,12 +1,12 @@
 # M12 — Risk Summary live check: implement and compare
 
-Owner: Rylan Wade. The [milestone index](../README.md) owns status and order. Both additional Tavily uses remain available until Rylan Wade selects Research, Risk Summary, or both.
+Owner: Rylan Wade. The [milestone index](../README.md) owns status and order. **Caller decision (M15, 2026-10-24):** Risk Summary's automatic search defaults off (`RISK_LIVE_CHECK=on` enables it); Research's official-update check and Current Developments remain the two shared-MCP callers. This is the default for deployment, where each automatic per-finding search costs about two Tavily credits.
 
 The [dated comparison](evidence/COMPARISON_2026-10-22.md) explains user value, paired outcomes, overhead, refinements and limits. [Application evidence](evidence/APPLICATION_2026-10-22.json) and [independent review](evidence/REVIEW_2026-10-22.json) retain the original twelve frozen captures. [Hosted checks](evidence/HOSTED_2026-10-22.json), [browser replay](evidence/BROWSER_2026-10-22.json), [development review](evidence/DEVELOPMENT_2026-10-22.json) and [post-comparison date validation](evidence/DATE_VALIDATION_2026-10-22.json) remain distinct.
 
 ## Outcome
 
-Risk Summary automatically checks every registered risk finding for post-filing context through the same Tavily Remote MCP `tavily_search` tool as Current Developments and Filings Research. This includes added, changed, removed, relocated and unchanged wording. Stable disclosure can describe an exposure that later occurs. A risk request needs no separate live-news clause to trigger the check. No-web/filings-only requests suppress it.
+When `RISK_LIVE_CHECK=on`, Risk Summary checks every registered risk finding for post-filing context through the same Tavily Remote MCP `tavily_search` tool as Current Developments and Filings Research. This includes added, changed, removed, relocated and unchanged wording. Stable disclosure can describe an exposure that later occurs. A risk request needs no separate live-news clause to trigger the check. No-web/filings-only requests suppress it.
 
 ## Dependencies
 
@@ -21,7 +21,7 @@ Risk Summary automatically checks every registered risk finding for post-filing 
 - Separate W evidence retains publication basis, publisher, tier, snapshot and hash. Only dated in-window candidates enter the risk follow-up. Publication after filing does not prove the event occurred after filing; reported events, ongoing exposure, mitigation and realized consequences remain distinct. W never changes the filed classification.
 - Empty/undated results produce an honest bounded no-finding statement. Acquisition failures preserve filing comparisons and retain an explicit live gap. Neither implies the risk did not occur.
 - The shared gateway, credential, ledger, scrubber, source inspector and `live_mcp` trace serve all three callers. Agent activity details display the actual server/tool. The browser's “Compare risk changes” example preserves company/year selections.
-- `RISK_LIVE_CHECK=on` is the default; `off` supplies the matched Research baseline. Planning preserves an explicitly requested materialization check through Current Developments when the automatic Risk check is off. Broad news/reactions remain separate outputs in either configuration.
+- `RISK_LIVE_CHECK=off` is the default (M15 caller decision); `on` enables the automatic per-finding check compared here. Planning preserves an explicitly requested materialization check through Current Developments when the automatic Risk check is off. Broad news/reactions remain separate outputs in either configuration.
 
 ## Comparison and handoff
 

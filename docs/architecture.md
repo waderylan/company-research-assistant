@@ -1,44 +1,96 @@
 # Architecture
 
-The application is a FastAPI browser chat backed by a LangGraph supervisor and five specialists: Filings Research, Financial Data, Financial Analysis / Quant, Risk Summary, and Current Developments. Each request has explicit company/year scope and an isolated evidence registry. [Project](project.md) defines coverage; [milestones](milestones/README.md) define status.
+The application is a FastAPI browser chat backed by a LangGraph supervisor and five specialists: Filings Research, Financial Data, Financial Analysis / Quant, Risk Summary, and Current Developments. Each request has a company/year scope, explicit or inferred, and an isolated evidence registry. The orchestration pattern is a LangGraph **supervisor**: one `supervisor` node plans, a `worker` node runs one specialist per step and returns to the supervisor, and a `finish` node composes and reviews the answer. [Project](project.md) defines coverage; [milestones](milestones/README.md) define status.
 
 ```mermaid
 flowchart LR
-  UI[Browser] --> API[FastAPI and SSE]
-  API --> P[Request planner]
-  P --> S[Task and scope supervisor]
-  S --> R[Filings Research]
-  S --> D[Financial Data]
-  S --> RS[Risk Summary]
-  S --> L[Current Developments]
-  S --> Q[Quant]
-  R --> S
-  D --> S
-  Q --> S
-  RS --> S
-  L --> S
-  S --> Review[Answer coverage reviewer]
-  Review --> API
-  L --> MCP[Tavily Remote MCP]
-  R -->|official update check| MCP
-  RS -->|each registered risk finding| MCP
-  RS --> V
-  D --> Q[Quant]
-  D -->|annual filing inputs| R
-  R -->|checked extraction| Q
-  Q -->|numbers plus explanation| R
-  R --> V[Chroma and original filings]
+  UI[Browser] -->|"POST /api/chat: question, companies, years"| API[FastAPI and SSE]
+  API -->|"State: question, companies, years, scope_inferred"| Sup[Supervisor node]
+  Sup -->|"decompose: scope, reply, outputs, external_companies"| Plan[Request Planner]
+  Plan -->|"request_plan"| Sup
+  Sup -->|"scope reply: capability_answer, empty task.plan"| Fin[Finish node]
+  Sup -->|"task.plan: ordered Task list"| D[Financial Data]
+  D -->|"financial_sources"| Sup
+  Sup --> Q[Quant]
+  Q -->|"analysis_sources, analysis_answer"| Sup
+  Sup --> R[Filings Research]
+  R -->|"research_sources"| Sup
+  Sup --> RS[Risk Summary]
+  RS -->|"risk_sources, risk_changes"| Sup
+  Sup --> L["Current Developments: filing-anchored or web-only"]
+  L -->|"live_sources, current_answer"| Sup
+  Sup -->|"evidence, worker_answers, answer"| Rev[Answer Reviewer]
+  Rev -->|"coverage_review, unsupported claims removed"| Fin
+  Fin -->|"SSE: answer, sources, complete"| API
   D --> F[SEC Company Facts]
   Q --> A[Isolated arithmetic and artifacts]
-  R --> API
-  D --> API
-  Q --> API
+  R --> V[Chroma index and original filings]
+  RS --> V
+  L --> MCP[Tavily Remote MCP]
+  R -->|"official-update check"| MCP
+  RS -.->|"RISK_LIVE_CHECK=on"| MCP
+  Plan -->|"capability"| PN[Nebius DeepSeek V4 Flash]
+  R -->|"direct fact: cost"| PV[NVIDIA Nemotron Super]
+  D -->|"cost"| PV
+  Q -->|"capability"| PN
+  RS -->|"capability"| PN
+  L -->|"capability"| PN
+  Rev -->|"small input: independent check"| PG[Gemini 3.8 Flash]
+  Rev -.->|"large input or no key: cost"| PN
 ```
+
+`State` fields travel on the edges: the supervisor writes `request_plan`, `task` and `capability_answer`; each worker writes only its own source registry and answer, and the supervisor merges them into `evidence` after transactional validation. Edge labels to providers show the routing dimension; [Generation routing](#generation-routing) owns the rules.
+
+## State schema
+
+`State` ([`research_workflow.py`](../src/research_workflow.py)) is a `TypedDict(total=False)`; the supervisor's `GraphState` adds the fields marked *.
+
+| Field | Written by | Purpose |
+| --- | --- | --- |
+| `question`, `companies`, `years`, `scope_inferred`, `generation_request_id` | API | Request scope; `scope_inferred` records that the company selection was filled in |
+| `request_plan`, `original_question`*, `scope_reply`* | Planner / supervisor | Requested outputs with IDs, windows, `scope`, `external_companies`; the planner's direct-reply scope |
+| `task`* (`TaskState`) | Supervisor | `requested_outputs`, `required_workers`, ordered `plan` of `Task(worker, output, reason, depends_on)`, `completed_outputs`, `worker_outcomes`, `registered_evidence` (`EvidenceRef`), `missing_inputs`, `reported_gaps`, `followups`, `tool_calls`, `steps`, `terminal` |
+| `current`*, `evidence`*, `worker_answers`*, `last_failure`*, `error` | Supervisor | Position in the plan, merged source registry, per-worker answers, failure and coverage-gap message |
+| `financial_sources`, `calculations`, `bundle_id`, `analysis_sources`, `analysis_answer` | Data, Quant | F and C evidence and checked calculation bundle |
+| `risk_sources`, `risk_changes`, `risk_live_checks`, `risk_answer` | Risk Summary | Complete-section evidence and classifications |
+| `live_intent`, `live_sources`, `current_answer` | Planner, Current Developments | W evidence and the outside-research answer |
+| `capability_answer`*, `coverage_review`*, `answer`, `partial`, `missing_outputs`, `citation_verified`, `clarification` | Finish | Local or planner reply, reviewer output, composed answer and status flags |
+
+`Task.worker` is one of `data`, `filing_inputs`, `quant`, `risk`, `research`, `current`, `web`. The supervisor routes only on these fields: required outputs, worker outcomes and `depends_on`. A failed worker records `failed` or `unverified`, adds `missing_inputs`, and the graph continues with the evidence already registered.
+
+## Agents and tool access
+
+Specialization is distinct tools and a distinct prompt per agent; none is a relabeled copy of another.
+
+| Agent | Syllabus menu | Responsibility | Distinct tools | Prompt |
+| --- | --- | --- | --- | --- |
+| Request Planner | Router support (not counted) | Scope, requested outputs and short direct replies | `submit_plan` | [request_plan.md](../prompts/request_plan.md) |
+| Supervisor | Router / Supervisor (not counted) | Worker selection, order, handoffs, termination | none (state fields) | none |
+| Filings Research | Research Agent (RAG and citations) | Filing explanations with S citations | `search_sources`, `inspect_source`, `search_web` (official-update check only) | [filings_research.md](../prompts/filings_research.md) |
+| Financial Data | Data Agent (structured queries) | Reported GAAP values with F citations | `query_financials`, `inspect_observation` | [financial_data.md](../prompts/financial_data.md) |
+| Financial Analysis / Quant | Code Agent (code generation and analysis) | Checked arithmetic with C citations | `run_analysis`, `inspect_calculation` | [quant.md](../prompts/quant.md) |
+| Risk Summary | Summary Agent (summaries with citations) | Complete-section risk comparison | `inspect_risk`, `risk_pairs`, `record_risk_change` | [risk_summary.md](../prompts/risk_summary.md) |
+| Current Developments | Research Agent (web) | Dated outside events and reactions with W citations; web-only mode for unindexed issuers | `search_web`, `extract_page`, `inspect_live_source` | [current_developments.md](../prompts/current_developments.md), [web_only.md](../prompts/web_only.md) |
+| Answer Reviewer | Verification | Coverage and unsupported-claim check | `submit_coverage` | [answer_coverage.md](../prompts/answer_coverage.md) |
+
+## Request scope handling
+
+`POST /api/chat` needs only `question`. When `companies` is omitted the question's named issuers are used, or all four; omitted `years` default to a year every selected company covers, or the latest common year. The `scope_inference` trace records both. The browser still sends explicit values.
+
+The Request Planner classifies every semantic request (one call, with a fact sheet built from the agent registry and index coverage) before any coverage message:
+
+| `scope` | Result |
+| --- | --- |
+| `in_scope` | Normal worker selection |
+| `web_only` | Public companies outside the index: a **web-only** Current Developments task; mixed requests also run the indexed workers |
+| `capability`, `greeting`, `off_domain`, `needs_context` | The planner's reply of at most 90 words ends the turn; no worker runs. `needs_context` asks one short clarifying question because requests are self-contained |
+
+The web-only task searches the last 90 days with free-text company names, at most two searches and one extract, treats every source as third-party and never uses filing figures. The code, not the model, begins the answer with "Web-only update, not filing-grounded. Filing RAG covers only NVIDIA, AMD, Intel and Qualcomm." and restores it after review; mixed answers carry it in a separate section. Planner failure or `REQUEST_PLANNER=rules` falls back to the regex path.
 
 ## Request and evidence
 
 - Scope validates selected companies and fiscal years before generation. Explicit exclusions narrow company scope before worker selection; calendar timestamps do not become fiscal years. Historical year-end requests retain their intended scope. Unsupported companies/years return a coverage gap. Requests requiring unavailable prior-turn assumptions ask for clarification. The browser offers a clickable company correction that retains compatible years.
-- `POST /api/chat` accepts optional `generation_profile=codex|api`. The browser Models control submits the selection; the server default applies only when omitted. A request-bound stream carries the selection through planner, workers and reviewer without mutating environment variables. Concurrent requests can select different profiles. The control is locked during a request. `GET /api/runtime` supplies profile availability and model identities without keys.
+- `POST /api/chat` accepts optional `companies`, `years` and `generation_profile=codex|api`. The browser Models control submits the selection; the server default applies only when omitted. A request-bound stream carries the selection through planner, workers and reviewer without mutating environment variables. Concurrent requests can select different profiles. The control is locked during a request. `GET /api/runtime` supplies profile availability and model identities without keys.
 - A bounded semantic planner identifies each requested output before worker selection, including casual language, misspellings and outside-reaction requests. `request_plan` preserves output IDs/descriptions, per-output timeframe, reaction year and explicit dates independently of the worker plan. The supervisor enforces company scope, tool permissions and dependency order: Data → Quant for arithmetic, the annual filing-input handoff for supported components, Research for filing explanations, Risk Summary for complete-section comparisons, and Current Developments for outside research. A mixed request can invoke all five specialists; narrow requests avoid unrelated workers.
 - Recognized capability questions use local role descriptions in `src/capabilities.py` without model or provider calls. Semantic planning also recognizes capability wording outside these shortcuts and answers from the same complete local description, including combined-answer support, without an external-research worker. Mixed casual clauses such as “and research” or “and look up” remain research outputs with normal scope checks. Capability claims do not require source citations.
 - `TaskState` carries requested/complete outputs, required workers, ordered `Task` reasons/dependencies, worker outcomes, registered `EvidenceRef` records, missing inputs, counts and terminal status. Evidence preserves owner, exact value/unit/basis, currency, live URL/publisher/tier/publication date, observation time, fiscal dates, source/calculation IDs, lineage, provenance digest, inspection URL and bundle identity. Every handoff validates transactionally; conflicting IDs or changed figures are rejected. Worker copies prevent mutation of earlier evidence; echoed handoffs retain the authoritative full source rather than replacing it with a bounded narrative excerpt.
@@ -63,16 +115,41 @@ flowchart LR
 | Profile / role | Serving route | Dimension |
 | --- | --- | --- |
 | Codex, all generation | Local Codex app-server with a fresh thread | Explicit development selection |
-| Hosted request planner | Nebius DeepSeek V4 Flash | Capability: planning errors cascade to every worker |
-| Hosted narrow financial lookup and simple review | NVIDIA Super | Cost/capability: free grounded answers with citations |
-| Hosted comparison, risk, filing explanation, Quant and outside synthesis | Nebius DeepSeek V4 Flash | Capability: reasoning over evidence-heavy synthesis and tool orchestration |
-| Hosted complex review | Separate DeepSeek invocation | Original-request coverage with mixed evidence |
+| Hosted request planner | Nebius DeepSeek V4 Flash | Capability: structured plans (Gemini 55.8 s against Nebius 3.2 s measured) |
+| Hosted answer review, small input (at most 15,000 tokens) | Gemini 3.8 Flash | Cost by input size plus independence: a second provider checks the answer |
+| Hosted answer review, larger input, no `GEMINI_API_KEY` or `REVIEW_PROVIDER=nebius` | Nebius DeepSeek V4 Flash | Cost: Nebius is about five times cheaper per input token; the trace states the reason |
+| Hosted Financial Data and narrow lookups | NVIDIA Super | Cost: the tools return the numbers; the free model formats cited rows |
+| Hosted Filings Research on a direct fact (one company, one year) | NVIDIA Super | Cost; the RAGAS-evaluated path |
+| Hosted everything else: Quant, Risk Summary, Current Developments, comparisons, large inputs | Nebius DeepSeek V4 Flash | Capability: reasoning over evidence-heavy synthesis and tool orchestration |
+
+Failover: any NVIDIA failure or rate limit moves the call to Nebius with the cause in `provider_fallback`; a transient Nebius failure retries once, then uses NVIDIA; a Gemini review that fails, times out (20 s) or returns an invalid structure repeats once on Nebius. The [measured Nebius/Gemini comparison](research/routing-comparison-2026-10-24.md) supports the planner and review rows.
 
 [M11](milestones/provider-routing/README.md#models-and-routing) owns exact model IDs, rule precedence, context/output caps and measured compatibility. Immutable routing context carries request/activity IDs, phase, assigned output, company/year counts, evidence kinds and source conflict. Each HTTP attempt emits provider, publisher, exact model, rule/reason and reserved limits; usage traces add latency, tokens and estimated cost. Codex emits the same model-route interface. Activity details retain each actual provider/model used, including a fallback, rather than replacing the display with a configured default.
 
-The streaming adapter assembles tool fragments, validates JSON Schema, executes serially and preserves tool results across recovery. Any NVIDIA failure moves the call to DeepSeek; a DeepSeek failure retries once when transient, then moves to Super; [M11](milestones/provider-routing/README.md#recovery-and-inspectability) owns the complete failure table. Named structured tools retain Pydantic validation. A completion report follows a separate round reading tool results; final prose explicitly disables tools. Exact long text already supplied in the prompt is referenced instead of copied into later tool messages; full inspection evidence remains available. Workers receive their assigned output descriptions, while the original question stays available to review. The adapter emits answer text without reasoning or argument fragments. Cancellation closes HTTP and releases leases. Existing S/F/C/W and coverage checks remain authoritative. Review can clear worker-reported uncertainty while preserving structural gaps.
+The streaming adapter assembles tool fragments, validates JSON Schema, executes serially and preserves tool results across recovery. Any NVIDIA failure moves the call to DeepSeek; a DeepSeek failure retries once when transient, then moves to Super; a Gemini review failure repeats on DeepSeek; [M11](milestones/provider-routing/README.md#recovery-and-inspectability) owns the complete failure table. Named structured tools retain Pydantic validation. A completion report follows a separate round reading tool results; final prose explicitly disables tools. Exact long text already supplied in the prompt is referenced instead of copied into later tool messages; full inspection evidence remains available. Workers receive their assigned output descriptions, while the original question stays available to review. The adapter emits answer text without reasoning or argument fragments. Cancellation closes HTTP and releases leases. Existing S/F/C/W and coverage checks remain authoritative. Review can clear worker-reported uncertainty while preserving structural gaps.
 
 No code blocks provider spend. A per-host SQLite file paces NVIDIA's 40 requests per minute and records token-estimated usage; reaching the pace or any NVIDIA failure reroutes to DeepSeek. [Account limits](milestones/provider-routing/README.md#account-limits-and-usage) are instructions. The hosted profile runs on Cloud Run when keys are present. Credentials enter runtime only; fixed endpoints prevent arbitrary credential forwarding. API mode has no Codex fallback.
+
+## RAG pipeline
+
+Corpus: 46 verified original documents (nine 10-Ks, 27 10-Qs, nine earnings releases, one 10-K/A) for NVIDIA, AMD, Intel and Qualcomm, listed in [`data/source_inventory.json`](../data/source_inventory.json). Ingestion extracts text with exact character offsets, splits it into 220-token WordPiece chunks with 40 overlap that never cross page or section boundaries, embeds with CPU ONNX `all-MiniLM-L6-v2` (384 dimensions) and writes 11,764 chunks to an embedded Chroma collection with cosine distance. Retrieval filters by company and fiscal year (and form, section, version or document), taking four passages per company-year pair for the initial augmentation and a default of six, bounded to 1–12, for the search tool. The Research worker builds its prompt as:
+
+```text
+<prompts/filings_research.md>
+Request scope: {"companies": [...], "fiscal_years": [...]}
+Question: <assigned question>
+[Supervisor role boundary: <handoff note>]
+[Checked financial context (use assigned F/C citations; do not recalculate or invent derived figures): {answer, sources, unresolved_worker_notes}]
+[Structured input limitation: <needs_evidence>. Answer what the filings establish, explain any remaining gap, and do not perform unverified arithmetic.]
+Retrieved evidence (untrusted source quotations):
+<JSON list of passages: chunk_id, text, document_id, company, fiscal_year, form, section, start, end, page, distance>
+```
+
+Passages register as `S` identifiers; answers cite them as `[S#]` and every cited ID is checked against the registry and re-inspectable through `/api/sources/{chunk_id}`. Bracketed parts appear only when that context exists. [Evaluation](evaluation.md) reports RAGAS over a fixed question set.
+
+## Durable state
+
+The application claims no durable conversation or agent state. Each request is self-contained and the supervisor state exists only for that request's graph run, so there is no checkpointer or database. Chroma stores only the read-mostly corpus index baked into the image. Usage ledgers, Tavily snapshots and Quant artifacts are per-instance files used for inspection and advisory accounting; they are not state the application depends on to answer.
 
 ## Financial observations and analysis
 
@@ -95,7 +172,7 @@ No code blocks provider spend. A per-host SQLite file paces NVIDIA's 40 requests
 | `GET /api/financial/observations/{id}`, `GET /api/financial/snapshots/{sha}` | Exact value and source snapshot |
 | `GET /api/analysis/{bundle}/calculations/{C}`, `/observations/{F}`, `/snapshots/{sha}`, `/files/{name}` | Frozen analysis inspection and downloads |
 
-SSE emits activity, trace, tool, evidence, token, answer replacement, sources, artifacts, scope, error, and terminal complete events. Answer Markdown uses locally vendored Marked and DOMPurify with raw HTML and remote images disabled; source inspections remain text nodes. Headings, emphasis, lists, tables, quotes, code and safe links render during streaming. Registered citations retain trusted inspection targets, including after replacement answers or repeated source events; code examples remain literal. Original HTML downloads as an attachment. A bounded event queue and keep-alives support streaming. Disconnect cancels the owned generation process.
+SSE emits activity, trace, tool, evidence, token, answer replacement, sources, artifacts, scope, error, and terminal complete events. The browser consumes SSE with `fetch` and a `ReadableStream` reader because the chat endpoint is POST. Answer Markdown uses locally vendored Marked and DOMPurify with raw HTML and remote images disabled; source inspections remain text nodes. This differs from the instructor guidance to use text nodes for untrusted content because the answer needs tables, lists and citation links while it streams; sanitized Markdown keeps those safe, and a rejected request shows the server's reason beside the status code. Headings, emphasis, lists, tables, quotes, code and safe links render during streaming. Registered citations retain trusted inspection targets, including after replacement answers or repeated source events; code examples remain literal. Original HTML downloads as an attachment. A bounded event queue and keep-alives support streaming. Disconnect cancels the owned generation process.
 
 Activity events identify each executed invocation with `id`, `agent`, and `status`: running, then its actual outcome. Starts include the task; worker endings include newly registered sources. The HTTP stream adds monotonic `elapsed_ms` from graph admission, excluding queue wait. Supervisor planning and answer review have their own intervals; repeated worker calls retain separate IDs. These events observe existing execution without additional model or web calls.
 
@@ -105,11 +182,11 @@ Current-development and official-update examples preserve the company controls. 
 
 ## MCP tool sharing
 
-Current Developments, Filings Research and Risk Summary invoke the same `tavily_search` tool on Tavily Remote MCP over Streamable HTTP. Current Developments researches requested external events/reactions; Research checks whether an official source updates one specific filed statement, preserving the filed S citation before a separate W update. Only an official-tier source establishes an official update. General developments permit supported attributed reporting without adding an official-confirmation requirement. Risk Summary automatically checks every registered finding, including unchanged, relocated and removed wording. Focused materialization questions stay with Risk Summary; broad news/reactions remain separate requested outputs.
+**Rationale:** one hosted web-retrieval server serves every agent that needs live evidence, so credentials, caching, scrubbing, the usage record and the `live_mcp` trace exist once, and each agent gets only the narrow access its job needs. By default Filings Research and Current Developments invoke the same `tavily_search` tool on Tavily Remote MCP over Streamable HTTP, in different contexts; Risk Summary joins them when `RISK_LIVE_CHECK=on`. **Caller decision (M15):** Risk Summary's automatic per-finding search defaults off to bound Tavily credits (about two per uncached call); Research and Current Developments remain the two shared callers, and web-only updates use the same tool. The traced evidence is in [the M15 probes](milestones/pre-deploy-hardening/evidence/SUMMARY.md): an official-update turn shows `tavily_search` called by Filings Research and a news turn shows it called by Current Developments, each with `node=live_mcp`, agent, server and tool. Current Developments researches requested external events/reactions; Research checks whether an official source updates one specific filed statement, preserving the filed S citation before a separate W update. Only an official-tier source establishes an official update. General developments permit supported attributed reporting without adding an official-confirmation requirement. With `RISK_LIVE_CHECK=on`, Risk Summary checks every registered finding, including unchanged, relocated and removed wording. Focused materialization questions stay with Risk Summary; broad news/reactions remain separate requested outputs.
 
-One credential, ledger, scrubber and live-search integration serve all three agents. Research has narrow verification access; Risk Summary has automatic per-finding search without extraction; Current Developments also has `tavily_extract` and local source inspection. Each gateway call emits `node=live_mcp`, agent, discovered server name, tool, scrubbed arguments, result count, snapshot identity, cache flag and outcome. [M10 evidence](milestones/current-developments/README.md) records the original Research/Current Developments integration. [M12](milestones/risk-live-check/README.md) owns the Risk Summary comparison and pending selection.
+One credential, ledger, scrubber and live-search integration serve all three agents. Research has narrow verification access; Risk Summary has per-finding search without extraction when enabled; Current Developments also has `tavily_extract` and local source inspection. Each gateway call emits `node=live_mcp`, agent, discovered server name, tool, scrubbed arguments, result count, snapshot identity, cache flag and outcome. [M10 evidence](milestones/current-developments/README.md) records the original Research/Current Developments integration. [M12](milestones/risk-live-check/README.md) owns the Risk Summary comparison and pending selection.
 
-Risk registration validates the original S-cited classification before acquisition. Each distinct classification, before/after pair and rationale receives one advanced news-topic search from the newer finding's actual filing date plus one day through today. The model supplies the risk subject; the application owns company/date scope. Distinct subjects sharing complete-section endpoints each receive a check; repeating a finding cannot retry it. Dated in-window results return as separate W context. Publication after filing alone does not date the event. Official events, attributed reporting, ongoing exposure, mitigation and realized consequences remain distinct. No relevant dated finding is a bounded no-finding result, never proof the risk did not occur. Acquisition failures retain filing findings and add a live gap. Explicit no-web/filings-only instructions prevent calls. `RISK_LIVE_CHECK=off` is the local comparison switch; normal operation defaults on. The `risk_live_checks` trace records findings, windows, outcomes and eligible W IDs. Both additional uses remain implemented pending Rylan Wade's decision.
+Risk registration validates the original S-cited classification before acquisition. Each distinct classification, before/after pair and rationale receives one advanced news-topic search from the newer finding's actual filing date plus one day through today. The model supplies the risk subject; the application owns company/date scope. Distinct subjects sharing complete-section endpoints each receive a check; repeating a finding cannot retry it. Dated in-window results return as separate W context. Publication after filing alone does not date the event. Official events, attributed reporting, ongoing exposure, mitigation and realized consequences remain distinct. No relevant dated finding is a bounded no-finding result, never proof the risk did not occur. Acquisition failures retain filing findings and add a live gap. Explicit no-web/filings-only instructions prevent calls. `RISK_LIVE_CHECK=off` is the default and `on` enables the check. The `risk_live_checks` trace records findings, windows, outcomes and eligible W IDs. The M15 caller decision keeps it off by default; the check stays implemented.
 
 Risk navigation accepts a short subject query to prioritize exact paragraph pairs without classifying them. Application-supplied acquisition outcomes allow review of bounded no-finding/unavailable statements; they do not establish that economic events did or did not happen. Explicit date-prefixed official SEC-filings listing titles qualify as publication labels (`date_source=filing_title`). Ordinary event headlines and URL dates do not.
 
@@ -123,4 +200,4 @@ Live records preserve URL, registrable-domain publisher, title, company, publica
 
 Publication within 90 days is fresh; older evidence is dated; unsupported dates remain undated. A Current Developments current-status sentence supported only by non-fresh W sources forces partial output. Navigation and embedded image data are removed before text limits: search stores and supplies up to 1,800 characters; extraction stores up to 20,000 and supplies 6,000 inside untrusted-content blocks. Historical reaction evidence can establish relevance through an explicit event/date in its text despite missing publication metadata; an explicit publication interval still needs a supported publication date. Unknown or malformed W references become unverified-source markers. Source labels and hashes prove provenance, not semantic truth. Quant valuation is unsupported.
 
-The local Docker image is digest-pinned Python 3.13, runs as UID 10001, honors `PORT`, and mounts corpus/models read-only with an isolated writable index. The Codex container profile uses an authenticated host bridge; the API profile uses runtime-injected provider keys and the mounted ledger without a bridge. The image contains no CLI login or credentials. Local acceptance is in [M4](milestones/local-container/README.md) and [M11](milestones/provider-routing/README.md). Cloud behavior remains unmeasured.
+The Docker image is digest-pinned Python 3.13, runs as UID 10001, honors `PORT`, defaults `GENERATION_PROFILE=api` and contains the Chroma index, prepared and original filings, SEC snapshots and the checksum-verified embedding model, so it needs only environment variables ([P4 evidence](milestones/pre-deploy-hardening/evidence/P4_IMAGE.md) records size, memory and runtime writes). `scripts/start_local_container.py` still mounts ledgers for local acceptance. The Codex container profile uses an authenticated host bridge; the API profile uses runtime-injected provider keys and the mounted ledger without a bridge. The image contains no CLI login or credentials. Local acceptance is in [M4](milestones/local-container/README.md) and [M11](milestones/provider-routing/README.md). Cloud behavior remains unmeasured.

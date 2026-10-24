@@ -4,7 +4,7 @@ Owner: Rylan Wade. The [milestone index](../README.md) owns status and order.
 
 ## Runtime and ownership
 
-`GENERATION_PROFILE=codex` uses the authenticated local Codex app-server. `GENERATION_PROFILE=api` calls NVIDIA and Nebius directly; keys alone never enable this profile. API generation has no CLI or host-bridge fallback.
+`GENERATION_PROFILE=codex` uses the authenticated local Codex app-server. `GENERATION_PROFILE=api` calls NVIDIA and Nebius directly, and Gemini for small answer reviews when `GEMINI_API_KEY` is present; keys alone never enable this profile. `NEBIUS_API_KEY` and `NVIDIA_API_KEY` are required; Gemini is optional. API generation has no CLI or host-bridge fallback.
 
 | Module | Responsibility |
 | --- | --- |
@@ -21,18 +21,30 @@ The browser Models selector and optional HTTP `generation_profile` field select 
 
 ## Models and routing
 
-Policy `m11-v2` identifies the serving organization separately from the publisher. Normal supported requests exercise two serving providers.
+Policy `m11-v3` identifies the serving organization separately from the publisher. The first matching row wins and each row names the dimension that decides it. Normal supported requests exercise Nebius and NVIDIA; the answer review adds Gemini when its input is small.
 
-| Condition, in precedence order | Serving provider / model | Rationale |
-| --- | --- | --- |
-| Local capability shortcut | No generation | Implemented local facts |
-| Request Planner | Nebius / `deepseek-ai/DeepSeek-V4-Flash-0731` | Reasoning model; planning errors cascade to every worker |
-| Multiple companies/years, amendment conflict, mixed evidence kinds, or input bound over 64,000 | Nebius / DeepSeek | Larger evidence set or comparison |
-| Assigned filing explanation, checked calculation, risk change, current development, reaction or official update | Nebius / DeepSeek | Grounded synthesis and tool orchestration |
-| Other review and financial lookup | NVIDIA / `nvidia/nemotron-3.5-super-vl-120b-a12b` | Free grounded response and citation compliance |
-| Other supported work | NVIDIA / Super | Free specialist synthesis |
+| # | Condition, in precedence order | Serving provider / model | Dimension |
+| --- | --- | --- | --- |
+| 1 | Local capability shortcut | No generation | Implemented local facts |
+| 2 | Request Planner | Nebius / `deepseek-ai/DeepSeek-V4-Flash-0731` | Capability: structured plans (Gemini measured 55.8 s against Nebius 3.2 s on the plan probe) |
+| 3 | Answer Reviewer, `GEMINI_API_KEY` present, review input at most `REVIEW_GEMINI_MAX_INPUT_TOKENS` (default 15,000 tokens) and `REVIEW_PROVIDER` not `nebius` | Gemini / `gemini-3.8-flash` | Cost by input size, plus independence |
+| 3 | Answer Reviewer otherwise | Nebius / DeepSeek, with the reason in the trace: "review input over Gemini cap: cheaper model for large inputs", "Gemini key missing" or "Gemini disabled" | Cost by input size |
+| 4 | Financial Data agent, or output `financial_inputs` or `narrow_lookup`, unless sources conflict or the input bound exceeds 64,000 | NVIDIA / `nvidia/nemotron-3.5-super-vl-120b-a12b` | Cost: the tools return the numbers; the free model formats cited rows |
+| 5 | Filings Research on a direct fact: one company, one fiscal year, one evidence kind, output not in the complex list (a single-company, single-year filing explanation counts as direct) | NVIDIA / Super | Cost; this is the RAGAS-evaluated path |
+| 6 | Everything else: Quant, Risk Summary, Current Developments, public reaction, official update, multi-company or multi-year Research, source conflict, input bound over 64,000 | Nebius / DeepSeek | Capability: reasoning over evidence-heavy synthesis and tool orchestration |
 
-DeepSeek V4 Flash handles planning and multi-step evidence work because it reasons before acting; it is the lowest-priced Nebius reasoning model with tools and structured outputs ($0.14/M input, $0.28/M output). Super supplies narrow financial answers and simple review. Complex review is a separate DeepSeek invocation; independent review does not require another publisher.
+DeepSeek V4 Flash handles planning and multi-step evidence work because it reasons before acting; it is the lowest-priced Nebius reasoning model with tools and structured outputs ($0.14/M input, $0.28/M output). Super supplies narrow financial answers and direct filing facts. The review input bound is a UTF-8 byte bound; `bound / 4` estimates tokens for the cap.
+
+### Gemini reviewer
+
+Cost grows with input size, so the cheaper model takes large reviews and a different provider checks small ones. Gemini 3.8 Flash costs $0.75/M input and $3.75/M output until 2026-12-31 and $1.50 and $7.50 from 2027-01-01 (verified on the [pricing page](https://ai.google.dev/gemini-api/docs/pricing) on 2026-10-24); output is billed as `total_tokens - prompt_tokens` because hidden thinking is excluded from `completion_tokens`. Nebius is $0.14/M and $0.28/M. A heavy risk-comparison request cost about $1.69 on Gemini during development because it ran 31 tool rounds at 40–90k input tokens each; that is why Gemini never serves planning, workers, tool loops or long-context synthesis.
+
+- **Job:** the existing `coverage()` and `remove_unsupported()` contract in [`request_plan.py`](../../../src/request_plan.py); the reviewer flags or removes unsupported claims and never rewrites or adds text.
+- **Limits:** one forced `submit_coverage` call per review, at most two Gemini calls per turn, a 20-second deadline, `reasoning_effort="low"`, an 8,192-token output cap including thinking.
+- **Fallback:** a timeout, error, HTTP 429, truncated output or invalid structure repeats that review once on Nebius, with a `provider_fallback` trace naming the cause. Calls that ran to the output limit or deadline are recorded at their upper-bound cost.
+- **Compatibility:** [`provider_client.py`](../../../src/provider_client.py) numbers tool calls by arrival because Gemini sends each call whole without an `index`; keeps `extra_content.google.thought_signature`; accepts `finish_reason=stop` with tool calls; the thought signature is stripped when another provider receives the history. The [measured comparison](../../research/routing-comparison-2026-10-24.md) records the differences.
+- **`reasoning_effort="low"`:** the compatibility endpoint accepts it. Four direct forced-tool calls took 2.6–3.0 s with `low` against 3.6–5.9 s with default thinking, and billed 181–235 against 266–285 output tokens, so it stays.
+- **Live checks (2026-10-24):** a real review of 5,540 input tokens took 1.8 s and cost $0.0044; a synthetic review of 11,611 input tokens took 2.3 s and cost $0.0088.
 
 Super disables thinking using `chat_template_kwargs.enable_thinking=false`, with a 2,048-token planner fallback cap and 4,096 otherwise. DeepSeek reasons; its `reasoning_content` is never streamed or replayed. Reasoning tokens count toward completion limits, so DeepSeek caps are 16,384 for planning and 32,768 otherwise. Acceptance calls use at most 3,882 completion tokens; the caps are a deliberate grading-reliability margin beyond expected use, bounded by invocation deadlines. The complete serialized history, schemas and tool results are bounded conservatively by UTF-8 bytes plus framing allowance before every continuation. Configured context ceilings are 1,024,000 for DeepSeek and 1,048,576 for Super; these are endpoint limits, not measured large-context accuracy. Oversized DeepSeek context can use Super once; evidence is never silently truncated.
 
@@ -55,6 +67,7 @@ Every model call is an invocation with its own deadline. Before the first reques
 | DeepSeek transient failure: HTTP 429, 5xx, connection or read timeout | One retry on DeepSeek after `Retry-After` (numeric or date) or 0.5 s; if it fails again, the call moves to Super, or fails if it already moved from NVIDIA |
 | DeepSeek non-transient failure: malformed or truncated stream, other HTTP error, missing key | The call moves to Super |
 | DeepSeek invalid credentials (401/403) | The call fails; no retry or provider change |
+| Gemini review failure: timeout (20 s), HTTP error including 429, malformed or truncated stream, output limit, missing key, invalid structure | The review repeats once on Nebius and the trace shows the cause; the Nebius call then follows the rows above |
 | Failure after answer text has streamed | The call fails; visible text is never replaced by another model |
 | Both providers fail for one call | The call fails. A failed worker is recorded as failed while earlier verified findings remain; a failed planner leaves rule-based routing with a coverage gap; a failed review prevents a complete result |
 
@@ -70,6 +83,7 @@ No code blocks provider or Tavily spend. Credit limits are operating instruction
 
 - **Nebius:** $100 promotional credit, received by Rylan Wade at a Nebius networking event during LA Tech Week. The application does not disable card billing; keep total use well below the credit and check the [dashboard](https://tokenfactory.nebius.com/) before large runs.
 - **NVIDIA:** 40 requests per minute, shared across models, workers and local processes. A SQLite sliding window paces calls with at most two active NVIDIA requests. Reaching the window reroutes the call to DeepSeek instead of queueing.
+- **Gemini:** optional reviewer on Rylan Wade's Google AI Studio key, billed per token at the prices above. Reviews are capped by input size, so a review costs at most about $0.01 at the 15,000-token cap; monitor the [usage page](https://aistudio.google.com/usage) and Google Cloud billing, and set a budget alert.
 - **Tavily:** Rylan Wade allows 2,000 credits for this project. Uncached calls are recorded at an estimated two credits each.
 - **Usage record:** `scripts/providers.py` reports recorded calls and token-estimated cost per provider; `UsageLedger` records Tavily calls. Missing provider usage is recorded as unknown cost. Records are per host and provide visibility only.
 
@@ -82,12 +96,14 @@ No code blocks provider or Tavily spend. Credit limits are operating instruction
 | Nebius | [API keys](https://tokenfactory.nebius.com/project/api-keys) | Create/revoke credentials |
 | NVIDIA | [Build dashboard](https://build.nvidia.com/) | Catalog and account rate allowance |
 | NVIDIA | [API keys](https://build.nvidia.com/settings/api-keys) | Create/revoke credentials |
+| Google | [AI Studio usage and keys](https://aistudio.google.com/usage) | Gemini usage, billing and credentials |
+| Google | [Pricing](https://ai.google.dev/gemini-api/docs/pricing) | Current Gemini prices |
 
 [Nebius model API](https://docs.tokenfactory.nebius.com/api-reference/models/list-models) documents the verbose catalog. [Nebius billing](https://docs.tokenfactory.nebius.com/other-capabilities/billing-new) describes card charges. [NVIDIA access FAQ](https://forums.developer.nvidia.com/t/nvidia-nim-faq/300317) describes free developer/evaluation access. Developer access is not an unrestricted production-service commitment.
 
 ## Verification and handoff
 
-[DeepSeek acceptance](evidence/DEEPSEEK_2026-10-20.json) records policy `m11-v2` on the native application with `LIVE_MODE=frozen`. Both full five-agent workflows complete Data, Quant, Risk Summary and Filings Research on DeepSeek with no provider fallback (131.6 s AMD, 140.2 s Qualcomm, $0.10–0.13 token cost each). Current Developments is partial because frozen replay has no snapshots for model-written queries, so both requests are **partial**. Route cases: reported figures, filing explanation and Data → Quant → Research complete; amendment and risk comparison are partial on reviewer content judgments; missing scope and price requests return coverage gaps without generation. One run per case does not establish intermittent reliability; formal RAGAS and Cloud Run results are pending. Each evidence file records the configuration it tested.
+[DeepSeek acceptance](evidence/DEEPSEEK_2026-10-20.json) records the earlier policy `m11-v2` on the native application with `LIVE_MODE=frozen`. Both full five-agent workflows complete Data, Quant, Risk Summary and Filings Research on DeepSeek with no provider fallback (131.6 s AMD, 140.2 s Qualcomm, $0.10–0.13 token cost each). Current Developments is partial because frozen replay has no snapshots for model-written queries, so both requests are **partial**. Route cases: reported figures, filing explanation and Data → Quant → Research complete; amendment and risk comparison are partial on reviewer content judgments; missing scope and price requests return coverage gaps without generation. One run per case does not establish intermittent reliability; formal RAGAS and Cloud Run results are pending. Each evidence file records the configuration it tested.
 
 Provider-boundary behavior covered by regression tests:
 
