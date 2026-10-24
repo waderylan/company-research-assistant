@@ -18,6 +18,7 @@ This is the authoritative order and status. Completed records describe verified 
 | M12 | [Risk Summary live check: implement and compare](risk-live-check/README.md) | Verified locally; matched comparison complete; caller selection pending |
 | M13 | [Experience and evaluation](experience-evaluation/README.md) | Static RAGAS implemented and measured; broader experience/agent checks remain |
 | M14 | [Deployment and submission](deployment/README.md) | Planned |
+| M15 | [Pre-deploy hardening](pre-deploy-hardening/README.md) | Planned; bounded local increment before M14 |
 | C1 | [Codebase cleanup](cleanup/README.md) | Verified locally |
 
 The implementation contract is in [architecture](../architecture.md). Formal scores and deployment results belong in [evaluation](../evaluation.md) when measured. Further milestones require Rylan Wade's feedback and authorization.
