@@ -88,7 +88,8 @@ async def decompose(state, model_stream, emit):
             raise ValueError("Research dates are reversed")
     for number, output in enumerate(plan["outputs"], 1):
         if output.get("request_span") and output["request_span"] not in state["question"]:
-            raise ValueError("Requested-output span must quote the original question")
+            output["request_span"] = None
+            emit({"type": "trace", "data": {"agent": "Supervisor", "node": "request_span_ignored", "reason": "Nonverbatim output span cannot define scope; use the original request"}})
         output["id"] = f"R{number}"
     return plan
 

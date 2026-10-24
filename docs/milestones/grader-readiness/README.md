@@ -83,12 +83,12 @@ Handled by [M14](../deployment/README.md): creating or changing any Cloud Run se
 - Draft deploy and cost text for M14 to verify against a real deployment.
 - `PROCESS_LOG.md` remains Rylan Wade's own 200–300-word reflection. The implementing agent only reminds him; it does not draft it.
 
-## Decisions for Rylan Wade to review
+## Selected decisions — 2026-10-24
 
-- **D1 Scope:** whether unindexed public companies get web-only answers (clearly labeled as not filing-grounded) with off-domain requests redirected, or whether the four-company limit stays with improved redirects. The first option protects the §4.6 real-time probe.
-- **D2 Index delivery:** bake the index into the image or rebuild during the Docker build.
-- **D3 Tavily callers and ceiling:** keep both additional callers or choose one, and whether an operating credit ceiling is acceptable given the no-spend-block rule.
-- **D4 Round budget:** how many rounds and how many Tavily and provider requests per round the account limits allow.
+- **D1 Scope:** unindexed public companies receive qualitative Current Developments web-only answers labeled in the first sentence as not filing-grounded, without filing-derived figures, ratios or quotations. Off-domain requests receive a coverage redirect and examples. Greetings and capability descriptions use local facts; prior-turn-dependent requests ask for company and period. Traces record tier and reason.
+- **D2 Index delivery:** bake the index, runtime corpus, original downloads, ONNX artifact, prompts and all browser assets into the image. Runtime needs no mounts.
+- **D3 Tavily:** retain Research official-update checks; Risk per-finding searches are opt-in. Explicit post-filing questions retain Current Developments. There is no provider or Tavily credit ceiling in code. Quota/rate-limit failures retain filing findings where possible and identify temporary live-search unavailability. [M12](../risk-live-check/README.md) owns the selected caller policy.
+- **D4 Budget:** three rounds, approximately 150 Tavily credits at most per round. Prefer fixture/replay checks, inspect account usage before large live batches and preserve a per-round usage ledger.
 
 ## Evidence
 

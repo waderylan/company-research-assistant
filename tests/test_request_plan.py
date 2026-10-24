@@ -52,6 +52,18 @@ async def test_decomposition_preserves_the_casual_external_reaction_clause():
 
 
 @pytest.mark.asyncio
+async def test_paraphrased_output_span_cannot_override_original_scope():
+    async def model(prompt, tools, handler, **kwargs):
+        handler('submit_plan', {'outputs': [{'kind': 'filing_explanation', 'description': 'Explain FY2025',
+            'request_span': 'Paraphrased wording with FY2024'}], 'timeframe': 'recent', 'start_date': None, 'end_date': None})
+        yield {'type': 'token', 'data': ''}
+    traces = []
+    plan = await decompose({'question': 'Explain the selected FY2025 filing.', 'companies': ['QCOM'], 'years': [2025]}, model, traces.append)
+    assert plan['outputs'][0]['request_span'] is None
+    assert traces[-1]['data']['node'] == 'request_span_ignored'
+
+
+@pytest.mark.asyncio
 async def test_hosted_tool_boundary_turns_string_null_plan_scopes_into_absent_values():
     import json
     from src.generation_tools import ToolConversation
