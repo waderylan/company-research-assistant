@@ -12,3 +12,12 @@ Caps for this job (outside RAGAS): Gemini $1.50, Nebius $1.50, Tavily 100 credit
 | 2026-10-24 | P3 live check 1 (done): QCOM FY2025 segments turn; Gemini review, 5,540 input tokens, effort=low, 1.8 s | 0.0044 | 0.0005 | 0 | 1 of 3 Gemini calls used |
 | 2026-10-24 | P3 live check 2 (planned): one synthetic review near the 15,000-token cap, direct generation.stream | max est. $0.042 (15,000 input tokens x $0.75/M + 8,192 output x $3.75/M); expected ~$0.011 | 0 | 0 | 2 of 3 Gemini calls |
 | 2026-10-24 | P3 live check 2 (done): synthetic review, 11,611 input tokens, 2.3 s | 0.0088 | 0 | 0 | 2 of 3 Gemini calls; new-budget total ~$0.013 of $0.30 |
+| 2026-10-24 | P8 final probe run (planned): built container, Gemini enabled (default routing), reviews logged per probe | expected 10-20 Gemini reviews x ~$0.005-0.009 = $0.05-0.15; each review max $0.042 (15,000 input tokens x $0.75/M + 8,192 output x $3.75/M); the runner stops the run if recorded Gemini cost reaches $0.25 | Nebius/NVIDIA ~$0.3-0.5 | est. <= 12 (guard; ~16 remain of 100) | Tavily probes G06, B04, B06, B15 are not run (credit cap); G07, G08, G09, G13 run in bare mode while the guard allows. Interpretation: the 3-call Gemini limit covered the P3 live checks; P8 must observe real reviews, bounded by the $0.25 guard |
+| 2026-10-24 | P8 final probe run (done) | 0.0583 | ~0.22 (NVIDIA $0) | ~12 est. (B11 bare also used 2 calls) | 43 requests; G09, G13, G06, B04, B06, B15 not run (credit cap); new Gemini budget used about $0.071 of $0.30 (checks $0.013 + final $0.058) |
+
+## Totals for the job (token-based estimates; provider dashboards are authoritative)
+
+- **Gemini:** about $1.77 in total. About $1.70 was spent before the steering update (one long-context check of $1.685 plus small probes), over the original $1.50 cap; the new budget of $0.30 used about $0.071.
+- **Nebius:** about $0.9 (baseline run $0.51, P1–P6 checks, final run about $0.22); under the $1.50 cap.
+- **Tavily:** about 96 estimated credits (native ledger 78, container checks about 6, final run about 12); under the 100-credit cap. Uncached calls are estimated at two credits each.
+- **RAGAS:** four hosted question-runs cost about $0.0036; the judge ran on the Codex subscription.

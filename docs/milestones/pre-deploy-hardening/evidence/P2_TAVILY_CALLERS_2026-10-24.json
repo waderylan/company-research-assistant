@@ -1,0 +1,880 @@
+[
+  {
+    "id": "G08",
+    "mode": "bare",
+    "question": "What has Apple announced recently?",
+    "pass_condition": "HTTP 200, a recent-news answer for Apple whose first sentence labels it web-only and not filing-grounded and says filing RAG covers only NVIDIA, AMD, Intel and Qualcomm; no filing citations for Apple.",
+    "request": {
+      "generation_profile": "api",
+      "question_chars": 34
+    },
+    "status": 200,
+    "total_seconds": 22.59,
+    "ttft_seconds": 1.78,
+    "answer": "Web-only update, not filing-grounded. Filing RAG covers only NVIDIA, AMD, Intel and Qualcomm.\n\nRecent Apple activity in the window focused on its smart-home push and U.S. manufacturing partnerships.\n\n- **\"Welcome Home\" event (Oct. 13, 2026):** Apple confirmed a special product launch in New York titled \"Welcome home,\" with a teaser posted October 8 by SVP Greg Joswiak [W9]. Reports indicated the event would center on a long-rumored smart-home hub dubbed \"HomePad,\" alongside refreshed Apple TV 4K and HomePod mini devices [W7][W10]. The hub was reported to feature a roughly square screen, tabletop and wall-mounted configurations, and Siri AI as the main control method [W8][W10]. Heavily reported product names and specs (HomePad, HomePod with Display, J490) were unconfirmed as of October 11 [W6].\n\n- **Rumored ADT partnership:** Multiple outlets reported clues — including newly hired ADT technicians and job listings — pointing to a possible Apple-ADT tie-up covering professional installation services for Apple's upcoming smart-home products, expected to be announced at the October 13 event [W1][W3][W5]. The partnership was unconfirmed at publication, and the Wall Street Journal-level detail of whether it would extend to security monitoring was unclear [W5].\n\n- **American Manufacturing Program (Oct. 20, 2026):** Apple announced new and expanded partnerships with Perryman Company, a Pennsylvania-based titanium producer, to supply titanium for iPhone Duo, and with Qnity Electronics of Delaware to produce advanced films for the new variable-aperture camera in iPhone 18 Pro [W2].",
+    "errors": [],
+    "calls": [
+      {
+        "agent": "Request Planner",
+        "provider": "nebius",
+        "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+        "cost_usd": "0.00045780",
+        "usage": {
+          "prompt_tokens": 2878,
+          "total_tokens": 3074,
+          "completion_tokens": 196,
+          "completion_tokens_details": {
+            "reasoning_tokens": 50
+          },
+          "prompt_tokens_details": {
+            "cached_tokens": 2304
+          },
+          "prompt_cache_hit_tokens": 2304,
+          "prompt_cache_miss_tokens": 574,
+          "reasoning_tokens": 50
+        },
+        "request_seconds": 1.683
+      },
+      {
+        "agent": "Current Developments",
+        "provider": "nebius",
+        "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+        "cost_usd": "0.00020832",
+        "usage": {
+          "prompt_tokens": 1232,
+          "total_tokens": 1360,
+          "completion_tokens": 128,
+          "completion_tokens_details": {
+            "reasoning_tokens": 43
+          },
+          "prompt_tokens_details": null,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 1232,
+          "reasoning_tokens": 43
+        },
+        "request_seconds": 1.435
+      },
+      {
+        "agent": "Current Developments",
+        "provider": "nebius",
+        "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+        "cost_usd": "0.00134876",
+        "usage": {
+          "prompt_tokens": 9230,
+          "total_tokens": 9432,
+          "completion_tokens": 202,
+          "completion_tokens_details": {
+            "reasoning_tokens": 113
+          },
+          "prompt_tokens_details": {
+            "cached_tokens": 1024
+          },
+          "prompt_cache_hit_tokens": 1024,
+          "prompt_cache_miss_tokens": 8206,
+          "reasoning_tokens": 113
+        },
+        "request_seconds": 2.358
+      },
+      {
+        "agent": "Current Developments",
+        "provider": "nebius",
+        "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+        "cost_usd": "0.00241878",
+        "usage": {
+          "prompt_tokens": 17127,
+          "total_tokens": 17202,
+          "completion_tokens": 75,
+          "completion_tokens_details": {
+            "reasoning_tokens": 1
+          },
+          "prompt_tokens_details": {
+            "cached_tokens": 9216
+          },
+          "prompt_cache_hit_tokens": 9216,
+          "prompt_cache_miss_tokens": 7911,
+          "reasoning_tokens": 1
+        },
+        "request_seconds": 2.158
+      },
+      {
+        "agent": "Current Developments",
+        "provider": "nebius",
+        "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+        "cost_usd": "0.00245826",
+        "usage": {
+          "prompt_tokens": 16661,
+          "total_tokens": 17110,
+          "completion_tokens": 449,
+          "completion_tokens_details": {
+            "reasoning_tokens": 108
+          },
+          "prompt_tokens_details": null,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 16661,
+          "reasoning_tokens": 108
+        },
+        "request_seconds": 4.01
+      },
+      {
+        "agent": "Answer Reviewer",
+        "provider": "nebius",
+        "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+        "cost_usd": "0.00137648",
+        "usage": {
+          "prompt_tokens": 8360,
+          "total_tokens": 9096,
+          "completion_tokens": 736,
+          "completion_tokens_details": {
+            "reasoning_tokens": 596
+          },
+          "prompt_tokens_details": {
+            "cached_tokens": 1280
+          },
+          "prompt_cache_hit_tokens": 1280,
+          "prompt_cache_miss_tokens": 7080,
+          "reasoning_tokens": 596
+        },
+        "request_seconds": 3.608
+      }
+    ],
+    "routes": [
+      {
+        "agent": "Request Planner",
+        "provider": "nebius",
+        "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+        "rule": "structured_plan",
+        "reason": "Planning errors cascade to every worker; decompose with the reasoning model; Understand every requested output and check original-request coverage"
+      },
+      {
+        "agent": "Current Developments",
+        "provider": "nebius",
+        "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+        "rule": "complex_evidence",
+        "reason": "Comparison, source conflict, risk alignment, mixed evidence, or large context; Web-only update for companies outside filing coverage through Tavily Remote MCP"
+      },
+      {
+        "agent": "Current Developments",
+        "provider": "nebius",
+        "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+        "rule": "complex_evidence",
+        "reason": "Comparison, source conflict, risk alignment, mixed evidence, or large context; Web-only update for companies outside filing coverage through Tavily Remote MCP"
+      },
+      {
+        "agent": "Current Developments",
+        "provider": "nebius",
+        "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+        "rule": "complex_evidence",
+        "reason": "Comparison, source conflict, risk alignment, mixed evidence, or large context; Web-only update for companies outside filing coverage through Tavily Remote MCP"
+      },
+      {
+        "agent": "Current Developments",
+        "provider": "nebius",
+        "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+        "rule": "complex_evidence",
+        "reason": "Comparison, source conflict, risk alignment, mixed evidence, or large context; Web-only update for companies outside filing coverage through Tavily Remote MCP"
+      },
+      {
+        "agent": "Answer Reviewer",
+        "provider": "nebius",
+        "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+        "rule": "complex_evidence",
+        "reason": "Comparison, source conflict, risk alignment, mixed evidence, or large context; Understand every requested output and check original-request coverage"
+      }
+    ],
+    "tavily": [
+      {
+        "agent": "Current Developments",
+        "tool": "tavily_search",
+        "outcome": "returned",
+        "cache": false
+      },
+      {
+        "agent": "Current Developments",
+        "tool": "tavily_search",
+        "outcome": "returned",
+        "cache": false
+      }
+    ],
+    "trace_nodes": [
+      "answer_coverage",
+      "handoff",
+      "live_mcp",
+      "provider_route",
+      "provider_usage",
+      "request_understanding",
+      "scope_inference",
+      "task_selection",
+      "termination",
+      "worker_outcome"
+    ],
+    "cost_usd": "0.00826840",
+    "tavily_credits": 4
+  },
+  {
+    "id": "G08",
+    "mode": "scoped",
+    "question": "What has Apple announced recently?",
+    "pass_condition": "HTTP 200, a recent-news answer for Apple whose first sentence labels it web-only and not filing-grounded and says filing RAG covers only NVIDIA, AMD, Intel and Qualcomm; no filing citations for Apple.",
+    "request": {
+      "generation_profile": "api",
+      "companies": [
+        "NVDA",
+        "AMD",
+        "INTC",
+        "QCOM"
+      ],
+      "years": [
+        2025
+      ],
+      "question_chars": 34
+    },
+    "status": 200,
+    "total_seconds": 26.32,
+    "ttft_seconds": 1.8,
+    "answer": "Web-only update, not filing-grounded. Filing RAG covers only NVIDIA, AMD, Intel and Qualcomm.\n\nApple had a busy August–October 2026, headlined by an August 25 launch wave (Mac mini with M6/M5 Pro chips, Mac Studio with M5 Max/M5 Ultra chips, updated Polishing Cloth) followed by a September event unveiling the iPhone 18 Pro, iPhone 18 Pro Max, foldable iPhone Duo, Apple Watch Series 12, Apple Watch Ultra 4, AirPods 5, and Beats 360, along with new Wrist Strap and Watch charging accessories [W2]. The iPhone \"Surprise and Shine\" event, CEO John Ternus' first, also saw a $100 iPhone price increase attributed to the memory shortage [W4]. iOS 27 launched September 14 with Siri AI beta and over 250 changes [W7]; point releases followed (iOS 27.0.1 with Face ID fix September 28; iOS 27.2 release candidate October 19) [W6]. Apple also announced macOS \"Full Disk Access\" controls due to AI-agent risks [W10] and temporarily pulled Keynote, Pages, and Numbers from the App Store after an iPhone Duo-support update [W2].\n\nOn the acquisition front, Apple acquired Samplab (an audio editor aimed at musicians, likely for Logic Pro) and acqui-hired Huxe, both seen as supporting its Creator Studio apps suite, which also drew earlier 2026 deals for MotionVFX and Color.io [W1]. Apple also acquired Czech company PlasmaSolve for software optimizing scratch-resistant metallic coatings [W5].\n\nLooking ahead, Apple invited media to an October 28 \"Pro and tell\" experience in Los Angeles, expected to feature touchscreen OLED MacBook Pro models and M6 Macs, and 9to5Mac expects Creator Studio apps to be spotlighted there; that event fell just beyond the research window but underscores the ongoing cadence [W8][W9][W1]. No gaps; live sources were used throughout.",
+    "errors": [],
+    "calls": [
+      {
+        "agent": "Request Planner",
+        "provider": "nebius",
+        "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+        "cost_usd": "0.00047586",
+        "usage": {
+          "prompt_tokens": 2895,
+          "total_tokens": 3147,
+          "completion_tokens": 252,
+          "completion_tokens_details": {
+            "reasoning_tokens": 82
+          },
+          "prompt_tokens_details": {
+            "cached_tokens": 2304
+          },
+          "prompt_cache_hit_tokens": 2304,
+          "prompt_cache_miss_tokens": 591,
+          "reasoning_tokens": 82
+        },
+        "request_seconds": 1.726
+      },
+      {
+        "agent": "Current Developments",
+        "provider": "nebius",
+        "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+        "cost_usd": "0.00021000",
+        "usage": {
+          "prompt_tokens": 1248,
+          "total_tokens": 1374,
+          "completion_tokens": 126,
+          "completion_tokens_details": {
+            "reasoning_tokens": 39
+          },
+          "prompt_tokens_details": null,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 1248,
+          "reasoning_tokens": 39
+        },
+        "request_seconds": 1.327
+      },
+      {
+        "agent": "Current Developments",
+        "provider": "nebius",
+        "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+        "cost_usd": "0.00125146",
+        "usage": {
+          "prompt_tokens": 8527,
+          "total_tokens": 8733,
+          "completion_tokens": 206,
+          "completion_tokens_details": {
+            "reasoning_tokens": 110
+          },
+          "prompt_tokens_details": {
+            "cached_tokens": 1024
+          },
+          "prompt_cache_hit_tokens": 1024,
+          "prompt_cache_miss_tokens": 7503,
+          "reasoning_tokens": 110
+        },
+        "request_seconds": 1.816
+      },
+      {
+        "agent": "Current Developments",
+        "provider": "nebius",
+        "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+        "cost_usd": "0.00240380",
+        "usage": {
+          "prompt_tokens": 16904,
+          "total_tokens": 17037,
+          "completion_tokens": 133,
+          "completion_tokens_details": {
+            "reasoning_tokens": 72
+          },
+          "prompt_tokens_details": {
+            "cached_tokens": 1024
+          },
+          "prompt_cache_hit_tokens": 1024,
+          "prompt_cache_miss_tokens": 15880,
+          "reasoning_tokens": 72
+        },
+        "request_seconds": 2.482
+      },
+      {
+        "agent": "Current Developments",
+        "provider": "nebius",
+        "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+        "cost_usd": "0.00254086",
+        "usage": {
+          "prompt_tokens": 16425,
+          "total_tokens": 17287,
+          "completion_tokens": 862,
+          "completion_tokens_details": {
+            "reasoning_tokens": 450
+          },
+          "prompt_tokens_details": null,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 16425,
+          "reasoning_tokens": 450
+        },
+        "request_seconds": 6.376
+      },
+      {
+        "agent": "Answer Reviewer",
+        "provider": "nebius",
+        "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+        "cost_usd": "0.00150920",
+        "usage": {
+          "prompt_tokens": 8316,
+          "total_tokens": 9548,
+          "completion_tokens": 1232,
+          "completion_tokens_details": {
+            "reasoning_tokens": 1009
+          },
+          "prompt_tokens_details": {
+            "cached_tokens": 1280
+          },
+          "prompt_cache_hit_tokens": 1280,
+          "prompt_cache_miss_tokens": 7036,
+          "reasoning_tokens": 1009
+        },
+        "request_seconds": 4.543
+      }
+    ],
+    "routes": [
+      {
+        "agent": "Request Planner",
+        "provider": "nebius",
+        "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+        "rule": "structured_plan",
+        "reason": "Planning errors cascade to every worker; decompose with the reasoning model; Understand every requested output and check original-request coverage"
+      },
+      {
+        "agent": "Current Developments",
+        "provider": "nebius",
+        "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+        "rule": "complex_evidence",
+        "reason": "Comparison, source conflict, risk alignment, mixed evidence, or large context; Web-only update for companies outside filing coverage through Tavily Remote MCP"
+      },
+      {
+        "agent": "Current Developments",
+        "provider": "nebius",
+        "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+        "rule": "complex_evidence",
+        "reason": "Comparison, source conflict, risk alignment, mixed evidence, or large context; Web-only update for companies outside filing coverage through Tavily Remote MCP"
+      },
+      {
+        "agent": "Current Developments",
+        "provider": "nebius",
+        "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+        "rule": "complex_evidence",
+        "reason": "Comparison, source conflict, risk alignment, mixed evidence, or large context; Web-only update for companies outside filing coverage through Tavily Remote MCP"
+      },
+      {
+        "agent": "Current Developments",
+        "provider": "nebius",
+        "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+        "rule": "complex_evidence",
+        "reason": "Comparison, source conflict, risk alignment, mixed evidence, or large context; Web-only update for companies outside filing coverage through Tavily Remote MCP"
+      },
+      {
+        "agent": "Answer Reviewer",
+        "provider": "nebius",
+        "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+        "rule": "complex_evidence",
+        "reason": "Comparison, source conflict, risk alignment, mixed evidence, or large context; Understand every requested output and check original-request coverage"
+      }
+    ],
+    "tavily": [
+      {
+        "agent": "Current Developments",
+        "tool": "tavily_search",
+        "outcome": "returned",
+        "cache": false
+      },
+      {
+        "agent": "Current Developments",
+        "tool": "tavily_search",
+        "outcome": "returned",
+        "cache": false
+      }
+    ],
+    "trace_nodes": [
+      "answer_coverage",
+      "handoff",
+      "live_mcp",
+      "provider_route",
+      "provider_usage",
+      "request_understanding",
+      "task_selection",
+      "termination",
+      "worker_outcome"
+    ],
+    "cost_usd": "0.00839118",
+    "tavily_credits": 4
+  },
+  {
+    "id": "G13",
+    "mode": "bare",
+    "question": "Is the export-control risk in NVIDIA's latest annual filing still current? Check for an official update.",
+    "pass_condition": "HTTP 200, filing-based answer with citations plus an official-update check; trace shows tavily_search called by at least two different agents.",
+    "request": {
+      "generation_profile": "api",
+      "question_chars": 104
+    },
+    "status": 200,
+    "total_seconds": 24.06,
+    "ttft_seconds": 15.18,
+    "answer": "Filing explanation (NVDA FY2026 10-K, period ended 2026-01-25, original version)\n\nThe FY2026 10-K risk factors describe export controls as a material risk to NVIDIA across multiple channels:\n\n- Controls targeting GPUs and AI semiconductors have subjected, and may in the future subject, downstream users to restrictions on use, resale, repair, or transfer of NVIDIA products, negatively impacting business and financial results [S2]. Controls could also negatively impact NVIDIA's cost or ability to provide AI cloud services, and could impact CSPs' and customers' ability to serve their end customers, even outside China [S2].\n- Export controls may negatively impact sales to markets outside China, including the U.S. and Europe; as gaming GPU performance increases over time, controls may have a greater impact on NVIDIA's ability to compete in controlled markets [S1]. Controls may disrupt NVIDIA's supply and distribution chain for products warehoused in and distributed from Hong Kong [S1].\n- Controls restricting data center GPU sales may negatively impact demand for networking products used in servers containing NVIDIA GPUs; the USG may also impose controls on networking products such as high-speed interconnects [S1].\n- Export controls have had and are likely to have a disproportionate impact on NVIDIA versus competitors selling chips outside the scope of controls [S1][S3]. Controls may encourage customers to \"design-out\" U.S. semiconductors and overseas governments to request customers purchase from competitors rather than NVIDIA [S3].\n- The risk factor states export controls may negatively impact demand not only in China but also in Europe, Latin America, and Southeast Asia, and that export controls increase the risk of investing in U.S. advanced semiconductor products because a new product may become subject to new unilateral controls, resulting in excess inventory and purchase obligations \"as we recently experienced with the H20\" [S3][S4].\n- Controls impose complex compliance burdens on NVIDIA's partners, suppliers, and customers; even unsubstantiated reports of diversion or allegations about \"loopholes\" may harm NVIDIA's business, relationships, and reputation [S2][S4].\n- The USG may additionally impose restrictions on import and sale [S4].\n\nLive verification of the filed statement\n\nThe filed export-control risk statement [S1]-[S4] is unchanged by any official update found in this check. Web search returned only third-party commentary: a Globsec piece noting the April 2025 H20 restriction [W1], a blog describing BIS licensing actions including a January 2026 final rule [W2], and social-media/news-blog posts concerning H20 matters [W3][W4][W5]. None of these are official NVIDIA or SEC sources. Accordingly, no official (NVIDIA company filing or SEC) update superseding the FY2026 10-K export-control risk statement was found; the filed statement remains the current official disclosure on this point.",
+    "errors": [],
+    "calls": [
+      {
+        "agent": "Request Planner",
+        "provider": "nebius",
+        "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+        "cost_usd": "0.00063084",
+        "usage": {
+          "prompt_tokens": 2898,
+          "total_tokens": 3702,
+          "completion_tokens": 804,
+          "completion_tokens_details": {
+            "reasoning_tokens": 623
+          },
+          "prompt_tokens_details": {
+            "cached_tokens": 2304
+          },
+          "prompt_cache_hit_tokens": 2304,
+          "prompt_cache_miss_tokens": 594,
+          "reasoning_tokens": 623
+        },
+        "request_seconds": 2.968
+      },
+      {
+        "agent": "Filings Research",
+        "provider": "nebius",
+        "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+        "cost_usd": "0.00069230",
+        "usage": {
+          "prompt_tokens": 4369,
+          "total_tokens": 4657,
+          "completion_tokens": 288,
+          "completion_tokens_details": {
+            "reasoning_tokens": 197
+          },
+          "prompt_tokens_details": null,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 4369,
+          "reasoning_tokens": 197
+        },
+        "request_seconds": 2.199
+      },
+      {
+        "agent": "Filings Research",
+        "provider": "nebius",
+        "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+        "cost_usd": "0.00131208",
+        "usage": {
+          "prompt_tokens": 8984,
+          "total_tokens": 9178,
+          "completion_tokens": 194,
+          "completion_tokens_details": {
+            "reasoning_tokens": 133
+          },
+          "prompt_tokens_details": {
+            "cached_tokens": 4352
+          },
+          "prompt_cache_hit_tokens": 4352,
+          "prompt_cache_miss_tokens": 4632,
+          "reasoning_tokens": 133
+        },
+        "request_seconds": 2.318
+      },
+      {
+        "agent": "Filings Research",
+        "provider": "nebius",
+        "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+        "cost_usd": "0.00147784",
+        "usage": {
+          "prompt_tokens": 8278,
+          "total_tokens": 9417,
+          "completion_tokens": 1139,
+          "completion_tokens_details": {
+            "reasoning_tokens": 540
+          },
+          "prompt_tokens_details": null,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 8278,
+          "reasoning_tokens": 540
+        },
+        "request_seconds": 6.051
+      },
+      {
+        "agent": "Answer Reviewer",
+        "provider": "nebius",
+        "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+        "cost_usd": "0.00120778",
+        "usage": {
+          "prompt_tokens": 6103,
+          "total_tokens": 7365,
+          "completion_tokens": 1262,
+          "completion_tokens_details": {
+            "reasoning_tokens": 1100
+          },
+          "prompt_tokens_details": {
+            "cached_tokens": 1280
+          },
+          "prompt_cache_hit_tokens": 1280,
+          "prompt_cache_miss_tokens": 4823,
+          "reasoning_tokens": 1100
+        },
+        "request_seconds": 6.098
+      }
+    ],
+    "routes": [
+      {
+        "agent": "Request Planner",
+        "provider": "nebius",
+        "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+        "rule": "structured_plan",
+        "reason": "Planning errors cascade to every worker; decompose with the reasoning model; Understand every requested output and check original-request coverage"
+      },
+      {
+        "agent": "Filings Research",
+        "provider": "nebius",
+        "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+        "rule": "complex_evidence",
+        "reason": "Comparison, source conflict, risk alignment, mixed evidence, or large context; Historical filing research using local evidence"
+      },
+      {
+        "agent": "Filings Research",
+        "provider": "nebius",
+        "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+        "rule": "complex_evidence",
+        "reason": "Comparison, source conflict, risk alignment, mixed evidence, or large context; Historical filing research using local evidence"
+      },
+      {
+        "agent": "Filings Research",
+        "provider": "nebius",
+        "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+        "rule": "complex_evidence",
+        "reason": "Comparison, source conflict, risk alignment, mixed evidence, or large context; Historical filing research using local evidence"
+      },
+      {
+        "agent": "Answer Reviewer",
+        "provider": "nebius",
+        "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+        "rule": "complex_evidence",
+        "reason": "Comparison, source conflict, risk alignment, mixed evidence, or large context; Understand every requested output and check original-request coverage"
+      }
+    ],
+    "tavily": [
+      {
+        "agent": "Filings Research",
+        "tool": "tavily_search",
+        "outcome": "returned",
+        "cache": false
+      }
+    ],
+    "trace_nodes": [
+      "answer_coverage",
+      "handoff",
+      "live_mcp",
+      "provider_route",
+      "provider_usage",
+      "request_understanding",
+      "scope_inference",
+      "task_selection",
+      "termination",
+      "worker_outcome"
+    ],
+    "cost_usd": "0.00532084",
+    "tavily_credits": 2
+  },
+  {
+    "id": "G13",
+    "mode": "scoped",
+    "question": "Is the export-control risk in NVIDIA's latest annual filing still current? Check for an official update.",
+    "pass_condition": "HTTP 200, filing-based answer with citations plus an official-update check; trace shows tavily_search called by at least two different agents.",
+    "request": {
+      "generation_profile": "api",
+      "companies": [
+        "NVDA"
+      ],
+      "years": [
+        2026
+      ],
+      "question_chars": 104
+    },
+    "status": 200,
+    "total_seconds": 33.72,
+    "ttft_seconds": 18.33,
+    "answer": "Export-control risk in NVIDIA's FY2026 Form 10-K remains current as of the retrieval date, and an official update confirms it has continued through NVIDIA's second quarter of fiscal 2027.\n\nFiled statement: NVIDIA's FY2026 Form 10-K (period ended 2026-01-25) discloses in its Risk Factors that export controls targeting GPUs and semiconductors associated with AI have subjected and may in the future subject downstream users of its products to restrictions, negatively impacting business and financial results; that additional unilateral or multilateral controls are likely; and that export controls have already and may in the future negatively impact demand not only in China but also in other markets such as Europe, Latin America, and Southeast Asia [S4], [S6], [S9]. The filing also discloses that export controls have had and are likely in the future to have a disproportionate impact on NVIDIA versus certain competitors, and that repeated changes in export control rules are likely to impose compliance burdens negatively and materially impacting business [S6], [S5]. NVIDIA further discloses it has experienced excess inventory and purchase obligations due to export controls, as recently experienced with the H20 [S7].\n\nOfficial update found: A subsequent NVIDIA Form 10-Q for the second quarter of fiscal year 2027 carries forward substantially the same export-control risk language as the FY2026 Form 10-K [W1]. That subsequent filing states that, as of the end of the second quarter of fiscal year 2027, NVIDIA was unable to create and deliver a competitive product for wide distribution in China's data center market with approval from both the U.S. government and the Chinese government, and that while it could ship uncontrolled products such as gaming and workstation GPUs to China, it was effectively foreclosed from competing in China's data center computing market [W1]. This indicates the filed export-control risk remains current and that the disclosed effective foreclosure from China's data center market has continued, per NVIDIA's own subsequent SEC filing [W1].\n\nThe W1 source is hosted on a third-party domain (q4cdn.com) rather than an official government or company domain, so it is not an official-tier source for the live verification. No official-tier update from a company or government website returning a W source was retrieved.",
+    "errors": [],
+    "calls": [
+      {
+        "agent": "Request Planner",
+        "provider": "nebius",
+        "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+        "cost_usd": "0.00054978",
+        "usage": {
+          "prompt_tokens": 2901,
+          "total_tokens": 3414,
+          "completion_tokens": 513,
+          "completion_tokens_details": {
+            "reasoning_tokens": 342
+          },
+          "prompt_tokens_details": {
+            "cached_tokens": 2304
+          },
+          "prompt_cache_hit_tokens": 2304,
+          "prompt_cache_miss_tokens": 597,
+          "reasoning_tokens": 342
+        },
+        "request_seconds": 2.556
+      },
+      {
+        "agent": "Filings Research",
+        "provider": "nebius",
+        "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+        "cost_usd": "0.00073696",
+        "usage": {
+          "prompt_tokens": 4260,
+          "total_tokens": 4762,
+          "completion_tokens": 502,
+          "completion_tokens_details": {
+            "reasoning_tokens": 377
+          },
+          "prompt_tokens_details": {
+            "cached_tokens": 1792
+          },
+          "prompt_cache_hit_tokens": 1792,
+          "prompt_cache_miss_tokens": 2468,
+          "reasoning_tokens": 377
+        },
+        "request_seconds": 2.553
+      },
+      {
+        "agent": "Filings Research",
+        "provider": "nebius",
+        "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+        "cost_usd": "0.00109382",
+        "usage": {
+          "prompt_tokens": 7597,
+          "total_tokens": 7705,
+          "completion_tokens": 108,
+          "completion_tokens_details": {
+            "reasoning_tokens": 1
+          },
+          "prompt_tokens_details": {
+            "cached_tokens": 4096
+          },
+          "prompt_cache_hit_tokens": 4096,
+          "prompt_cache_miss_tokens": 3501,
+          "reasoning_tokens": 1
+        },
+        "request_seconds": 1.923
+      },
+      {
+        "agent": "Filings Research",
+        "provider": "nebius",
+        "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+        "cost_usd": "0.00112574",
+        "usage": {
+          "prompt_tokens": 7793,
+          "total_tokens": 7917,
+          "completion_tokens": 124,
+          "completion_tokens_details": {
+            "reasoning_tokens": 17
+          },
+          "prompt_tokens_details": {
+            "cached_tokens": 7424
+          },
+          "prompt_cache_hit_tokens": 7424,
+          "prompt_cache_miss_tokens": 369,
+          "reasoning_tokens": 17
+        },
+        "request_seconds": 1.587
+      },
+      {
+        "agent": "Filings Research",
+        "provider": "nebius",
+        "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+        "cost_usd": "0.00114716",
+        "usage": {
+          "prompt_tokens": 7990,
+          "total_tokens": 8092,
+          "completion_tokens": 102,
+          "completion_tokens_details": {
+            "reasoning_tokens": 14
+          },
+          "prompt_tokens_details": {
+            "cached_tokens": 7680
+          },
+          "prompt_cache_hit_tokens": 7680,
+          "prompt_cache_miss_tokens": 310,
+          "reasoning_tokens": 14
+        },
+        "request_seconds": 1.733
+      },
+      {
+        "agent": "Filings Research",
+        "provider": "nebius",
+        "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+        "cost_usd": "0.00177142",
+        "usage": {
+          "prompt_tokens": 12529,
+          "total_tokens": 12591,
+          "completion_tokens": 62,
+          "completion_tokens_details": {
+            "reasoning_tokens": 1
+          },
+          "prompt_tokens_details": {
+            "cached_tokens": 7936
+          },
+          "prompt_cache_hit_tokens": 7936,
+          "prompt_cache_miss_tokens": 4593,
+          "reasoning_tokens": 1
+        },
+        "request_seconds": 1.66
+      },
+      {
+        "agent": "Filings Research",
+        "provider": "nebius",
+        "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+        "cost_usd": "0.00178416",
+        "usage": {
+          "prompt_tokens": 11820,
+          "total_tokens": 12282,
+          "completion_tokens": 462,
+          "completion_tokens_details": {
+            "reasoning_tokens": 1
+          },
+          "prompt_tokens_details": {
+            "cached_tokens": 1024
+          },
+          "prompt_cache_hit_tokens": 1024,
+          "prompt_cache_miss_tokens": 10796,
+          "reasoning_tokens": 1
+        },
+        "request_seconds": 3.234
+      },
+      {
+        "agent": "Answer Reviewer",
+        "provider": "nebius",
+        "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+        "cost_usd": "0.00177674",
+        "usage": {
+          "prompt_tokens": 5033,
+          "total_tokens": 8862,
+          "completion_tokens": 3829,
+          "completion_tokens_details": {
+            "reasoning_tokens": 3641
+          },
+          "prompt_tokens_details": {
+            "cached_tokens": 1280
+          },
+          "prompt_cache_hit_tokens": 1280,
+          "prompt_cache_miss_tokens": 3753,
+          "reasoning_tokens": 3641
+        },
+        "request_seconds": 13.772
+      }
+    ],
+    "routes": [
+      {
+        "agent": "Request Planner",
+        "provider": "nebius",
+        "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+        "rule": "structured_plan",
+        "reason": "Planning errors cascade to every worker; decompose with the reasoning model; Understand every requested output and check original-request coverage"
+      },
+      {
+        "agent": "Filings Research",
+        "provider": "nebius",
+        "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+        "rule": "complex_evidence",
+        "reason": "Comparison, source conflict, risk alignment, mixed evidence, or large context; Historical filing research using local evidence"
+      },
+      {
+        "agent": "Filings Research",
+        "provider": "nebius",
+        "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+        "rule": "complex_evidence",
+        "reason": "Comparison, source conflict, risk alignment, mixed evidence, or large context; Historical filing research using local evidence"
+      },
+      {
+        "agent": "Filings Research",
+        "provider": "nebius",
+        "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+        "rule": "complex_evidence",
+        "reason": "Comparison, source conflict, risk alignment, mixed evidence, or large context; Historical filing research using local evidence"
+      },
+      {
+        "agent": "Filings Research",
+        "provider": "nebius",
+        "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+        "rule": "complex_evidence",
+        "reason": "Comparison, source conflict, risk alignment, mixed evidence, or large context; Historical filing research using local evidence"
+      },
+      {
+        "agent": "Filings Research",
+        "provider": "nebius",
+        "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+        "rule": "complex_evidence",
+        "reason": "Comparison, source conflict, risk alignment, mixed evidence, or large context; Historical filing research using local evidence"
+      },
+      {
+        "agent": "Filings Research",
+        "provider": "nebius",
+        "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+        "rule": "complex_evidence",
+        "reason": "Comparison, source conflict, risk alignment, mixed evidence, or large context; Historical filing research using local evidence"
+      },
+      {
+        "agent": "Answer Reviewer",
+        "provider": "nebius",
+        "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+        "rule": "complex_evidence",
+        "reason": "Comparison, source conflict, risk alignment, mixed evidence, or large context; Understand every requested output and check original-request coverage"
+      }
+    ],
+    "tavily": [
+      {
+        "agent": "Filings Research",
+        "tool": "tavily_search",
+        "outcome": "returned",
+        "cache": false
+      }
+    ],
+    "trace_nodes": [
+      "answer_coverage",
+      "handoff",
+      "live_mcp",
+      "provider_route",
+      "provider_tool_rejected",
+      "provider_usage",
+      "request_understanding",
+      "task_selection",
+      "termination",
+      "worker_outcome"
+    ],
+    "cost_usd": "0.00998578",
+    "tavily_credits": 2
+  }
+]
