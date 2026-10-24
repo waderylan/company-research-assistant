@@ -27,8 +27,32 @@ from src.source_collection import digest
 from src.live_mcp import LiveGateway
 from src.generation import stream as generation_stream
 from src.generation_context import GenerationProfile
+from src.request_routing import mentioned_companies, mentioned_years
 
 load_dotenv()
+
+
+def log_turn(kind, **fields):
+    """One JSON line per turn on stdout, which Cloud Logging stores; REQUEST_LOG=off disables it."""
+    if os.getenv("REQUEST_LOG", "on") != "off":
+        print(json.dumps({"event": kind, **fields}, ensure_ascii=False), flush=True)
+
+
+def infer_scope(question, companies, years, coverage):
+    """Fill omitted companies/years from the question and index coverage.
+
+    Years default to the latest fiscal year every selected company covers, so a
+    bare request never pairs a company with a year the index lacks.
+    """
+    inferred = []
+    if not companies:
+        companies = [c for c in mentioned_companies(question) if c in coverage] or list(coverage)
+        inferred.append("companies")
+    if not years:
+        common = set.intersection(*(set(coverage.get(c, [])) for c in companies)) or set().union(*(set(coverage.get(c, [])) for c in companies))
+        years = sorted(mentioned_years(question))[:2] or [max(common, default=0)]
+        inferred.append("years")
+    return companies, years, inferred
 
 
 @asynccontextmanager
@@ -66,8 +90,8 @@ def runtime_profile():
 
 class Question(BaseModel):
     question: str = Field(min_length=3, max_length=2000)
-    companies: list[str] = Field(min_length=1, max_length=4)
-    years: list[int] = Field(min_length=1, max_length=2)
+    companies: list[str] | None = Field(default=None, min_length=1, max_length=4)
+    years: list[int] | None = Field(default=None, min_length=1, max_length=2)
     generation_profile: GenerationProfile | None = None
 
 
@@ -244,6 +268,10 @@ async def chat(
     if selected_profile == "codex" and os.getenv("K_SERVICE"):
         raise HTTPException(400, "Codex subscription generation is local only")
     model_stream = services.model_stream or partial(generation_stream, profile=selected_profile)
+    index = services.index or app.state.index
+    companies, years, inferred = infer_scope(question.question, question.companies, question.years, index.coverage())
+    turn_id = os.urandom(4).hex()
+    log_turn("chat_request", turn=turn_id, question=question.question, companies=companies, years=years, profile=selected_profile)
 
     async def response():
         queue = asyncio.Queue(maxsize=128)
@@ -256,12 +284,16 @@ async def chat(
         async def produce_owned():
             async with app.state.turns:
                 started = time.monotonic()
+                final, tokens, failures = None, [], []
+                if inferred:
+                    await queue.put({"type": "trace", "data": {"agent": "Supervisor", "node": "scope_inference", "inferred": inferred, "companies": companies, "years": years,
+                                     "reason": "Request omitted " + " and ".join(inferred) + "; filled from the question and index coverage"}})
                 async with aclosing(
                     events(
-                        services.index or app.state.index,
+                        index,
                         question.question.strip(),
-                        list(dict.fromkeys(question.companies)),
-                        list(dict.fromkeys(question.years)),
+                        list(dict.fromkeys(companies)),
+                        list(dict.fromkeys(years)),
                         gateway=services.gateway,
                         worker_overrides=services.worker_overrides,
                         model_stream=model_stream,
@@ -275,7 +307,15 @@ async def chat(
                     async for event in stream:
                         if event["type"] == "activity":
                             event = {**event, "data": {**event["data"], "elapsed_ms": round((time.monotonic() - started) * 1000)}}
+                        elif event["type"] == "answer":
+                            final = event["data"]
+                        elif event["type"] == "token":
+                            tokens.append(event["data"])
+                        elif event["type"] == "error":
+                            failures.append(event["data"])
                         await queue.put(event)
+                log_turn("chat_response", turn=turn_id, elapsed_ms=round((time.monotonic() - started) * 1000),
+                         answer=(final if isinstance(final, str) else "".join(tokens))[:6000], errors=failures)
             await queue.put(None)
 
         task = asyncio.create_task(produce())

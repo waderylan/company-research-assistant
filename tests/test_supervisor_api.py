@@ -108,3 +108,40 @@ async def test_api_preserves_safe_terminal_contract(monkeypatch, tmp_path, fault
             assert "999" not in [e["data"] for e in parsed if e["type"] == "answer"][-1]
     finally:
         app.dependency_overrides.pop(turn_services, None)
+
+
+COVERAGE = {"NVDA": [2024, 2025, 2026], "AMD": [2024, 2025], "INTC": [2024, 2025], "QCOM": [2024, 2025]}
+
+
+def test_omitted_scope_is_inferred_from_question_and_coverage():
+    from main import infer_scope
+    assert infer_scope("Summarize Qualcomm risks", None, None, COVERAGE) == (["QCOM"], [2025], ["companies", "years"])
+    # The latest year every company covers, so no company is paired with a missing year.
+    assert infer_scope("What changed?", None, None, COVERAGE)[:2] == (list(COVERAGE), [2025])
+    assert infer_scope("NVIDIA FY2024 revenue", None, None, COVERAGE)[:2] == (["NVDA"], [2024])
+    assert infer_scope("Anything", ["AMD"], [2024], COVERAGE) == (["AMD"], [2024], [])
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("setting, lines", [("on", 2), ("off", 0)])
+async def test_bare_question_is_answered_and_logged(monkeypatch, tmp_path, capsys, setting, lines):
+    import main
+    monkeypatch.setenv("REQUEST_LOG", setting)
+    monkeypatch.setattr(app.state, "turns", asyncio.Semaphore(2), raising=False)
+    monkeypatch.setattr(app.state, "index", SimpleNamespace(coverage=lambda: COVERAGE), raising=False)
+    monkeypatch.setattr(app.state, "financials", SimpleNamespace(path=tmp_path / "absent"), raising=False)
+    seen = {}
+
+    async def events(index, question, companies, years, **kwargs):
+        seen.update(companies=companies, years=years)
+        yield {"type": "answer", "data": "Answer " + "x" * 7000}
+        yield {"type": "complete", "data": {"status": "completed"}}
+    monkeypatch.setattr(main, "events", events)
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://fixture") as client:
+        response = await client.post("/api/chat", json={"question": "Summarize Qualcomm risks"})
+    assert response.status_code == 200 and "scope_inference" in response.text
+    assert seen == {"companies": ["QCOM"], "years": [2025]}
+    logged = [json.loads(line) for line in capsys.readouterr().out.splitlines() if line.startswith('{"event"')]
+    assert [e["event"] for e in logged] == ["chat_request", "chat_response"][:lines]
+    if logged:
+        assert len(logged[1]["answer"]) == 6000
