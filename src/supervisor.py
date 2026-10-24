@@ -368,8 +368,9 @@ def cooperative_graph(
             writer({"type": "trace", "data": {"agent": "Supervisor", "node": "request_scope", "decision": early["scope"], "reason": "Request Planner replied directly from the application fact sheet; no worker runs", "task": task.model_dump()}})
             writer({"type": "activity", "data": {"id": "plan", "agent": "Supervisor", "status": "completed"}})
             return {"capability_answer": early["reply"], "scope_reply": early["scope"], "task": task.model_dump(), "evidence": {}, "worker_answers": {}, "error": "", "current": 0, "original_question": original_question, "question": original_question}
+        web_only_request = bool(early and early["scope"] == "web_only" and early["external_companies"])
         error = scope_error(
-            state["question"], companies, state["years"], index.coverage(), check_years=os.getenv("REQUEST_PLANNER", "semantic") != "semantic"
+            state["question"], companies, state["years"], index.coverage(), check_years=os.getenv("REQUEST_PLANNER", "semantic") != "semantic" and not web_only_request
         )
         if clarification:
             error = "Each request is self-contained. Specify the company, fiscal comparison years and any assumptions from the previous conversation; UI defaults cannot recover that context."
@@ -382,7 +383,13 @@ def cooperative_graph(
                 if early_failed:
                     raise ValueError("Request planning failed")
                 semantic = early or await decompose({**state, "question": original_question, "companies": companies}, model_stream, writer, index.coverage())
-                kinds = {o["kind"] for o in semantic["outputs"]}
+                external = semantic.get("external_companies", [])
+                live_kinds = ("current_developments", "public_reaction")
+                # Filing-derived outputs about outside companies cannot run on the four indexed issuers.
+                for output in semantic["outputs"]:
+                    if external and output.get("external") and output["kind"] not in live_kinds:
+                        planning_gap.append(f"{output['description']}: filings, figures and calculations exist only for NVIDIA, AMD, Intel and Qualcomm")
+                kinds = {o["kind"] for o in semantic["outputs"] if not (external and o.get("external") and o["kind"] not in live_kinds)}
                 if "capabilities" in kinds and not capability:
                     capability = capability_request("What can this system do?")
                 forbidden = web_prohibited(state["question"])
@@ -394,7 +401,6 @@ def cooperative_graph(
                 tasks, base = tasks_for(state["question"], intent=intent, price_gap=price_gap)
                 owners = {"financial_inputs": "data", "checked_calculations": "quant", "filing_explanation": "research", "risk_changes": "risk", "official_update": "research", "current_developments": "current", "public_reaction": "current"}
                 needed = {owners[k] for k in kinds if k in owners}
-                external = semantic.get("external_companies", []) if semantic["scope"] == "web_only" else []
                 if external:
                     # Outside research on unindexed issuers is a web-only mode, not a filing task.
                     live = [o for o in semantic["outputs"] if o["kind"] in ("current_developments", "public_reaction")]
@@ -423,7 +429,10 @@ def cooperative_graph(
             except Exception:
                 planning_gap.append("The complete request could not be checked; the answer covers the recognized filing tasks only.")
         if not error and os.getenv("REQUEST_PLANNER", "semantic") == "semantic":
-            historical = not semantic or any(o["kind"] in ("financial_inputs", "checked_calculations", "filing_explanation", "risk_changes") for o in semantic["outputs"])
+            historical = not semantic or any(o["kind"] in ("financial_inputs", "checked_calculations", "filing_explanation", "risk_changes") and not (semantic.get("external_companies") and o.get("external")) for o in semantic["outputs"])
+            if semantic.get("external_companies"):
+                # Years named for an outside company do not select indexed fiscal years.
+                historical = False
             error = scope_error(state["question"], companies, state["years"], index.coverage(), check_years=historical)
         # Preserve the supported annual component boundary.
         period_gap = None
@@ -829,6 +838,7 @@ def cooperative_graph(
         }
 
     async def finish(state):
+        from src.current_developments import WEB_LABEL
         writer = recorded_writer
         task = TaskState.model_validate(state["task"])
         answers = state.get("worker_answers", {})
@@ -908,12 +918,16 @@ def cooperative_graph(
                 task.missing_inputs.extend(review["missing"])
                 writer({"type": "trace", "data": {"agent": "Supervisor", "node": "answer_coverage", **review}})
                 review_status = "partial" if review["missing"] else "completed"
-            except Exception:
+            except Exception as error:
+                writer({"type": "trace", "data": {"agent": "Supervisor", "node": "answer_coverage_error", "reason": (type(error).__name__ + ": " + str(error))[:300]}})
                 task.missing_inputs.append("Full-question coverage review is unavailable.")
             task.missing_inputs = list(dict.fromkeys(task.missing_inputs))
             if task.missing_inputs and status == "completed":
                 status = "partial"
             writer({"type": "activity", "data": {"id": "review", "agent": "Answer Reviewer", "status": review_status}})
+        if "web" in answers and WEB_LABEL not in answer:
+            # The label belongs to the code: first for a web-only answer, in its own section for a mixed one.
+            answer = WEB_LABEL + "\n\n" + answer if set(answers) == {"web"} else answer + "\n\nWeb-only update (not filing-grounded):\n" + WEB_LABEL
         task.terminal = status
         if task.missing_inputs and status in ("partial", "coverage_gap", "needs_clarification"):
             answer += "\n\nUnresolved outputs:\n" + "\n".join("- " + gap for gap in task.missing_inputs[:12])

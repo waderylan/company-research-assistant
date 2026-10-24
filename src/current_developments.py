@@ -117,7 +117,7 @@ class LiveTools:
         return result
 
     def pattern(self, company):
-        return COMPANY_ALIASES[company][1] if company in COMPANY_ALIASES else re.escape(company)
+        return COMPANY_ALIASES[company][1] if company in COMPANY_ALIASES else r"\b" + re.escape(company) + r"\b"
 
     def search_arguments(self, companies, query, topic):
         return search_arguments(companies, query, topic)
@@ -310,7 +310,7 @@ async def web_only_turn(state, emit, *, gateway=None, model_stream=codex_stream,
     """Labeled, filing-free update for unindexed public companies; the code owns the label."""
     tools = WebTools(state, gateway or LiveGateway())
     outcome, answer = OutcomeTools(tools), ""
-    prompt = (ROOT / "prompts/web_only.md").read_text(encoding="utf-8") + "\nRequest: " + json.dumps({"question": assigned_question(state, "current_developments", "public_reaction"), "companies": tools.names, "research_window": next(iter(tools.windows.values()), {}), "required_outputs": state["request_plan"]["outputs"]})
+    prompt = (ROOT / "prompts/web_only.md").read_text(encoding="utf-8") + "\nRequest: " + json.dumps({"question": assigned_question(state, "current_developments", "public_reaction"), "companies": tools.names, "research_window": next(iter(tools.windows.values()), {}), "required_outputs": [o for o in state["request_plan"]["outputs"] if o.get("external") and o["kind"] in ("current_developments", "public_reaction")] or [o for o in state["request_plan"]["outputs"] if o["kind"] in ("current_developments", "public_reaction")]})
     if emit_answer:
         emit({"type": "token", "data": WEB_LABEL + "\n\n"})
     async with aclosing(model_stream(prompt, [WEB_SEARCH_TOOL, TOOLS[1], TOOLS[2], OUTCOME_TOOL], outcome, agent="Current Developments", reason="Web-only update for companies outside filing coverage through Tavily Remote MCP")) as stream:

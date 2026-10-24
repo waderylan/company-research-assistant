@@ -44,8 +44,11 @@ class RequestPlan(BaseModel):
                 raise ValueError("A researchable request lists at least one output")
             if self.scope == "web_only" and not self.external_companies:
                 raise ValueError("web_only names the outside companies")
-        elif not self.reply or len(self.reply.split()) > 90:
-            raise ValueError("A direct reply is required and is at most 90 words")
+        elif not self.reply or not self.reply.strip():
+            raise ValueError("A direct reply is required")
+        else:
+            self.reply = " ".join(self.reply.split()[:90])
+        self.external_companies = [name.replace(",", "").strip()[:40] for name in self.external_companies if name.replace(",", "").strip()]
         return self
 
 
@@ -95,6 +98,7 @@ def fact_sheet(coverage):
     return (f"Filing RAG, financial data, calculations and risk comparison cover only NVIDIA, AMD, Intel and Qualcomm ({covered}).\n"
             f"Agents:\n{agents}\n"
             "Current events for any public company use Tavily web search. For a company outside the four, the answer is a web-only update and is not filing-grounded.\n"
+            "Hosted generation routes planning, comparisons and tool-heavy work to Nebius DeepSeek V4 Flash, direct filing and number lookups to NVIDIA, and the independent answer review to Gemini 3.8 Flash for small review inputs (Nebius reviews larger ones); the Activity panel and trace show provider, model and reason per call.\n"
             "Each request is self-contained; earlier messages are not remembered. Market prices, valuation and personal trading advice are out of scope.\n"
             "Example questions: 'Compare AMD and Intel gross margin for FY2025'; 'What changed in Qualcomm's risk factors?'; 'What has NVIDIA announced recently?'")
 
@@ -194,5 +198,5 @@ def remove_unsupported(answer, claims):
             end = end if claim.endswith((".", "!", "?")) else min(i for i in boundaries if i >= end)
             answer = answer[:start] + answer[end:]
     answer = re.sub(r"(?m)^\s*[-*]\s*$\n?", "", answer)
-    answer = re.sub(r"(?m)^(?:Outside research|From the filings|Financial analysis|Changes in filing risks):\s*(?=\Z|(?:Outside research|From the filings|Financial analysis|Changes in filing risks):)", "", answer)
+    answer = re.sub(r"(?m)^(?:Outside research|Web-only update \(not filing-grounded\)|From the filings|Financial analysis|Changes in filing risks):\s*(?=\Z|(?:Outside research|Web-only update \(not filing-grounded\)|From the filings|Financial analysis|Changes in filing risks):)", "", answer)
     return re.sub(r"\n{3,}", "\n\n", answer).strip()

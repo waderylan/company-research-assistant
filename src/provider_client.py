@@ -9,7 +9,8 @@ import httpx
 from src.provider_limits import LimitError
 
 ENDPOINTS = {"nvidia": "https://integrate.api.nvidia.com/v1",
-             "nebius": "https://api.tokenfactory.nebius.com/v1"}
+             "nebius": "https://api.tokenfactory.nebius.com/v1",
+             "gemini": "https://generativelanguage.googleapis.com/v1beta/openai"}
 
 
 class ProviderError(RuntimeError):
@@ -37,6 +38,15 @@ def retry_delay(value):
         return max(0, float(value)) if value.replace(".", "", 1).isdigit() else max(0, parsedate_to_datetime(value).timestamp()-time.time())
     except (ValueError, TypeError, OverflowError):
         return 0
+
+
+def billable(provider, usage):
+    """Gemini's completion_tokens omit hidden thinking; bill total minus prompt as output."""
+    if provider == "gemini" and usage:
+        prompt, completion, total = (usage.get(k) for k in ("prompt_tokens", "completion_tokens", "total_tokens"))
+        if all(type(v) is int for v in (prompt, completion, total)) and total - prompt > completion:
+            return {**usage, "visible_completion_tokens": completion, "completion_tokens": total - prompt}
+    return usage
 
 
 async def complete(http, selected, payload, *, key):
@@ -80,10 +90,14 @@ async def complete(http, selected, payload, *, key):
                             raise ProviderError(selected.provider, cause="oversized_content")
                         yield {"type": "text", "data": text}
                     for call in delta.get("tool_calls") or []:
-                        index = call["index"]
+                        # Gemini sends each tool call whole and without an index: number calls by arrival.
+                        index = call.get("index", len(calls) if call.get("id") or not calls else max(calls))
                         if type(index) is not int or not 0 <= index < 24:
                             raise ProviderError(selected.provider, cause="invalid_tool_index")
                         row = calls.setdefault(index, {"id": "", "type": "function", "function": {"name": "", "arguments": ""}})
+                        if call.get("extra_content"):
+                            # Gemini's thought signature must be replayed with the assistant tool call.
+                            row["extra_content"] = call["extra_content"]
                         if call.get("id"):
                             if row["id"] and row["id"] != call["id"]:
                                 raise ProviderError(selected.provider, cause="conflicting_tool_id")
@@ -105,7 +119,7 @@ async def complete(http, selected, payload, *, key):
             raise ProviderError(selected.provider, cause="incomplete_tool_call")
         if len({c["id"] for c in ordered}) != len(ordered):
             raise ProviderError(selected.provider, cause="duplicate_tool_id")
-        yield {"type": "result", "data": {"tool_calls": ordered, "usage": usage, "finish_reason": finish}}
+        yield {"type": "result", "data": {"tool_calls": ordered, "usage": billable(selected.provider, usage), "finish_reason": finish}}
     except httpx.HTTPError as error:
         raise ProviderError(selected.provider, retryable=True, cause="transport_" + type(error).__name__) from None
     except (json.JSONDecodeError, KeyError, TypeError) as error:

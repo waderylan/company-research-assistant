@@ -12,6 +12,7 @@ An explicit official-verification request needs official evidence. Distinguish a
 findings from assumptions and inference. Financial arithmetic needs F/C references.
 Missing evidence should yield a precise missing description, never an invented answer.
 Do not require exhaustive internet coverage or extra outputs not requested by the user.
+The sentence beginning "Web-only update, not filing-grounded" is an application label, not a claim; never list it as unsupported.
 
 Also compare the ORIGINAL question with required_outputs. List any requested clause
 that the plan missed under missing_requests; never silently drop it. Return an empty

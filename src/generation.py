@@ -17,6 +17,18 @@ from src.generation_tools import ToolConversation
 from src.provider_limits import LimitError, ProviderLedger
 
 
+REVIEW_DEADLINE_SECONDS = 20
+# Compatibility-endpoint thinking cap for the Gemini review; GEMINI_REVIEW_EFFORT= (empty) leaves default thinking.
+REVIEW_EFFORT = os.getenv("GEMINI_REVIEW_EFFORT", "low") or None
+
+
+def wire_messages(messages, provider):
+    """Gemini thought signatures mean nothing to other providers; strip them on a switch."""
+    if provider == "gemini":
+        return messages
+    return [{**m, "tool_calls": [{k: v for k, v in c.items() if k != "extra_content"} for c in m["tool_calls"]]} if m.get("tool_calls") else m for m in messages]
+
+
 def usage_cost(usage, limits):
     if usage is None:
         return None
@@ -75,6 +87,15 @@ async def stream(prompt, tools, handler, *, model=None, timeout=180, agent="Fili
     selected = provider_policy.route(context, agent=agent, input_bound=provider_client.input_bound({"messages": messages, "tools": conversation.wire_tools}))
     start = time.monotonic()
 
+    def to_nebius(reason):
+        """A Gemini review that fails, times out or returns an invalid structure is redone once on Nebius."""
+        nonlocal selected
+        blocked = selected.provider
+        selected = provider_policy.reasoning("review_fallback", reason)
+        del messages[2:]
+        return {"type": "trace", "data": {"node": "provider_fallback", "agent": agent, "activity_id": context.activity_id,
+                "invocation_id": invocation, "blocked_provider": blocked, **selected.trace(), "reason": reason}}
+
     def can_reroute():
         deepseek = provider_models.LIMITS[provider_models.NEBIUS_DEEPSEEK]
         bound = provider_client.input_bound({"messages": messages, "tools": conversation.wire_tools})
@@ -91,7 +112,7 @@ async def stream(prompt, tools, handler, *, model=None, timeout=180, agent="Fili
                         "Every material factual statement needs an assigned citation in square brackets, "
                         "for example [F1] or [S1]. A bare source label such as F1 is not a citation. "
                         "Preserve exact values and fiscal dates. Do not narrate tool use."})
-            payload = {"model": selected.model, "messages": messages, "max_tokens": output_limit,
+            payload = {"model": selected.model, "messages": wire_messages(messages, selected.provider), "max_tokens": output_limit,
                        "stream": True, "stream_options": {"include_usage": True}}
             if available:
                 payload.update(tools=available, tool_choice="auto",
@@ -102,6 +123,8 @@ async def stream(prompt, tools, handler, *, model=None, timeout=180, agent="Fili
                 payload["tool_choice"] = "none"
             if selected.provider == "nvidia":
                 payload.update(temperature=1.0, top_p=0.95, chat_template_kwargs={"enable_thinking": False})
+            if selected.provider == "gemini" and REVIEW_EFFORT:
+                payload["reasoning_effort"] = REVIEW_EFFORT
             bound = provider_client.input_bound(payload)
             if bound + output_limit > selected.context_limit:
                 if selected.provider == "nebius" and not visible:
@@ -136,18 +159,25 @@ async def stream(prompt, tools, handler, *, model=None, timeout=180, agent="Fili
                        "queue_seconds": round(time.monotonic()-queue_start, 3)}
                 yield {"type": "trace", "data": trace}
                 request_started = time.monotonic()
-                async with aclosing(provider_client.complete(http, selected, payload, key=key)) as chunks:
-                    async for chunk in chunks:
-                        if chunk["type"] == "text":
-                            text += chunk["data"]
-                            # Tool rounds are not answer prose. Once the explicit outcome
-                            # is registered, the final round streams directly to the UI.
-                            if not conversation.structured and not available:
-                                first_token = first_token or time.monotonic()
-                                visible = True
-                                yield {"type": "token", "data": chunk["data"]}
-                        else:
-                            result = chunk["data"]
+                # A Gemini review has a deadline; a slow call falls back to Nebius.
+                deadline = REVIEW_DEADLINE_SECONDS if selected.provider == "gemini" else None
+                try:
+                    async with asyncio.timeout(deadline), aclosing(provider_client.complete(http, selected, payload, key=key)) as chunks:
+                        async for chunk in chunks:
+                            if chunk["type"] == "text":
+                                text += chunk["data"]
+                                # Tool rounds are not answer prose. Once the explicit outcome
+                                # is registered, the final round streams directly to the UI.
+                                if not conversation.structured and not available:
+                                    first_token = first_token or time.monotonic()
+                                    visible = True
+                                    yield {"type": "token", "data": chunk["data"]}
+                            else:
+                                result = chunk["data"]
+                except TimeoutError:
+                    if deadline is None:
+                        raise
+                    raise provider_client.ProviderError(selected.provider, cause=f"deadline_{deadline}s") from None
                 if result is None:
                     raise provider_client.ProviderError(selected.provider, cause="missing_result")
                 actual = usage_cost(result["usage"], limits)
@@ -161,6 +191,9 @@ async def stream(prompt, tools, handler, *, model=None, timeout=180, agent="Fili
                        "answer_ttft_seconds": round(first_token-start, 3) if first_token else None,
                        "total_seconds": round(time.monotonic()-start, 3)}}
             except (LimitError, provider_client.ProviderError) as error:
+                if selected.provider == "gemini":
+                    yield to_nebius(f"Gemini review failed ({error}); Nebius reviews")
+                    continue
                 invalid_auth = isinstance(error, provider_client.ProviderError) and error.status in (401, 403)
                 transient = isinstance(error, provider_client.ProviderError) and error.retryable
                 # Any NVIDIA failure, including rate limiting, moves the call to DeepSeek.
@@ -195,6 +228,9 @@ async def stream(prompt, tools, handler, *, model=None, timeout=180, agent="Fili
                 if permit:
                     ledger.release(permit)
             tool_calls = result["tool_calls"]
+            if selected.provider == "gemini" and (not tool_calls or any(c["function"]["name"] not in conversation.schemas for c in tool_calls)):
+                yield to_nebius("Gemini review returned an invalid structure; Nebius reviews")
+                continue
             if not tool_calls:
                 if conversation.structured or (conversation.reports_outcome and not conversation.complete):
                     raise RuntimeError("Provider omitted the required structured completion report")
@@ -207,4 +243,7 @@ async def stream(prompt, tools, handler, *, model=None, timeout=180, agent="Fili
                 yield event
             if conversation.submitted:
                 return
+            if selected.provider == "gemini":
+                # Never a tool loop on Gemini: arguments the schema rejects send the review to Nebius.
+                yield to_nebius("Gemini review arguments failed validation; Nebius reviews")
         raise RuntimeError("Provider ignored the bounded tool loop")

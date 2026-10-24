@@ -12,7 +12,7 @@ from src import generation, provider_client
 from src.provider_limits import ProviderLedger
 from src.provider_policy import route
 from src.generation_context import RoutingContext
-from src.provider_models import NVIDIA_SUPER as SUPER, NEBIUS_DEEPSEEK as DEEPSEEK
+from src.provider_models import NVIDIA_SUPER as SUPER, NEBIUS_DEEPSEEK as DEEPSEEK, GEMINI
 from src.response_contract import OUTCOME_TOOL, OutcomeTools
 
 NOW = datetime(2026, 10, 20, tzinfo=timezone.utc).timestamp()
@@ -48,7 +48,9 @@ def api(monkeypatch):
     monkeypatch.setenv("GENERATION_PROFILE","api")
     monkeypatch.setenv("NVIDIA_API_KEY","fixture-nvidia-secret")
     monkeypatch.setenv("NEBIUS_API_KEY","fixture-nebius-secret")
-    for name in ("NVIDIA_BASE_URL","NEBIUS_BASE_URL"):
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    monkeypatch.delenv("REVIEW_PROVIDER", raising=False)
+    for name in ("NVIDIA_BASE_URL","NEBIUS_BASE_URL","GEMINI_BASE_URL"):
         monkeypatch.delenv(name,raising=False)
     requests = []
     def install(respond):
@@ -60,13 +62,40 @@ def api(monkeypatch):
     return install
 
 
-def test_routing_uses_task_complexity_and_independent_review():
-    assert route(RoutingContext(phase="planner",companies=4),agent="Request Planner",input_bound=500).model==DEEPSEEK
-    assert route(RoutingContext(output="financial_inputs"),agent="Financial Data",input_bound=500).model==SUPER
-    assert route(RoutingContext(phase="reviewer"),agent="Answer Reviewer",input_bound=500).model==SUPER
-    for context in (RoutingContext(companies=2),RoutingContext(years=2),RoutingContext(source_conflict=True),RoutingContext(output="risk_changes"),RoutingContext(evidence_kinds=("S","F"))):
-        assert route(context,agent="Filings Research",input_bound=500).model==DEEPSEEK
-    assert route(RoutingContext(),agent="Filings Research",input_bound=65000).model==DEEPSEEK
+def test_routing_policy_m11_v3_rows_and_precedence(monkeypatch):
+    monkeypatch.setenv("GEMINI_API_KEY", "fixture")
+    monkeypatch.delenv("REVIEW_PROVIDER", raising=False)
+    planner = route(RoutingContext(phase="planner", companies=4), agent="Request Planner", input_bound=500)
+    assert (planner.model, planner.rule) == (DEEPSEEK, "structured_plan")
+    # Financial Data stays on NVIDIA whatever the company or year count, unless sources conflict or the input is large.
+    assert route(RoutingContext(output="financial_inputs", companies=4, years=2), agent="Financial Data", input_bound=500).model == SUPER
+    assert route(RoutingContext(output="financial_inputs", source_conflict=True), agent="Financial Data", input_bound=500).model == DEEPSEEK
+    assert route(RoutingContext(output="financial_inputs"), agent="Financial Data", input_bound=64001).model == DEEPSEEK
+    assert route(RoutingContext(output="filing_explanation"), agent="Filings Research", input_bound=500).model == SUPER
+    assert route(RoutingContext(output="filing_explanation", years=2), agent="Filings Research", input_bound=500).model == DEEPSEEK
+    assert route(RoutingContext(output="official_update"), agent="Filings Research", input_bound=500).model == DEEPSEEK
+    assert route(RoutingContext(), agent="Filings Research", input_bound=500).model == SUPER
+    for context in (RoutingContext(companies=2), RoutingContext(years=2), RoutingContext(source_conflict=True), RoutingContext(output="risk_changes"), RoutingContext(evidence_kinds=("S", "F"))):
+        assert route(context, agent="Filings Research", input_bound=500).model == DEEPSEEK
+    assert route(RoutingContext(), agent="Filings Research", input_bound=65000).model == DEEPSEEK
+    for agent in ("Quant", "Risk Summary", "Current Developments"):
+        assert route(RoutingContext(), agent=agent, input_bound=500).model == DEEPSEEK
+
+
+def test_review_goes_to_gemini_only_when_small_enabled_and_keyed(monkeypatch):
+    review = lambda bound: route(RoutingContext(phase="reviewer"), agent="Answer Reviewer", input_bound=bound)
+    monkeypatch.setenv("GEMINI_API_KEY", "fixture")
+    monkeypatch.delenv("REVIEW_PROVIDER", raising=False)
+    monkeypatch.setenv("REVIEW_GEMINI_MAX_INPUT_TOKENS", "15000")
+    small = review(4 * 15000)
+    assert (small.provider, small.model, small.rule) == ("gemini", GEMINI, "independent_review")
+    large = review(4 * 15000 + 4)
+    assert (large.provider, large.rule) == ("nebius", "review_nebius") and "cheaper model for large inputs" in large.reason
+    monkeypatch.setenv("REVIEW_PROVIDER", "nebius")
+    assert review(100).provider == "nebius" and "disabled" in review(100).reason
+    monkeypatch.delenv("REVIEW_PROVIDER")
+    monkeypatch.delenv("GEMINI_API_KEY")
+    assert review(100).provider == "nebius" and "key missing" in review(100).reason
 
 
 def test_shared_nvidia_pacing_window_and_unlimited_recorded_usage(tmp_path):
@@ -357,3 +386,123 @@ async def test_malformed_arguments_are_not_echoed_back_to_the_provider():
     _ = [e async for e in conversation.execute([call], messages, "", conversation.available())]
     assert messages[0]["tool_calls"][0]["function"]["arguments"] == "{}"
     assert "Expecting" in json.loads(messages[1]["content"])["error"]
+
+
+GEMINI_HOST = "generativelanguage.googleapis.com"
+REVIEW = {"name": "submit_coverage", "inputSchema": {"type": "object", "properties": {"ready": {"type": "boolean"}}, "required": ["ready"], "additionalProperties": False}}
+REVIEWER = dict(routing_context=RoutingContext(phase="reviewer"), agent="Answer Reviewer")
+GEMINI_TOOL = {"id": "g1", "function": {"name": "submit_coverage", "arguments": '{"ready":true}'},
+               "extra_content": {"google": {"thought_signature": "opaque-signature"}}}
+
+
+def gemini_review(arguments='{"ready":true}', finish="stop"):
+    """Gemini sends the whole tool call in one chunk, without an index; hidden thinking is only in total_tokens."""
+    call = {**GEMINI_TOOL, "function": {**GEMINI_TOOL["function"], "arguments": arguments}, "type": "function"}
+    rows = [{"choices": [{"delta": {"tool_calls": [call]}, "finish_reason": None}]},
+            {"choices": [{"delta": {}, "finish_reason": finish}]},
+            {"choices": [], "usage": {"prompt_tokens": 100, "completion_tokens": 10, "total_tokens": 510}}]
+    return httpx.Response(200, text="".join("data: " + json.dumps(r) + "\n\n" for r in rows) + "data: [DONE]\n\n")
+
+
+@pytest.fixture
+def gemini_api(api, monkeypatch):
+    monkeypatch.setenv("GEMINI_API_KEY", "fixture-gemini-secret")
+    return api
+
+
+def fallback_event(events):
+    return next((e["data"] for e in events if e["type"] == "trace" and e["data"]["node"] == "provider_fallback"), None)
+
+
+@pytest.mark.asyncio
+async def test_gemini_review_without_index_keeps_signature_and_bills_hidden_thinking(gemini_api):
+    requests = gemini_api(lambda request: gemini_review())
+    handler = Handler()
+    events = [e async for e in generation.stream("question", [REVIEW], handler, **REVIEWER)]
+    assert [r.url.host for r in requests] == [GEMINI_HOST] and json.loads(requests[0].content)["reasoning_effort"] == "low"
+    assert handler.executed == [("submit_coverage", {"ready": True})]
+    usage = next(e["data"] for e in events if e["type"] == "trace" and e["data"]["node"] == "provider_usage")
+    route_event = next(e["data"] for e in events if e["type"] == "trace" and e["data"]["node"] == "provider_route")
+    assert (route_event["provider"], route_event["rule"], route_event["input_token_bound"] > 0) == ("gemini", "independent_review", True)
+    # 510 total - 100 prompt = 410 billable output tokens, not the 10 visible ones.
+    assert usage["usage"]["completion_tokens"] == 410 and usage["usage"]["visible_completion_tokens"] == 10
+    limits = generation.provider_models.LIMITS[GEMINI]
+    assert Decimal(usage["cost_usd"]) == 100 * limits.input_price + 410 * limits.output_price
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("fault", ["http_500", "rate_limit", "bad_arguments", "no_tool", "unknown_tool", "length"])
+async def test_gemini_review_failure_redoes_the_review_once_on_nebius(gemini_api, fault):
+    def respond(request):
+        if request.url.host == GEMINI_HOST:
+            return {"http_500": lambda: httpx.Response(500), "rate_limit": lambda: httpx.Response(429),
+                    "bad_arguments": lambda: gemini_review('{"ready":"wrong"}'), "no_tool": lambda: sse({"content": "Looks fine"}),
+                    "unknown_tool": lambda: tool("other_tool", {}), "length": lambda: gemini_review(finish="length")}[fault]()
+        assert request.url.host == "api.tokenfactory.nebius.com"
+        messages = json.loads(request.content)["messages"]
+        assert len(messages) == 2 and all("tool_calls" not in m for m in messages)
+        return tool("submit_coverage", {"ready": True})
+    requests = gemini_api(respond)
+    handler = Handler()
+    events = [e async for e in generation.stream("question", [REVIEW], handler, **REVIEWER)]
+    assert [r.url.host for r in requests] == [GEMINI_HOST, "api.tokenfactory.nebius.com"]
+    assert handler.executed == [("submit_coverage", {"ready": True})]
+    switch = fallback_event(events)
+    assert (switch["blocked_provider"], switch["provider"], switch["rule"]) == ("gemini", "nebius", "review_fallback") and "Gemini" in switch["reason"]
+
+
+@pytest.mark.asyncio
+async def test_slow_gemini_review_falls_back_to_nebius_at_its_deadline(gemini_api, monkeypatch):
+    monkeypatch.setattr(generation, "REVIEW_DEADLINE_SECONDS", 0.05)
+    class Stalled(httpx.AsyncByteStream):
+        async def __aiter__(self):
+            await asyncio.sleep(5)
+            yield b""
+    gemini_api(lambda request: httpx.Response(200, stream=Stalled()) if request.url.host == GEMINI_HOST else tool("submit_coverage", {"ready": True}))
+    events = [e async for e in generation.stream("question", [REVIEW], Handler(), **REVIEWER)]
+    assert "deadline_0.05s" in fallback_event(events)["reason"]
+
+
+@pytest.mark.asyncio
+async def test_review_over_the_cap_or_disabled_never_contacts_gemini(gemini_api, monkeypatch):
+    requests = gemini_api(lambda request: tool("submit_coverage", {"ready": True}))
+    big = "x" * (4 * 15000 + 4000)
+    events = [e async for e in generation.stream(big, [REVIEW], Handler(), **REVIEWER)]
+    route_event = next(e["data"] for e in events if e["type"] == "trace" and e["data"]["node"] == "provider_route")
+    assert route_event["provider"] == "nebius" and "cheaper model for large inputs" in route_event["reason"]
+    monkeypatch.setenv("REVIEW_PROVIDER", "nebius")
+    _ = [e async for e in generation.stream("small", [REVIEW], Handler(), **REVIEWER)]
+    assert {r.url.host for r in requests} == {"api.tokenfactory.nebius.com"}
+
+
+@pytest.mark.asyncio
+async def test_missing_gemini_key_mid_run_falls_back_with_a_visible_reason(gemini_api, monkeypatch):
+    requests = gemini_api(lambda request: tool("submit_coverage", {"ready": True}))
+    monkeypatch.setattr(generation.provider_policy, "route", lambda *a, **k: generation.provider_policy.gemini("independent_review", "fixture"))
+    monkeypatch.setenv("GEMINI_API_KEY", "")  # an empty value also survives load_dotenv()
+    events = [e async for e in generation.stream("question", [REVIEW], Handler(), **REVIEWER)]
+    assert [r.url.host for r in requests] == ["api.tokenfactory.nebius.com"] and "key is missing" in fallback_event(events)["reason"]
+
+
+@pytest.mark.asyncio
+async def test_gemini_signature_is_not_replayed_to_another_provider():
+    messages = [{"role": "assistant", "content": None, "tool_calls": [GEMINI_TOOL]}]
+    assert generation.wire_messages(messages, "gemini") == messages
+    assert "extra_content" not in generation.wire_messages(messages, "nebius")[0]["tool_calls"][0]
+    assert "extra_content" in messages[0]["tool_calls"][0]
+
+
+@pytest.mark.asyncio
+async def test_recorded_gemini_stream_is_parsed_with_signature_and_hidden_thinking_billed():
+    """Raw SSE recorded from gemini-3.8-flash on 2026-10-24 (forced tool call, default reasoning)."""
+    from pathlib import Path
+    from src.provider_policy import gemini
+    raw = (Path(__file__).parent / "fixtures/gemini_tool_stream.sse").read_text(encoding="utf-8")
+    async with httpx.AsyncClient(transport=httpx.MockTransport(lambda r: httpx.Response(200, text=raw))) as http:
+        chunks = [c async for c in provider_client.complete(http, gemini("fixture", "recorded"), {"model": GEMINI, "messages": []}, key="fixture")]
+    result = chunks[-1]["data"]
+    call = result["tool_calls"][0]
+    assert call["function"]["name"] == "submit_coverage" and json.loads(call["function"]["arguments"])["addressed"] in (True, False)
+    assert call["extra_content"]["google"]["thought_signature"] and result["finish_reason"] == "stop"
+    usage = result["usage"]
+    assert usage["completion_tokens"] == usage["total_tokens"] - usage["prompt_tokens"] > usage["visible_completion_tokens"]

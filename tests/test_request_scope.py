@@ -15,13 +15,19 @@ WEB_PLAN = {"scope": "web_only", "external_companies": ["Apple"], "timeframe": "
 
 @pytest.mark.parametrize("plan", [
     {"scope": "greeting"},
-    {"scope": "off_domain", "reply": "word " * 91},
     {"scope": "web_only", "outputs": [{"kind": "current_developments", "description": "News"}]},
     {"scope": "in_scope"},
 ])
 def test_plan_requires_a_short_reply_or_researchable_outputs(plan):
     with pytest.raises(ValidationError):
         RequestPlan.model_validate(plan)
+
+
+def test_long_reply_is_shortened_and_outside_names_are_cleaned():
+    plan = RequestPlan.model_validate({"scope": "off_domain", "reply": "word " * 120})
+    assert len(plan.reply.split()) == 90
+    plan = RequestPlan.model_validate({**WEB_PLAN, "external_companies": ["Tesla, Inc.", " "]})
+    assert plan.external_companies == ["Tesla Inc."]
 
 
 @pytest.mark.asyncio

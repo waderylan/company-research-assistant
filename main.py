@@ -50,7 +50,8 @@ def infer_scope(question, companies, years, coverage):
         inferred.append("companies")
     if not years:
         common = set.intersection(*(set(coverage.get(c, [])) for c in companies)) or set().union(*(set(coverage.get(c, [])) for c in companies))
-        years = sorted(mentioned_years(question))[:2] or [max(common, default=0)]
+        # Only years every selected company covers; a year about an outside company or an uncovered year falls back to the latest common one.
+        years = sorted(y for y in mentioned_years(question) if all(y in coverage.get(c, []) for c in companies))[:2] or [max(common, default=0)]
         inferred.append("years")
     return companies, years, inferred
 
@@ -297,7 +298,7 @@ async def chat(
                         gateway=services.gateway,
                         worker_overrides=services.worker_overrides,
                         model_stream=model_stream,
-                        scope_inferred=bool(inferred),
+                        scope_inferred="companies" in inferred,
                         **(
                             {"financials": services.financials or app.state.financials}
                             if services.financials is not None or app.state.financials.path.exists()
