@@ -72,6 +72,17 @@ async def test_request_validation_reason_is_readable_and_form_recovers(page):
 
 
 @pytest.mark.asyncio
+async def test_long_paste_is_preserved_instead_of_truncated_or_sent(page):
+    question = 'Notes to shorten. ' * 150 + 'Task at the end must survive.'
+    await page.locator('#question').fill('')
+    await page.locator('#question').press_sequentially(question, delay=0)
+    await page.locator('#ask').click()
+    assert await page.locator('#question').input_value() == question
+    assert 'maximum 2000 characters' in await page.locator('#status').inner_text()
+    assert await page.locator('#ask').is_enabled()
+
+
+@pytest.mark.asyncio
 async def test_markdown_streams_and_replaces_answers_with_normal_formatting(page):
     await page.evaluate("""() => event('token', '# Overview\\n\\n**Strong** and *emphasis* with `EPS`.\\n\\n- First\\n  - Nested\\n\\n1. Ordered\\n\\n> Dated evidence\\n\\n```python\\nvalue = 180\\n```\\n\\n| Company | Price |\\n|---|---:|\\n| QCOM | **150.25** |')""")
     await page.wait_for_selector("#answer table strong")

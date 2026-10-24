@@ -308,9 +308,10 @@
         <p id="selection" class="sr-only" aria-live="polite"></p>
         <div class="query">
         <label for="question">Research question</label
-        ><textarea id="question" required minlength="1" maxlength="2000">
+        ><textarea id="question" required minlength="1" aria-describedby="question-limit">
 What has happened at the selected companies since their latest filings? Cite dated sources.</textarea
         >
+        <small id="question-limit">1–2000 characters. Longer requests stay in the editor so you can shorten them.</small>
         <div id="examples" aria-label="Research examples">
           <button type="button" data-question="What has happened at the selected companies since their latest filings? Cite dated sources.">Current developments</button>
           <button type="button" data-question="Is the export-control risk in the latest annual filing still current? Check for an official update.">Check an official update</button>
@@ -702,6 +703,11 @@ What has happened at the selected companies since their latest filings? Cite dat
       $("stop").onclick = () => controller?.abort();
       $("research").onsubmit = async (e) => {
         e.preventDefault();
+        if ($("question").value.trim().length > 2000) {
+          $("status").textContent = "Question is too long (maximum 2000 characters). Shorten the request; the full text is preserved above.";
+          $("status").className = "error";
+          return;
+        }
         controller = new AbortController();
         activity.start();
         answerMarkdown = "";
