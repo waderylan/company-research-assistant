@@ -1,6 +1,7 @@
 """Actual browser concurrency, cancellation and incremental-rendering checks."""
 import argparse
 import asyncio
+import hashlib
 import json
 import re
 import time
@@ -25,18 +26,28 @@ async def ready(page, url, companies, years):
     await page.locator('#year').select_option(list(map(str, years)))
 
 
-async def capture(browser, url, question, companies, years):
-    context = await browser.new_context()
-    page = await context.new_page()
+async def capture(browser, url, question, companies, years, *, page=None, profile=None):
+    owned = page is None
+    if owned:
+        context = await browser.new_context()
+        page = await context.new_page()
     errors, bad_assets = [], []
     page.on('pageerror', lambda e: errors.append(str(e)))
     page.on('response', lambda r: bad_assets.append({'url': r.url, 'status': r.status}) if r.status >= 400 and '/static/' in r.url else None)
-    await ready(page, url, companies, years)
+    if owned:
+        await ready(page, url, companies, years)
+    else:
+        await page.locator('#company').select_option(companies)
+        await page.locator('#year').select_option(list(map(str, years)))
+    if profile:
+        await page.locator('#generation-profile').select_option(profile)
     await page.evaluate("""() => {
+      window.answerObserver?.disconnect();
       window.answerChanges = [];
-      new MutationObserver(() => {const text=document.getElementById('answer').innerText;
+      window.answerObserver = new MutationObserver(() => {const text=document.getElementById('answer').innerText;
         if (text) window.answerChanges.push({ms:performance.now(),length:text.length,askDisabled:document.getElementById('ask').disabled});
-      }).observe(document.getElementById('answer'), {childList:true,subtree:true,characterData:true});
+      });
+      window.answerObserver.observe(document.getElementById('answer'), {childList:true,subtree:true,characterData:true});
     }""")
     await page.locator('#question').fill(question)
     start = time.perf_counter()
@@ -53,6 +64,15 @@ async def capture(browser, url, question, companies, years):
         'render_changes': await page.evaluate('window.answerChanges'), 'errors': errors, 'bad_assets': bad_assets,
         'available_profiles': await page.locator('#generation-profile option').evaluate_all('(es)=>es.map(e=>({id:e.value,disabled:e.disabled}))'),
         'source_inspection': None}
+    result['request']['generation_profile'] = await page.locator('#generation-profile').input_value()
+    result['artifact_checks'] = []
+    for event in result['events']:
+        if event['type'] == 'artifacts':
+            for link in event['data'].get('downloads', []):
+                downloaded = await page.request.get(url + link['url'])
+                body = await downloaded.body()
+                result['artifact_checks'].append({**link, 'status': downloaded.status,
+                    'bytes': len(body), 'sha256': hashlib.sha256(body).hexdigest()})
     citation = page.locator('#answer a').filter(has_text=re.compile(r'^\[[SFCW]\d+\]$')).first
     if await citation.count():
         await citation.click()
@@ -61,7 +81,8 @@ async def capture(browser, url, question, companies, years):
     if await page.locator('.agent-call').count():
         await page.locator('.agent-call').first.click()
         result['route_detail'] = await page.locator('#agent-details').inner_text()
-    await context.close()
+    if owned:
+        await context.close()
     return result
 
 

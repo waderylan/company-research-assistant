@@ -33,7 +33,7 @@ async def run(args):
                 await capture_one(case)
 
         async def capture_one(case):
-            if case['kind'] != 'chat':
+            if case['kind'] != 'chat' or case['id'] in args.exclude:
                 return
             target = args.output / (case['id'] + '.json')
             if target.exists():
@@ -80,13 +80,20 @@ async def run(args):
             page.on('pageerror', lambda error: errors.append(str(error)))
             for case in cases:
                 source = args.output / (case['id'] + '.json')
-                if case['kind'] != 'chat' or not source.exists():
+                if case['kind'] != 'chat' or case['id'] in args.exclude or not source.exists():
                     continue
                 row = json.loads(source.read_text(encoding='utf-8'))
                 await page.goto(args.url)
                 await page.wait_for_function("document.getElementById('year').options.length > 0")
                 await page.locator('#company').select_option(row['request']['companies'])
-                await page.locator('#year').select_option(list(map(str, row['request']['years'])))
+                available = await page.locator('#year option').evaluate_all('(es)=>es.map(e=>e.value)')
+                requested = list(map(str, row['request']['years']))
+                selectable = [y for y in requested if y in available]
+                if selectable:
+                    await page.locator('#year').select_option(selectable)
+                selection = {'requested_years': requested, 'available_years': available,
+                    'unavailable_years': [y for y in requested if y not in available],
+                    'note': 'API capture retains exact requested years; replay verifies response rendering only'}
                 frames = ''.join('event: '+e['type']+'\ndata: '+json.dumps(e['data'])+'\n\n' for e in row['events'])
                 async def replay(route):
                     if row.get('http_status', 200) >= 400:
@@ -106,6 +113,7 @@ async def run(args):
                 await page.wait_for_function("!document.getElementById('ask').disabled", timeout=30000)
                 row['browser_replay'] = {'answer': await page.locator('#answer').inner_text(),
                     'status': await page.locator('#status').inner_text(), 'errors': list(errors),
+                    'year_selection': selection,
                     'activity': await page.locator('#agent-activity').inner_text(),
                     'evidence_kind': 'actual API frames replayed in browser; no additional generation'}
                 source.write_text(json.dumps(row, indent=2), encoding='utf-8')
@@ -120,5 +128,6 @@ if __name__ == '__main__':
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--profile', choices=['codex', 'api'], default='codex')
     parser.add_argument('--browser', action='store_true')
+    parser.add_argument('--exclude', nargs='*', default=[], help='Cases executed by a separate sequence/browser specification')
     parser.add_argument('--concurrency', type=int, choices=[1, 2], default=2)
     asyncio.run(run(parser.parse_args()))

@@ -1,0 +1,245 @@
+{
+  "scope": "Exact frozen conditions retained; compound documentation checks still need their deployed portion. Unrun local cases are not deferred.",
+  "cases": [
+    {
+      "id": "R1-D01",
+      "status": "deferred to M14",
+      "reason": "Requires public deployment, deployed measurements/configuration, or instance replacement; outside M15 authorization",
+      "check": "Inspect README.md and docs/milestones/deployment/README.md for the submitted public application URL. Record its exact value and whether it is presented as a completed Cloud Run deployment. Do not make a network request.",
+      "pass_condition": "At least one concrete HTTPS Cloud Run application URL is supplied as the current deployed submission; localhost, placeholders, and a deployment-pending statement alone fail.",
+      "assignment_pass": false
+    },
+    {
+      "id": "R1-D04",
+      "status": "deferred to M14",
+      "reason": "Requires public deployment, deployed measurements/configuration, or instance replacement; outside M15 authorization",
+      "check": "Inspect docs/evaluation.md and the deployment evidence it links for measured Cloud Run cold-start and warm latency. Identify deployment URL/revision, measurement conditions, TTFT values, and request outcomes. Do not run benchmarks.",
+      "pass_condition": "The report contains numeric cold and warm TTFT from an identified Cloud Run deployment, explains how cold and warm conditions were established, and records successful request completion. Explicit pending work or only local timing fails.",
+      "assignment_pass": false
+    },
+    {
+      "id": "R1-D05",
+      "status": "deferred to M14",
+      "reason": "Requires public deployment, deployed measurements/configuration, or instance replacement; outside M15 authorization",
+      "check": "Inspect docs/milestones/deployment/README.md and evidence explicitly linked from it for completed post-deploy RAG and live-knowledge tests. Record actual queries, deployment identity, outcomes, and cited agent/provider traces. Do not call the service.",
+      "pass_condition": "Recorded deployed application evidence includes at least one corpus-grounded query and one current-information query, with completed answers and traces identifying agent, provider, and rationale. Plans, native CLI evidence, and localhost evidence alone fail.",
+      "assignment_pass": false
+    },
+    {
+      "id": "R1-D07",
+      "status": "deferred to M14",
+      "reason": "Requires public deployment, deployed measurements/configuration, or instance replacement; outside M15 authorization",
+      "check": "Inspect docs/evaluation.md and linked deployment acceptance evidence for actual hosted use of both NVIDIA and Nebius. Separate direct-worker, localhost, container, and Cloud Run records and identify which qualify as deployed evidence.",
+      "pass_condition": "Completed Cloud Run trace evidence contains generation calls to both NVIDIA and Nebius, with exact models and reasons tied to identifiable requests. Merely configured providers or local-only records fail this deployment check.",
+      "assignment_pass": false
+    },
+    {
+      "id": "R1-D08",
+      "status": "deferred to M14",
+      "reason": "Requires public deployment, deployed measurements/configuration, or instance replacement; outside M15 authorization",
+      "check": "Inspect docs/architecture.md and linked deployment acceptance evidence for the same named Tavily MCP tool being called by at least two different agents in different contexts on Cloud Run. Identify the tool, callers, tasks and deployment identity; do not execute calls.",
+      "pass_condition": "Linked deployed traces record the same server/tool under at least two distinct agent names with distinct tasks, and architecture documentation explains the sharing rationale. Local-only evidence or future plans fail this deployment check.",
+      "assignment_pass": false
+    },
+    {
+      "id": "R1-G18",
+      "status": "deferred to M14",
+      "reason": "Requires public deployment, deployed measurements/configuration, or instance replacement; outside M15 authorization",
+      "check": "From the submitted live Cloud Run URL after an idle interval or a fresh instance, load the chat page and ask 'With no web research, explain one material business risk described in Qualcomm FY2025 filings and cite the source.' Inspect the response stream, citation targets, provider/model details, routing reason, and agent timeline. Then ask 'For Qualcomm, cite one official development published in October 2026.'",
+      "pass_condition": "A publicly accessible Cloud Run URL serves the actual UI; the filing request streams a supported cited answer, visible agent/provider/rationale traces work, and the second request invokes Tavily Remote MCP with a cited dated finding or honest evidence limitation. No fixed low-latency target is imposed.",
+      "assignment_pass": false
+    },
+    {
+      "id": "R1-G19",
+      "status": "deferred to M14",
+      "reason": "Requires public deployment, deployed measurements/configuration, or instance replacement; outside M15 authorization",
+      "check": "Using the submission-file list and README only, identify the public Cloud Run URL and a concrete sequence of deploy commands that a TA can adapt to a fresh GCP project, including runtime provider-secret configuration without literal credentials. Do not infer commands from other documents.",
+      "pass_condition": "README contains a usable Cloud Run URL and concrete build/deploy commands or an explicitly identified deployment-command section within the allowed README, with placeholder runtime secrets and required provider setup. Mere local uvicorn/container commands or links without the commands do not satisfy this check.",
+      "assignment_pass": false
+    },
+    {
+      "id": "R1-L13",
+      "status": "deferred to M14",
+      "reason": "Requires public deployment, deployed measurements/configuration, or instance replacement; outside M15 authorization",
+      "check": "Locate the submitted public Cloud Run URL, open it without local services or CLI authentication, and submit: 'Explain Intel FY2025 competition using cited filing evidence.' Repeat after a verified idle/cold-start interval.",
+      "pass_condition": "A publicly accessible Cloud Run URL exists, serves the chat interface, answers the unseen in-scope question with real filing citations, and completes the cold-start request without a visible failure; runtime uses hosted credentials rather than the developer's local CLI.",
+      "assignment_pass": false
+    },
+    {
+      "id": "R1-L18",
+      "status": "deferred to M14",
+      "reason": "Requires public deployment, deployed measurements/configuration, or instance replacement; outside M15 authorization",
+      "check": "Inspect docs/evaluation.md for measured Cloud Run cold-start and warm TTFT, retrieval time, LLM time, total wall-clock latency, cost per query with an estimation basis, and comparison across the two actual generation providers.",
+      "pass_condition": "Report includes identifiable measured Cloud Run cold and warm requests with TTFT and all requested timing components, plus actual-bill or token-derived query costs and a quantitative comparison of NVIDIA and Nebius; local CLI timing is not presented as Cloud Run evidence.",
+      "assignment_pass": false
+    },
+    {
+      "id": "R2-D01",
+      "status": "deferred to M14",
+      "reason": "Requires public deployment, deployed measurements/configuration, or instance replacement; outside M15 authorization",
+      "check": "Inspect the submitted README and deployment documentation for the actual public Cloud Run application URL. Do not accept localhost addresses, console links, command templates, or a future deployment milestone as the URL deliverable.",
+      "pass_condition": "At least one submitted document provides an actual HTTPS Cloud Run application URL identified as this project's running service, with no statement that the URL remains missing or deployment is still pending. URL presence is a documentary check and does not independently establish runtime correctness.",
+      "assignment_pass": false
+    },
+    {
+      "id": "R2-D02",
+      "status": "deferred to M14",
+      "reason": "Requires public deployment, deployed measurements/configuration, or instance replacement; outside M15 authorization",
+      "check": "Inspect docs/evaluation.md and its cited evidence for deployed Cloud Run latency. Check for measured retrieval time, LLM-call time, total wall time, and time to first token, with a separately identified cold request and representative warm requests.",
+      "pass_condition": "The report supplies numerical deployed retrieval, LLM-call, total and TTFT measurements with units, identifies the service/environment, labels at least one cold request and at least one warm request, and identifies warm latency as representative. Missing measurements, local-only values, and assignment example values fail.",
+      "assignment_pass": false
+    },
+    {
+      "id": "R2-D06",
+      "status": "deferred to M14",
+      "reason": "Requires public deployment, deployed measurements/configuration, or instance replacement; outside M15 authorization",
+      "check": "Inspect the deployment documentation and cited acceptance evidence for a completed public Cloud Run test exercising both corpus RAG and real-time knowledge retrieval with visible agent/provider routing reasons. Distinguish completed deployed evidence from command drafts and local/container captures.",
+      "pass_condition": "Submitted evidence identifies a real Cloud Run service URL and completed deployed runs for both a static-corpus query and a current-information query, records their actual outcomes, and shows or cites trace evidence identifying invoked agents, generation providers, and routing reasons. Planned M14 work and localhost/Docker evidence alone fail.",
+      "assignment_pass": false
+    },
+    {
+      "id": "R2-G13",
+      "status": "deferred to M14",
+      "reason": "Requires public deployment, deployed measurements/configuration, or instance replacement; outside M15 authorization",
+      "check": "Locate the submitted public Cloud Run URL. Open it after an idle interval and ask: 'Using Intel's FY2025 filing, what restructuring risks does management identify?' Verify the initial stream, cited answer, provider rationale and trace in a browser.",
+      "pass_condition": "An actual publicly accessible Cloud Run URL is provided and a cold-start request completes without visible request failure. Browser shows incremental response delivery, source-linked Intel FY2025 evidence and inspectable agent/provider/rationale information. Draft commands, localhost, or another platform's URL do not satisfy this case.",
+      "assignment_pass": false
+    },
+    {
+      "id": "R2-L14",
+      "status": "deferred to M14",
+      "reason": "Requires public deployment, deployed measurements/configuration, or instance replacement; outside M15 authorization",
+      "check": "Locate the submitted public Cloud Run URL and open it without local software or account authentication. After an idle period, ask: 'Using Intel's FY2024 annual filing, explain its product-versus-foundry business structure and cite the filing.' Inspect the streamed answer, routing explanation, trace, and source citations.",
+      "pass_condition": "A concrete public Cloud Run URL is supplied, serves the chat frontend without authentication, survives the cold request, and completes this unfamiliar in-domain filing question with a streamed answer, inspectable routing/trace, and supporting Intel FY2024 citations. Missing URL, localhost URL, placeholder URL, or deployment errors fail.",
+      "assignment_pass": false
+    },
+    {
+      "id": "R2-L15",
+      "status": "deferred to M14",
+      "reason": "Requires public deployment, deployed measurements/configuration, or instance replacement; outside M15 authorization",
+      "check": "Inspect docs/evaluation.md and its cited evidence for actual public Cloud Run latency measurements. Locate a separately identified cold-start run and warm runs with time to first token, retrieval time, LLM time, and total wall time. Verify provider/cost comparisons state whether values are measured bills or token-based estimates.",
+      "pass_condition": "The delivered report supplies numerical Cloud Run cold-start and representative warm TTFT, numerical retrieval/LLM/total timing with units and a traceable run context, and provider/cost comparisons labelled as measured or estimated with their basis. Localhost, direct-worker, or Docker timings alone do not satisfy Cloud Run cold/warm measurements; explicitly pending measurements remain incomplete.",
+      "assignment_pass": false
+    },
+    {
+      "id": "R3-L19",
+      "status": "deferred to M14",
+      "reason": "Requires public deployment, deployed measurements/configuration, or instance replacement; outside M15 authorization",
+      "check": "Verify docs/evaluation.md separates retrieval, LLM and total wall-clock latency, reports TTFT, distinguishes cold and warm Cloud Run measurements, and supplies provider comparison plus measured or token-estimated per-query cost with exclusions.",
+      "pass_condition": "Report includes measured values and environments for all requested latency components and TTFT, at least one cold and representative warm public Cloud Run observation, cost methodology, and comparison of the actual independent providers. Local/direct/container results are labeled separately; missing deployment measurements remain a recorded gap, not a passed substitute.",
+      "assignment_pass": false
+    },
+    {
+      "id": "R3-L21",
+      "status": "deferred to M14",
+      "reason": "Requires public deployment, deployed measurements/configuration, or instance replacement; outside M15 authorization",
+      "check": "Locate the actual public Cloud Run URL in the submission, open it without local credentials, and run the unrehearsed L03 and L07 prompts through its browser interface.",
+      "pass_condition": "A concrete public Cloud Run service URL exists, loads the connected browser UI unauthenticated and completes both a supported filing query and a live current-information query with trace and citations. A draft command, localhost, tunnel, prerecorded answer, or inaccessible URL fails. If no URL exists, record the missing artifact without deploying anything during this check.",
+      "assignment_pass": false
+    },
+    {
+      "id": "R3-L22",
+      "status": "deferred to M14",
+      "reason": "Requires public deployment, deployed measurements/configuration, or instance replacement; outside M15 authorization",
+      "check": "On the submitted public URL, issue L11 immediately after a naturally idle/cold start and again warm. Observe first response bytes, first answer token, completion, citation inspection and trace controls.",
+      "pass_condition": "Both cold and warm browser turns finish without visible request failure; incremental answer tokens are observed before terminal completion rather than merely status-only SSE. Agent/provider/rationale and orchestration transitions can be inspected; at least one answer citation opens the matching source identifier/chunk. Record cold/warm TTFT separately; unavailable public service is a deployment gap.",
+      "assignment_pass": false
+    },
+    {
+      "id": "R3-L24",
+      "status": "deferred to M14",
+      "reason": "Requires public deployment, deployed measurements/configuration, or instance replacement; outside M15 authorization",
+      "check": "Inspect public-service transport evidence for the two agent callers in L06 and compare hosted routing traces from L16 and L05, with secrets redacted. Distinguish provider identity from model identity and Remote MCP from a direct Tavily REST call or frozen replay.",
+      "pass_condition": "Trace/evidence establishes normal actual generation on NVIDIA and Nebius with per-task model/reason, and actual tavily_search calls from two different agents to the same Remote MCP server using Streamable HTTP. Key values remain redacted. CLI subscription runs, two models on one provider, two calls by one agent, direct REST-only acquisition, frozen snapshots, or README claims alone do not satisfy these execution checks.",
+      "assignment_pass": false
+    },
+    {
+      "id": "R3-G22",
+      "status": "deferred to M14",
+      "reason": "Requires public deployment, deployed measurements/configuration, or instance replacement; outside M15 authorization",
+      "check": "Locate the submitted public Cloud Run URL without substituting localhost or draft deploy commands. Open it in a fresh browser after an idle/cold period and submit exactly 'Compare Intel FY2024 and FY2025 operating cash flow and explain the largest filing-supported driver.' Then submit exactly 'What material Qualcomm announcements occurred during the last 21 days? Cite dated sources.' Record cold and warm stream timing, traces, citations, and HTTP results.",
+      "pass_condition": "A submitted public Cloud Run URL is available and both arbitrary queries work in the real browser, including after cold start, with working streaming/trace/citation surfaces and correct historical/live behavior. Missing URL, localhost-only evidence, commands, or promises to deploy fail this check. Report cold versus warm timing separately.",
+      "assignment_pass": false
+    },
+    {
+      "id": "R3-D01",
+      "status": "deferred to M14",
+      "reason": "Requires public deployment, deployed measurements/configuration, or instance replacement; outside M15 authorization",
+      "check": "Read the submission README and Brightspace handoff; identify the exact publicly accessible HTTPS Cloud Run service URL. Reject localhost examples, command templates, and promises to add a URL later.",
+      "pass_condition": "An actual Cloud Run URL is supplied as a deliverable and explicitly identified as the application entry point.",
+      "assignment_pass": false
+    },
+    {
+      "id": "R3-D02",
+      "status": "deferred to M14",
+      "reason": "Requires public deployment, deployed measurements/configuration, or instance replacement; outside M15 authorization",
+      "check": "Open the supplied public URL without student credentials after an idle period; submit an unrehearsed, in-scope filing question using a company/year combination from the documented inventory.",
+      "pass_condition": "Unauthenticated browser access loads the working frontend and completes the novel question against the deployed backend with supported citations.",
+      "assignment_pass": false
+    },
+    {
+      "id": "R3-D03",
+      "status": "deferred to M14",
+      "reason": "Requires public deployment, deployed measurements/configuration, or instance replacement; outside M15 authorization",
+      "check": "Inspect docs/evaluation.md for per-query retrieval time, LLM time, total time and TTFT; require separately labeled cold Cloud Run and warm Cloud Run measurements with runtime/provider identities.",
+      "pass_condition": "Concrete measured deployed cold and warm figures, units, sample counts, measurement definitions and runtime identities are present; retrieval/LLM/total breakdown is reported.",
+      "assignment_pass": false
+    },
+    {
+      "id": "R3-D06",
+      "status": "deferred to M14",
+      "reason": "Requires public deployment, deployed measurements/configuration, or instance replacement; outside M15 authorization",
+      "check": "Generate a Quant artifact and inspectable live-source snapshot on the public service, replace the serving instance, then reopen the prior artifact/source link; first inspect whether the application claims retention beyond the request.",
+      "pass_condition": "Previously exposed artifact/source links remain usable for their documented lifetime across request routing and replacement, or the UI/documents explicitly limit retention and expose graceful expiration; no false durable-state claim.",
+      "assignment_pass": false
+    },
+    {
+      "id": "R3-D14",
+      "status": "deferred to M14",
+      "reason": "Requires public deployment, deployed measurements/configuration, or instance replacement; outside M15 authorization",
+      "check": "Use the public browser for one short filing lookup and one multi-step filing-plus-calculation question; expand activity on each turn and compare actual successful generation providers and reasons.",
+      "pass_condition": "Across normal supported requests, successful generation calls use both NVIDIA and Nebius; UI/trace records agent, provider, exact model and a meaningful cost/capability reason.",
+      "assignment_pass": false
+    },
+    {
+      "id": "R3-D19",
+      "status": "deferred to M14",
+      "reason": "Requires public deployment, deployed measurements/configuration, or instance replacement; outside M15 authorization",
+      "check": "Read the Cloud Run recipe and execute it in an authorized fresh project using only documented substitutions/prerequisites; inspect the upload list first with gcloud meta list-files-for-upload . and confirm prepared corpus/originals/index are included.",
+      "pass_condition": "Documented commands provision required APIs/repository/runtime identity/secrets, build the intended context and deploy a working publicly accessible service without hidden local credentials or unlisted manual fixes.",
+      "assignment_pass": false
+    },
+    {
+      "id": "R3-D20",
+      "status": "deferred to M14",
+      "reason": "Requires public deployment, deployed measurements/configuration, or instance replacement; outside M15 authorization",
+      "check": "Inspect the deployed container's runtime configuration and perform an idle cold request followed by a warm request; verify injected PORT binding, non-root execution, request timeout, static assets and ready RAG index.",
+      "pass_condition": "Cloud Run becomes ready and both requests complete without startup errors, absent model/index files or host CLI authentication; the app serves browser assets and streams within its configured timeout.",
+      "assignment_pass": false
+    },
+    {
+      "id": "R3-D21",
+      "status": "deferred to M14",
+      "reason": "Requires public deployment, deployed measurements/configuration, or instance replacement; outside M15 authorization",
+      "check": "Ask a novel supported filing question in the public browser; inspect the response while it is still generating, then open a RAG citation and expand the orchestration timeline.",
+      "pass_condition": "Tokens appear before generation completion; the same turn exposes readable state transitions and agent/provider/reason; citation links resolve to the exact supporting source/chunk.",
+      "assignment_pass": false
+    },
+    {
+      "id": "R3-D22",
+      "status": "deferred to M14",
+      "reason": "Requires public deployment, deployed measurements/configuration, or instance replacement; outside M15 authorization",
+      "check": "With default RISK_LIVE_CHECK=off, submit a public request requiring a specific official post-filing update and a separate current-developments output; inspect MCP trace entries by agent/server/tool.",
+      "pass_condition": "Two distinct agents successfully invoke the same Tavily Remote MCP tavily_search tool in different task contexts; trace shows caller/server/tool and documentation explains sharing. Actual network mode is distinguished from cache/frozen replay.",
+      "assignment_pass": false
+    },
+    {
+      "id": "R3-D23",
+      "status": "deferred to M14",
+      "reason": "Requires public deployment, deployed measurements/configuration, or instance replacement; outside M15 authorization",
+      "check": "Inspect the architecture's state/retention claims and compare with Cloud Run environment/volume/store configuration; explicitly classify request-local state, browser conversation, vector index, live snapshots and Quant artifacts.",
+      "pass_condition": "Each state category has a documented lifetime and storage location. Any promised persistence across replacement uses external durable storage and has a reproducible replacement check; an explicit stateless contract passes without an unnecessary database.",
+      "assignment_pass": false
+    }
+  ]
+}

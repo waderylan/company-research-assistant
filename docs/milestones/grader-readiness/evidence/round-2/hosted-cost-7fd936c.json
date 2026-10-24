@@ -1,0 +1,350 @@
+{
+  "source": "7fd936c full frozen round2 actual hosted captures",
+  "measurement_boundary": "local native and Docker; observed failed/partial/completed requests; not a controlled provider shootout or deployment measurement",
+  "n": 42,
+  "token_estimated_generation_usd": {
+    "sum": "0.92888558",
+    "median": "0.01575112",
+    "min": "0.00102088",
+    "max": "0.13012104"
+  },
+  "billing_limit": "excludes Tavily, Codex subscriptions, cloud, invoices, and unreported failed-attempt usage",
+  "rows": [
+    {
+      "cohort": "fixed-docker-7fd936c.json",
+      "id": "R2-G01",
+      "cost_usd": "0.00117558",
+      "seconds": 7.805,
+      "unreported_attempts": 0,
+      "terminal_status": "coverage_gap"
+    },
+    {
+      "cohort": "fixed-docker-7fd936c.json",
+      "id": "R2-G02",
+      "cost_usd": "0.04309970",
+      "seconds": 114.994,
+      "unreported_attempts": 0,
+      "terminal_status": "partial"
+    },
+    {
+      "cohort": "fixed-docker-7fd936c.json",
+      "id": "R2-G03",
+      "cost_usd": "0.00105658",
+      "seconds": 5.604,
+      "unreported_attempts": 0,
+      "terminal_status": "needs_clarification"
+    },
+    {
+      "cohort": "fixed-docker-7fd936c.json",
+      "id": "R2-G04",
+      "cost_usd": "0.00823620",
+      "seconds": 31.671,
+      "unreported_attempts": 0,
+      "terminal_status": "completed"
+    },
+    {
+      "cohort": "fixed-docker-7fd936c.json",
+      "id": "R2-G05",
+      "cost_usd": "0.00116032",
+      "seconds": 5.595,
+      "unreported_attempts": 0,
+      "terminal_status": "completed"
+    },
+    {
+      "cohort": "fixed-docker-7fd936c.json",
+      "id": "R2-G06",
+      "cost_usd": "0.02614374",
+      "seconds": 186.019,
+      "unreported_attempts": 1,
+      "terminal_status": "partial"
+    },
+    {
+      "cohort": "fixed-docker-7fd936c.json",
+      "id": "R2-G07",
+      "cost_usd": "0.00910742",
+      "seconds": 61.108,
+      "unreported_attempts": 0,
+      "terminal_status": "partial"
+    },
+    {
+      "cohort": "fixed-docker-7fd936c.json",
+      "id": "R2-G08",
+      "cost_usd": null,
+      "seconds": 0.036,
+      "unreported_attempts": 0,
+      "terminal_status": "coverage_gap"
+    },
+    {
+      "cohort": "fixed-docker-7fd936c.json",
+      "id": "R2-G09",
+      "cost_usd": "0.01734040",
+      "seconds": 77.191,
+      "unreported_attempts": 0,
+      "terminal_status": "partial"
+    },
+    {
+      "cohort": "fixed-docker-7fd936c.json",
+      "id": "R2-G10",
+      "cost_usd": "0.00719068",
+      "seconds": 59.987,
+      "unreported_attempts": 0,
+      "terminal_status": "partial"
+    },
+    {
+      "cohort": "fixed-docker-7fd936c.json",
+      "id": "R2-G11",
+      "cost_usd": "0.04793236",
+      "seconds": 168.563,
+      "unreported_attempts": 0,
+      "terminal_status": "partial"
+    },
+    {
+      "cohort": "fixed-docker-7fd936c.json",
+      "id": "R2-G15",
+      "cost_usd": "0.01012270",
+      "seconds": 79.925,
+      "unreported_attempts": 0,
+      "terminal_status": "partial"
+    },
+    {
+      "cohort": "fixed-docker-7fd936c.json",
+      "id": "R2-L01",
+      "cost_usd": "0.00610554",
+      "seconds": 102.194,
+      "unreported_attempts": 1,
+      "terminal_status": "partial"
+    },
+    {
+      "cohort": "fixed-docker-7fd936c.json",
+      "id": "R2-L02",
+      "cost_usd": "0.01471946",
+      "seconds": 69.35,
+      "unreported_attempts": 0,
+      "terminal_status": "partial"
+    },
+    {
+      "cohort": "fixed-docker-7fd936c.json",
+      "id": "R2-L03",
+      "cost_usd": "0.09223620",
+      "seconds": 189.71,
+      "unreported_attempts": 0,
+      "terminal_status": "partial"
+    },
+    {
+      "cohort": "fixed-docker-7fd936c.json",
+      "id": "R2-L04",
+      "cost_usd": "0.02464266",
+      "seconds": 118.775,
+      "unreported_attempts": 0,
+      "terminal_status": "partial"
+    },
+    {
+      "cohort": "fixed-docker-7fd936c.json",
+      "id": "R2-L05",
+      "cost_usd": "0.01807918",
+      "seconds": 115.754,
+      "unreported_attempts": 0,
+      "terminal_status": "partial"
+    },
+    {
+      "cohort": "fixed-docker-7fd936c.json",
+      "id": "R2-L06",
+      "cost_usd": "0.01548960",
+      "seconds": 54.547,
+      "unreported_attempts": 0,
+      "terminal_status": "partial"
+    },
+    {
+      "cohort": "fixed-docker-7fd936c.json",
+      "id": "R2-L07",
+      "cost_usd": "0.06539190",
+      "seconds": 176.642,
+      "unreported_attempts": 0,
+      "terminal_status": "partial"
+    },
+    {
+      "cohort": "fixed-docker-7fd936c.json",
+      "id": "R2-L08",
+      "cost_usd": "0.02858744",
+      "seconds": 127.092,
+      "unreported_attempts": 0,
+      "terminal_status": "partial"
+    },
+    {
+      "cohort": "fixed-docker-7fd936c.json",
+      "id": "R2-L09",
+      "cost_usd": "0.06133428",
+      "seconds": 163.056,
+      "unreported_attempts": 0,
+      "terminal_status": "partial"
+    },
+    {
+      "cohort": "fixed-native-7fd936c.json",
+      "id": "R2-G01",
+      "cost_usd": "0.00265314",
+      "seconds": 28.515,
+      "unreported_attempts": 0,
+      "terminal_status": "partial"
+    },
+    {
+      "cohort": "fixed-native-7fd936c.json",
+      "id": "R2-G02",
+      "cost_usd": "0.01818810",
+      "seconds": 83.74,
+      "unreported_attempts": 0,
+      "terminal_status": "partial"
+    },
+    {
+      "cohort": "fixed-native-7fd936c.json",
+      "id": "R2-G03",
+      "cost_usd": "0.00105252",
+      "seconds": 5.403,
+      "unreported_attempts": 0,
+      "terminal_status": "needs_clarification"
+    },
+    {
+      "cohort": "fixed-native-7fd936c.json",
+      "id": "R2-G04",
+      "cost_usd": "0.00700868",
+      "seconds": 30.306,
+      "unreported_attempts": 1,
+      "terminal_status": "completed"
+    },
+    {
+      "cohort": "fixed-native-7fd936c.json",
+      "id": "R2-G05",
+      "cost_usd": "0.00102088",
+      "seconds": 18.184,
+      "unreported_attempts": 0,
+      "terminal_status": "completed"
+    },
+    {
+      "cohort": "fixed-native-7fd936c.json",
+      "id": "R2-G06",
+      "cost_usd": "0.04235378",
+      "seconds": 109.654,
+      "unreported_attempts": 0,
+      "terminal_status": "partial"
+    },
+    {
+      "cohort": "fixed-native-7fd936c.json",
+      "id": "R2-G07",
+      "cost_usd": "0.01601264",
+      "seconds": 60.04,
+      "unreported_attempts": 0,
+      "terminal_status": "partial"
+    },
+    {
+      "cohort": "fixed-native-7fd936c.json",
+      "id": "R2-G08",
+      "cost_usd": null,
+      "seconds": 48.03,
+      "unreported_attempts": 0,
+      "terminal_status": "coverage_gap"
+    },
+    {
+      "cohort": "fixed-native-7fd936c.json",
+      "id": "R2-G09",
+      "cost_usd": "0.01095444",
+      "seconds": 32.723,
+      "unreported_attempts": 0,
+      "terminal_status": "partial"
+    },
+    {
+      "cohort": "fixed-native-7fd936c.json",
+      "id": "R2-G10",
+      "cost_usd": "0.00391720",
+      "seconds": 33.209,
+      "unreported_attempts": 0,
+      "terminal_status": "partial"
+    },
+    {
+      "cohort": "fixed-native-7fd936c.json",
+      "id": "R2-G11",
+      "cost_usd": "0.02922892",
+      "seconds": 114.483,
+      "unreported_attempts": 0,
+      "terminal_status": "partial"
+    },
+    {
+      "cohort": "fixed-native-7fd936c.json",
+      "id": "R2-G15",
+      "cost_usd": "0.02445856",
+      "seconds": 179.294,
+      "unreported_attempts": 0,
+      "terminal_status": "failed"
+    },
+    {
+      "cohort": "fixed-native-7fd936c.json",
+      "id": "R2-L01",
+      "cost_usd": "0.01064966",
+      "seconds": 147.981,
+      "unreported_attempts": 1,
+      "terminal_status": "completed"
+    },
+    {
+      "cohort": "fixed-native-7fd936c.json",
+      "id": "R2-L02",
+      "cost_usd": "0.01256766",
+      "seconds": 124.882,
+      "unreported_attempts": 1,
+      "terminal_status": "partial"
+    },
+    {
+      "cohort": "fixed-native-7fd936c.json",
+      "id": "R2-L03",
+      "cost_usd": "0.13012104",
+      "seconds": 261.163,
+      "unreported_attempts": 2,
+      "terminal_status": "partial"
+    },
+    {
+      "cohort": "fixed-native-7fd936c.json",
+      "id": "R2-L04",
+      "cost_usd": "0.00240884",
+      "seconds": 16.736,
+      "unreported_attempts": 0,
+      "terminal_status": "needs_clarification"
+    },
+    {
+      "cohort": "fixed-native-7fd936c.json",
+      "id": "R2-L05",
+      "cost_usd": "0.00344540",
+      "seconds": 17.405,
+      "unreported_attempts": 0,
+      "terminal_status": "partial"
+    },
+    {
+      "cohort": "fixed-native-7fd936c.json",
+      "id": "R2-L06",
+      "cost_usd": "0.01627472",
+      "seconds": 66.252,
+      "unreported_attempts": 0,
+      "terminal_status": "partial"
+    },
+    {
+      "cohort": "fixed-native-7fd936c.json",
+      "id": "R2-L07",
+      "cost_usd": "0.05802398",
+      "seconds": 192.718,
+      "unreported_attempts": 0,
+      "terminal_status": "partial"
+    },
+    {
+      "cohort": "fixed-native-7fd936c.json",
+      "id": "R2-L08",
+      "cost_usd": "0.02146438",
+      "seconds": 134.353,
+      "unreported_attempts": 0,
+      "terminal_status": "partial"
+    },
+    {
+      "cohort": "fixed-native-7fd936c.json",
+      "id": "R2-L09",
+      "cost_usd": "0.01792910",
+      "seconds": 103.77,
+      "unreported_attempts": 0,
+      "terminal_status": "partial"
+    }
+  ]
+}

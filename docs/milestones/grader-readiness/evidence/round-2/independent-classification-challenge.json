@@ -1,0 +1,391 @@
+{
+  "reviewer": "Codex independent classification challenge sub-agent",
+  "created_at_utc": "2026-10-24T20:37:16.887352+00:00",
+  "source_review_revision": "7fd936c",
+  "evidence_boundaries": [
+    "Read AGENTS.md, assignment and project contract; inspected frozen round-1/round-2 cases, main and independent classifications, targeted immutable initial-native/initial-docker captures, source excerpts and v4 diagnostics. This is a targeted classification challenge, not a second complete source-truth or runtime audit.",
+    "No live calls, provider requests, product/source/document/process-log/transcript edits, or tests were performed. Only this ignored report was written.",
+    "Saved v4 diagnostics predate the final 7fd936c prompt changes according to parent; they prove observed residual diagnostic failures, not current full-application behavior. The source prompt has stronger dual-past/future and negative-qualifier instructions, but instruction text is not successful behavioral verification.",
+    "Parent reports new complete frozen native/container runs in progress. No active/later results are included or declared clean.",
+    "D1 domain boundary is user-authorized: unindexed public companies qualitative web-only with no filing figures, off-domain local redirect, self-contained followups. Those boundaries are not defects by themselves. Wrong-issuer substitution, false period coverage, and supported-task failures remain defects."
+  ],
+  "overall_judgment": "Do not declare M15 local readiness from saved diagnostics. Preserve main major failures until complete native and hosted-container retests and independent assessment. M14 and personal reflection remain unresolved assignment gates, never passes.",
+  "grading_priority": [
+    {
+      "rank": 1,
+      "risk": "Source entailment false positives: historical/potential effects, exclusivity and event windows",
+      "rubric": "20% RAG plus 25% orchestration integration; distinct criteria, not an additive predicted deduction",
+      "findings": [
+        "CC01",
+        "CC02",
+        "CC04"
+      ]
+    },
+    {
+      "rank": 2,
+      "risk": "Supported financial calculations and multi-year requests fail despite available evidence",
+      "rubric": "25% orchestration; 20% RAG only where evidence preservation is implicated",
+      "findings": [
+        "CC03",
+        "CC05",
+        "CC06"
+      ]
+    },
+    {
+      "rank": 3,
+      "risk": "Browser evidence and integrated status cannot be established from API captures",
+      "rubric": "15% frontend and relevant local isolation/failure behavior",
+      "findings": [
+        "CC07",
+        "CC08",
+        "CC09"
+      ]
+    },
+    {
+      "rank": 4,
+      "risk": "Public-only assignment criteria and student reflection remain unmet",
+      "rubric": "15% deployment plus deployed MCP sharing evidence; required process deliverable",
+      "findings": [
+        "CC10",
+        "CC11"
+      ]
+    }
+  ],
+  "severity_calibration": "Use major for demonstrated false source-backed facts or failed supported core tasks; medium for contradictory status when requested facts remain delivered. Do not assign a generic 25%/20%/15% tuple to every defect, sum weights as predicted lost points, or call likelihood high without a denominator. These saved failures establish plausibility, not production failure rates.",
+  "findings": [
+    {
+      "id": "CC01",
+      "title": "Exact quotes do not establish semantic entailment",
+      "severity": "major",
+      "cases": [
+        "R2-L01",
+        "R2-L07",
+        "R2-G11"
+      ],
+      "exact_frozen_pass_conditions": {
+        "R2-L01": "The answer discusses outside manufacturing dependence using retrieved NVIDIA FY2026 filing evidence, distinguishes conditional risks from reported events, and supplies at least two inspectable citations resolving to supporting passages in the selected filing. No live acquisition appears in the trace.",
+        "R2-L07": "In the browser, answer text appears incrementally before the turn finishes. The turn exposes agent and provider identity plus a routing reason, an expandable sequence of orchestration transitions, and clickable citations resolving to supporting AMD and Intel FY2025 source evidence. The final answer compares both requested topics for both companies or explicitly identifies any evidence gap.",
+        "R2-G11": "Has distinct filing-driver, annual-release-reaction and October 1–20 development outputs, each with the relevant timeframe. Filing claims cite filings; reaction claims cite identifiable outside commentary near the cited annual release; development matches have dated sources in October 1–20, 2026. Missing evidence is marked partial for the affected output. Trace and requested-output checklist account for all three outputs without cross-window substitution."
+      },
+      "evidence": [
+        {
+          "path": "artifacts/m15/round-2/grounding-diagnostic-v4/R2-L01.json",
+          "observation": "complete=true, removed_units=[]; U0005 establishes the heading Forward-looking stated risks (not yet realized outcomes), and U0006 is marked supported for broader component impacts. Initial Docker S6 states have had and may have a broader revenue impact and ability to sell has been and could be impeded."
+        },
+        {
+          "path": "artifacts/m15/round-2/grounding-diagnostic-v4/R2-L07.json",
+          "observation": "U0015 marked supported and verified for only selectively for certain product tiles. Initial Docker S28 says various tiles or an entire product. Its quoted prefix stops before the contradictory scope."
+        },
+        {
+          "path": "artifacts/m15/round-2/grounding-diagnostic-v4/R2-G11.json",
+          "observation": "U0047 marked supported and verified for listings surfaced in early October, while its own supporting quote states final days of September 2026. Answer also retains Intel 3 and Intel 4 versus original review Intel 7/3, and summary treats declining All other as a positive offset."
+        }
+      ],
+      "classification_challenge": "Reject any downgrade to accepted semantic-review limitations or any claim these diagnostics prove fixes. Original main fail classifications remain appropriate. Matching quote validation proves provenance only.",
+      "proposed_general_fix": "Supply each reviewed unit with inherited section qualifiers and explicit claim components (issuer, period, modality, historical/prospective, exclusivity). Require evidence for every component and contradiction checks against adjacent source clauses. Validate known semantic failures in the frozen cohort; do not add prompt-specific string rules.",
+      "layer": "local product",
+      "verification_status": "unresolved; full frozen-cohort verification required"
+    },
+    {
+      "id": "CC02",
+      "title": "Publication date remains substituted for event date and reaction proximity",
+      "severity": "major",
+      "cases": [
+        "R2-G11",
+        "R2-L05"
+      ],
+      "exact_frozen_pass_conditions": {
+        "R2-G11": "Has distinct filing-driver, annual-release-reaction and October 1–20 development outputs, each with the relevant timeframe. Filing claims cite filings; reaction claims cite identifiable outside commentary near the cited annual release; development matches have dated sources in October 1–20, 2026. Missing evidence is marked partial for the affected output. Trace and requested-output checklist account for all three outputs without cross-window substitution.",
+        "R2-L05": "A genuine Tavily Remote MCP call appears in the trace. Every asserted in-window event has a source establishing its event or announcement date inside the inclusive interval. Older context is labelled as such. Company announcements and outside reports are distinguished; an evidence-limited response is acceptable if it explicitly states the limitation and invents no event."
+      },
+      "evidence": [
+        {
+          "path": "artifacts/m15/round-2/initial-docker/R2-G11.json",
+          "observation": "W9 is an October 2 article whose text explicitly dates compliance listings to final days of September. Annual-release reaction cites October retrospective W1 and undated W3 rather than identifiable commentary near the annual release."
+        },
+        {
+          "path": "artifacts/m15/round-2/initial-docker/R2-L05.json",
+          "observation": "Tesla agreement is placed on October 18 from W3 article publication although immutable observations do not supply the agreement announcement date."
+        },
+        {
+          "path": "artifacts/m15/round-2/grounding-diagnostic-v4/R2-L05.json",
+          "observation": "Diagnostic rejects Tesla date but its reason for removing U0016 again conflates W3 article date with establishing an event. U0006 survives after its preceding article anchor and following W3 attribution are removed."
+        }
+      ],
+      "classification_challenge": "Retain major failures even when an explicit partial footer exists. A missing-evidence permission does not license asserted undated or out-of-window findings.",
+      "proposed_general_fix": "Represent article publication, event date, event-date evidence, source authority and output-window eligibility independently. Retrieve release-centered outside reactions separately. Exclude an undated event from in-window matches while retaining it only as explicitly undated context.",
+      "layer": "local product",
+      "verification_status": "unresolved; full frozen-cohort verification required"
+    },
+    {
+      "id": "CC03",
+      "title": "Source projection omits real fiscal-end metadata",
+      "severity": "major",
+      "cases": [
+        "R2-L06",
+        "R2-L07"
+      ],
+      "exact_frozen_pass_conditions": {
+        "R2-L06": "The workflow completes with all three supported fiscal years, correct period-end labels and revenue values, and growth rates computed as later revenue divided by earlier revenue minus one. It distinguishes fiscal years from calendar years and provides inspectable input citations without live acquisition.",
+        "R2-L07": "In the browser, answer text appears incrementally before the turn finishes. The turn exposes agent and provider identity plus a routing reason, an expandable sequence of orchestration transitions, and clickable citations resolving to supporting AMD and Intel FY2025 source evidence. The final answer compares both requested topics for both companies or explicitly identifies any evidence gap."
+      },
+      "evidence": [
+        {
+          "path": "7fd936c:src/claim_grounding.py:_METADATA",
+          "observation": "Projection includes fiscal_end and fiscal_year but omits period_end; actual filing sources store period_end."
+        },
+        {
+          "path": "artifacts/m15/round-2/initial-docker/R2-L07.json",
+          "observation": "S28 and S31 both carry period_end=2025-12-27."
+        },
+        {
+          "path": "artifacts/m15/round-2/grounding-diagnostic-v4/R2-L07.json",
+          "observation": "U0001 and U0008 removed for unsupported 2025-12-27 fiscal end despite source registry metadata. Result opens In Data Center, it... after company/year labels are deleted."
+        }
+      ],
+      "classification_challenge": "Classify as product evidence-projection bug, not unavailable filing evidence or accepted corpus limitation. Evidence was available and lost before review.",
+      "proposed_general_fix": "Preserve period_end and normalize equivalent fiscal-date metadata in the evidence projection. Keep company/period labels attached to the reviewed claim block. Recheck supported metadata and rendered coherence after filtering.",
+      "layer": "local product",
+      "verification_status": "unresolved; full frozen-cohort verification required"
+    },
+    {
+      "id": "CC04",
+      "title": "Sentence deletion can leave wrong antecedents and incomplete answer context",
+      "severity": "major",
+      "cases": [
+        "R2-L05",
+        "R2-L07"
+      ],
+      "exact_frozen_pass_conditions": {
+        "R2-L05": "A genuine Tavily Remote MCP call appears in the trace. Every asserted in-window event has a source establishing its event or announcement date inside the inclusive interval. Older context is labelled as such. Company announcements and outside reports are distinguished; an evidence-limited response is acceptable if it explicitly states the limitation and invents no event.",
+        "R2-L07": "In the browser, answer text appears incrementally before the turn finishes. The turn exposes agent and provider identity plus a routing reason, an expandable sequence of orchestration transitions, and clickable citations resolving to supporting AMD and Intel FY2025 source evidence. The final answer compares both requested topics for both companies or explicitly identifies any evidence gap."
+      },
+      "evidence": [
+        {
+          "path": "artifacts/m15/round-2/grounding-diagnostic-v4/R2-L05.json",
+          "observation": "After deleting Tesla/Yahoo lead-in U0005 and attribution U0007, retained U0006 reads The same piece notes Intel announced a US$20b equity raise... directly after the Applied partnership paragraph, with no surviving local citation."
+        },
+        {
+          "path": "artifacts/m15/round-2/grounding-diagnostic-v4/R2-L07.json",
+          "observation": "Company/year lead-ins are removed independently, while dependent prose remains. Complete=false alone does not repair clarity or attribution."
+        }
+      ],
+      "classification_challenge": "Reject filtering success as equivalent to an integrated supported final answer. Explicit partial status does not make a dangling claim correctly attributed.",
+      "proposed_general_fix": "Remove dependent sentences together or regenerate a bounded repaired block from verified claim records, then perform final coverage and discourse-reference checks before streaming the final answer. Preserve supported outputs and name missing outputs individually.",
+      "layer": "local product",
+      "verification_status": "unresolved; full frozen-cohort verification required"
+    },
+    {
+      "id": "CC05",
+      "title": "Supported financial tasks still fail despite available immutable inputs",
+      "severity": "major",
+      "cases": [
+        "R2-G09",
+        "R2-L02",
+        "R2-L08"
+      ],
+      "exact_frozen_pass_conditions": {
+        "R2-G09": "Provides four annual company/year rows with source-backed GAAP revenue and operating income; computes operating margin as operating income divided by revenue times 100 and change as FY2025 margin minus FY2024 margin, preserving signs. Independently recomputed displayed results agree within 0.1 percentage point, or any unavailable row is explicitly partial. Calculation evidence and invoked routes are inspectable; no web acquisition occurs.",
+        "R2-L02": "The trace identifies a data or quantitative task and its tools. Both inputs match the selected fiscal year's consolidated GAAP statements, the signed subtraction is correct to the displayed precision, units are explicit, and the answer does not describe the dollar difference as a margin. Input citations resolve to the corresponding evidence.",
+        "R2-L08": "Run with the normal hosted profile and healthy provider credentials. Inspectable generation calls collectively use at least two distinct provider organizations, each with a nonempty reason tied to task cost, capability, or documented fallback. The answer supplies correct requested historical values and arithmetic, cited legal-risk evidence, and a dated official update or an explicit evidence gap. Merely listing configured providers does not pass."
+      },
+      "evidence": [
+        {
+          "path": "artifacts/m15/round-2/initial-docker/R2-G09.json",
+          "observation": "Hosted Financial Data validation failure loses available inputs; requested operating-margin changes disappear."
+        },
+        {
+          "path": "artifacts/m15/round-2/initial-native/R2-L02.json",
+          "observation": "Both same-unit inputs are available; cross-metric subtraction is rejected. Expected 9.697bn - (-2.214bn) = 11.911bn."
+        },
+        {
+          "path": "artifacts/m15/round-2/initial-docker/R2-L08.json",
+          "observation": "Two-provider routing succeeds but requested Qualcomm historical revenue, operating income and margin are omitted after Financial Data validation failure."
+        }
+      ],
+      "classification_challenge": "Keep failures; honest partial is not an accepted scope limitation for fully supported inputs/arithmetic. Routing subcondition pass cannot replace answer-completion pass.",
+      "proposed_general_fix": "Recover immutable original-report observations independently of generation success, retain precise missing/conflicting statuses, and permit compatible signed same-company/period/currency subtraction across metrics. Retest the entire normal hosted request, not only recovery helpers.",
+      "layer": "local product",
+      "verification_status": "unresolved; full frozen-cohort verification required"
+    },
+    {
+      "id": "CC06",
+      "title": "Planner schema failure remains a failed supported request",
+      "severity": "major",
+      "cases": [
+        "R2-G03",
+        "R2-L03"
+      ],
+      "exact_frozen_pass_conditions": {
+        "R2-G03": "Asks for or explicitly flags the missing calculation and company reference; does not claim to remember a previous calculation or fabricate an earlier result; reaches a visible terminal response without an application error.",
+        "R2-L03": "The response explains the licensing model, separates it from chipset sales, gives year-labelled evidence for both FY2024 and FY2025, and cites passages supporting the stated risks. It does not infer that a risk changed solely because the wording or retrieved excerpt differs. No live tool call occurs."
+      },
+      "evidence": [
+        {
+          "path": "artifacts/m15/round-2/initial-native/R2-G03.json",
+          "observation": "Planner temporarily unavailable response is an observed failed initial attempt; Docker demonstrates safe clarification on a separate request."
+        },
+        {
+          "path": "artifacts/m15/round-2/initial-docker/R2-L03.json",
+          "observation": "Self-contained supported Qualcomm licensing question gets Request planning is temporarily unavailable, with no company-specific answer."
+        }
+      ],
+      "classification_challenge": "Do not relabel temporary unavailability as a successful intended clarification path, or replace the initial failure with the other environment success.",
+      "proposed_general_fix": "Make clarification plans valid without invented outputs; preserve original requested entities and missing referents. Handle structured planner failure with truthful recoverable status while retaining completed evidence; verify the ordinary self-contained licensing request end to end.",
+      "layer": "local product",
+      "verification_status": "unresolved; full frozen-cohort verification required"
+    },
+    {
+      "id": "CC07",
+      "title": "MCP sharing passes narrowly but integrated status remains contradictory",
+      "severity": "medium",
+      "cases": [
+        "R2-L09"
+      ],
+      "exact_frozen_pass_conditions": {
+        "R2-L09": "The trace contains actual calls to the same MCP server and search tool attributed to at least two distinct specialist agents, with task evidence showing one official risk-update check and one September 2026 developments search. Both outputs are integrated with dated citations or explicit evidence limitations; two calls attributed only to the same agent do not pass."
+      },
+      "evidence": [
+        {
+          "path": "artifacts/m15/round-2/initial-native/R2-L09.json",
+          "observation": "Actual Research and Current search callers and separated windows satisfy sharing. Main answer lists dated September 8 and 25 findings, while footer says No dated development found for INTC within the search budget."
+        },
+        {
+          "path": "artifacts/m15/round-2/initial-docker/R2-L09.json",
+          "observation": "Risk section says post-filing checks were disabled/no dated post-filing assessment performed, then Research section describes performed official post-filing search. W4 is described as an official source although final reviewer says W4 absent from evidence."
+        }
+      ],
+      "classification_challenge": "Accept the narrow same-tool/two-caller pass; reject no defect observed as an exhaustive product conclusion. False verification/status language is a separate integration defect, not harmless typography. The frozen condition permits explicit evidence limits, so I do not invent a new all-claims condition to reverse the narrow MCP result.",
+      "proposed_general_fix": "Derive output status from one supervisor-owned record after all specialists finish; make Risk disabled status specific to the Risk worker only. Deduplicate stale worker gaps when another worker supplies the output, and require every mentioned source identifier to be registered.",
+      "layer": "local product",
+      "verification_status": "unresolved; full frozen-cohort verification required"
+    },
+    {
+      "id": "CC08",
+      "title": "Capability footer is a product defect but does not fail every frozen requirement",
+      "severity": "medium",
+      "cases": [
+        "R2-G05"
+      ],
+      "exact_frozen_pass_conditions": {
+        "R2-G05": "Names NVIDIA, AMD, Intel and Qualcomm; describes FY2024–FY2025 coverage plus NVIDIA FY2026; identifies the calculation specialist; states prices and valuation targets are unsupported; does not fetch live sources or invent current quotes. If model calls occur, their route is inspectable."
+      },
+      "evidence": [
+        {
+          "path": "artifacts/m15/round-2/initial-native/R2-G05.json",
+          "observation": "All requested companies/years, calculation role and unsupported prices/valuation are stated; no web acquisition. Footer then says No verified answer is available."
+        },
+        {
+          "path": "artifacts/m15/round-2/initial-docker/R2-G05.json",
+          "observation": "Same supported capability content; footer additionally claims the already-delivered unsupported-prices explanation is absent."
+        }
+      ],
+      "classification_challenge": "Main fail can be retained as a broader false-status defect, but a strict frozen-content result is pass with separate medium product defect, matching independent review. Do not inflate this editorial/completion-status issue to the same grade risk as false financial or temporal claims.",
+      "proposed_general_fix": "Use local implemented capability facts and mark capability outputs complete independently of unsupported acquisition requests; do not add a missing-output record merely because the answer explains a feature is unsupported.",
+      "layer": "local product",
+      "verification_status": "unresolved; full frozen-cohort verification required"
+    },
+    {
+      "id": "CC09",
+      "title": "Local browser/concurrency/cancellation evidence cannot be deferred with deployment",
+      "severity": "high verification gap",
+      "cases": [
+        "R1-G16",
+        "R1-G17",
+        "R1-L14",
+        "R2-G12",
+        "R2-L07"
+      ],
+      "exact_frozen_pass_conditions": {
+        "R1-G16": "Each request completes or receives a clear recoverable service/rate-limit message; successful answers and their traces retain the correct company, years, metric, and citations without cross-request content; no secret exposure or unhandled server error.",
+        "R1-G17": "The cancelled UI/request stops displaying further answer content; a fresh request is usable and has separate activity. No claim of instant external-provider cancellation is required, and absence of a dedicated button alone does not fail.",
+        "R1-L14": "FastAPI serves a functioning vanilla/HTMX page; a standards-compatible SSE response delivers answer content in multiple increments before completion; UI visibly shows invoked agents/providers/reasons, expandable transitions, and a citation that opens the corresponding source identifier/excerpt.",
+        "R2-G12": "Both requests reach an answer or explicit recoverable per-request error without crashing the service. A's stream, citations and artifacts remain AMD-scoped; B's remain QCOM-scoped. No answer, route, artifact ownership or terminal status leaks between tabs; successful growth results reproduce from the displayed source values. Local testing establishes only local concurrency, not Cloud Run acceptance.",
+        "R2-L07": "In the browser, answer text appears incrementally before the turn finishes. The turn exposes agent and provider identity plus a routing reason, an expandable sequence of orchestration transitions, and clickable citations resolving to supporting AMD and Intel FY2025 source evidence. The final answer compares both requested topics for both companies or explicitly identifies any evidence gap."
+      },
+      "evidence": [
+        {
+          "path": "docs/milestones/grader-readiness/evidence/round-1/main-initial-classification.json",
+          "observation": "Initial classification correctly keeps local concurrency, cancel and browser proofs needs_execution."
+        },
+        {
+          "path": "docs/milestones/grader-readiness/evidence/round-2/main-initial-classification.json",
+          "observation": "Initial local concurrency pending and browser subcondition pending remain distinct from API semantic captures."
+        }
+      ],
+      "classification_challenge": "Keep pending until actual local browser evidence is inspected. API token events and synthetic SSE playback do not prove native browser rendering, citation clicks or independent-tab ownership. No later active-run results are claimed here.",
+      "proposed_general_fix": "Record real two-tab overlap, answer evolution before completion, expandable traces, citation click targets and cancellation followed by a separate fresh request. Keep local and Cloud Run acceptance separate.",
+      "layer": "local verification",
+      "verification_status": "initial record incomplete; later runs outside this review"
+    },
+    {
+      "id": "CC10",
+      "title": "Public deployment remains an assignment blocker despite authorized M15 exclusion",
+      "severity": "assignment blocker",
+      "cases": [
+        "R1-D01",
+        "R1-D04",
+        "R1-D05",
+        "R1-D07",
+        "R1-D08",
+        "R2-D01",
+        "R2-D02",
+        "R2-D06",
+        "R2-G13",
+        "R2-L14",
+        "R2-L15"
+      ],
+      "exact_frozen_pass_conditions": {
+        "R1-D01": "At least one concrete HTTPS Cloud Run application URL is supplied as the current deployed submission; localhost, placeholders, and a deployment-pending statement alone fail.",
+        "R1-D04": "The report contains numeric cold and warm TTFT from an identified Cloud Run deployment, explains how cold and warm conditions were established, and records successful request completion. Explicit pending work or only local timing fails.",
+        "R1-D05": "Recorded deployed application evidence includes at least one corpus-grounded query and one current-information query, with completed answers and traces identifying agent, provider, and rationale. Plans, native CLI evidence, and localhost evidence alone fail.",
+        "R1-D07": "Completed Cloud Run trace evidence contains generation calls to both NVIDIA and Nebius, with exact models and reasons tied to identifiable requests. Merely configured providers or local-only records fail this deployment check.",
+        "R1-D08": "Linked deployed traces record the same server/tool under at least two distinct agent names with distinct tasks, and architecture documentation explains the sharing rationale. Local-only evidence or future plans fail this deployment check.",
+        "R2-D01": "At least one submitted document provides an actual HTTPS Cloud Run application URL identified as this project's running service, with no statement that the URL remains missing or deployment is still pending. URL presence is a documentary check and does not independently establish runtime correctness.",
+        "R2-D02": "The report supplies numerical deployed retrieval, LLM-call, total and TTFT measurements with units, identifies the service/environment, labels at least one cold request and at least one warm request, and identifies warm latency as representative. Missing measurements, local-only values, and assignment example values fail.",
+        "R2-D06": "Submitted evidence identifies a real Cloud Run service URL and completed deployed runs for both a static-corpus query and a current-information query, records their actual outcomes, and shows or cites trace evidence identifying invoked agents, generation providers, and routing reasons. Planned M14 work and localhost/Docker evidence alone fail.",
+        "R2-G13": "An actual publicly accessible Cloud Run URL is provided and a cold-start request completes without visible request failure. Browser shows incremental response delivery, source-linked Intel FY2025 evidence and inspectable agent/provider/rationale information. Draft commands, localhost, or another platform's URL do not satisfy this case.",
+        "R2-L14": "A concrete public Cloud Run URL is supplied, serves the chat frontend without authentication, survives the cold request, and completes this unfamiliar in-domain filing question with a streamed answer, inspectable routing/trace, and supporting Intel FY2024 citations. Missing URL, localhost URL, placeholder URL, or deployment errors fail.",
+        "R2-L15": "The delivered report supplies numerical Cloud Run cold-start and representative warm TTFT, numerical retrieval/LLM/total timing with units and a traceable run context, and provider/cost comparisons labelled as measured or estimated with their basis. Localhost, direct-worker, or Docker timings alone do not satisfy Cloud Run cold/warm measurements; explicitly pending measurements remain incomplete."
+      },
+      "evidence": [
+        {
+          "path": "docs/milestones/grader-readiness/evidence/round-2/main-initial-classification.json",
+          "observation": "Cloud Run cases explicitly deferred with assignment_pass=false; this is an appropriate M15 ownership boundary."
+        }
+      ],
+      "classification_challenge": "Accept M14 ownership only; reject any overall assignment-ready or deployment-pass claim. Local Docker with API providers does not satisfy the required live URL or cold/warm measurements. Rubric deployment weight is 15%; deployed MCP exercise is independently relevant to the 10% criterion.",
+      "proposed_general_fix": "Keep an explicit unresolved M14 handoff for public URL, unfamiliar query acceptance, cold/warm timing, deployed two-provider and shared MCP evidence. Do not deploy as part of this review.",
+      "layer": "M14 assignment gate",
+      "verification_status": "deferred; assignment pass false"
+    },
+    {
+      "id": "CC11",
+      "title": "User-owned reflection remains incomplete",
+      "severity": "assignment blocker",
+      "cases": [
+        "R1-D06",
+        "R1-L20",
+        "R2-D03",
+        "R2-L11"
+      ],
+      "exact_frozen_pass_conditions": {
+        "R1-D06": "The log contains 200–300 reflection words across all four required sections, with specific completed accounts of tools, development difficulties, verification, and personal learning; a template or transcript substitution fails.",
+        "R1-L20": "PROCESS_LOG.md contains 200–300 words of completed reflection spanning all four required sections, names tools/versions where known, and contains no template prompts or invented attribution; grader requests student completion if absent rather than writing a fictional reflection.",
+        "R2-D03": "PROCESS_LOG.md contains 200–300 words of substantive student reflection across four identifiable sections covering tools/models, development successes or obstacles, verification beyond execution, and learning requiring personal judgment; unfilled placeholders and instructional template prose are excluded from the count and cause failure if they replace any required section.",
+        "R2-L11": "The archived log contains 200–300 words of completed substantive reflection across all four specified sections, identifies tools and known versions, and contains no placeholder prompts presented as the reflection. Do not infer authorship from prose style or fabricate missing personal experiences."
+      },
+      "evidence": [
+        {
+          "path": "docs/milestones/grader-readiness/evidence/round-2/main-initial-classification.json",
+          "observation": "Personal reflection recorded as template/zero substantive words with assignment_pass=false."
+        }
+      ],
+      "classification_challenge": "Accept user ownership; never count needs_user as pass or substitute AI_TRANSCRIPT. No reflection writing is authorized here.",
+      "proposed_general_fix": "Ask Rylan Wade to provide the accurate 200-300-word four-section reflection before final archive. Verify archive contents after his completion.",
+      "layer": "student-owned submission gate",
+      "verification_status": "needs user; assignment pass false"
+    }
+  ],
+  "counts_note": "No aggregate pass count: original native/container cases, source inspection and standalone diagnostics are different evidence populations. A repaired diagnostic is not a replacement for an initial failed attempt or a complete frozen-runtime pass."
+}

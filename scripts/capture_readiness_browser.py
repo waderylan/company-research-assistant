@@ -7,7 +7,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from playwright.async_api import async_playwright
-from scripts.check_readiness_browser import capture
+from scripts.check_readiness_browser import capture, ready
 
 
 async def run(args):
@@ -19,15 +19,23 @@ async def run(args):
             target = args.output / (spec['id'] + '.json')
             if target.exists():
                 continue
-            async def request(row):
-                return await capture(browser, args.url, row['question'], row['companies'], row['years'])
-            if spec.get('concurrent'):
+            async def request(row, page=None):
+                return await capture(browser, args.url, row['question'], row['companies'], row['years'], page=page, profile=row.get('generation_profile'))
+            if spec.get('sequence'):
+                context = await browser.new_context()
+                page = await context.new_page()
+                first = spec['requests'][0]
+                await ready(page, args.url, first['companies'], first['years'])
+                rows = [await request(row, page) for row in spec['requests']]
+                await context.close()
+            elif spec.get('concurrent'):
                 rows = await asyncio.gather(*(request(r) for r in spec['requests']))
             else:
                 rows = [await request(r) for r in spec['requests']]
             target.write_text(json.dumps({'id': spec['id'], 'url': args.url,
                 'evidence_kind': 'actual browser network fetch/SSE, no intercepted responses',
-                'concurrent': spec.get('concurrent', False), 'captures': rows}, indent=2), encoding='utf-8')
+                'concurrent': spec.get('concurrent', False), 'sequence': spec.get('sequence', False),
+                'captures': rows}, indent=2), encoding='utf-8')
             print(spec['id'], [r['status'] for r in rows], flush=True)
         await browser.close()
 

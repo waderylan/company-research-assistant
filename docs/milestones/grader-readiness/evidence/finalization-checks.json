@@ -1,0 +1,11 @@
+{
+  "local_file_links_checked": 327,
+  "broken_local_file_links": [],
+  "milestones_m1_m15_once": true,
+  "claude_import": true,
+  "all_requirement_packages_exactly_pinned": true,
+  "ragas_pinned": true,
+  "runnable_command_boundary": "Clean-export setup and zero-model replay already executed by independent reviewer; deploy commands not executed; final image/export pending",
+  "process_log": "untouched; user-owned template",
+  "regression": "401 passed, saved artifacts/m15/round-2/regression-7fd936c.txt"
+}

@@ -92,4 +92,4 @@ Handled by [M14](../deployment/README.md): creating or changing any Cloud Run se
 
 ## Evidence
 
-Write dated records to `evidence/round-N/` in this directory: frozen cases, run records, classifications with reviewer challenges, fixes made, usage ledger, deferred cases and per-round counts. Keep local run output in ignored `artifacts/`. Record only measured results.
+The [2026-10-24 report](evidence/WRAP_UP_2026-10-24.md) records implemented fixes, verification, unresolved defects and the user-requested stop during round 3. Frozen cases and observations remain in `evidence/round-N/`; large raw captures remain in ignored `artifacts/`. The exit criteria have not been demonstrated. This brief remains the contract for any resumed work; no further run is scheduled.

@@ -1,0 +1,2128 @@
+{
+  "id": "R3-G11",
+  "url": "http://127.0.0.1:8198",
+  "evidence_kind": "actual browser network fetch/SSE, no intercepted responses",
+  "concurrent": false,
+  "sequence": true,
+  "captures": [
+    {
+      "request": {
+        "question": "For AMD FY2025, state revenue and operating cash flow with sources.",
+        "companies": [
+          "AMD"
+        ],
+        "years": [
+          2025
+        ],
+        "generation_profile": "codex"
+      },
+      "seconds": 72.33382699999493,
+      "http_status": 200,
+      "content_type": "text/event-stream; charset=utf-8",
+      "events": [
+        {
+          "type": "activity",
+          "data": {
+            "id": "plan",
+            "agent": "Supervisor",
+            "status": "running",
+            "task": "Plan",
+            "elapsed_ms": 210
+          }
+        },
+        {
+          "type": "trace",
+          "data": {
+            "agent": "Request Planner",
+            "provider": "Codex subscription",
+            "model": "gpt-6.1-sol",
+            "reason": "Understand every requested output and check original-request coverage",
+            "max_tool_calls": 1,
+            "node": "provider_route",
+            "activity_id": "plan",
+            "request_id": "a9b595bf30c24f5f89a5509db69983a3",
+            "invocation_id": "db03c36b7a784e0abb9e61c822df67f4",
+            "policy": "local-subscription",
+            "publisher": "OpenAI",
+            "rule": "selected_profile"
+          }
+        },
+        {
+          "type": "trace",
+          "data": {
+            "agent": "Supervisor",
+            "node": "request_understanding",
+            "plan": {
+              "scope_tier": "indexed",
+              "scope_reason": "AMD is an indexed company; the request asks only for sourced FY2025 reported financial values.",
+              "web_companies": [],
+              "outputs": [
+                {
+                  "kind": "financial_inputs",
+                  "description": "State AMD FY2025 revenue and operating cash flow with sources.",
+                  "source_requirement": "any",
+                  "request_span": "For AMD FY2025, state revenue and operating cash flow with sources.",
+                  "timeframe": null,
+                  "year": 2025,
+                  "start_date": null,
+                  "end_date": null,
+                  "id": "R1"
+                }
+              ],
+              "timeframe": "recent",
+              "start_date": null,
+              "end_date": null
+            },
+            "reason": "Preserve every requested output independently of worker selection"
+          }
+        },
+        {
+          "type": "trace",
+          "data": {
+            "agent": "Supervisor",
+            "node": "scope_tier",
+            "tier": "indexed",
+            "reason": "AMD is an indexed company; the request asks only for sourced FY2025 reported financial values.",
+            "companies": [
+              "AMD"
+            ]
+          }
+        },
+        {
+          "type": "trace",
+          "data": {
+            "agent": "Supervisor",
+            "node": "task_selection",
+            "live_intent": "none",
+            "matched_phrase": null,
+            "price_gap": false,
+            "decision": "Financial Data",
+            "reason": "Requested disclosure/metric is outside the structured financial schema; search the collected filings",
+            "companies": [
+              "AMD"
+            ],
+            "selected_companies": [
+              "AMD"
+            ],
+            "years": [
+              2025
+            ],
+            "task": {
+              "requested_outputs": [
+                "State AMD FY2025 revenue and operating cash flow with sources."
+              ],
+              "required_workers": [
+                "data"
+              ],
+              "plan": [
+                {
+                  "worker": "data",
+                  "output": "financial_inputs",
+                  "reason": "Requested output identified from the whole question",
+                  "depends_on": []
+                }
+              ],
+              "completed_outputs": [],
+              "worker_outcomes": {},
+              "registered_evidence": {},
+              "missing_inputs": [],
+              "reported_gaps": [],
+              "followups": 0,
+              "tool_calls": 0,
+              "steps": 0,
+              "terminal": "running"
+            },
+            "limits": {
+              "steps": 7,
+              "followups": 1,
+              "model_tool_calls": 64,
+              "worker_seconds": 210
+            }
+          }
+        },
+        {
+          "type": "activity",
+          "data": {
+            "id": "plan",
+            "agent": "Supervisor",
+            "status": "completed",
+            "elapsed_ms": 9684
+          }
+        },
+        {
+          "type": "activity",
+          "data": {
+            "id": "worker-1",
+            "agent": "Financial Data",
+            "status": "running",
+            "task": "Requested output identified from the whole question",
+            "elapsed_ms": 9769
+          }
+        },
+        {
+          "type": "trace",
+          "data": {
+            "agent": "Supervisor",
+            "node": "handoff",
+            "decision": "Financial Data",
+            "reason": "Requested output identified from the whole question",
+            "depends_on": [],
+            "evidence": [],
+            "step": 1
+          }
+        },
+        {
+          "type": "tool",
+          "data": {
+            "name": "initial_financial_query",
+            "arguments": {
+              "period": "FY",
+              "basis": "annual",
+              "metrics": [
+                "revenue",
+                "operating_cash_flow"
+              ]
+            }
+          }
+        },
+        {
+          "type": "evidence",
+          "data": {
+            "sources": [
+              {
+                "kind": "financial_observation",
+                "company": "AMD",
+                "fiscal_year": 2025,
+                "period": "FY",
+                "basis": "annual",
+                "start": "2024-12-29",
+                "end": "2025-12-27",
+                "fiscal_start": "2024-12-29",
+                "fiscal_end": "2025-12-27",
+                "metric": "revenue",
+                "unit": "USD",
+                "accounting_basis": "US GAAP consolidated",
+                "revision_basis": "original_report",
+                "version": "original",
+                "document_id": "amd-0000002488-26-000018",
+                "accession": "0000002488-26-000018",
+                "form": "10-K",
+                "filed": "2026-02-04",
+                "canonical_url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm",
+                "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000002488.json",
+                "snapshot_sha256": "21a29c75076d90fced568785d855fc427a15c7458bc0bb153a9dedd88ad3349e",
+                "retrieved_at": "2026-10-15T17:13:59.996062+00:00",
+                "warnings": [],
+                "inputs": [],
+                "formula": null,
+                "status": "available",
+                "tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+                "value": 34639000000,
+                "conflicting_comparatives": [],
+                "observation_id": "4e14be23082835cbd76e6ff53e1ec7bb64cd96415e5eeaff8c20ab4fd7fa407d",
+                "source_id": "F1",
+                "section": "financial_observation",
+                "inspection_url": "/api/financial/observations/4e14be23082835cbd76e6ff53e1ec7bb64cd96415e5eeaff8c20ab4fd7fa407d",
+                "text": "AMD FY2025 FY annual: revenue = 34639000000 USD; 2024-12-29 through 2025-12-27; original accession 0000002488-26-000018."
+              },
+              {
+                "kind": "financial_observation",
+                "company": "AMD",
+                "fiscal_year": 2025,
+                "period": "FY",
+                "basis": "annual",
+                "start": "2024-12-29",
+                "end": "2025-12-27",
+                "fiscal_start": "2024-12-29",
+                "fiscal_end": "2025-12-27",
+                "metric": "operating_cash_flow",
+                "unit": "USD",
+                "accounting_basis": "US GAAP consolidated",
+                "revision_basis": "original_report",
+                "version": "original",
+                "document_id": "amd-0000002488-26-000018",
+                "accession": "0000002488-26-000018",
+                "form": "10-K",
+                "filed": "2026-02-04",
+                "canonical_url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm",
+                "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000002488.json",
+                "snapshot_sha256": "21a29c75076d90fced568785d855fc427a15c7458bc0bb153a9dedd88ad3349e",
+                "retrieved_at": "2026-10-15T17:13:59.996062+00:00",
+                "warnings": [],
+                "inputs": [],
+                "formula": null,
+                "status": "available",
+                "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+                "value": 7709000000,
+                "conflicting_comparatives": [],
+                "observation_id": "fe3438de140076e0723ac6e6f5b4669195035f3e2049496b8b1af101d66c62e9",
+                "source_id": "F2",
+                "section": "financial_observation",
+                "inspection_url": "/api/financial/observations/fe3438de140076e0723ac6e6f5b4669195035f3e2049496b8b1af101d66c62e9",
+                "text": "AMD FY2025 FY annual: operating_cash_flow = 7709000000 USD; 2024-12-29 through 2025-12-27; original accession 0000002488-26-000018."
+              }
+            ],
+            "gaps": []
+          }
+        },
+        {
+          "type": "trace",
+          "data": {
+            "agent": "Financial Data",
+            "provider": "Codex subscription",
+            "model": "gpt-6.1-sol",
+            "reason": "Select source-linked financial observations with exact fiscal intervals and original accessions",
+            "max_tool_calls": 8,
+            "node": "provider_route",
+            "activity_id": "worker-1",
+            "request_id": "a9b595bf30c24f5f89a5509db69983a3",
+            "invocation_id": "1d0213c074e44892a8fa9fdcb1780271",
+            "policy": "local-subscription",
+            "publisher": "OpenAI",
+            "rule": "selected_profile"
+          }
+        },
+        {
+          "type": "tool",
+          "data": {
+            "name": "query_financials",
+            "arguments": {
+              "company": "AMD",
+              "year": 2025,
+              "period": "FY",
+              "basis": "annual",
+              "metrics": [
+                "revenue",
+                "operating_cash_flow"
+              ]
+            }
+          }
+        },
+        {
+          "type": "evidence",
+          "data": {
+            "sources": [
+              {
+                "kind": "financial_observation",
+                "company": "AMD",
+                "fiscal_year": 2025,
+                "period": "FY",
+                "basis": "annual",
+                "start": "2024-12-29",
+                "end": "2025-12-27",
+                "fiscal_start": "2024-12-29",
+                "fiscal_end": "2025-12-27",
+                "metric": "revenue",
+                "unit": "USD",
+                "accounting_basis": "US GAAP consolidated",
+                "revision_basis": "original_report",
+                "version": "original",
+                "document_id": "amd-0000002488-26-000018",
+                "accession": "0000002488-26-000018",
+                "form": "10-K",
+                "filed": "2026-02-04",
+                "canonical_url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm",
+                "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000002488.json",
+                "snapshot_sha256": "21a29c75076d90fced568785d855fc427a15c7458bc0bb153a9dedd88ad3349e",
+                "retrieved_at": "2026-10-15T17:13:59.996062+00:00",
+                "warnings": [],
+                "inputs": [],
+                "formula": null,
+                "status": "available",
+                "tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+                "value": 34639000000,
+                "conflicting_comparatives": [],
+                "observation_id": "4e14be23082835cbd76e6ff53e1ec7bb64cd96415e5eeaff8c20ab4fd7fa407d",
+                "source_id": "F1",
+                "section": "financial_observation",
+                "inspection_url": "/api/financial/observations/4e14be23082835cbd76e6ff53e1ec7bb64cd96415e5eeaff8c20ab4fd7fa407d",
+                "text": "AMD FY2025 FY annual: revenue = 34639000000 USD; 2024-12-29 through 2025-12-27; original accession 0000002488-26-000018."
+              },
+              {
+                "kind": "financial_observation",
+                "company": "AMD",
+                "fiscal_year": 2025,
+                "period": "FY",
+                "basis": "annual",
+                "start": "2024-12-29",
+                "end": "2025-12-27",
+                "fiscal_start": "2024-12-29",
+                "fiscal_end": "2025-12-27",
+                "metric": "operating_cash_flow",
+                "unit": "USD",
+                "accounting_basis": "US GAAP consolidated",
+                "revision_basis": "original_report",
+                "version": "original",
+                "document_id": "amd-0000002488-26-000018",
+                "accession": "0000002488-26-000018",
+                "form": "10-K",
+                "filed": "2026-02-04",
+                "canonical_url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm",
+                "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000002488.json",
+                "snapshot_sha256": "21a29c75076d90fced568785d855fc427a15c7458bc0bb153a9dedd88ad3349e",
+                "retrieved_at": "2026-10-15T17:13:59.996062+00:00",
+                "warnings": [],
+                "inputs": [],
+                "formula": null,
+                "status": "available",
+                "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+                "value": 7709000000,
+                "conflicting_comparatives": [],
+                "observation_id": "fe3438de140076e0723ac6e6f5b4669195035f3e2049496b8b1af101d66c62e9",
+                "source_id": "F2",
+                "section": "financial_observation",
+                "inspection_url": "/api/financial/observations/fe3438de140076e0723ac6e6f5b4669195035f3e2049496b8b1af101d66c62e9",
+                "text": "AMD FY2025 FY annual: operating_cash_flow = 7709000000 USD; 2024-12-29 through 2025-12-27; original accession 0000002488-26-000018."
+              }
+            ],
+            "gaps": []
+          }
+        },
+        {
+          "type": "tool",
+          "data": {
+            "name": "report_outcome",
+            "arguments": {
+              "status": "complete",
+              "missing": []
+            }
+          }
+        },
+        {
+          "type": "evidence",
+          "data": {
+            "status": "complete",
+            "missing_outputs": []
+          }
+        },
+        {
+          "type": "token",
+          "data": "-"
+        },
+        {
+          "type": "token",
+          "data": " AMD"
+        },
+        {
+          "type": "token",
+          "data": " FY"
+        },
+        {
+          "type": "token",
+          "data": "202"
+        },
+        {
+          "type": "token",
+          "data": "5"
+        },
+        {
+          "type": "token",
+          "data": " covered"
+        },
+        {
+          "type": "token",
+          "data": " December"
+        },
+        {
+          "type": "token",
+          "data": " "
+        },
+        {
+          "type": "token",
+          "data": "29"
+        },
+        {
+          "type": "token",
+          "data": ","
+        },
+        {
+          "type": "token",
+          "data": " "
+        },
+        {
+          "type": "token",
+          "data": "202"
+        },
+        {
+          "type": "token",
+          "data": "4"
+        },
+        {
+          "type": "token",
+          "data": "\u2013"
+        },
+        {
+          "type": "token",
+          "data": "December"
+        },
+        {
+          "type": "token",
+          "data": " "
+        },
+        {
+          "type": "token",
+          "data": "27"
+        },
+        {
+          "type": "token",
+          "data": ","
+        },
+        {
+          "type": "token",
+          "data": " "
+        },
+        {
+          "type": "token",
+          "data": "202"
+        },
+        {
+          "type": "token",
+          "data": "5"
+        },
+        {
+          "type": "token",
+          "data": ";"
+        },
+        {
+          "type": "token",
+          "data": " amounts"
+        },
+        {
+          "type": "token",
+          "data": " are"
+        },
+        {
+          "type": "token",
+          "data": " consolidated"
+        },
+        {
+          "type": "token",
+          "data": " US"
+        },
+        {
+          "type": "token",
+          "data": " GA"
+        },
+        {
+          "type": "token",
+          "data": "AP"
+        },
+        {
+          "type": "token",
+          "data": ","
+        },
+        {
+          "type": "token",
+          "data": " USD"
+        },
+        {
+          "type": "token",
+          "data": ","
+        },
+        {
+          "type": "token",
+          "data": " on"
+        },
+        {
+          "type": "token",
+          "data": " the"
+        },
+        {
+          "type": "token",
+          "data": " original"
+        },
+        {
+          "type": "token",
+          "data": "-report"
+        },
+        {
+          "type": "token",
+          "data": " basis"
+        },
+        {
+          "type": "token",
+          "data": "."
+        },
+        {
+          "type": "token",
+          "data": " ["
+        },
+        {
+          "type": "token",
+          "data": "F"
+        },
+        {
+          "type": "token",
+          "data": "1"
+        },
+        {
+          "type": "token",
+          "data": "]["
+        },
+        {
+          "type": "token",
+          "data": "F"
+        },
+        {
+          "type": "token",
+          "data": "2"
+        },
+        {
+          "type": "token",
+          "data": "]\n"
+        },
+        {
+          "type": "token",
+          "data": "-"
+        },
+        {
+          "type": "token",
+          "data": " Revenue"
+        },
+        {
+          "type": "token",
+          "data": ":"
+        },
+        {
+          "type": "token",
+          "data": " $"
+        },
+        {
+          "type": "token",
+          "data": "34"
+        },
+        {
+          "type": "token",
+          "data": ","
+        },
+        {
+          "type": "token",
+          "data": "639"
+        },
+        {
+          "type": "token",
+          "data": ","
+        },
+        {
+          "type": "token",
+          "data": "000"
+        },
+        {
+          "type": "token",
+          "data": ","
+        },
+        {
+          "type": "token",
+          "data": "000"
+        },
+        {
+          "type": "token",
+          "data": "."
+        },
+        {
+          "type": "token",
+          "data": " ["
+        },
+        {
+          "type": "token",
+          "data": "F"
+        },
+        {
+          "type": "token",
+          "data": "1"
+        },
+        {
+          "type": "token",
+          "data": "]\n"
+        },
+        {
+          "type": "token",
+          "data": "-"
+        },
+        {
+          "type": "token",
+          "data": " Operating"
+        },
+        {
+          "type": "token",
+          "data": " cash"
+        },
+        {
+          "type": "token",
+          "data": " flow"
+        },
+        {
+          "type": "token",
+          "data": ":"
+        },
+        {
+          "type": "token",
+          "data": " $"
+        },
+        {
+          "type": "token",
+          "data": "7"
+        },
+        {
+          "type": "token",
+          "data": ","
+        },
+        {
+          "type": "token",
+          "data": "709"
+        },
+        {
+          "type": "token",
+          "data": ","
+        },
+        {
+          "type": "token",
+          "data": "000"
+        },
+        {
+          "type": "token",
+          "data": ","
+        },
+        {
+          "type": "token",
+          "data": "000"
+        },
+        {
+          "type": "token",
+          "data": "."
+        },
+        {
+          "type": "token",
+          "data": " ["
+        },
+        {
+          "type": "token",
+          "data": "F"
+        },
+        {
+          "type": "token",
+          "data": "2"
+        },
+        {
+          "type": "token",
+          "data": "]\n"
+        },
+        {
+          "type": "token",
+          "data": "-"
+        },
+        {
+          "type": "token",
+          "data": " Source"
+        },
+        {
+          "type": "token",
+          "data": ":"
+        },
+        {
+          "type": "token",
+          "data": " original"
+        },
+        {
+          "type": "token",
+          "data": " Form"
+        },
+        {
+          "type": "token",
+          "data": " "
+        },
+        {
+          "type": "token",
+          "data": "10"
+        },
+        {
+          "type": "token",
+          "data": "-K"
+        },
+        {
+          "type": "token",
+          "data": ","
+        },
+        {
+          "type": "token",
+          "data": " filed"
+        },
+        {
+          "type": "token",
+          "data": " February"
+        },
+        {
+          "type": "token",
+          "data": " "
+        },
+        {
+          "type": "token",
+          "data": "4"
+        },
+        {
+          "type": "token",
+          "data": ","
+        },
+        {
+          "type": "token",
+          "data": " "
+        },
+        {
+          "type": "token",
+          "data": "202"
+        },
+        {
+          "type": "token",
+          "data": "6"
+        },
+        {
+          "type": "token",
+          "data": ","
+        },
+        {
+          "type": "token",
+          "data": " accession"
+        },
+        {
+          "type": "token",
+          "data": " "
+        },
+        {
+          "type": "token",
+          "data": "000"
+        },
+        {
+          "type": "token",
+          "data": "000"
+        },
+        {
+          "type": "token",
+          "data": "248"
+        },
+        {
+          "type": "token",
+          "data": "8"
+        },
+        {
+          "type": "token",
+          "data": "-"
+        },
+        {
+          "type": "token",
+          "data": "26"
+        },
+        {
+          "type": "token",
+          "data": "-"
+        },
+        {
+          "type": "token",
+          "data": "000"
+        },
+        {
+          "type": "token",
+          "data": "018"
+        },
+        {
+          "type": "token",
+          "data": "."
+        },
+        {
+          "type": "token",
+          "data": " ["
+        },
+        {
+          "type": "token",
+          "data": "F"
+        },
+        {
+          "type": "token",
+          "data": "1"
+        },
+        {
+          "type": "token",
+          "data": "]["
+        },
+        {
+          "type": "token",
+          "data": "F"
+        },
+        {
+          "type": "token",
+          "data": "2"
+        },
+        {
+          "type": "token",
+          "data": "]"
+        },
+        {
+          "type": "sources",
+          "data": [
+            {
+              "kind": "financial_observation",
+              "company": "AMD",
+              "fiscal_year": 2025,
+              "period": "FY",
+              "basis": "annual",
+              "start": "2024-12-29",
+              "end": "2025-12-27",
+              "fiscal_start": "2024-12-29",
+              "fiscal_end": "2025-12-27",
+              "metric": "revenue",
+              "unit": "USD",
+              "accounting_basis": "US GAAP consolidated",
+              "revision_basis": "original_report",
+              "version": "original",
+              "document_id": "amd-0000002488-26-000018",
+              "accession": "0000002488-26-000018",
+              "form": "10-K",
+              "filed": "2026-02-04",
+              "canonical_url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm",
+              "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000002488.json",
+              "snapshot_sha256": "21a29c75076d90fced568785d855fc427a15c7458bc0bb153a9dedd88ad3349e",
+              "retrieved_at": "2026-10-15T17:13:59.996062+00:00",
+              "warnings": [],
+              "inputs": [],
+              "formula": null,
+              "status": "available",
+              "tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+              "value": 34639000000,
+              "conflicting_comparatives": [],
+              "observation_id": "4e14be23082835cbd76e6ff53e1ec7bb64cd96415e5eeaff8c20ab4fd7fa407d",
+              "source_id": "F1",
+              "section": "financial_observation",
+              "inspection_url": "/api/financial/observations/4e14be23082835cbd76e6ff53e1ec7bb64cd96415e5eeaff8c20ab4fd7fa407d",
+              "text": "AMD FY2025 FY annual: revenue = 34639000000 USD; 2024-12-29 through 2025-12-27; original accession 0000002488-26-000018."
+            },
+            {
+              "kind": "financial_observation",
+              "company": "AMD",
+              "fiscal_year": 2025,
+              "period": "FY",
+              "basis": "annual",
+              "start": "2024-12-29",
+              "end": "2025-12-27",
+              "fiscal_start": "2024-12-29",
+              "fiscal_end": "2025-12-27",
+              "metric": "operating_cash_flow",
+              "unit": "USD",
+              "accounting_basis": "US GAAP consolidated",
+              "revision_basis": "original_report",
+              "version": "original",
+              "document_id": "amd-0000002488-26-000018",
+              "accession": "0000002488-26-000018",
+              "form": "10-K",
+              "filed": "2026-02-04",
+              "canonical_url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm",
+              "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000002488.json",
+              "snapshot_sha256": "21a29c75076d90fced568785d855fc427a15c7458bc0bb153a9dedd88ad3349e",
+              "retrieved_at": "2026-10-15T17:13:59.996062+00:00",
+              "warnings": [],
+              "inputs": [],
+              "formula": null,
+              "status": "available",
+              "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+              "value": 7709000000,
+              "conflicting_comparatives": [],
+              "observation_id": "fe3438de140076e0723ac6e6f5b4669195035f3e2049496b8b1af101d66c62e9",
+              "source_id": "F2",
+              "section": "financial_observation",
+              "inspection_url": "/api/financial/observations/fe3438de140076e0723ac6e6f5b4669195035f3e2049496b8b1af101d66c62e9",
+              "text": "AMD FY2025 FY annual: operating_cash_flow = 7709000000 USD; 2024-12-29 through 2025-12-27; original accession 0000002488-26-000018."
+            }
+          ]
+        },
+        {
+          "type": "trace",
+          "data": {
+            "agent": "Supervisor",
+            "node": "worker_outcome",
+            "worker": "data",
+            "outcome": "completed",
+            "evidence_count": 2,
+            "tool_calls": 2,
+            "missing_inputs": []
+          }
+        },
+        {
+          "type": "activity",
+          "data": {
+            "id": "worker-1",
+            "agent": "Financial Data",
+            "status": "completed",
+            "sources": [
+              {
+                "kind": "financial_observation",
+                "company": "AMD",
+                "fiscal_year": 2025,
+                "period": "FY",
+                "basis": "annual",
+                "start": "2024-12-29",
+                "end": "2025-12-27",
+                "fiscal_start": "2024-12-29",
+                "fiscal_end": "2025-12-27",
+                "metric": "revenue",
+                "unit": "USD",
+                "accounting_basis": "US GAAP consolidated",
+                "revision_basis": "original_report",
+                "version": "original",
+                "document_id": "amd-0000002488-26-000018",
+                "accession": "0000002488-26-000018",
+                "form": "10-K",
+                "filed": "2026-02-04",
+                "canonical_url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm",
+                "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000002488.json",
+                "snapshot_sha256": "21a29c75076d90fced568785d855fc427a15c7458bc0bb153a9dedd88ad3349e",
+                "retrieved_at": "2026-10-15T17:13:59.996062+00:00",
+                "warnings": [],
+                "inputs": [],
+                "formula": null,
+                "status": "available",
+                "tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+                "value": 34639000000,
+                "conflicting_comparatives": [],
+                "observation_id": "4e14be23082835cbd76e6ff53e1ec7bb64cd96415e5eeaff8c20ab4fd7fa407d",
+                "source_id": "F1",
+                "section": "financial_observation",
+                "inspection_url": "/api/financial/observations/4e14be23082835cbd76e6ff53e1ec7bb64cd96415e5eeaff8c20ab4fd7fa407d",
+                "text": "AMD FY2025 FY annual: revenue = 34639000000 USD; 2024-12-29 through 2025-12-27; original accession 0000002488-26-000018."
+              },
+              {
+                "kind": "financial_observation",
+                "company": "AMD",
+                "fiscal_year": 2025,
+                "period": "FY",
+                "basis": "annual",
+                "start": "2024-12-29",
+                "end": "2025-12-27",
+                "fiscal_start": "2024-12-29",
+                "fiscal_end": "2025-12-27",
+                "metric": "operating_cash_flow",
+                "unit": "USD",
+                "accounting_basis": "US GAAP consolidated",
+                "revision_basis": "original_report",
+                "version": "original",
+                "document_id": "amd-0000002488-26-000018",
+                "accession": "0000002488-26-000018",
+                "form": "10-K",
+                "filed": "2026-02-04",
+                "canonical_url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm",
+                "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000002488.json",
+                "snapshot_sha256": "21a29c75076d90fced568785d855fc427a15c7458bc0bb153a9dedd88ad3349e",
+                "retrieved_at": "2026-10-15T17:13:59.996062+00:00",
+                "warnings": [],
+                "inputs": [],
+                "formula": null,
+                "status": "available",
+                "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+                "value": 7709000000,
+                "conflicting_comparatives": [],
+                "observation_id": "fe3438de140076e0723ac6e6f5b4669195035f3e2049496b8b1af101d66c62e9",
+                "source_id": "F2",
+                "section": "financial_observation",
+                "inspection_url": "/api/financial/observations/fe3438de140076e0723ac6e6f5b4669195035f3e2049496b8b1af101d66c62e9",
+                "text": "AMD FY2025 FY annual: operating_cash_flow = 7709000000 USD; 2024-12-29 through 2025-12-27; original accession 0000002488-26-000018."
+              }
+            ],
+            "elapsed_ms": 22771
+          }
+        },
+        {
+          "type": "activity",
+          "data": {
+            "id": "review",
+            "agent": "Answer Reviewer",
+            "status": "running",
+            "task": "Check answer",
+            "elapsed_ms": 22930
+          }
+        },
+        {
+          "type": "trace",
+          "data": {
+            "agent": "Answer Reviewer",
+            "provider": "Codex subscription",
+            "model": "gpt-6.1-sol",
+            "reason": "Understand every requested output and check original-request coverage",
+            "max_tool_calls": 1,
+            "node": "provider_route",
+            "activity_id": "review",
+            "request_id": "a9b595bf30c24f5f89a5509db69983a3",
+            "invocation_id": "1225752599c643029a07bd3540813f5f",
+            "policy": "local-subscription",
+            "publisher": "OpenAI",
+            "rule": "selected_profile"
+          }
+        },
+        {
+          "type": "trace",
+          "data": {
+            "agent": "Answer Reviewer",
+            "provider": "Codex subscription",
+            "model": "gpt-6.1-sol",
+            "reason": "Understand every requested output and check original-request coverage",
+            "max_tool_calls": 1,
+            "node": "provider_route",
+            "activity_id": "review",
+            "request_id": "a9b595bf30c24f5f89a5509db69983a3",
+            "invocation_id": "64d9b10a74d04cc6b5dcd8eb07750515",
+            "policy": "local-subscription",
+            "publisher": "OpenAI",
+            "rule": "selected_profile"
+          }
+        },
+        {
+          "type": "trace",
+          "data": {
+            "agent": "Supervisor",
+            "node": "answer_coverage",
+            "results": [
+              {
+                "id": "R1",
+                "addressed": true,
+                "citations": [
+                  "F1",
+                  "F2"
+                ],
+                "missing": ""
+              }
+            ],
+            "missing": [],
+            "unsupported_claims": [],
+            "removed_claims": [
+              "AMD FY2025 covered December 29, 2024\u2013December 27, 2025; amounts are consolidated US GAAP, USD, on the original-report basis."
+            ]
+          }
+        },
+        {
+          "type": "activity",
+          "data": {
+            "id": "review",
+            "agent": "Answer Reviewer",
+            "status": "completed",
+            "elapsed_ms": 46711
+          }
+        },
+        {
+          "type": "activity",
+          "data": {
+            "id": "grounding",
+            "agent": "Grounding Reviewer",
+            "status": "running",
+            "task": "Check each claim against exact source quotes",
+            "elapsed_ms": 46711
+          }
+        },
+        {
+          "type": "trace",
+          "data": {
+            "agent": "Grounding Reviewer",
+            "provider": "Codex subscription",
+            "model": "gpt-6.1-sol",
+            "reason": "Understand every requested output and check original-request coverage",
+            "max_tool_calls": 1,
+            "node": "provider_route",
+            "activity_id": "grounding",
+            "request_id": "a9b595bf30c24f5f89a5509db69983a3",
+            "invocation_id": "d36565b4ac1c4fa59c28258a0bfd9432",
+            "policy": "local-subscription",
+            "publisher": "OpenAI",
+            "rule": "selected_profile"
+          }
+        },
+        {
+          "type": "trace",
+          "data": {
+            "agent": "Grounding Reviewer",
+            "node": "claim_grounding",
+            "complete": true,
+            "checked_units": 4,
+            "total_units": 4,
+            "removed_units": [],
+            "errors": [],
+            "limits": [],
+            "repair": {
+              "attempted": false,
+              "issues": {},
+              "recovered_ids": [],
+              "failed_ids": []
+            }
+          }
+        },
+        {
+          "type": "activity",
+          "data": {
+            "id": "grounding",
+            "agent": "Grounding Reviewer",
+            "status": "completed",
+            "elapsed_ms": 63567
+          }
+        },
+        {
+          "type": "answer",
+          "data": "[F1][F2]\n- Revenue: $34,639,000,000. [F1]\n- Operating cash flow: $7,709,000,000. [F2]\n- Source: original Form 10-K, filed February 4, 2026, accession 0000002488-26-000018. [F1][F2]"
+        },
+        {
+          "type": "sources",
+          "data": [
+            {
+              "kind": "financial_observation",
+              "company": "AMD",
+              "fiscal_year": 2025,
+              "period": "FY",
+              "basis": "annual",
+              "start": "2024-12-29",
+              "end": "2025-12-27",
+              "fiscal_start": "2024-12-29",
+              "fiscal_end": "2025-12-27",
+              "metric": "revenue",
+              "unit": "USD",
+              "accounting_basis": "US GAAP consolidated",
+              "revision_basis": "original_report",
+              "version": "original",
+              "document_id": "amd-0000002488-26-000018",
+              "accession": "0000002488-26-000018",
+              "form": "10-K",
+              "filed": "2026-02-04",
+              "canonical_url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm",
+              "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000002488.json",
+              "snapshot_sha256": "21a29c75076d90fced568785d855fc427a15c7458bc0bb153a9dedd88ad3349e",
+              "retrieved_at": "2026-10-15T17:13:59.996062+00:00",
+              "warnings": [],
+              "inputs": [],
+              "formula": null,
+              "status": "available",
+              "tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+              "value": 34639000000,
+              "conflicting_comparatives": [],
+              "observation_id": "4e14be23082835cbd76e6ff53e1ec7bb64cd96415e5eeaff8c20ab4fd7fa407d",
+              "source_id": "F1",
+              "section": "financial_observation",
+              "inspection_url": "/api/financial/observations/4e14be23082835cbd76e6ff53e1ec7bb64cd96415e5eeaff8c20ab4fd7fa407d",
+              "text": "AMD FY2025 FY annual: revenue = 34639000000 USD; 2024-12-29 through 2025-12-27; original accession 0000002488-26-000018."
+            },
+            {
+              "kind": "financial_observation",
+              "company": "AMD",
+              "fiscal_year": 2025,
+              "period": "FY",
+              "basis": "annual",
+              "start": "2024-12-29",
+              "end": "2025-12-27",
+              "fiscal_start": "2024-12-29",
+              "fiscal_end": "2025-12-27",
+              "metric": "operating_cash_flow",
+              "unit": "USD",
+              "accounting_basis": "US GAAP consolidated",
+              "revision_basis": "original_report",
+              "version": "original",
+              "document_id": "amd-0000002488-26-000018",
+              "accession": "0000002488-26-000018",
+              "form": "10-K",
+              "filed": "2026-02-04",
+              "canonical_url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm",
+              "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000002488.json",
+              "snapshot_sha256": "21a29c75076d90fced568785d855fc427a15c7458bc0bb153a9dedd88ad3349e",
+              "retrieved_at": "2026-10-15T17:13:59.996062+00:00",
+              "warnings": [],
+              "inputs": [],
+              "formula": null,
+              "status": "available",
+              "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+              "value": 7709000000,
+              "conflicting_comparatives": [],
+              "observation_id": "fe3438de140076e0723ac6e6f5b4669195035f3e2049496b8b1af101d66c62e9",
+              "source_id": "F2",
+              "section": "financial_observation",
+              "inspection_url": "/api/financial/observations/fe3438de140076e0723ac6e6f5b4669195035f3e2049496b8b1af101d66c62e9",
+              "text": "AMD FY2025 FY annual: operating_cash_flow = 7709000000 USD; 2024-12-29 through 2025-12-27; original accession 0000002488-26-000018."
+            }
+          ]
+        },
+        {
+          "type": "trace",
+          "data": {
+            "agent": "Supervisor",
+            "node": "termination",
+            "reason": "All requested outputs have verified worker outcomes",
+            "task": {
+              "requested_outputs": [
+                "State AMD FY2025 revenue and operating cash flow with sources."
+              ],
+              "required_workers": [
+                "data"
+              ],
+              "plan": [
+                {
+                  "worker": "data",
+                  "output": "financial_inputs",
+                  "reason": "Requested output identified from the whole question",
+                  "depends_on": []
+                }
+              ],
+              "completed_outputs": [
+                "financial_inputs"
+              ],
+              "worker_outcomes": {
+                "data": "completed"
+              },
+              "registered_evidence": {
+                "F1": {
+                  "source_id": "F1",
+                  "owner": "data",
+                  "kind": "financial_observation",
+                  "company": "AMD",
+                  "start": "2024-12-29",
+                  "end": "2025-12-27",
+                  "fiscal_year": 2025,
+                  "fiscal_start": "2024-12-29",
+                  "fiscal_end": "2025-12-27",
+                  "value": "34639000000",
+                  "unit": "USD",
+                  "accounting_basis": "US GAAP consolidated",
+                  "period": "FY",
+                  "basis": "annual",
+                  "metric": "revenue",
+                  "status": "available",
+                  "freshness": null,
+                  "currency": null,
+                  "url": null,
+                  "publisher": null,
+                  "source_tier": null,
+                  "published_date": null,
+                  "as_of": null,
+                  "inspection_url": "/api/financial/observations/4e14be23082835cbd76e6ff53e1ec7bb64cd96415e5eeaff8c20ab4fd7fa407d",
+                  "source_ids": [],
+                  "bundle_id": null,
+                  "identity": "f7878d214a3a758431626a42aeae977ff74d73b14df1dca560567f12f3fa7c52"
+                },
+                "F2": {
+                  "source_id": "F2",
+                  "owner": "data",
+                  "kind": "financial_observation",
+                  "company": "AMD",
+                  "start": "2024-12-29",
+                  "end": "2025-12-27",
+                  "fiscal_year": 2025,
+                  "fiscal_start": "2024-12-29",
+                  "fiscal_end": "2025-12-27",
+                  "value": "7709000000",
+                  "unit": "USD",
+                  "accounting_basis": "US GAAP consolidated",
+                  "period": "FY",
+                  "basis": "annual",
+                  "metric": "operating_cash_flow",
+                  "status": "available",
+                  "freshness": null,
+                  "currency": null,
+                  "url": null,
+                  "publisher": null,
+                  "source_tier": null,
+                  "published_date": null,
+                  "as_of": null,
+                  "inspection_url": "/api/financial/observations/fe3438de140076e0723ac6e6f5b4669195035f3e2049496b8b1af101d66c62e9",
+                  "source_ids": [],
+                  "bundle_id": null,
+                  "identity": "6ab2ccb376928337f4efdc4f168183f97fd49707bea32e52759e366a259733c3"
+                }
+              },
+              "missing_inputs": [],
+              "reported_gaps": [],
+              "followups": 0,
+              "tool_calls": 2,
+              "steps": 1,
+              "terminal": "completed"
+            }
+          }
+        },
+        {
+          "type": "complete",
+          "data": {
+            "status": "completed",
+            "verified_citations": true,
+            "provider_routes": [
+              {
+                "agent": "Request Planner",
+                "provider": "Codex subscription",
+                "model": "gpt-6.1-sol",
+                "reason": "Understand every requested output and check original-request coverage",
+                "max_tool_calls": 1,
+                "node": "provider_route",
+                "activity_id": "plan",
+                "request_id": "a9b595bf30c24f5f89a5509db69983a3",
+                "invocation_id": "db03c36b7a784e0abb9e61c822df67f4",
+                "policy": "local-subscription",
+                "publisher": "OpenAI",
+                "rule": "selected_profile"
+              },
+              {
+                "agent": "Financial Data",
+                "provider": "Codex subscription",
+                "model": "gpt-6.1-sol",
+                "reason": "Select source-linked financial observations with exact fiscal intervals and original accessions",
+                "max_tool_calls": 8,
+                "node": "provider_route",
+                "activity_id": "worker-1",
+                "request_id": "a9b595bf30c24f5f89a5509db69983a3",
+                "invocation_id": "1d0213c074e44892a8fa9fdcb1780271",
+                "policy": "local-subscription",
+                "publisher": "OpenAI",
+                "rule": "selected_profile"
+              },
+              {
+                "agent": "Answer Reviewer",
+                "provider": "Codex subscription",
+                "model": "gpt-6.1-sol",
+                "reason": "Understand every requested output and check original-request coverage",
+                "max_tool_calls": 1,
+                "node": "provider_route",
+                "activity_id": "review",
+                "request_id": "a9b595bf30c24f5f89a5509db69983a3",
+                "invocation_id": "1225752599c643029a07bd3540813f5f",
+                "policy": "local-subscription",
+                "publisher": "OpenAI",
+                "rule": "selected_profile"
+              },
+              {
+                "agent": "Answer Reviewer",
+                "provider": "Codex subscription",
+                "model": "gpt-6.1-sol",
+                "reason": "Understand every requested output and check original-request coverage",
+                "max_tool_calls": 1,
+                "node": "provider_route",
+                "activity_id": "review",
+                "request_id": "a9b595bf30c24f5f89a5509db69983a3",
+                "invocation_id": "64d9b10a74d04cc6b5dcd8eb07750515",
+                "policy": "local-subscription",
+                "publisher": "OpenAI",
+                "rule": "selected_profile"
+              },
+              {
+                "agent": "Grounding Reviewer",
+                "provider": "Codex subscription",
+                "model": "gpt-6.1-sol",
+                "reason": "Understand every requested output and check original-request coverage",
+                "max_tool_calls": 1,
+                "node": "provider_route",
+                "activity_id": "grounding",
+                "request_id": "a9b595bf30c24f5f89a5509db69983a3",
+                "invocation_id": "d36565b4ac1c4fa59c28258a0bfd9432",
+                "policy": "local-subscription",
+                "publisher": "OpenAI",
+                "rule": "selected_profile"
+              }
+            ],
+            "request_id": "a9b595bf30c24f5f89a5509db69983a3",
+            "coverage_checked": true
+          }
+        }
+      ],
+      "answer": "[F1][F2]\n\nRevenue: $34,639,000,000. [F1]\nOperating cash flow: $7,709,000,000. [F2]\nSource: original Form 10-K, filed February 4, 2026, accession 0000002488-26-000018. [F1][F2]",
+      "status": "Complete \u00b7 requested outputs checked",
+      "activity": "Supervisor\n9.5s\nComplete\nCodex subscription \u00b7 gpt-6.1-sol\nFinancial Data\n13.0s\nComplete\nCodex subscription \u00b7 gpt-6.1-sol\nAnswer Reviewer\n23.8s\nComplete\nCodex subscription \u00b7 gpt-6.1-sol\nGrounding Reviewer\n16.9s\nComplete\nCodex subscription \u00b7 gpt-6.1-sol",
+      "render_changes": [
+        {
+          "ms": 28716.799999952316,
+          "length": 10,
+          "askDisabled": true
+        },
+        {
+          "ms": 28725.199999928474,
+          "length": 18,
+          "askDisabled": true
+        },
+        {
+          "ms": 28772.699999928474,
+          "length": 27,
+          "askDisabled": true
+        },
+        {
+          "ms": 28786.199999928474,
+          "length": 31,
+          "askDisabled": true
+        },
+        {
+          "ms": 28810,
+          "length": 35,
+          "askDisabled": true
+        },
+        {
+          "ms": 28843.899999976158,
+          "length": 36,
+          "askDisabled": true
+        },
+        {
+          "ms": 28880.299999952316,
+          "length": 45,
+          "askDisabled": true
+        },
+        {
+          "ms": 28887.799999952316,
+          "length": 45,
+          "askDisabled": true
+        },
+        {
+          "ms": 28910.599999904633,
+          "length": 48,
+          "askDisabled": true
+        },
+        {
+          "ms": 28930.899999976158,
+          "length": 49,
+          "askDisabled": true
+        },
+        {
+          "ms": 28949.399999976158,
+          "length": 49,
+          "askDisabled": true
+        },
+        {
+          "ms": 28977.599999904633,
+          "length": 54,
+          "askDisabled": true
+        },
+        {
+          "ms": 28997.799999952316,
+          "length": 55,
+          "askDisabled": true
+        },
+        {
+          "ms": 29020.099999904633,
+          "length": 63,
+          "askDisabled": true
+        },
+        {
+          "ms": 29065,
+          "length": 67,
+          "askDisabled": true
+        },
+        {
+          "ms": 29075.899999976158,
+          "length": 80,
+          "askDisabled": true
+        },
+        {
+          "ms": 29103.299999952316,
+          "length": 86,
+          "askDisabled": true
+        },
+        {
+          "ms": 29132.199999928474,
+          "length": 88,
+          "askDisabled": true
+        },
+        {
+          "ms": 29162.799999952316,
+          "length": 89,
+          "askDisabled": true
+        },
+        {
+          "ms": 29177.299999952316,
+          "length": 93,
+          "askDisabled": true
+        },
+        {
+          "ms": 29192.099999904633,
+          "length": 94,
+          "askDisabled": true
+        },
+        {
+          "ms": 29225.399999976158,
+          "length": 97,
+          "askDisabled": true
+        },
+        {
+          "ms": 29241.699999928474,
+          "length": 110,
+          "askDisabled": true
+        },
+        {
+          "ms": 29261.5,
+          "length": 117,
+          "askDisabled": true
+        },
+        {
+          "ms": 29289.599999904633,
+          "length": 123,
+          "askDisabled": true
+        },
+        {
+          "ms": 29309.099999904633,
+          "length": 124,
+          "askDisabled": true
+        },
+        {
+          "ms": 29332,
+          "length": 126,
+          "askDisabled": true
+        },
+        {
+          "ms": 29353.099999904633,
+          "length": 127,
+          "askDisabled": true
+        },
+        {
+          "ms": 29360.199999928474,
+          "length": 128,
+          "askDisabled": true
+        },
+        {
+          "ms": 29393.399999976158,
+          "length": 130,
+          "askDisabled": true
+        },
+        {
+          "ms": 29408.5,
+          "length": 131,
+          "askDisabled": true
+        },
+        {
+          "ms": 29426.5,
+          "length": 132,
+          "askDisabled": true
+        },
+        {
+          "ms": 29444,
+          "length": 133,
+          "askDisabled": true
+        },
+        {
+          "ms": 29472.199999928474,
+          "length": 133,
+          "askDisabled": true
+        },
+        {
+          "ms": 29483.5,
+          "length": 141,
+          "askDisabled": true
+        },
+        {
+          "ms": 29508.799999952316,
+          "length": 142,
+          "askDisabled": true
+        },
+        {
+          "ms": 29530.5,
+          "length": 144,
+          "askDisabled": true
+        },
+        {
+          "ms": 29547.799999952316,
+          "length": 146,
+          "askDisabled": true
+        },
+        {
+          "ms": 29558.799999952316,
+          "length": 147,
+          "askDisabled": true
+        },
+        {
+          "ms": 29589.599999904633,
+          "length": 150,
+          "askDisabled": true
+        },
+        {
+          "ms": 29610.699999928474,
+          "length": 151,
+          "askDisabled": true
+        },
+        {
+          "ms": 29627.299999952316,
+          "length": 154,
+          "askDisabled": true
+        },
+        {
+          "ms": 29653.199999928474,
+          "length": 155,
+          "askDisabled": true
+        },
+        {
+          "ms": 29675.699999928474,
+          "length": 158,
+          "askDisabled": true
+        },
+        {
+          "ms": 29693.299999952316,
+          "length": 161,
+          "askDisabled": true
+        },
+        {
+          "ms": 29715.399999976158,
+          "length": 162,
+          "askDisabled": true
+        },
+        {
+          "ms": 29736.699999928474,
+          "length": 163,
+          "askDisabled": true
+        },
+        {
+          "ms": 29764.199999928474,
+          "length": 164,
+          "askDisabled": true
+        },
+        {
+          "ms": 29791.299999952316,
+          "length": 164,
+          "askDisabled": true
+        },
+        {
+          "ms": 29838.699999928474,
+          "length": 174,
+          "askDisabled": true
+        },
+        {
+          "ms": 29860.899999976158,
+          "length": 179,
+          "askDisabled": true
+        },
+        {
+          "ms": 29875.799999952316,
+          "length": 185,
+          "askDisabled": true
+        },
+        {
+          "ms": 29893.599999904633,
+          "length": 187,
+          "askDisabled": true
+        },
+        {
+          "ms": 29909.299999952316,
+          "length": 188,
+          "askDisabled": true
+        },
+        {
+          "ms": 29928.399999976158,
+          "length": 189,
+          "askDisabled": true
+        },
+        {
+          "ms": 29952.599999904633,
+          "length": 192,
+          "askDisabled": true
+        },
+        {
+          "ms": 29960.399999976158,
+          "length": 193,
+          "askDisabled": true
+        },
+        {
+          "ms": 29994.299999952316,
+          "length": 196,
+          "askDisabled": true
+        },
+        {
+          "ms": 30009.599999904633,
+          "length": 197,
+          "askDisabled": true
+        },
+        {
+          "ms": 30026.199999928474,
+          "length": 200,
+          "askDisabled": true
+        },
+        {
+          "ms": 30059.5,
+          "length": 201,
+          "askDisabled": true
+        },
+        {
+          "ms": 30076.599999904633,
+          "length": 203,
+          "askDisabled": true
+        },
+        {
+          "ms": 30093.5,
+          "length": 204,
+          "askDisabled": true
+        },
+        {
+          "ms": 30116.699999928474,
+          "length": 205,
+          "askDisabled": true
+        },
+        {
+          "ms": 30125.599999904633,
+          "length": 206,
+          "askDisabled": true
+        },
+        {
+          "ms": 30143.599999904633,
+          "length": 206,
+          "askDisabled": true
+        },
+        {
+          "ms": 30169.699999928474,
+          "length": 213,
+          "askDisabled": true
+        },
+        {
+          "ms": 30194.099999904633,
+          "length": 214,
+          "askDisabled": true
+        },
+        {
+          "ms": 30219.899999976158,
+          "length": 223,
+          "askDisabled": true
+        },
+        {
+          "ms": 30226.799999952316,
+          "length": 228,
+          "askDisabled": true
+        },
+        {
+          "ms": 30242.699999928474,
+          "length": 228,
+          "askDisabled": true
+        },
+        {
+          "ms": 30260.599999904633,
+          "length": 231,
+          "askDisabled": true
+        },
+        {
+          "ms": 30295,
+          "length": 233,
+          "askDisabled": true
+        },
+        {
+          "ms": 30313.399999976158,
+          "length": 234,
+          "askDisabled": true
+        },
+        {
+          "ms": 30360.5,
+          "length": 249,
+          "askDisabled": true
+        },
+        {
+          "ms": 30383.099999904633,
+          "length": 251,
+          "askDisabled": true
+        },
+        {
+          "ms": 30454.799999952316,
+          "length": 252,
+          "askDisabled": true
+        },
+        {
+          "ms": 30463.199999928474,
+          "length": 256,
+          "askDisabled": true
+        },
+        {
+          "ms": 30476.699999928474,
+          "length": 258,
+          "askDisabled": true
+        },
+        {
+          "ms": 30511.399999976158,
+          "length": 268,
+          "askDisabled": true
+        },
+        {
+          "ms": 30528.699999928474,
+          "length": 268,
+          "askDisabled": true
+        },
+        {
+          "ms": 30561.5,
+          "length": 272,
+          "askDisabled": true
+        },
+        {
+          "ms": 30576.299999952316,
+          "length": 275,
+          "askDisabled": true
+        },
+        {
+          "ms": 30594.699999928474,
+          "length": 278,
+          "askDisabled": true
+        },
+        {
+          "ms": 30609.5,
+          "length": 279,
+          "askDisabled": true
+        },
+        {
+          "ms": 30626.599999904633,
+          "length": 280,
+          "askDisabled": true
+        },
+        {
+          "ms": 30642.799999952316,
+          "length": 282,
+          "askDisabled": true
+        },
+        {
+          "ms": 30676.599999904633,
+          "length": 283,
+          "askDisabled": true
+        },
+        {
+          "ms": 30693,
+          "length": 286,
+          "askDisabled": true
+        },
+        {
+          "ms": 30711.199999928474,
+          "length": 289,
+          "askDisabled": true
+        },
+        {
+          "ms": 30726.5,
+          "length": 290,
+          "askDisabled": true
+        },
+        {
+          "ms": 30741.699999928474,
+          "length": 292,
+          "askDisabled": true
+        },
+        {
+          "ms": 30761.199999928474,
+          "length": 293,
+          "askDisabled": true
+        },
+        {
+          "ms": 30844.299999952316,
+          "length": 298,
+          "askDisabled": true
+        },
+        {
+          "ms": 30902.099999904633,
+          "length": 299,
+          "askDisabled": true
+        },
+        {
+          "ms": 32453.899999976158,
+          "length": 299,
+          "askDisabled": true
+        },
+        {
+          "ms": 73259.89999997616,
+          "length": 175,
+          "askDisabled": true
+        }
+      ],
+      "errors": [],
+      "bad_assets": [],
+      "available_profiles": [
+        {
+          "id": "codex",
+          "disabled": false
+        },
+        {
+          "id": "api",
+          "disabled": false
+        }
+      ],
+      "source_inspection": {
+        "citation": "[F1]",
+        "excerpt": "{\n  \"kind\": \"financial_observation\",\n  \"company\": \"AMD\",\n  \"fiscal_year\": 2025,\n  \"period\": \"FY\",\n  \"basis\": \"annual\",\n  \"start\": \"2024-12-29\",\n  \"end\": \"2025-12-27\",\n  \"fiscal_start\": \"2024-12-29\",\n  \"fiscal_end\": \"2025-12-27\",\n  \"metric\": \"revenue\",\n  \"unit\": \"USD\",\n  \"accounting_basis\": \"US GAAP consolidated\",\n  \"revision_basis\": \"original_report\",\n  \"version\": \"original\",\n  \"document_id\": \"amd-0000002488-26-000018\",\n  \"accession\": \"0000002488-26-000018\",\n  \"form\": \"10-K\",\n  \"filed\": \"2026-02-04\",\n  \"canonical_url\": \"https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm\",\n  \"facts_url\": \"https://data.sec.gov/api/xbrl/companyfacts/CIK0000002488.json\",\n  \"snapshot_sha256\": \"21a29c75076d90fced568785d855fc427a15c7458bc0bb153a9dedd88ad3349e\",\n  \"retrieved_at\": \"2026-10-15T17:13:59.996062+00:00\",\n  \"warnings\": [],\n  \"inputs\": [],\n  \"formula\": null,\n  \"status\": \"available\",\n  \"tag\": \"us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax\",\n  \"value\": 34639000000,\n  \"conflicting_comparatives\": [],\n  \"observation_id\": \"4e14be23082835cbd76e6ff53e1ec7bb64cd96415e5eeaff8c20ab4fd7fa407d\",\n  \"original_url\": \"/api/originals/amd-0000002488-26-000018\",\n  \"retrieval_url\": \"https://ir.amd.com/financial-information/sec-filings/content/0000002488-26-000018/amd-20251227.htm\",\n  \"snapshot_url\": \"/api/financial/snapshots/21a29c75076d90fced568785d855fc427a15c7458bc0bb153a9dedd88ad3349e\"\n}"
+      },
+      "artifact_checks": [],
+      "route_detail": "Supervisor\n\nPlan\n\nCodex subscription \u00b7 gpt-6.1-sol\n\nUnderstand every requested output and check original-request coverage"
+    },
+    {
+      "request": {
+        "question": "How did those compare with the prior year?",
+        "companies": [
+          "AMD"
+        ],
+        "years": [
+          2025
+        ],
+        "generation_profile": "codex"
+      },
+      "seconds": 35.01565379998647,
+      "http_status": 200,
+      "content_type": "text/event-stream; charset=utf-8",
+      "events": [
+        {
+          "type": "activity",
+          "data": {
+            "id": "plan",
+            "agent": "Supervisor",
+            "status": "running",
+            "task": "Plan",
+            "elapsed_ms": 287
+          }
+        },
+        {
+          "type": "trace",
+          "data": {
+            "agent": "Request Planner",
+            "provider": "Codex subscription",
+            "model": "gpt-6.1-sol",
+            "reason": "Understand every requested output and check original-request coverage",
+            "max_tool_calls": 1,
+            "node": "provider_route",
+            "activity_id": "plan",
+            "request_id": "89e03ddeb5c74185bf7332a9bf44db2f",
+            "invocation_id": "bfcd669045f141feab74064391a5ebe9",
+            "policy": "local-subscription",
+            "publisher": "OpenAI",
+            "rule": "selected_profile"
+          }
+        },
+        {
+          "type": "trace",
+          "data": {
+            "agent": "Supervisor",
+            "node": "request_understanding",
+            "plan": {
+              "scope_tier": "clarification",
+              "scope_reason": "\u201cThose\u201d refers to an unspecified prior subject; the selected AMD company and FY2025 do not identify which values, risks, or disclosures to compare with the prior year.",
+              "web_companies": [],
+              "outputs": [],
+              "timeframe": "recent",
+              "start_date": null,
+              "end_date": null
+            },
+            "reason": "Preserve every requested output independently of worker selection"
+          }
+        },
+        {
+          "type": "trace",
+          "data": {
+            "agent": "Supervisor",
+            "node": "scope_tier",
+            "tier": "clarification",
+            "reason": "\u201cThose\u201d refers to an unspecified prior subject; the selected AMD company and FY2025 do not identify which values, risks, or disclosures to compare with the prior year.",
+            "companies": [
+              "AMD"
+            ]
+          }
+        },
+        {
+          "type": "trace",
+          "data": {
+            "agent": "Supervisor",
+            "node": "task_selection",
+            "live_intent": "none",
+            "matched_phrase": null,
+            "price_gap": false,
+            "decision": "needs_clarification",
+            "reason": "\u201cThose\u201d refers to an unspecified prior subject; the selected AMD company and FY2025 do not identify which values, risks, or disclosures to compare with the prior year.",
+            "companies": [
+              "AMD"
+            ],
+            "selected_companies": [
+              "AMD"
+            ],
+            "years": [
+              2025
+            ],
+            "task": {
+              "requested_outputs": [],
+              "required_workers": [],
+              "plan": [],
+              "completed_outputs": [],
+              "worker_outcomes": {},
+              "registered_evidence": {},
+              "missing_inputs": [],
+              "reported_gaps": [],
+              "followups": 0,
+              "tool_calls": 0,
+              "steps": 0,
+              "terminal": "running"
+            },
+            "limits": {
+              "steps": 7,
+              "followups": 1,
+              "model_tool_calls": 64,
+              "worker_seconds": 210
+            }
+          }
+        },
+        {
+          "type": "activity",
+          "data": {
+            "id": "plan",
+            "agent": "Supervisor",
+            "status": "partial",
+            "elapsed_ms": 9262
+          }
+        },
+        {
+          "type": "answer",
+          "data": "Each request is self-contained. Please specify the company, period, task or calculation, and any assumptions needed from the prior turn."
+        },
+        {
+          "type": "trace",
+          "data": {
+            "agent": "Supervisor",
+            "node": "termination",
+            "reason": "Preserve verified findings and expose missing or unresolved outputs",
+            "task": {
+              "requested_outputs": [],
+              "required_workers": [],
+              "plan": [],
+              "completed_outputs": [],
+              "worker_outcomes": {},
+              "registered_evidence": {},
+              "missing_inputs": [],
+              "reported_gaps": [],
+              "followups": 0,
+              "tool_calls": 0,
+              "steps": 0,
+              "terminal": "needs_clarification"
+            }
+          }
+        },
+        {
+          "type": "complete",
+          "data": {
+            "status": "needs_clarification",
+            "verified_citations": false,
+            "provider_routes": [
+              {
+                "agent": "Request Planner",
+                "provider": "Codex subscription",
+                "model": "gpt-6.1-sol",
+                "reason": "Understand every requested output and check original-request coverage",
+                "max_tool_calls": 1,
+                "node": "provider_route",
+                "activity_id": "plan",
+                "request_id": "89e03ddeb5c74185bf7332a9bf44db2f",
+                "invocation_id": "bfcd669045f141feab74064391a5ebe9",
+                "policy": "local-subscription",
+                "publisher": "OpenAI",
+                "rule": "selected_profile"
+              }
+            ],
+            "request_id": "89e03ddeb5c74185bf7332a9bf44db2f"
+          }
+        }
+      ],
+      "answer": "Each request is self-contained. Please specify the company, period, task or calculation, and any assumptions needed from the prior turn.",
+      "status": "Clarification needed",
+      "activity": "Supervisor\n9.0s\nEvidence gap\nCodex subscription \u00b7 gpt-6.1-sol",
+      "render_changes": [
+        {
+          "ms": 110768.29999995232,
+          "length": 136,
+          "askDisabled": true
+        }
+      ],
+      "errors": [],
+      "bad_assets": [],
+      "available_profiles": [
+        {
+          "id": "codex",
+          "disabled": false
+        },
+        {
+          "id": "api",
+          "disabled": false
+        }
+      ],
+      "source_inspection": null,
+      "artifact_checks": [],
+      "route_detail": "Supervisor\n\nPlan\n\nCodex subscription \u00b7 gpt-6.1-sol\n\nUnderstand every requested output and check original-request coverage"
+    }
+  ]
+}

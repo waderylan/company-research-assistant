@@ -1,0 +1,26 @@
+[
+  {
+    "id": "R3-G11",
+    "sequence": true,
+    "requests": [
+      {
+        "question": "For AMD FY2025, state revenue and operating cash flow with sources.",
+        "companies": [
+          "AMD"
+        ],
+        "years": [
+          2025
+        ]
+      },
+      {
+        "question": "How did those compare with the prior year?",
+        "companies": [
+          "AMD"
+        ],
+        "years": [
+          2025
+        ]
+      }
+    ]
+  }
+]

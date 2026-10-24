@@ -1,0 +1,30 @@
+{
+  "at": "2026-10-24T20:51:58.559259+00:00",
+  "source": "authenticated Tavily usage endpoint; observation, not invoice",
+  "http_status": 200,
+  "usage": {
+    "key": {
+      "usage": 613,
+      "limit": 2000,
+      "search_usage": 570,
+      "crawl_usage": 0,
+      "extract_usage": 43,
+      "map_usage": 0,
+      "research_usage": 0
+    },
+    "account": {
+      "current_plan": "Researcher",
+      "plan_usage": 640,
+      "plan_limit": 1000,
+      "search_usage": 597,
+      "crawl_usage": 0,
+      "extract_usage": 43,
+      "map_usage": 0,
+      "research_usage": 0,
+      "paygo_usage": 0,
+      "paygo_limit": null
+    }
+  },
+  "provider_visibility": "Native and isolated Docker token ledgers checked. Authenticated billing dashboards unavailable; no balance claim. Native broad probes use Codex; only hosted container generation paid.",
+  "budget": "Round3 operating instruction about150 Tavily credits; no application credit ceiling."
+}

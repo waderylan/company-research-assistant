@@ -5,30 +5,46 @@ The application is a FastAPI browser chat backed by a LangGraph supervisor and f
 ```mermaid
 flowchart LR
   UI[Browser] -->|self-contained request| API[FastAPI and SSE]
-  API -->|question and selected scope| P[Request planner]
-  P -->|outputs and scope tier| S[Task and scope supervisor]
-  S -->|filing explanation or input task| R[Filings Research]
-  S -->|structured observation task| D[Financial Data]
-  S -->|risk comparison task| RS[Risk Summary]
-  S -->|outside research task| L[Current Developments]
-  S -->|verified inputs and calculation task| Q[Quant]
-  R -->|S evidence and outcome| S
-  D -->|F evidence and outcome| S
-  Q -->|C evidence and outcome| S
-  RS -->|risk findings and outcome| S
-  L -->|W evidence and outcome| S
-  S -->|composed answer and original question| Review[Answer coverage reviewer]
-  Review -->|coverage and repaired answer| Grounding[Source grounding reviewer]
-  Grounding -->|exact-quote checks and final answer| API
+  subgraph Graph[Compiled LangGraph]
+    Entry((START)) -->|initial state| S[supervisor: plan]
+    S -->|nonempty plan without error| W[worker: execute]
+    S -->|error or no worker tasks| Finish[finish: compose and review]
+    W -->|remaining tasks and step budget| W
+    W -->|no remaining task or step limit| Finish
+    Finish -->|final state| Exit((END))
+  end
+  API -->|question and selected scope| Entry
+  Exit -->|completed invocation| API
   API -->|tokens, activity, sources and trace| UI
-  L -->|search and extraction| MCP[Tavily Remote MCP]
-  R -->|official update check| MCP
-  RS -->|opt-in finding check| MCP
-  RS -->|complete sections and exact spans| V[Chroma and original filings]
-  R -->|retrieve and inspect| V
-  D -->|query and inspect| F[SEC Company Facts]
-  Q -->|execute and validate| A[Isolated arithmetic and artifacts]
+  S -.->|semantic planning call when needed| P[Request planner]
+  P -.->|output plan and scope tier| S
+  W -.->|filing explanation task| R[Filings Research: research_turn]
+  W -.->|structured observation task| D[Financial Data: financial_turn]
+  W -.->|risk summary or comparison task| RS[Risk Summary: risk_turn]
+  W -.->|outside research task| L[Current Developments: current_turn]
+  W -.->|verified inputs and calculation task| Q[Quant: quant_turn]
+  W -.->|supported component input task| FI[Filing input helper: filing_revenue_turn]
+  R -.->|S and W evidence plus outcome| W
+  D -.->|F evidence plus outcome| W
+  RS -.->|risk evidence and findings plus outcome| W
+  L -.->|W evidence plus outcome| W
+  Q -.->|C evidence and artifacts plus outcome| W
+  FI -.->|verified filing inputs plus outcome| W
+  Finish -.->|original question and composed answer| Review[Answer coverage reviewer]
+  Review -.->|coverage and repairs| Finish
+  Finish -.->|post-coverage answer and evidence| Grounding[Source grounding reviewer]
+  Grounding -.->|unit checks and removals| Finish
+  L -.->|search and extraction| MCP[Tavily Remote MCP]
+  R -.->|official update search| MCP
+  RS -.->|opt-in finding search| MCP
+  RS -.->|complete sections and exact spans| V[Chroma and original filings]
+  R -.->|retrieve and inspect| V
+  FI -.->|inspect original filing tables| V
+  D -.->|query and inspect| F[SEC Company Facts]
+  Q -.->|execute and validate| A[Isolated arithmetic and artifacts]
 ```
+
+Solid edges inside **Compiled LangGraph** are the actual state transitions in `cooperative_graph`: `supervisor`, `worker`, and `finish` are the only registered nodes, with START/END sentinels. `supervisor` plans once; `worker` dispatches one planned task, validates its result, advances the task state, and loops directly to itself for the next task. Dotted edges show internal function/model/tool calls and their returns, not extra graph nodes or graph transitions. The five specialists retain separate prompts and tool handlers inside `worker`; the filing-input helper provides a constrained evidence handoff. Coverage and grounding run within `finish`, subject to the conditions below. Browser events stream throughout execution, before the final state returns.
 
 ## Agent specialization
 

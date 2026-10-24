@@ -1751,6 +1751,7 @@ dependencies = [
     { name = "fastapi" },
     { name = "httpx" },
     { name = "jsonschema" },
+    { name = "langchain-community" },
     { name = "langchain-core" },
     { name = "langgraph" },
     { name = "matplotlib" },
@@ -1758,6 +1759,7 @@ dependencies = [
     { name = "pydantic" },
     { name = "pypdf" },
     { name = "python-dotenv" },
+    { name = "ragas" },
     { name = "tldextract" },
     { name = "tokenizers" },
     { name = "uvicorn" },
@@ -1765,11 +1767,9 @@ dependencies = [
 
 [package.dev-dependencies]
 dev = [
-    { name = "langchain-community" },
     { name = "playwright" },
     { name = "pytest" },
     { name = "pytest-asyncio" },
-    { name = "ragas" },
 ]
 
 [package.metadata]
@@ -1780,6 +1780,7 @@ requires-dist = [
     { name = "fastapi", specifier = "==0.143.0" },
     { name = "httpx", specifier = "==0.28.1" },
     { name = "jsonschema", specifier = "==4.26.0" },
+    { name = "langchain-community", specifier = "==0.4.1" },
     { name = "langchain-core", specifier = "==1.6.10" },
     { name = "langgraph", specifier = "==1.2.15" },
     { name = "matplotlib", specifier = "==3.11.2" },
@@ -1787,6 +1788,7 @@ requires-dist = [
     { name = "pydantic", specifier = "==2.14.1" },
     { name = "pypdf", specifier = "==6.19.0" },
     { name = "python-dotenv", specifier = "==1.2.4" },
+    { name = "ragas", specifier = "==0.4.3" },
     { name = "tldextract", specifier = "==5.3.0" },
     { name = "tokenizers", specifier = "==0.23.3" },
     { name = "uvicorn", specifier = "==0.54.0" },
@@ -1794,11 +1796,9 @@ requires-dist = [
 
 [package.metadata.requires-dev]
 dev = [
-    { name = "langchain-community", specifier = "==0.4.1" },
     { name = "playwright", specifier = "==1.64.0" },
     { name = "pytest", specifier = "==9.1.1" },
     { name = "pytest-asyncio", specifier = "==1.4.0" },
-    { name = "ragas", specifier = "==0.4.3" },
 ]
 
 [[package]]

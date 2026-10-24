@@ -1,0 +1,29 @@
+{
+  "reason": "Rylan Wade explicitly stopped work and requested a grading-impact report",
+  "frozen_cases": 72,
+  "cohorts": [
+    {
+      "cohort": "initial-native",
+      "saved_chat_captures": 30,
+      "missing_standard_chat_captures": [
+        "R3-G11",
+        "R3-G16"
+      ],
+      "sequence_case": "R3-G11 native actual two-turn browser capture exists separately; Docker sequence not run",
+      "judgment": "interrupted; no clean-round claim"
+    },
+    {
+      "cohort": "initial-docker",
+      "saved_chat_captures": 29,
+      "missing_standard_chat_captures": [
+        "R3-G11",
+        "R3-G14",
+        "R3-G16"
+      ],
+      "sequence_case": "R3-G11 native actual two-turn browser capture exists separately; Docker sequence not run",
+      "judgment": "interrupted; no clean-round claim"
+    }
+  ],
+  "runnable_extra_browser_and_failure_cases": "Not all executed before stop; not deferred to M14 merely because unrun",
+  "exit_criteria_met": false
+}

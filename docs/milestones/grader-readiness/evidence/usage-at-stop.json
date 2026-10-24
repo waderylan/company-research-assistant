@@ -1,0 +1,102 @@
+{
+  "at": "2026-10-24T21:14:48.237591+00:00",
+  "stopped_at_user_request": true,
+  "no_further_runs_authorized_or_started": true,
+  "basis": "recorded reported-token estimates; not an invoice; excludes unreported failed/cancelled attempts, Tavily, subscriptions and cloud",
+  "native_ledger": {
+    "nebius": {
+      "calls": 338,
+      "estimated_usd": "1.068496",
+      "unknown_cost_calls": 0
+    },
+    "nvidia": {
+      "calls": 55,
+      "estimated_usd": "0",
+      "unknown_cost_calls": 0
+    }
+  },
+  "native_preexisting_nebius_usd": "0.49032",
+  "containers": [
+    {
+      "container": "hw2-m15-round2-fixed",
+      "usage": {
+        "nebius": {
+          "calls": 536,
+          "estimated_usd": "1.230849",
+          "unknown_cost_calls": 0
+        },
+        "nvidia": {
+          "calls": 78,
+          "estimated_usd": "0",
+          "unknown_cost_calls": 0
+        }
+      }
+    },
+    {
+      "container": "hw2-m15-round2",
+      "usage": {
+        "nebius": {
+          "calls": 157,
+          "estimated_usd": "0.353585",
+          "unknown_cost_calls": 0
+        },
+        "nvidia": {
+          "calls": 18,
+          "estimated_usd": "0",
+          "unknown_cost_calls": 0
+        }
+      }
+    },
+    {
+      "container": "hw2-m15-stable-frozen",
+      "usage": {
+        "nebius": {
+          "calls": 178,
+          "estimated_usd": "0.383521",
+          "unknown_cost_calls": 0
+        },
+        "nvidia": {
+          "calls": 9,
+          "estimated_usd": "0",
+          "unknown_cost_calls": 0
+        }
+      }
+    },
+    {
+      "container": "hw2-m15-final",
+      "usage": {
+        "nebius": {
+          "calls": 193,
+          "estimated_usd": "0.346004",
+          "unknown_cost_calls": 0
+        },
+        "nvidia": {
+          "calls": 13,
+          "estimated_usd": "0",
+          "unknown_cost_calls": 0
+        }
+      }
+    },
+    {
+      "container": "hw2-m15-round1-actual",
+      "usage": {
+        "nebius": {
+          "calls": 187,
+          "estimated_usd": "0.475184",
+          "unknown_cost_calls": 0
+        },
+        "nvidia": {
+          "calls": 10,
+          "estimated_usd": "0",
+          "unknown_cost_calls": 0
+        }
+      }
+    },
+    {
+      "container": "hw2-m15-round1-baseline",
+      "usage": "unavailable; no zero-cost inference"
+    }
+  ],
+  "m15_recorded_nebius_estimate_usd": "3.367319",
+  "tavily_basis": "conservative two-credit estimates per recorded uncached MCP call; usage API observations retained separately, not attributed billing deltas"
+}
