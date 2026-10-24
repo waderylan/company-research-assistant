@@ -6,7 +6,7 @@ import re
 from contextlib import aclosing
 from datetime import datetime, timezone
 
-from pydantic import BaseModel, ConfigDict, Field, StrictBool
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, model_validator
 from typing import Literal
 
 from src.source_collection import ROOT
@@ -21,14 +21,32 @@ class Output(BaseModel):
     year: int | None = Field(default=None, ge=2020, le=2100)
     start_date: str | None = None
     end_date: str | None = None
+    external: bool = False
+
+
+SCOPES = ("in_scope", "web_only", "capability", "greeting", "off_domain", "needs_context")
 
 
 class RequestPlan(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    outputs: list[Output] = Field(min_length=1, max_length=8)
-    timeframe: Literal["recent", "since_filing", "reaction", "specified"]
-    start_date: str | None
-    end_date: str | None
+    scope: Literal["in_scope", "web_only", "capability", "greeting", "off_domain", "needs_context"] = "in_scope"
+    reply: str | None = None
+    external_companies: list[str] = Field(default_factory=list, max_length=4)
+    outputs: list[Output] = Field(default_factory=list, max_length=8)
+    timeframe: Literal["recent", "since_filing", "reaction", "specified"] = "recent"
+    start_date: str | None = None
+    end_date: str | None = None
+
+    @model_validator(mode="after")
+    def consistent(self):
+        if self.scope in ("in_scope", "web_only"):
+            if not self.outputs:
+                raise ValueError("A researchable request lists at least one output")
+            if self.scope == "web_only" and not self.external_companies:
+                raise ValueError("web_only names the outside companies")
+        elif not self.reply or len(self.reply.split()) > 90:
+            raise ValueError("A direct reply is required and is at most 90 words")
+        return self
 
 
 class OutputReview(BaseModel):
@@ -69,9 +87,29 @@ async def structured(prompt, name, schema, model_stream, emit, *, agent, context
     return handler.value
 
 
-async def decompose(state, model_stream, emit):
+def fact_sheet(coverage):
+    """Everything the planner may say about this application; built from the registry and index."""
+    from src.capabilities import AGENTS
+    covered = "; ".join(f"{ticker}: fiscal years {', '.join(map(str, years))}" for ticker, years in coverage.items())
+    agents = "\n".join(f"- {name}: {text.split('. ')[0].rstrip('.')}." for name, _, text in AGENTS.values())
+    return (f"Filing RAG, financial data, calculations and risk comparison cover only NVIDIA, AMD, Intel and Qualcomm ({covered}).\n"
+            f"Agents:\n{agents}\n"
+            "Current events for any public company use Tavily web search. For a company outside the four, the answer is a web-only update and is not filing-grounded.\n"
+            "Each request is self-contained; earlier messages are not remembered. Market prices, valuation and personal trading advice are out of scope.\n"
+            "Example questions: 'Compare AMD and Intel gross margin for FY2025'; 'What changed in Qualcomm's risk factors?'; 'What has NVIDIA announced recently?'")
+
+
+async def decompose(state, model_stream, emit, coverage=None):
     prompt = (ROOT / "prompts/request_plan.md").read_text(encoding="utf-8")
-    value = await structured(prompt + "\nRequest: " + json.dumps({**{k: state[k] for k in ("question", "companies", "years")}, "today": datetime.now(timezone.utc).date().isoformat(), "automatic_risk_live_checks": state.get("risk_live_check", os.getenv("RISK_LIVE_CHECK", "on") != "off")}), "submit_plan", RequestPlan.model_json_schema(), model_stream, emit, agent="Request Planner", context=RoutingContext.from_state(state, activity_id="plan", phase="planner"))
+    from src.request_routing import mentioned_companies
+    named = mentioned_companies(state["question"])
+    # Defaults filled in for a bare question are not a user selection; the planner must not read them as one.
+    selection = {"companies": named, "years": []} if state.get("scope_inferred") else {k: state[k] for k in ("companies", "years")}
+    request = {"question": state["question"], **selection, "today": datetime.now(timezone.utc).date().isoformat(),
+               "automatic_risk_live_checks": state.get("risk_live_check", os.getenv("RISK_LIVE_CHECK", "off") == "on"),
+               "companies_named_in_question": named, "scope_was_selected_by_user": not state.get("scope_inferred"),
+               "fact_sheet": fact_sheet(coverage or {})}
+    value = await structured(prompt + "\nRequest: " + json.dumps(request), "submit_plan", RequestPlan.model_json_schema(), model_stream, emit, agent="Request Planner", context=RoutingContext.from_state(state, activity_id="plan", phase="planner"))
     plan = RequestPlan.model_validate(value).model_dump()
     for scope in [plan, *plan["outputs"]]:
         for key in ("start_date", "end_date"):

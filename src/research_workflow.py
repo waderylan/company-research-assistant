@@ -98,6 +98,7 @@ class State(TypedDict, total=False):
     worker_notes: list[str]
     clarification: bool
     citation_verified: bool
+    scope_inferred: bool
 
 
 class ResearchTools:
@@ -435,6 +436,7 @@ async def events(
     financials=None,
     gateway=None,
     worker_overrides=None,
+    scope_inferred=False,
 ):
     try:
         async with aclosing(
@@ -445,7 +447,7 @@ async def events(
                 gateway=gateway,
                 worker_overrides=worker_overrides,
             ).astream(
-                {"question": question, "companies": companies, "years": years, "generation_request_id": uuid.uuid4().hex},
+                {"question": question, "companies": companies, "years": years, "generation_request_id": uuid.uuid4().hex, "scope_inferred": scope_inferred},
                 stream_mode="custom",
             )
         ) as graph_events:

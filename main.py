@@ -297,6 +297,7 @@ async def chat(
                         gateway=services.gateway,
                         worker_overrides=services.worker_overrides,
                         model_stream=model_stream,
+                        scope_inferred=bool(inferred),
                         **(
                             {"financials": services.financials or app.state.financials}
                             if services.financials is not None or app.state.financials.path.exists()

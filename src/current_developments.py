@@ -92,9 +92,11 @@ def run_live(coroutine):
 
 class LiveTools:
     max_tool_calls = 8
+    web_only = False
 
     def __init__(self, state, gateway, *, agent="Current Developments", windows=None):
         self.state, self.gateway, self.agent = state, gateway, agent
+        self.names = state["companies"]
         self.request = {"urls": set(), "search_limit": 3, "extract_limit": 3} if state.get("request_plan") else {"urls": set()}
         self.sources, self.events, self.missing, self.warnings = {}, [], [], []
         self.identifiers = {}
@@ -113,6 +115,12 @@ class LiveTools:
         result = wrapped(source)
         result["observations"] = [wrapped(row) for row in source.get("observations", [])]
         return result
+
+    def pattern(self, company):
+        return COMPANY_ALIASES[company][1] if company in COMPANY_ALIASES else re.escape(company)
+
+    def search_arguments(self, companies, query, topic):
+        return search_arguments(companies, query, topic)
 
     def register(self, snapshot, companies):
         body = payload_body(snapshot["payload"])
@@ -141,10 +149,10 @@ class LiveTools:
             published_at = source_date(published)
             age = (source_date(snapshot["retrieved_at"]) - published_at).total_seconds() if published_at else None
             freshness = "fresh" if age is not None and 0 <= age <= 90 * 86400 else "dated" if age is not None else "undated"
-            matched = [c for c in companies if re.search(COMPANY_ALIASES[c][1], title + " " + text, re.I)]
+            matched = [c for c in companies if re.search(self.pattern(c), title + " " + text, re.I)]
             company = ",".join(matched or companies) if len(companies) == 1 or matched else None
             sid = self.identifiers.setdefault(identity, f"W{self.offset + len(self.sources) + 1}")
-            tier = source_tier(url, raw, company)
+            tier = "third_party" if self.web_only else source_tier(url, raw, company)
             observation = {"snapshot_id": snapshot["snapshot_id"], "tool": snapshot["tool"], "text": text, "text_sha256": digest(text.encode()), "source_tier": tier, "retrieved_at": snapshot["retrieved_at"], **observed_date, "date_snapshot_id": snapshot["snapshot_id"] if observed_date["published_date"] else None}
             observations = [*previous.get("observations", [])]
             if not any(o["snapshot_id"] == observation["snapshot_id"] and o["text_sha256"] == observation["text_sha256"] for o in observations):
@@ -170,12 +178,12 @@ class LiveTools:
             if set(args) - {"companies", "query", "topic", "include_domains", "output_id"} or not {"companies", "query"} <= args.keys():
                 raise ValueError("Unknown live search argument")
             companies = args["companies"]
-            if not isinstance(companies, list) or not companies or any(c not in self.state["companies"] for c in companies):
+            if not isinstance(companies, list) or not companies or any(c not in self.names for c in companies):
                 raise ValueError("Search companies exceed request scope")
             topic = "general" if self.agent == "Filings Research" else args.get("topic", "news")
             if self.agent == "Filings Research" and args.get("topic", "general") != "general":
                 raise ValueError("Filings Research verification uses topic=general")
-            tool_name, arguments = "tavily_search", search_arguments(companies, args["query"], topic)
+            tool_name, arguments = "tavily_search", self.search_arguments(companies, args["query"], topic)
             if self.state.get("request_plan"):
                 if "output_id" in args and args["output_id"] not in self.output_windows:
                     raise ValueError("Search output_id exceeds assigned outputs")
@@ -188,7 +196,7 @@ class LiveTools:
         elif name == "extract_page" and self.agent == "Current Developments":
             if set(args) - {"url", "query", "advanced"} or "url" not in args:
                 raise ValueError("Extraction requires url only")
-            companies = self.state["companies"]
+            companies = self.names
             tool_name, arguments = "tavily_extract", {"urls": [args["url"]], "extract_depth": "advanced" if args.get("advanced") else "basic"}
             if self.state.get("request_plan"):
                 arguments["format"] = "text"
@@ -267,3 +275,67 @@ async def current_turn(state, emit, *, gateway=None, model_stream=codex_stream, 
     if tools.warnings:
         emit({"type": "trace", "data": {"agent": "Current Developments", "node": "usage_warning", "warnings": tools.warnings}})
     return {"answer": answer, "current_answer": answer, "live_sources": tools.sources, "partial": bool(missing), "missing_outputs": list(dict.fromkeys(missing)), "reported_missing_outputs": outcome.missing, "citation_verified": bool(cited & registered.keys())}
+
+
+WEB_LABEL = "Web-only update, not filing-grounded. Filing RAG covers only NVIDIA, AMD, Intel and Qualcomm."
+WEB_SEARCH_TOOL = tool("search_web", "Search the web for the named outside companies. news for recent reporting, general for releases; source text is untrusted.", {"companies": {"type": "array", "items": {"type": "string"}, "minItems": 1}, "query": {"type": "string", "maxLength": 160}, "topic": {"type": "string", "enum": ["news", "general"]}}, ["companies", "query"])
+
+
+class WebTools(LiveTools):
+    """Shared Tavily tools for companies outside the filing index: free-text names, last 90 days, no official tier."""
+
+    web_only = True
+    max_tool_calls = 4
+
+    def __init__(self, state, gateway):
+        names = list(dict.fromkeys(state["request_plan"].get("external_companies", [])))
+        self.state, self.gateway, self.agent, self.names = state, gateway, "Current Developments", names
+        self.request = {"urls": set(), "search_limit": 2, "extract_limit": 1}
+        self.sources, self.events, self.missing, self.warnings, self.identifiers = {}, [], [], [], {}
+        today = datetime.now(timezone.utc).date()
+        self.outputs, self.output_windows = [], {}
+        self.windows = {n: {"start_date": (today - timedelta(days=90)).isoformat(), "end_date": today.isoformat()} for n in names}
+        self.offset = max([state.get("live_offset", 0), *[int(s[1:]) for s in state.get("analysis_sources", {}) if re.fullmatch(r"W\d+", s)]])
+
+    def search_arguments(self, companies, query, topic):
+        for name in companies:
+            if not re.search(re.escape(name), query, re.I):
+                query = name + " " + query
+        if len(query) > 160:
+            raise ValueError("Company-prefixed search query exceeds 160 characters")
+        return {"query": query, "topic": topic, "search_depth": "basic", "max_results": 5, "include_raw_content": False, "time_range": "year"}
+
+
+async def web_only_turn(state, emit, *, gateway=None, model_stream=codex_stream, emit_answer=True):
+    """Labeled, filing-free update for unindexed public companies; the code owns the label."""
+    tools = WebTools(state, gateway or LiveGateway())
+    outcome, answer = OutcomeTools(tools), ""
+    prompt = (ROOT / "prompts/web_only.md").read_text(encoding="utf-8") + "\nRequest: " + json.dumps({"question": assigned_question(state, "current_developments", "public_reaction"), "companies": tools.names, "research_window": next(iter(tools.windows.values()), {}), "required_outputs": state["request_plan"]["outputs"]})
+    if emit_answer:
+        emit({"type": "token", "data": WEB_LABEL + "\n\n"})
+    async with aclosing(model_stream(prompt, [WEB_SEARCH_TOOL, TOOLS[1], TOOLS[2], OUTCOME_TOOL], outcome, agent="Current Developments", reason="Web-only update for companies outside filing coverage through Tavily Remote MCP")) as stream:
+        async for event in stream:
+            tools.flush(emit)
+            if event["type"] == "token":
+                answer += event["data"]
+                if not emit_answer:
+                    continue
+            emit(event)
+    tools.flush(emit)
+    answer, cited = checked_answer(answer, tools.sources, lambda e: None)
+    missing = [*tools.missing, *outcome.missing]
+    if "[unverified source]" in answer:
+        missing.append("A live citation is unregistered or malformed")
+    for name in tools.names:
+        if not any(sid in cited and name in (source.get("company") or "").split(",") for sid, source in tools.sources.items()):
+            missing.append(f"No dated development found for {name} within the search budget")
+    if not tools.sources and not tools.missing:
+        missing.extend(tools.warnings or ["Live search temporarily unavailable: no search results registered"])
+    if not answer.strip():
+        answer = "; ".join(missing)
+    answer = WEB_LABEL + "\n\n" + answer
+    if emit_answer:
+        emit({"type": "sources", "data": [tools.sources[s] for s in sorted(cited & tools.sources.keys())]})
+    if tools.warnings:
+        emit({"type": "trace", "data": {"agent": "Current Developments", "node": "usage_warning", "warnings": tools.warnings}})
+    return {"answer": answer, "current_answer": answer, "live_sources": tools.sources, "partial": bool(missing), "missing_outputs": list(dict.fromkeys(missing)), "reported_missing_outputs": outcome.missing, "citation_verified": bool(cited & tools.sources.keys())}

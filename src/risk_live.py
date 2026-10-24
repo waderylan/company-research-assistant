@@ -16,7 +16,7 @@ class RiskLiveChecks:
         self.state, self.risks = state, risk_tools
         self.web = LiveTools(state, gateway or LiveGateway(), agent="Risk Summary", windows={})
         self.checks, self.missing = [], []
-        self.enabled = state.get("risk_live_check", os.getenv("RISK_LIVE_CHECK", "on") != "off")
+        self.enabled = state.get("risk_live_check", os.getenv("RISK_LIVE_CHECK", "off") == "on")
         self.prohibited = web_prohibited(state["question"])
 
     def check(self, change, query=None):

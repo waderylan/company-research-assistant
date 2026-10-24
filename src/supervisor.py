@@ -18,7 +18,7 @@ from src.request_routing import plan_request, requested_metrics, risk_comparison
 from src.source_collection import digest
 from src.generation_context import RoutingContext
 
-Worker = Literal["data", "filing_inputs", "quant", "risk", "research", "current"]
+Worker = Literal["data", "filing_inputs", "quant", "risk", "research", "current", "web"]
 NAMES = {
     "data": "Financial Data",
     "filing_inputs": "Filings Research",
@@ -26,6 +26,7 @@ NAMES = {
     "risk": "Risk Summary",
     "research": "Filings Research",
     "current": "Current Developments",
+    "web": "Current Developments",
 }
 MAX_STEPS, MAX_TOOL_CALLS, MAX_FOLLOWUPS = 7, 64, 1
 WORKER_TIMEOUT_SECONDS = 210
@@ -333,6 +334,7 @@ def cooperative_graph(
         request_plan: dict
         coverage_review: dict
         original_question: str
+        scope_reply: str
 
     async def plan(state):
         writer = recorded_writer
@@ -352,6 +354,20 @@ def cooperative_graph(
         companies = [company for company in state["companies"] if company not in excluded_companies(state["question"])]
         memory_reference = bool(re.search(r"\b(?:from (?:our |the )?(?:previous|prior|last) (?:conversation|chat)|same assumptions as before|as we discussed)\b", state["question"], re.I))
         clarification = memory_reference and (not mentioned_companies(state["question"]) or not mentioned_years(state["question"]) or bool(re.search(r"same assumptions as before", state["question"], re.I)))
+        # The planner classifies scope before any gap message: greetings, off-domain and
+        # contextless requests get its short reply instead of a coverage error.
+        early, early_failed = None, False
+        if os.getenv("REQUEST_PLANNER", "semantic") == "semantic" and not clarification:
+            from src.request_plan import decompose
+            try:
+                early = await decompose({**state, "question": original_question, "companies": companies}, model_stream, writer, index.coverage())
+            except Exception:
+                early_failed = True
+        if early and early["scope"] not in ("in_scope", "web_only"):
+            task = TaskState(plan=[], requested_outputs=[early["scope"]], required_workers=[], completed_outputs=[early["scope"]])
+            writer({"type": "trace", "data": {"agent": "Supervisor", "node": "request_scope", "decision": early["scope"], "reason": "Request Planner replied directly from the application fact sheet; no worker runs", "task": task.model_dump()}})
+            writer({"type": "activity", "data": {"id": "plan", "agent": "Supervisor", "status": "completed"}})
+            return {"capability_answer": early["reply"], "scope_reply": early["scope"], "task": task.model_dump(), "evidence": {}, "worker_answers": {}, "error": "", "current": 0, "original_question": original_question, "question": original_question}
         error = scope_error(
             state["question"], companies, state["years"], index.coverage(), check_years=os.getenv("REQUEST_PLANNER", "semantic") != "semantic"
         )
@@ -360,11 +376,12 @@ def cooperative_graph(
         intent, price_gap = live_intent(state["question"]), price_request(state["question"])
         tasks, base = tasks_for(state["question"], intent=intent, price_gap=price_gap)
         semantic, planning_gap = {}, []
-        if not error and (tasks or capability) and os.getenv("REQUEST_PLANNER", "semantic") == "semantic":
-            from src.request_plan import decompose
+        if not error and (tasks or capability or early) and os.getenv("REQUEST_PLANNER", "semantic") == "semantic":
             from src.request_routing import web_prohibited
             try:
-                semantic = await decompose({**state, "question": original_question, "companies": companies}, model_stream, writer)
+                if early_failed:
+                    raise ValueError("Request planning failed")
+                semantic = early or await decompose({**state, "question": original_question, "companies": companies}, model_stream, writer, index.coverage())
                 kinds = {o["kind"] for o in semantic["outputs"]}
                 if "capabilities" in kinds and not capability:
                     capability = capability_request("What can this system do?")
@@ -377,15 +394,27 @@ def cooperative_graph(
                 tasks, base = tasks_for(state["question"], intent=intent, price_gap=price_gap)
                 owners = {"financial_inputs": "data", "checked_calculations": "quant", "filing_explanation": "research", "risk_changes": "risk", "official_update": "research", "current_developments": "current", "public_reaction": "current"}
                 needed = {owners[k] for k in kinds if k in owners}
+                external = semantic.get("external_companies", []) if semantic["scope"] == "web_only" else []
+                if external:
+                    # Outside research on unindexed issuers is a web-only mode, not a filing task.
+                    live = [o for o in semantic["outputs"] if o["kind"] in ("current_developments", "public_reaction")]
+                    indexed_live = [o for o in live if not o.get("external")]
+                    if not any(o.get("external") for o in live) and not mentioned_companies(original_question):
+                        indexed_live = []
+                    if not indexed_live:
+                        needed.discard("current")
+                    needed.add("web")
                 if "quant" in needed:
                     needed.add("data")
                     if base.revenue_component:
                         needed.add("filing_inputs")
-                tasks = [t for t in tasks if t.worker in needed and (t.worker != "current" or not forbidden)]
+                tasks = [t for t in tasks if t.worker in needed and (t.worker not in ("current", "web") or not forbidden)]
                 for worker in ("data", "quant", "risk", "research", "current"):
                     if worker in needed and not any(t.worker == worker for t in tasks) and (worker != "current" or not forbidden):
                         tasks.append(Task(worker=worker, output=next(k for k,v in owners.items() if v == worker and k in kinds) if worker != "data" or "financial_inputs" in kinds else "financial_inputs", reason="Requested output identified from the whole question"))
-                order = ["data", "filing_inputs", "quant", "risk", "research", "current"]
+                if "web" in needed and not forbidden:
+                    tasks.append(Task(worker="web", output="current_developments", reason="Web-only update for companies outside filing coverage: " + ", ".join(external)))
+                order = ["data", "filing_inputs", "quant", "risk", "research", "current", "web"]
                 tasks.sort(key=lambda t: order.index(t.worker))
                 for step in tasks:
                     step.depends_on = [worker for worker in step.depends_on if any(t.worker == worker for t in tasks)]
@@ -636,6 +665,9 @@ def cooperative_graph(
                     )
                 elif step.worker == "current":
                     result = await current_turn(local, emit, gateway=gateway, model_stream=bounded_model, emit_answer=last)
+                elif step.worker == "web":
+                    from src.current_developments import web_only_turn
+                    result = await web_only_turn(local, emit, gateway=gateway, model_stream=bounded_model, emit_answer=last)
                 elif step.worker == "research":
                     result = await research_turn(
                         index, local, emit, model_stream=bounded_model, gateway=gateway
@@ -819,7 +851,7 @@ def cooperative_graph(
             # A synthesis can explain calculations, but cannot erase a requested risk
             # or filing output. Preserve specialist evidence when the task is mixed.
             has_conflicts = any(source.get("status") == "conflicting" for source in state.get("evidence", {}).values())
-            mixed = ("risk" in answers or "current" in answers or has_conflicts
+            mixed = ("risk" in answers or "current" in answers or "web" in answers or has_conflicts
                      or ("quant" in answers and "research" in answers))
             include = [
                 t.worker
@@ -836,7 +868,7 @@ def cooperative_graph(
                 calculations = set(re.findall(r"\[(C\d+)\]", answers["quant"]))
                 if calculations and calculations <= set(re.findall(r"\[(C\d+)\]", answers["research"])):
                     include.remove("quant")
-            labels = {"quant": "Financial analysis", "research": "From the filings", "current": "Outside research", "risk": "Changes in filing risks"}
+            labels = {"quant": "Financial analysis", "research": "From the filings", "current": "Outside research", "web": "Web-only update (not filing-grounded)", "risk": "Changes in filing risks"}
             answer = "\n\n".join(
                 (labels.get(w, NAMES[w]) + ":\n" if len(include) > 1 else "") + answers[w]
                 for w in include
@@ -915,7 +947,7 @@ def cooperative_graph(
                 "data": {
                     "agent": "Supervisor",
                     "node": "termination",
-                    "reason": "Implemented capabilities described locally" if state.get("capability_answer") and not task.plan else "All requested outputs have verified worker outcomes"
+                    "reason": "Request Planner answered directly (scope: " + state["scope_reply"] + ")" if state.get("scope_reply") else "Implemented capabilities described locally" if state.get("capability_answer") and not task.plan else "All requested outputs have verified worker outcomes"
                     if status == "completed"
                     else "Preserve verified findings and expose missing or unresolved outputs",
                     "task": task.model_dump(),

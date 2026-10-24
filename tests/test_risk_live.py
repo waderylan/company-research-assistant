@@ -34,7 +34,7 @@ class FrozenRiskGateway(LiveGateway):
 
 
 def setup(monkeypatch, *, question="Compare AMD risks", **gateway_args):
-    monkeypatch.delenv("RISK_LIVE_CHECK", raising=False)
+    monkeypatch.setenv("RISK_LIVE_CHECK", "on")
     index = RiskIndex()
     for year in (2024, 2025):
         index.documents[str(year)]["source_date"] = f"{year + 1}-02-15"
