@@ -1,0 +1,29 @@
+{
+  "source": "Tavily authenticated usage API",
+  "http_status": 200,
+  "usage": {
+    "key": {
+      "usage": 469,
+      "limit": 2000,
+      "search_usage": 434,
+      "crawl_usage": 0,
+      "extract_usage": 35,
+      "map_usage": 0,
+      "research_usage": 0
+    },
+    "account": {
+      "current_plan": "Researcher",
+      "plan_usage": 496,
+      "plan_limit": 1000,
+      "search_usage": 461,
+      "crawl_usage": 0,
+      "extract_usage": 35,
+      "map_usage": 0,
+      "research_usage": 0,
+      "paygo_usage": 0,
+      "paygo_limit": null
+    }
+  },
+  "limits": "Per-user project allowance 2000; about 150 credits this round; NVIDIA 40 RPM; Nebius initial promo 100 USD, billing dashboard balance not authenticated by this tool",
+  "provider_dashboard_check": "Authenticated dashboard unavailable; token ledgers and small actual compatibility batches, not a billing-balance claim"
+}

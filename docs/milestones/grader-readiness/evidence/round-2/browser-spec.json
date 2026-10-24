@@ -1,0 +1,43 @@
+[
+  {
+    "id": "R2-G12",
+    "concurrent": true,
+    "requests": [
+      {
+        "question": "For AMD, show FY2024 and FY2025 GAAP revenue and calculate the growth rate. No web research.",
+        "companies": [
+          "AMD"
+        ],
+        "years": [
+          2024,
+          2025
+        ]
+      },
+      {
+        "question": "For Qualcomm, show FY2024 and FY2025 GAAP revenue and calculate the growth rate. No web research.",
+        "companies": [
+          "QCOM"
+        ],
+        "years": [
+          2024,
+          2025
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R2-L07",
+    "requests": [
+      {
+        "question": "Explain the principal differences between AMD's and Intel's FY2025 descriptions of competition and dependence on external suppliers. Give a short comparison followed by the cited evidence for each company. Do not use current news.",
+        "companies": [
+          "AMD",
+          "INTC"
+        ],
+        "years": [
+          2025
+        ]
+      }
+    ]
+  }
+]

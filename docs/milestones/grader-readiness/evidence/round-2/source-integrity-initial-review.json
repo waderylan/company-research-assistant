@@ -1,0 +1,221 @@
+{
+  "snapshot_utc": "2026-10-24T19:43:29.999197+00:00",
+  "kind": "Independent clean-export text-offset/hash and financial-manifest comparison; no generation/network",
+  "counts": {
+    "filing_sources": 153,
+    "financial_sources": 42
+  },
+  "issues": [],
+  "captures": [
+    {
+      "path": "artifacts\\m15\\round-2\\initial-native\\R2-G01.json",
+      "sources": 0,
+      "terminal": "coverage_gap"
+    },
+    {
+      "path": "artifacts\\m15\\round-2\\initial-native\\R2-G02.json",
+      "sources": 8,
+      "terminal": "completed"
+    },
+    {
+      "path": "artifacts\\m15\\round-2\\initial-native\\R2-G03.json",
+      "sources": 0,
+      "terminal": "needs_clarification"
+    },
+    {
+      "path": "artifacts\\m15\\round-2\\initial-native\\R2-G04.json",
+      "sources": 4,
+      "terminal": "completed"
+    },
+    {
+      "path": "artifacts\\m15\\round-2\\initial-native\\R2-G05.json",
+      "sources": 0,
+      "terminal": "coverage_gap"
+    },
+    {
+      "path": "artifacts\\m15\\round-2\\initial-native\\R2-G06.json",
+      "sources": 1,
+      "terminal": "partial"
+    },
+    {
+      "path": "artifacts\\m15\\round-2\\initial-native\\R2-G07.json",
+      "sources": 5,
+      "terminal": "completed"
+    },
+    {
+      "path": "artifacts\\m15\\round-2\\initial-native\\R2-G08.json",
+      "sources": 0,
+      "terminal": "coverage_gap"
+    },
+    {
+      "path": "artifacts\\m15\\round-2\\initial-native\\R2-G09.json",
+      "sources": 14,
+      "terminal": "completed"
+    },
+    {
+      "path": "artifacts\\m15\\round-2\\initial-native\\R2-G10.json",
+      "sources": 2,
+      "terminal": "partial"
+    },
+    {
+      "path": "artifacts\\m15\\round-2\\initial-native\\R2-G11.json",
+      "sources": 14,
+      "terminal": "partial"
+    },
+    {
+      "path": "artifacts\\m15\\round-2\\initial-native\\R2-G15.json",
+      "sources": 4,
+      "terminal": "completed"
+    },
+    {
+      "path": "artifacts\\m15\\round-2\\initial-native\\R2-L01.json",
+      "sources": 5,
+      "terminal": "completed"
+    },
+    {
+      "path": "artifacts\\m15\\round-2\\initial-native\\R2-L02.json",
+      "sources": 6,
+      "terminal": "partial"
+    },
+    {
+      "path": "artifacts\\m15\\round-2\\initial-native\\R2-L03.json",
+      "sources": 8,
+      "terminal": "completed"
+    },
+    {
+      "path": "artifacts\\m15\\round-2\\initial-native\\R2-L04.json",
+      "sources": 20,
+      "terminal": "completed"
+    },
+    {
+      "path": "artifacts\\m15\\round-2\\initial-native\\R2-L05.json",
+      "sources": 2,
+      "terminal": "completed"
+    },
+    {
+      "path": "artifacts\\m15\\round-2\\initial-native\\R2-L06.json",
+      "sources": 0,
+      "terminal": null
+    },
+    {
+      "path": "artifacts\\m15\\round-2\\initial-native\\R2-L07.json",
+      "sources": 6,
+      "terminal": "completed"
+    },
+    {
+      "path": "artifacts\\m15\\round-2\\initial-native\\R2-L08.json",
+      "sources": 5,
+      "terminal": "partial"
+    },
+    {
+      "path": "artifacts\\m15\\round-2\\initial-native\\R2-L09.json",
+      "sources": 7,
+      "terminal": "partial"
+    },
+    {
+      "path": "artifacts\\m15\\round-2\\initial-docker\\R2-G01.json",
+      "sources": 1,
+      "terminal": "partial"
+    },
+    {
+      "path": "artifacts\\m15\\round-2\\initial-docker\\R2-G02.json",
+      "sources": 25,
+      "terminal": "completed"
+    },
+    {
+      "path": "artifacts\\m15\\round-2\\initial-docker\\R2-G03.json",
+      "sources": 0,
+      "terminal": "needs_clarification"
+    },
+    {
+      "path": "artifacts\\m15\\round-2\\initial-docker\\R2-G04.json",
+      "sources": 7,
+      "terminal": "completed"
+    },
+    {
+      "path": "artifacts\\m15\\round-2\\initial-docker\\R2-G05.json",
+      "sources": 0,
+      "terminal": "coverage_gap"
+    },
+    {
+      "path": "artifacts\\m15\\round-2\\initial-docker\\R2-G06.json",
+      "sources": 8,
+      "terminal": "partial"
+    },
+    {
+      "path": "artifacts\\m15\\round-2\\initial-docker\\R2-G07.json",
+      "sources": 9,
+      "terminal": "completed"
+    },
+    {
+      "path": "artifacts\\m15\\round-2\\initial-docker\\R2-G08.json",
+      "sources": 0,
+      "terminal": "coverage_gap"
+    },
+    {
+      "path": "artifacts\\m15\\round-2\\initial-docker\\R2-G09.json",
+      "sources": 0,
+      "terminal": "failed"
+    },
+    {
+      "path": "artifacts\\m15\\round-2\\initial-docker\\R2-G10.json",
+      "sources": 1,
+      "terminal": "partial"
+    },
+    {
+      "path": "artifacts\\m15\\round-2\\initial-docker\\R2-G11.json",
+      "sources": 20,
+      "terminal": "partial"
+    },
+    {
+      "path": "artifacts\\m15\\round-2\\initial-docker\\R2-G15.json",
+      "sources": 2,
+      "terminal": "completed"
+    },
+    {
+      "path": "artifacts\\m15\\round-2\\initial-docker\\R2-L01.json",
+      "sources": 11,
+      "terminal": "completed"
+    },
+    {
+      "path": "artifacts\\m15\\round-2\\initial-docker\\R2-L02.json",
+      "sources": 6,
+      "terminal": "partial"
+    },
+    {
+      "path": "artifacts\\m15\\round-2\\initial-docker\\R2-L03.json",
+      "sources": 0,
+      "terminal": "needs_clarification"
+    },
+    {
+      "path": "artifacts\\m15\\round-2\\initial-docker\\R2-L04.json",
+      "sources": 9,
+      "terminal": "completed"
+    },
+    {
+      "path": "artifacts\\m15\\round-2\\initial-docker\\R2-L05.json",
+      "sources": 5,
+      "terminal": "partial"
+    },
+    {
+      "path": "artifacts\\m15\\round-2\\initial-docker\\R2-L06.json",
+      "sources": 0,
+      "terminal": null
+    },
+    {
+      "path": "artifacts\\m15\\round-2\\initial-docker\\R2-L07.json",
+      "sources": 19,
+      "terminal": "completed"
+    },
+    {
+      "path": "artifacts\\m15\\round-2\\initial-docker\\R2-L08.json",
+      "sources": 12,
+      "terminal": "partial"
+    },
+    {
+      "path": "artifacts\\m15\\round-2\\initial-docker\\R2-L09.json",
+      "sources": 14,
+      "terminal": "partial"
+    }
+  ]
+}

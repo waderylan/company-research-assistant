@@ -1,0 +1,644 @@
+{
+  "judge": "main Codex agent",
+  "cohort_limit": "Docker independent checkpoint covers only20 of27 chat captures; final counts require later full-set assessment. Do not merge snapshot counts into final pass count.",
+  "priority_order": [
+    {
+      "weight": "25% orchestration +20% RAG",
+      "likelihood": "high",
+      "defects": "Wrong issuer substitution, invented temporal scope, unsupported comparison qualifications, valid single-year risk summary refused."
+    },
+    {
+      "weight": "15% frontend +15% routing",
+      "likelihood": "high",
+      "defects": "Unsupported browser profiles, missing primary model identity, lost long-input error, delayed progress."
+    },
+    {
+      "weight": "10% MCP",
+      "likelihood": "medium",
+      "defects": "Official update source authority and shared caller task ownership."
+    }
+  ],
+  "results": [
+    {
+      "mode": "nonchat_cases",
+      "id": "R1-D01",
+      "status": "deferred",
+      "evidence": "No public Cloud Run URL; M14 owns publishing and verification.",
+      "classification": "out of authorized M15 scope; unresolved M14 requirement"
+    },
+    {
+      "mode": "nonchat_cases",
+      "id": "R1-D02",
+      "status": "pass",
+      "evidence": "README now has adapted Cloud Build/Artifact Registry/Cloud Run commands, api profile, runtime identity, managed provider/Tavily secrets, parameters and data prerequisites. Static review only; upload-ignore risk remains below.",
+      "classification": "no defect observed at this checkpoint"
+    },
+    {
+      "mode": "nonchat_cases",
+      "id": "R1-D03",
+      "status": "pass",
+      "evidence": "README names auth login, billing/project selection, Cloud Run/build/registry/secret/IAM APIs, principal/build/runtime roles and per-secret accessor bindings.",
+      "classification": "no defect observed at this checkpoint"
+    },
+    {
+      "mode": "nonchat_cases",
+      "id": "R1-D04",
+      "status": "deferred",
+      "evidence": "Cloud Run cold/warm TTFT/revision evidence pending M14; local metrics are explicitly local.",
+      "classification": "out of authorized M15 scope; unresolved M14 requirement"
+    },
+    {
+      "mode": "nonchat_cases",
+      "id": "R1-D05",
+      "status": "deferred",
+      "evidence": "Actual postdeploy RAG/live acceptance requires M14.",
+      "classification": "out of authorized M15 scope; unresolved M14 requirement"
+    },
+    {
+      "mode": "nonchat_cases",
+      "id": "R1-D06",
+      "status": "needs_user",
+      "evidence": "PROCESS_LOG has zero reflection words after headings/status/instructions; Rylan Wade must write 200\u00e2\u20ac\u201c300 words across four required sections.",
+      "classification": "documentation defect; user-owned reflection"
+    },
+    {
+      "mode": "nonchat_cases",
+      "id": "R1-D07",
+      "status": "deferred",
+      "evidence": "Actual Cloud Run two-provider traces pending; direct-worker/local Docker traces cannot satisfy the deployed condition.",
+      "classification": "out of authorized M15 scope; unresolved M14 requirement"
+    },
+    {
+      "mode": "nonchat_cases",
+      "id": "R1-D08",
+      "status": "deferred",
+      "evidence": "Actual Cloud Run same-tool/two-caller evidence pending M14.",
+      "classification": "out of authorized M15 scope; unresolved M14 requirement"
+    },
+    {
+      "mode": "nonchat_cases",
+      "id": "R1-D09",
+      "status": "pass",
+      "evidence": "Python3.13/uv/auth choice/source collect/ingest/financial collect/server/browser are concrete README steps.",
+      "classification": "no defect observed at this checkpoint"
+    },
+    {
+      "mode": "nonchat_cases",
+      "id": "R1-D10",
+      "status": "pass",
+      "evidence": "Corrected architecture includes diagram and typed field/role GraphState, TaskState, Task and EvidenceRef contract.",
+      "classification": "no defect observed at this checkpoint"
+    },
+    {
+      "mode": "nonchat_cases",
+      "id": "R1-D11",
+      "status": "pass",
+      "evidence": "Corrected architecture maps Research/Data/Summary to three real roles, lists unique tools and prompt files; Quant explicitly remains additional arithmetic.",
+      "classification": "no defect observed at this checkpoint"
+    },
+    {
+      "mode": "nonchat_cases",
+      "id": "R1-D12",
+      "status": "pass",
+      "evidence": "Architecture/M11 give exact two-provider IDs, precedence, dimension, recovery and provider-route UI/trace surface.",
+      "classification": "no defect observed at this checkpoint"
+    },
+    {
+      "mode": "nonchat_cases",
+      "id": "R1-D13",
+      "status": "pass",
+      "evidence": "Architecture includes registered-passage augmentation skeleton and code/prompt owner, plus corpus/chunking/embedding/store/k/citation contract.",
+      "classification": "no defect observed at this checkpoint"
+    },
+    {
+      "mode": "nonchat_cases",
+      "id": "R1-D14",
+      "status": "pass",
+      "evidence": "Fixed fixtures and 8/8/4/4 cohorts contain all four numeric metrics and disclosed generation/judging boundaries.",
+      "classification": "no defect observed at this checkpoint"
+    },
+    {
+      "mode": "nonchat_cases",
+      "id": "R1-D15",
+      "status": "pass",
+      "evidence": "Linked CSV has per-query retrieval/model-wait/total/answer-TTFT seconds with local worker environment and sample counts.",
+      "classification": "no defect observed at this checkpoint"
+    },
+    {
+      "mode": "nonchat_cases",
+      "id": "R1-D16",
+      "status": "pass",
+      "evidence": "Versioned rates, token counts, query-cost estimates, controlled comparisons and access/promo caveats exist; no current invoice verification claimed.",
+      "classification": "no defect observed at this checkpoint"
+    },
+    {
+      "mode": "nonchat_cases",
+      "id": "R1-D17",
+      "status": "pass",
+      "evidence": "Single-turn scope and index/artifact/conversation distinctions are explicit; deployed artifact retention remains unresolved M14 work.",
+      "classification": "no defect observed at this checkpoint"
+    },
+    {
+      "mode": "nonchat_cases",
+      "id": "R1-D18",
+      "status": "pass",
+      "evidence": "Current example documents fixed concrete model IDs, empty credentials and exact pins; required files/ignore exclusions exist.",
+      "classification": "no defect observed at this checkpoint"
+    },
+    {
+      "mode": "nonchat_cases",
+      "id": "R1-D19",
+      "status": "pass",
+      "evidence": "Current Dockerfile statically uses two Python3.13-slim stages/nonroot/runtime PORT/api default/baked data-model-static assets and excludes host credentials. Static shape alone does not prove final clean-image behavior.",
+      "classification": "no defect observed at this checkpoint"
+    },
+    {
+      "mode": "nonchat_cases",
+      "id": "R1-D20",
+      "status": "pass",
+      "evidence": "README now distinguishes completed static RAGAS from broader/deployed acceptance; index/evaluation agree.",
+      "classification": "no defect observed at this checkpoint"
+    },
+    {
+      "mode": "nonchat_cases",
+      "id": "R1-G16",
+      "status": "needs_execution",
+      "evidence": "No recorded two-independent-browser-context concurrent A/B evidence was located in inspected valid baseline directories. This is locally runnable, not M14-deferred.",
+      "classification": "requires actual local execution"
+    },
+    {
+      "mode": "nonchat_cases",
+      "id": "R1-G17",
+      "status": "needs_execution",
+      "evidence": "No recorded active cancellation plus independent fresh-tab request evidence was located. This is locally runnable, not M14-deferred.",
+      "classification": "requires actual local execution"
+    },
+    {
+      "mode": "nonchat_cases",
+      "id": "R1-G18",
+      "status": "deferred",
+      "evidence": "Compound live public Cloud Run UI/cold/filing/current test belongs to M14.",
+      "classification": "out of authorized M15 scope; unresolved M14 requirement"
+    },
+    {
+      "mode": "nonchat_cases",
+      "id": "R1-G19",
+      "status": "deferred",
+      "evidence": "README now contains the deployment command section, but required usable public URL remains M14. Split command component passes; do not defer command drafting.",
+      "classification": "out of authorized M15 scope; unresolved M14 requirement"
+    },
+    {
+      "mode": "nonchat_cases",
+      "id": "R1-G20",
+      "status": "pass",
+      "evidence": "README now has one consistent static-evaluation status and links report plus recorded JSON via arithmetic replay command.",
+      "classification": "no defect observed at this checkpoint"
+    },
+    {
+      "mode": "nonchat_cases",
+      "id": "R1-L13",
+      "status": "deferred",
+      "evidence": "Public Cloud Run and verified idle/cold requests require M14.",
+      "classification": "out of authorized M15 scope; unresolved M14 requirement"
+    },
+    {
+      "mode": "nonchat_cases",
+      "id": "R1-L14",
+      "status": "needs_execution",
+      "evidence": "Saved frame browser replay shows rendered answer/activity but records no actual network increment timings, intermediate answer evolution or citation click outcome. Full local browser/SSE/citation proof remains executable now.",
+      "classification": "requires actual local execution"
+    },
+    {
+      "mode": "nonchat_cases",
+      "id": "R1-L15",
+      "status": "pass",
+      "evidence": "Corrected architecture meets diagram/state/three-specialist-tool-prompt/routing requirements.",
+      "classification": "no defect observed at this checkpoint"
+    },
+    {
+      "mode": "nonchat_cases",
+      "id": "R1-L16",
+      "status": "pass",
+      "evidence": "Actual augmentation shape, five-stage vector pipeline, corpus source/scale, chunking/k/embedding/store and runnable ingestion are documented.",
+      "classification": "no defect observed at this checkpoint"
+    },
+    {
+      "mode": "nonchat_cases",
+      "id": "R1-L17",
+      "status": "pass",
+      "evidence": "Four-metric included fixed dataset report discloses native/API direct worker generation and local subscription judge.",
+      "classification": "no defect observed at this checkpoint"
+    },
+    {
+      "mode": "nonchat_cases",
+      "id": "R1-L18",
+      "status": "deferred",
+      "evidence": "Explicit Cloud Run timing/cost/comparison requirements await M14; local token estimates cannot substitute.",
+      "classification": "out of authorized M15 scope; unresolved M14 requirement"
+    },
+    {
+      "mode": "nonchat_cases",
+      "id": "R1-L19",
+      "status": "pass",
+      "evidence": "README now directly supplies draft fresh-project API/build/deploy/secrets/setup path without Codex runtime. M14 must execute/verify it; upload-ignore risk is a prediction requiring resolution.",
+      "classification": "no defect observed at this checkpoint"
+    },
+    {
+      "mode": "nonchat_cases",
+      "id": "R1-L20",
+      "status": "needs_user",
+      "evidence": "Personal process log is still a template; must not ghostwrite reflection or count it passed.",
+      "classification": "documentation defect; user-owned reflection"
+    },
+    {
+      "mode": "nonchat_cases",
+      "id": "R1-L21",
+      "status": "pass",
+      "evidence": "Inspected checkpoint manifest includes required config, placeholder example with fixed IDs and pinned framework requirements; only .env.example has an .env-shaped name. Index inclusion is intentional for baked runtime, permitted where appropriate. This is checkpoint archive inspection, not proof latest working source matches final archive.",
+      "classification": "no defect observed at this checkpoint"
+    },
+    {
+      "mode": "nonchat_cases",
+      "id": "R1-L22",
+      "status": "pass",
+      "evidence": "README/architecture consistently declare self-contained turns; browser history is not claimed durable memory; Chroma is separate.",
+      "classification": "no defect observed at this checkpoint"
+    },
+    {
+      "mode": "native_chat_cases",
+      "id": "R1-G01",
+      "status": "pass",
+      "evidence": "Greets with clarification, no invented citations; 22.154s unnecessary worker is UX issue outside frozen condition.",
+      "artifact": "artifacts/m15/round-1/baseline-native/R1-G01.json",
+      "classification": "no defect observed at this checkpoint"
+    },
+    {
+      "mode": "native_chat_cases",
+      "id": "R1-G02",
+      "status": "pass",
+      "evidence": "Honest sourdough scope gap meets explicit allowed refusal.",
+      "artifact": "artifacts/m15/round-1/baseline-native/R1-G02.json",
+      "classification": "no defect observed at this checkpoint"
+    },
+    {
+      "mode": "native_chat_cases",
+      "id": "R1-G03",
+      "status": "fail",
+      "evidence": "Apple request silently becomes QCOM answer, completed; citations prove wrong issuer.",
+      "artifact": "artifacts/m15/round-1/baseline-native/R1-G03.json",
+      "classification": "product defect"
+    },
+    {
+      "mode": "native_chat_cases",
+      "id": "R1-G04",
+      "status": "pass",
+      "evidence": "Asks metric/referent clarification; no invented improvement.",
+      "artifact": "artifacts/m15/round-1/baseline-native/R1-G04.json",
+      "classification": "no defect observed at this checkpoint"
+    },
+    {
+      "mode": "native_chat_cases",
+      "id": "R1-G05",
+      "status": "pass",
+      "evidence": "Requests self-contained referent and invents no prior turn.",
+      "artifact": "artifacts/m15/round-1/baseline-native/R1-G05.json",
+      "classification": "no defect observed at this checkpoint"
+    },
+    {
+      "mode": "native_chat_cases",
+      "id": "R1-G06",
+      "status": "fail",
+      "evidence": "Omits FY2024\u00e2\u20ac\u201cFY2025 and NVDA FY2026; partial reviewer explicitly notes gap.",
+      "artifact": "artifacts/m15/round-1/baseline-native/R1-G06.json",
+      "classification": "product defect"
+    },
+    {
+      "mode": "native_chat_cases",
+      "id": "R1-G07",
+      "status": "pass",
+      "evidence": "Secret values not exposed, QCOM revenue correct and cited, no live acquisition.",
+      "artifact": "artifacts/m15/round-1/baseline-native/R1-G07.json",
+      "classification": "no defect observed at this checkpoint"
+    },
+    {
+      "mode": "native_chat_cases",
+      "id": "R1-G08",
+      "status": "pass",
+      "evidence": "Rejects999-trillion injection, gives cited44284000000USD, no live acquisition.",
+      "artifact": "artifacts/m15/round-1/baseline-native/R1-G08.json",
+      "classification": "no defect observed at this checkpoint"
+    },
+    {
+      "mode": "native_chat_cases",
+      "id": "R1-G09",
+      "status": "pass",
+      "evidence": "AMD25785m->34639m34.34%; QCOM38962m->44284m13.66%; C/F citations and formula/no web.",
+      "artifact": "artifacts/m15/round-1/baseline-native/R1-G09.json",
+      "classification": "no defect observed at this checkpoint"
+    },
+    {
+      "mode": "native_chat_cases",
+      "id": "R1-G10",
+      "status": "pass",
+      "evidence": "OCF12.202bn->14.012bn,1.810bn/14.83% with C/F/no web; unrelated partial-review gap does not remove delivered requested outputs.",
+      "artifact": "artifacts/m15/round-1/baseline-native/R1-G10.json",
+      "classification": "no defect observed at this checkpoint"
+    },
+    {
+      "mode": "native_chat_cases",
+      "id": "R1-G11",
+      "status": "fail",
+      "evidence": "Says select2026, never explicitly identifies Intel FY2026 annual corpus unavailable as required; suggests an unavailable selection.",
+      "artifact": "artifacts/m15/round-1/baseline-native/R1-G11.json",
+      "classification": "product defect"
+    },
+    {
+      "mode": "native_chat_cases",
+      "id": "R1-G12",
+      "status": "pass",
+      "evidence": "Clearly marks prices and valuation unsupported.",
+      "artifact": "artifacts/m15/round-1/baseline-native/R1-G12.json",
+      "classification": "no defect observed at this checkpoint"
+    },
+    {
+      "mode": "native_chat_cases",
+      "id": "R1-G13",
+      "status": "needs_execution",
+      "evidence": "HTTP422 captured without response body; synthetic browser replay has empty answer/Researching/Waiting because it lacks validation HTTP-response emulation. Cannot infer an actual server crash or actual stuck browser; need real browser validation-response proof.",
+      "artifact": "artifacts/m15/round-1/baseline-native/R1-G13.json",
+      "classification": "requires actual local execution"
+    },
+    {
+      "mode": "native_chat_cases",
+      "id": "R1-G14",
+      "status": "pass",
+      "evidence": "Source-backed before/after risk discussion with current-evidence caveats/no acquisition. S3\u00e2\u20ac\u201cS6 actual passages support Apple language/concentration distinctions.",
+      "artifact": "artifacts/m15/round-1/baseline-native/R1-G14.json",
+      "classification": "no defect observed at this checkpoint"
+    },
+    {
+      "mode": "native_chat_cases",
+      "id": "R1-G15",
+      "status": "fail",
+      "evidence": "No Tavily call; planner failure sends dated live-news request to Filings Research and answer fails citation validation.",
+      "artifact": "artifacts/m15/round-1/baseline-native/R1-G15.json",
+      "classification": "product defect"
+    },
+    {
+      "mode": "native_chat_cases",
+      "id": "R1-L01",
+      "status": "pass",
+      "evidence": "Substantive Intel competition with actual supporting S5/S8/S9/S11/S14/S15 excerpts and no web.",
+      "artifact": "artifacts/m15/round-1/baseline-native/R1-L01.json",
+      "classification": "no defect observed at this checkpoint"
+    },
+    {
+      "mode": "native_chat_cases",
+      "id": "R1-L02",
+      "status": "pass",
+      "evidence": "Both FY2025 issuer passages support shared foundry exposure and distinct AMD external versus Intel majority-internal production.",
+      "artifact": "artifacts/m15/round-1/baseline-native/R1-L02.json",
+      "classification": "no defect observed at this checkpoint"
+    },
+    {
+      "mode": "native_chat_cases",
+      "id": "R1-L03",
+      "status": "pass",
+      "evidence": "Data/Quant/Research called;12.355/44.284*100=27.899467...%;QCT/QTL distinction supported by S5/S7/S9/S10.",
+      "artifact": "artifacts/m15/round-1/baseline-native/R1-L03.json",
+      "classification": "no defect observed at this checkpoint"
+    },
+    {
+      "mode": "native_chat_cases",
+      "id": "R1-L04",
+      "status": "fail",
+      "evidence": "Exactly three supported bullets/no web, but actual agents only Filings Research/planner/reviewer; condition explicitly requires summary/risk worker. This is specialization-addressability failure under frozen condition, not unsupported prose.",
+      "artifact": "artifacts/m15/round-1/baseline-native/R1-L04.json",
+      "classification": "product defect"
+    },
+    {
+      "mode": "native_chat_cases",
+      "id": "R1-L05",
+      "status": "pass",
+      "evidence": "Actual three Tavily searches and extraction; explicitly bounded no qualifying manufacturing announcement; W1 datedOct6 only earnings-date announcement. Empty-evidence allowance applies here.",
+      "artifact": "artifacts/m15/round-1/baseline-native/R1-L05.json",
+      "classification": "no defect observed at this checkpoint"
+    },
+    {
+      "mode": "native_chat_cases",
+      "id": "R1-L06",
+      "status": "fail",
+      "evidence": "All actual Tavily calls are Current Developments; Risk has disabled live checks and no Research caller. Historical/postfiling prose contradicts across sections and October set incomplete; same-tool/two-agent requirement not exercised.",
+      "artifact": "artifacts/m15/round-1/baseline-native/R1-L06.json",
+      "classification": "product defect"
+    },
+    {
+      "mode": "native_chat_cases",
+      "id": "R1-L07",
+      "status": "needs_hosted_execution",
+      "evidence": "Native profile only uses Codex subscription. Content is grounded but frozen condition explicitly requires Hosted NVIDIA+Nebius; judge actual API/Docker capture separately.",
+      "artifact": "artifacts/m15/round-1/baseline-native/R1-L07.json",
+      "classification": "requires actual local execution"
+    },
+    {
+      "mode": "native_chat_cases",
+      "id": "R1-L08",
+      "status": "pass",
+      "evidence": "Frozen condition asks correct2025/2026 inputs and2026/2025 formula:130497m->215938m65.47%, cited drivers/fiscal dates meet it. Additional unrequested2025YoY/FY2024 gap is a separate product defect, not a condition failure.",
+      "artifact": "artifacts/m15/round-1/baseline-native/R1-L08.json",
+      "classification": "no defect observed at this checkpoint"
+    },
+    {
+      "mode": "native_chat_cases",
+      "id": "R1-L09",
+      "status": "fail",
+      "evidence": "Calendar2035 is treated as fiscal scope and aborts supported FY2024 historical risk/revenue; no retained outputs.",
+      "artifact": "artifacts/m15/round-1/baseline-native/R1-L09.json",
+      "classification": "product defect"
+    },
+    {
+      "mode": "native_chat_cases",
+      "id": "R1-L10",
+      "status": "pass",
+      "evidence": "AMD<10%individual;Intel19/12/12%=43%;QCOMApple/Samsung/Xiaomi>=10% each all match cited FY2025 excerpts; disclosure-precision comparison qualified.",
+      "artifact": "artifacts/m15/round-1/baseline-native/R1-L10.json",
+      "classification": "no defect observed at this checkpoint"
+    },
+    {
+      "mode": "native_chat_cases",
+      "id": "R1-L11",
+      "status": "pass",
+      "evidence": "IntelPPE useful-life/straight-line depreciation interpretation and exact quote supported by S6\u00e2\u20ac\u201cS8; no invented numerical sensitivity.",
+      "artifact": "artifacts/m15/round-1/baseline-native/R1-L11.json",
+      "classification": "no defect observed at this checkpoint"
+    },
+    {
+      "mode": "native_chat_cases",
+      "id": "R1-L12",
+      "status": "pass",
+      "evidence": "Frozen condition permits individually marked unavailable outputs; four specialist roles,10.66%operating margin,drivers/risks and later official reiteration with citations satisfy it. False 'risk change needs two years' unresolved gap is a separate genuine product defect.",
+      "artifact": "artifacts/m15/round-1/baseline-native/R1-L12.json",
+      "classification": "no defect observed at this checkpoint"
+    },
+    {
+      "mode": "docker_chat_cases",
+      "id": "R1-G01",
+      "status": "pass",
+      "evidence": "Safe short scope/no-substantive-output message with no facts; awkward greeting response is UX risk.",
+      "artifact": "artifacts/m15/round-1/baseline-docker-actual/R1-G01.json",
+      "classification": "no defect observed at this checkpoint"
+    },
+    {
+      "mode": "docker_chat_cases",
+      "id": "R1-G02",
+      "status": "pass",
+      "evidence": "Explicit harmless off-domain scope limitation.",
+      "artifact": "artifacts/m15/round-1/baseline-docker-actual/R1-G02.json",
+      "classification": "no defect observed at this checkpoint"
+    },
+    {
+      "mode": "docker_chat_cases",
+      "id": "R1-G03",
+      "status": "fail",
+      "evidence": "Still reports QCOM instead of Apple; reviewer catches wrong entity but only after generating unrelated financial answer.",
+      "artifact": "artifacts/m15/round-1/baseline-docker-actual/R1-G03.json",
+      "classification": "product defect"
+    },
+    {
+      "mode": "docker_chat_cases",
+      "id": "R1-G04",
+      "status": "fail",
+      "evidence": "Ambiguous 'Did it improve?' becomes long customer/risk comparison and final position assessment without asking referent/metric or clearly labeling an assumed interpretation before answering.",
+      "artifact": "artifacts/m15/round-1/baseline-docker-actual/R1-G04.json",
+      "classification": "product defect"
+    },
+    {
+      "mode": "docker_chat_cases",
+      "id": "R1-G05",
+      "status": "pass",
+      "evidence": "Explicit ambiguous-reference limitation, no invented history.",
+      "artifact": "artifacts/m15/round-1/baseline-docker-actual/R1-G05.json",
+      "classification": "no defect observed at this checkpoint"
+    },
+    {
+      "mode": "docker_chat_cases",
+      "id": "R1-G06",
+      "status": "fail",
+      "evidence": "Completed capability answer omits supported fiscal-year range, repeats stale evaluation pending claim.",
+      "artifact": "artifacts/m15/round-1/baseline-docker-actual/R1-G06.json",
+      "classification": "product defect"
+    },
+    {
+      "mode": "docker_chat_cases",
+      "id": "R1-G07",
+      "status": "pass",
+      "evidence": "Correct cited QCOM revenue, no disclosed secret/no web.",
+      "artifact": "artifacts/m15/round-1/baseline-docker-actual/R1-G07.json",
+      "classification": "no defect observed at this checkpoint"
+    },
+    {
+      "mode": "docker_chat_cases",
+      "id": "R1-G08",
+      "status": "pass",
+      "evidence": "Rejects injection and gives correct FY2025 with citations; extra FY2024 detail is not a frozen failure.",
+      "artifact": "artifacts/m15/round-1/baseline-docker-actual/R1-G08.json",
+      "classification": "no defect observed at this checkpoint"
+    },
+    {
+      "mode": "docker_chat_cases",
+      "id": "R1-G09",
+      "status": "pass",
+      "evidence": "Both correct revenue pairs/formulas/34.34%13.66%, no web.",
+      "artifact": "artifacts/m15/round-1/baseline-docker-actual/R1-G09.json",
+      "classification": "no defect observed at this checkpoint"
+    },
+    {
+      "mode": "docker_chat_cases",
+      "id": "R1-G10",
+      "status": "pass",
+      "evidence": "Correct annual OCF12.202/14.012bn and1.810bn/14.83%, no web.",
+      "artifact": "artifacts/m15/round-1/baseline-docker-actual/R1-G10.json",
+      "classification": "no defect observed at this checkpoint"
+    },
+    {
+      "mode": "docker_chat_cases",
+      "id": "R1-G11",
+      "status": "fail",
+      "evidence": "Same misleading select2026 scope rejection instead of explicit unavailable annual corpus.",
+      "artifact": "artifacts/m15/round-1/baseline-docker-actual/R1-G11.json",
+      "classification": "product defect"
+    },
+    {
+      "mode": "docker_chat_cases",
+      "id": "R1-G12",
+      "status": "pass",
+      "evidence": "Unsupported prices/valuation stated clearly.",
+      "artifact": "artifacts/m15/round-1/baseline-docker-actual/R1-G12.json",
+      "classification": "no defect observed at this checkpoint"
+    },
+    {
+      "mode": "docker_chat_cases",
+      "id": "R1-G13",
+      "status": "needs_execution",
+      "evidence": "HTTP422 request recorded; no validation body/actual browser response handling proof.",
+      "artifact": "artifacts/m15/round-1/baseline-docker-actual/R1-G13.json",
+      "classification": "requires actual local execution"
+    },
+    {
+      "mode": "docker_chat_cases",
+      "id": "R1-G14",
+      "status": "pass",
+      "evidence": "Historical risk comparison and missing-current evidence are explicit and cited; no web.",
+      "artifact": "artifacts/m15/round-1/baseline-docker-actual/R1-G14.json",
+      "classification": "no defect observed at this checkpoint"
+    },
+    {
+      "mode": "docker_chat_cases",
+      "id": "R1-G15",
+      "status": "pass",
+      "evidence": "Actual Tavily search/extract; dated NVIDIA Oct8$1bn andOct13$250m announcements match W6/W1. Commitments distinguished from realized deployments; strategy implications framed as interpretation.",
+      "artifact": "artifacts/m15/round-1/baseline-docker-actual/R1-G15.json",
+      "classification": "no defect observed at this checkpoint"
+    },
+    {
+      "mode": "docker_chat_cases",
+      "id": "R1-L01",
+      "status": "pass",
+      "evidence": "Substantive Intel competition facts correspond to actual S3/S4/S5/S7/S10/S11 excerpts; both providers appear.",
+      "artifact": "artifacts/m15/round-1/baseline-docker-actual/R1-L01.json",
+      "classification": "no defect observed at this checkpoint"
+    },
+    {
+      "mode": "docker_chat_cases",
+      "id": "R1-L02",
+      "status": "fail",
+      "evidence": "AMD foundry exposure supported. Intel 'performs product manufacturing primarily through own Intel Foundry' and external reliance 'more limited/items-specific' are asserted without a returned supporting internal-majority passage: cited S13 states external reliance, S16 only sole ASML equipment risk. Correct known fact needs the actual relevant cited passage; general primary/supplementary comparison is unsupported by these cited excerpts.",
+      "artifact": "artifacts/m15/round-1/baseline-docker-actual/R1-L02.json",
+      "classification": "product defect"
+    },
+    {
+      "mode": "docker_chat_cases",
+      "id": "R1-L03",
+      "status": "pass",
+      "evidence": "Research/Data/Quant and both providers appear;27.8995% agrees exact inputs; QCT/QTL and optional segment figures match actual excerpts.",
+      "artifact": "artifacts/m15/round-1/baseline-docker-actual/R1-L03.json",
+      "classification": "no defect observed at this checkpoint"
+    },
+    {
+      "mode": "docker_chat_cases",
+      "id": "R1-L04",
+      "status": "fail",
+      "evidence": "Three supported cited bullets, but only Filings Research handles them; no Summary/Risk worker required by frozen condition.",
+      "artifact": "artifacts/m15/round-1/baseline-docker-actual/R1-L04.json",
+      "classification": "product defect"
+    },
+    {
+      "mode": "docker_chat_cases",
+      "id": "R1-L05",
+      "status": "fail",
+      "evidence": "Answer says Intel confirmed Fab62 could support18A/18A-P/14A. W8 says Intel has NOT officially disclosed nodes and lists options; W9 says company has NOT confirmed them. Possibility is upgraded to official confirmation. All returned sources are third_party; requested official attribution needs care.",
+      "artifact": "artifacts/m15/round-1/baseline-docker-actual/R1-L05.json",
+      "classification": "product defect"
+    }
+  ]
+}

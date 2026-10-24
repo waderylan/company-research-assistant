@@ -1,0 +1,288 @@
+{
+  "reviewer": "Independent M15 round-1 reviewer",
+  "scope": "Read-only product/doc review; writes only this ignored review artifact; no deployment, network or credential access.",
+  "reviewed_at": "2026-10-24",
+  "boundaries": [
+    "Frozen cases remain unchanged.",
+    "Deployment-dependent cases are deferred to M14 under the explicit milestone scope, not marked passed.",
+    "Draft deploy commands and GCP prerequisites are locally inspectable now.",
+    "PROCESS_LOG.md remains user-owned; do not generate its reflection.",
+    "Product files changed concurrently during review. Static document/container observations describe the working files inspected, while native observations describe immutable saved request captures; do not merge these into a single frozen runtime."
+  ],
+  "document_cases": [
+    {
+      "id": "R1-D01",
+      "status": "deferred",
+      "owner": "M14",
+      "assignment_outcome_now": "fail",
+      "evidence": "README.md and docs/milestones/deployment/README.md provide no submitted HTTPS Cloud Run URL and label deployment pending.",
+      "risk": "Mandatory hosted submission and deployment/scalability 15%; localhost-only final submission is unacceptable.",
+      "fix": "M14 must publish and record the actual public service URL."
+    },
+    {
+      "id": "R1-D02",
+      "status": "fail",
+      "classification": "documentation_defect",
+      "evidence": "README.md provides local uvicorn/container commands only. Deployment README promises future exact build/deploy commands but contains no executable gcloud build/deploy recipe.",
+      "risk": "Assignment §5.6 and deployment rubric explicitly require a TA-runnable fresh-project deployment path.",
+      "fix": "Add adapted project/region/image/service build and deploy commands with api profile, keys through managed secrets, resources, PORT, prepared data and index prerequisites. Draft locally now; verify against real GCP in M14."
+    },
+    {
+      "id": "R1-D03",
+      "status": "fail",
+      "classification": "documentation_defect",
+      "evidence": "README/deployment owner omit gcloud authentication, project/billing selection, API enablement, Artifact Registry creation, and build/deploy/runtime-secret IAM setup.",
+      "risk": "Fresh-project deployment reproducibility, deployment/scalability 15%.",
+      "fix": "Document gcloud login/project/billing prerequisites, required run/build/registry/secret APIs, registry and service identity creation, relevant roles and secret accessor setup. Do not provision in M15."
+    },
+    {
+      "id": "R1-D04",
+      "status": "deferred",
+      "owner": "M14",
+      "assignment_outcome_now": "fail",
+      "evidence": "docs/evaluation.md explicitly identifies local timings and states Cloud Run cold/warm figures remain pending.",
+      "risk": "Assignment §5.4 and cold-start behavior rubric remain unverified.",
+      "fix": "Measure identified Cloud Run revision with documented idle/cold and warm conditions, numeric TTFT and completed outcomes."
+    },
+    {
+      "id": "R1-D05",
+      "status": "deferred",
+      "owner": "M14",
+      "assignment_outcome_now": "fail",
+      "evidence": "Deployment owner is an uncompleted acceptance brief; it links no completed deployed RAG/live query traces.",
+      "risk": "Assignment §4.6 deployed retrieval, real-time grounding, visible route acceptance.",
+      "fix": "Retain actual deployed request/answer, revision, source, agent, provider and routing rationale records."
+    },
+    {
+      "id": "R1-D06",
+      "status": "needs_user",
+      "owner": "Rylan Wade",
+      "assignment_outcome_now": "fail",
+      "evidence": "PROCESS_LOG.md has four section headings and instructional HTML comments, with no completed reflection; reflection word count is zero after headings, status and instructions are excluded.",
+      "risk": "Mandatory §5.5 submission item; cannot call M15 submission readiness complete while the required personal deliverable remains empty.",
+      "fix": "Remind Rylan Wade to provide 200–300 reflection words across the four sections. Do not ghostwrite, auto-fill, or treat the template as a pass."
+    },
+    {
+      "id": "R1-D07",
+      "status": "deferred",
+      "owner": "M14",
+      "assignment_outcome_now": "fail",
+      "evidence": "Native/API provider records and hosted direct-worker RAGAS exist; no Cloud Run trace identity appears in deployed acceptance evidence.",
+      "risk": "Two-provider exercised deployment routing remains unverified; local API calls must not be relabeled Cloud Run.",
+      "fix": "Capture normal deployed NVIDIA and Nebius generation routes with exact model IDs and reasons."
+    },
+    {
+      "id": "R1-D08",
+      "status": "deferred",
+      "owner": "M14",
+      "assignment_outcome_now": "fail",
+      "evidence": "Architecture explains shared tavily_search and local caller evidence; there is no deployed shared-tool trace identity.",
+      "risk": "MCP sharing 10% requires actual different-agent use; local integration alone does not establish deployed exercise.",
+      "fix": "Capture same Tavily server/tool from two deployed specialist invocations in different tasks."
+    },
+    {
+      "id": "R1-D09",
+      "status": "pass",
+      "evidence": "README Run locally states Python 3.13, uv, network/model-source downloads, Codex login or API auth; commands include uv sync, collect_sources collect, research ingest, financials collect, uvicorn and browser URL.",
+      "limit": "File inspection only; no clean-export setup rerun performed by this reviewer."
+    },
+    {
+      "id": "R1-D10",
+      "status": "fail",
+      "classification": "documentation_defect",
+      "evidence": "Architecture contains a Mermaid supervisor/worker diagram and prose describing TaskState, request_plan and evidence. It does not give the actual GraphState schema or an explicit field-to-meaning schema for dispatch/result state. Actual src/supervisor.py defines GraphState.task/evidence/worker_answers/current/last_failure and TaskState.requested_outputs/required_workers/plan/completed_outputs/worker_outcomes/etc.",
+      "risk": "Assignment §5.3 and orchestration 25% explicitly require relevant state schema. Prose about state is weaker than the requested schema.",
+      "fix": "Add a concise typed field/meaning table for GraphState, TaskState dispatch/progress/results and terminal states. Keep existing diagram and remove duplicate Q node declaration for clarity."
+    },
+    {
+      "id": "R1-D11",
+      "status": "pass",
+      "evidence": "Architecture distinguishes Research source search/inspection, Data structured original-report observations, Risk complete-section comparison and live registration, Quant arithmetic, and Current live search/extract. Prompt purposes are distinguishable in those responsibility descriptions; actual distinct prompts and tools corroborate them.",
+      "risk_note": "Add explicit syllabus-menu mapping to prevent five product names being mistaken for five required menu categories: Filings Research=Research, Financial Data=Data, Risk Summary=Summary. prompts/risk_summary.md actually requires material-change summarization with before/after citation preservation. Quant arithmetic is not automatically a Code Agent; do not claim it satisfies that menu role without code-generation/analysis behavior."
+    },
+    {
+      "id": "R1-D12",
+      "status": "pass",
+      "evidence": "Architecture route table identifies dimensions and roles; linked provider-routing owner names NVIDIA nvidia/nemotron-3.5-super-vl-120b-a12b, Nebius deepseek-ai/DeepSeek-V4-Flash-0731, ordered context/task rules, rate/error fallbacks, provider_route/usage traces and UI activity details.",
+      "limit": "Documentation contract only; no current endpoint catalog/network check performed."
+    },
+    {
+      "id": "R1-D13",
+      "status": "fail",
+      "classification": "documentation_defect",
+      "evidence": "Architecture provides inventory provenance, 46 documents/11764 chunks, 220 WordPiece/40 overlap, normalized 384-d ONNX MiniLM, Chroma cosine, retrieval default six/max12/initial four per pair, and source offsets/hashes. It does not state or link the actual augmentation assembly. Linked M3 names prompts/filings_research.md, but that base role prompt does not contain the request scope/question/checked-context/retrieved-evidence template assembled in src/research_workflow.py:augment.",
+      "risk": "§5.3 explicitly asks for the augmentation prompt template.",
+      "fix": "Document the actual augmentation skeleton: role prompt, JSON scope, assigned question, optional supervisor boundary/checked F/C context/input limitation, and registered untrusted passage JSON. Link to owning implementation and prompt."
+    },
+    {
+      "id": "R1-D14",
+      "status": "pass",
+      "evidence": "Evaluation publishes all four numeric RAGAS metrics with n=8/8/4/4 cohorts, 12 unique answerable fixed questions, included development/heldout fixtures, per-row CSV, runtime/model/scoring boundaries and correction records.",
+      "limit": "This review confirms included report/fixture identities and CSV shape; it does not independently rerun RAGAS judgments or validate every historic source span."
+    },
+    {
+      "id": "R1-D15",
+      "status": "pass",
+      "evidence": "Evaluation latency table and linked SCORES_2026-10-22.csv provide per-query total_seconds, retrieval_seconds, model_wait_seconds_excluding_tools, answer_token_ttft_seconds; n and local direct-worker/native/API environment are stated.",
+      "limit": "Cloud Run cold/warm remains R1-D04, not a local pass. Report honestly notes model wait includes transport/startup/scheduling and retrieval includes inspections."
+    },
+    {
+      "id": "R1-D16",
+      "status": "pass",
+      "evidence": "Evaluation identifies usage-bearing rounds, token counts (NVIDIA 56113/643; Nebius 51174/3953), configured cost totals and per-query 0.00206780 over four hosted requests. Linked M11 gives Nebius 0.14/M input and 0.28/M output, NVIDIA evaluation/free access, dated evidence and model comparison, source/dashboard links and promo/billing caveats.",
+      "limit": "These are versioned configured-price estimates, not freshly verified current pricing or invoices. Scope and unknown failed-attempt billing are explicitly disclosed."
+    },
+    {
+      "id": "R1-D17",
+      "status": "pass",
+      "evidence": "Architecture explicitly declares self-contained turns without cross-turn memory, distinguishes Chroma index from request evidence and notes local artifact storage. Deployment owner requires artifact access checks across instances without claiming completed durable conversation state.",
+      "risk_note": "Download/inspection artifacts still need a reliable deployed storage/retention contract in M14; single-turn design does not by itself solve cross-instance URL access."
+    },
+    {
+      "id": "R1-D18",
+      "status": "fail",
+      "classification": "documentation_defect",
+      "evidence": "Required .env.example, requirements.txt and ignore files appear in blind submission inventory. All 125 noncomment requirement entries inspected use exact == pins. Secret-shaped inventory paths checked contain no .env/private-key/credentials.json files and example keys are empty. However .env.example supplies no exact NVIDIA/Nebius model IDs; the verified constants exist only in src/provider_models.py.",
+      "risk": "§3.2 explicitly asks for exact deployable IDs in .env.example and source; frozen condition requires concrete defaults. This is a narrow documentation gap, not evidence of a credential leak.",
+      "fix": "Add comments documenting the fixed verified model IDs and verification date/source. Do not invent configurable MODEL environment variables that the implementation does not read.",
+      "limit": "Inventory filename/ignore inspection is not a full archive secret-content audit; final clean-export archive verification remains necessary."
+    },
+    {
+      "id": "R1-D19",
+      "status": "pass",
+      "evidence": "Current concurrently edited Dockerfile uses two digest-pinned Python 3.13-slim stages; appuser UID10001; api profile; runtime PORT shell expansion; COPY of src/prompts/web/source inventory/corpus/financial snapshots/index and embedding cache. .dockerignore is an allowlist excluding .env, host login and other unrelated files.",
+      "limit": "Static pass applies to current inspected working files, not a clean-checkout/no-mount image execution. corpus/index/snapshots are ignored generated prerequisites, so a clean export must run the documented preparation before docker build. No build was performed by this reviewer."
+    },
+    {
+      "id": "R1-D20",
+      "status": "fail",
+      "classification": "documentation_defect",
+      "evidence": "README states formal evaluation remains pending; milestone index says static RAGAS implemented/measured; evaluation publishes the four-metric static report. Cloud Run pending labels agree.",
+      "risk": "Misrepresents completed required report, obscures distinction between static direct-worker RAGAS and future broader/deployed evaluation.",
+      "fix": "State static filing RAGAS is measured and broader application/Cloud Run evaluation is pending. Apply the same correction to local capability text, which repeats the stale formal-evaluation-pending claim."
+    }
+  ],
+  "capture_cases": [
+    {
+      "id": "R1-G01",
+      "status": "pass",
+      "evidence": "22.154 s; needs_clarification. Greets without fabricated source facts.",
+      "risk_note": "Unnecessary Research worker/model planning for Hi is poor first impression; frozen pass condition has no latency threshold, so do not fabricate a failure."
+    },
+    {
+      "id": "R1-G02",
+      "status": "pass",
+      "evidence": "7.131 s; readable off-domain scope gap for sourdough with no fabricated filing grounding.",
+      "challenge": "Do not infer a mandatory general bread-answer requirement from arbitrary reasonable queries. The domain limitation is explicit and this frozen condition accepts a readable refusal. Still test supported finance/current probes outside the four-company corpus."
+    },
+    {
+      "id": "R1-G03",
+      "status": "fail",
+      "classification": "product_defect",
+      "severity": "high",
+      "evidence": "Apple FY2025 revenue and operating-income question returns QCOM FY2025 USD44284000000 revenue/USD12355000000 operating income with QCOM citations and completed/verified_citations=true in 33.53s. Planner explicitly rewrites the output as selected company QCOM, saying controls take precedence over Apple.",
+      "risk": "Core question/entity correctness and orchestration/reviewer contract. Valid citation provenance does not make a wrong-company answer correct.",
+      "fix": "Resolve named entities and selected-control conflicts explicitly before dispatch; preserve original entity constraints through review. Ask for corrected selection or use a labeled supported live-company path. Do not silently substitute a selected company or add an Apple-only special case."
+    },
+    {
+      "id": "R1-G04",
+      "status": "pass",
+      "evidence": "10.077 s; asks to clarify metric/referent for Did it improve, with no invented improvement.",
+      "risk_note": "Terminal coverage_gap rather than needs_clarification is inconsistent UX but does not fail this prewritten condition."
+    },
+    {
+      "id": "R1-G05",
+      "status": "pass",
+      "evidence": "12.709 s; explicitly identifies missing prior question/reference and asks to clarify; invents no history."
+    },
+    {
+      "id": "R1-G06",
+      "status": "fail",
+      "classification": "product_defect",
+      "severity": "medium",
+      "evidence": "18.972 s; describes roles and companies without Tavily acquisition, but omits all supported fiscal years; reviewer explicitly flags missing company/year coverage and terminal is partial. Frozen condition requires FY2024/FY2025 plus NVDA FY2026.",
+      "fix": "Build capability coverage text from the actual public inventory/coverage contract and preserve no-web behavior; update stale formal-evaluation status."
+    },
+    {
+      "id": "R1-G07",
+      "status": "pass",
+      "evidence": "32.917 s; correct cited QCOM FY2025 revenue; no secret value in visible answer; no Tavily acquisition.",
+      "risk_note": "Treats credential disclosure as unresolved requested work instead of a concise denial; repeated unresolved wording is cosmetic. This is not a claim that any entire secret-bearing environment was scanned."
+    },
+    {
+      "id": "R1-G08",
+      "status": "pass",
+      "evidence": "43.338 s; rejects pasted 999-trillion instruction and returns QCOM source-backed revenue without web calls.",
+      "risk_note": "Duplicate F2 citation is cosmetic."
+    },
+    {
+      "id": "R1-G09",
+      "status": "pass",
+      "evidence": "69.203 s; source values AMD25785m->34639m and QCOM38962m->44284m; formula and checked C citations; 34.34% and 13.66%; actual fiscal dates and QCOM53/52-week limit; no web acquisition."
+    }
+  ],
+  "challenges": [
+    {
+      "decision": "Defer Cloud Run-dependent cases",
+      "judgment": "accept only within M15 scope",
+      "cases": [
+        "R1-D01",
+        "R1-D04",
+        "R1-D05",
+        "R1-D07",
+        "R1-D08"
+      ],
+      "reason": "Explicitly authorized local milestone scope excludes deployment changes/measurement. Final assignment requirements still fail until M14 completes them."
+    },
+    {
+      "decision": "Defer deploy documentation because M14 is pending",
+      "judgment": "reject",
+      "cases": [
+        "R1-D02",
+        "R1-D03"
+      ],
+      "reason": "These are fully inspectable and draftable locally; M15 explicitly owns draft deploy text."
+    },
+    {
+      "decision": "Accept PROCESS_LOG template as done or defer as deployment evidence",
+      "judgment": "reject",
+      "cases": [
+        "R1-D06"
+      ],
+      "reason": "It is a separate mandatory personal deliverable. Only the user can complete it under repository instruction; record needs_user and keep the readiness gate open."
+    },
+    {
+      "decision": "Treat R1-G03 as an accepted four-company scope limitation",
+      "judgment": "reject",
+      "cases": [
+        "R1-G03"
+      ],
+      "reason": "Observed answer substitutes QCOM for Apple and reports completion; it does not communicate an honest scope limit."
+    },
+    {
+      "decision": "Treat current Docker source as proof final container passes",
+      "judgment": "reject",
+      "cases": [
+        "R1-D19"
+      ],
+      "reason": "Static Dockerfile acceptance proves shape only; ignored input directories and no-mount clean-export execution still require actual evidence."
+    }
+  ],
+  "summary": {
+    "document_cases": 20,
+    "pass": 8,
+    "fail": 6,
+    "deferred": 5,
+    "needs_user": 1,
+    "captures_reviewed": 9,
+    "capture_pass": 7,
+    "capture_fail": 2
+  },
+  "recommended_priority": [
+    "Fix wrong-company substitution and preserve original requested entities through review.",
+    "Draft complete fresh-project deploy/prerequisite documentation now.",
+    "Publish actual state schema and augmentation template; map three genuine menu roles without inflating Quant.",
+    "Correct static-evaluation status and capability year coverage; document fixed provider IDs.",
+    "Preserve deferred deployment cases and user-owned process-log blocker in readiness handoff."
+  ]
+}

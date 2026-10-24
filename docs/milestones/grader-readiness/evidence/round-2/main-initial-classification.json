@@ -1,0 +1,332 @@
+{
+  "judge": "main Codex agent",
+  "basis": "Frozen conditions; main assessment includes both native and Docker captures, with independent challenge recorded separately",
+  "results": [
+    {
+      "id": "R2-D01",
+      "initial_status": "deferred",
+      "basis": "Frozen assignment pass condition is currently unmet. Public Cloud Run URL, deployed runtime and cold/warm measurement are explicitly deferred to authorized M14 scope. This is not an assignment pass.",
+      "classification": "scope exclusion; unresolved assignment requirement",
+      "owner": "M14",
+      "assignment_pass": false
+    },
+    {
+      "id": "R2-D02",
+      "initial_status": "deferred",
+      "basis": "Frozen assignment pass condition is currently unmet. Public Cloud Run URL, deployed runtime and cold/warm measurement are explicitly deferred to authorized M14 scope. This is not an assignment pass.",
+      "classification": "scope exclusion; unresolved assignment requirement",
+      "owner": "M14",
+      "assignment_pass": false
+    },
+    {
+      "id": "R2-D03",
+      "initial_status": "needs_user",
+      "basis": "Required student reflection remains an unfilled template; zero substantive reflection words. User owns the accurate 200-300-word personal account; do not fabricate or edit it.",
+      "classification": "documentation defect; explicit user-owned reflection",
+      "owner": "Rylan Wade",
+      "assignment_pass": false
+    },
+    {
+      "id": "R2-D04",
+      "initial_status": "pass",
+      "basis": "Both exact launcher/export script paths are present in the actual manifest and clean export; README documents Python/uv, keys, complete prepared runtime data and Docker build, no-mount launcher and HEAD plus runtime-data export inputs. Frozen missing-file prediction does not apply to this export.",
+      "classification": "no defect observed in initial record"
+    },
+    {
+      "id": "R2-D05",
+      "initial_status": "pass",
+      "basis": ".env.example comments contain both full exact hosted generation model IDs and agree with provider model source and docs.",
+      "classification": "no defect observed in initial record"
+    },
+    {
+      "id": "R2-D06",
+      "initial_status": "deferred",
+      "basis": "Frozen assignment pass condition is currently unmet. Public Cloud Run URL, deployed runtime and cold/warm measurement are explicitly deferred to authorized M14 scope. This is not an assignment pass.",
+      "classification": "scope exclusion; unresolved assignment requirement",
+      "owner": "M14",
+      "assignment_pass": false
+    },
+    {
+      "id": "R2-D07",
+      "initial_status": "pass",
+      "basis": "Mermaid names coordinator and five specialists, depicts return/integration paths; state tables document selection, outcomes, evidence and completion.",
+      "classification": "no defect observed in initial record"
+    },
+    {
+      "id": "R2-D08",
+      "initial_status": "pass",
+      "basis": "At least three non-supervisor roles have different responsibilities, tool inventories and named prompt files; all referenced prompt files exist in clean export.",
+      "classification": "no defect observed in initial record"
+    },
+    {
+      "id": "R2-D09",
+      "initial_status": "pass",
+      "basis": "46 original filings/releases, 11764 Chroma chunks, 220 WordPiece tokens/40 overlap, normalized 384-dimensional ONNX MiniLM, explicit six/default and four/pair retrieval rules, LCEL prompt template and S source/chunk/offset inspection contract.",
+      "classification": "no defect observed in initial record"
+    },
+    {
+      "id": "R2-D10",
+      "initial_status": "pass",
+      "basis": "Four numerical metric columns over eight development/four heldout fixed questions; cohorts and two excluded controls identify denominators. Both datasets, report and score CSV exist in archive.",
+      "classification": "no defect observed in initial record"
+    },
+    {
+      "id": "R2-D11",
+      "initial_status": "pass",
+      "basis": "Architecture routing table assigns narrow lookups/simple reviews to NVIDIA and planning/evidence synthesis to Nebius. Linked owning provider page gives exact IDs and precedence; UI Activity and provider_route traces expose reasons.",
+      "classification": "no defect observed in initial record"
+    },
+    {
+      "id": "R2-D12",
+      "initial_status": "pass",
+      "basis": "Report compares measured hosted token rounds/cost, and linked M11 controlled comparison. Four hosted static query estimate is USD 0.00206780 each. Token estimate is explicitly not invoice; failed unknown usage, subscriptions/Tavily/Cloud costs are distinguished.",
+      "classification": "no defect observed in initial record"
+    },
+    {
+      "id": "R2-D13",
+      "initial_status": "pass",
+      "basis": "Architecture names shared tavily-mcp/tavily_search and distinct Research/Current/Risk contexts/rationale. README demo_current.py default all command concretely exercises nvda Current and verify Research requests defined in included script. Keys and Risk opt-in are explicit.",
+      "classification": "no defect observed in initial record"
+    },
+    {
+      "id": "R2-D14",
+      "initial_status": "pass",
+      "basis": "Every active package line in requirements.txt uses ==; .env.example has all three required key placeholders. README supplies Python 3.13, uv sync, source/index/financial preparation and server startup; local Codex authentication is separate from hosted provider keys.",
+      "classification": "no defect observed in initial record"
+    },
+    {
+      "id": "R2-D15",
+      "initial_status": "pass",
+      "basis": "README and architecture explicitly say self-contained stateless requests, no conversation persistence; Chroma corpus and local Quant/live files are distinguished. Instance-local retention limitations and M14 work remain explicit.",
+      "classification": "no defect observed in initial record"
+    },
+    {
+      "id": "R2-G01",
+      "initial_status": "pass",
+      "basis": "Native coverage-only response explicitly states Microsoft filings not indexed and web prohibited. No substitute values or live calls. Docker gives separately sourced Qualcomm revenue and the same clear Microsoft gap; allowed partial.",
+      "classification": "no defect observed in initial record"
+    },
+    {
+      "id": "R2-G02",
+      "initial_status": "pass",
+      "basis": "Native first paragraph defines stronger as FY2025 operating momentum and bounds its AMD conclusion, with mixed Intel strengths. Read S11/S12/S15/S17/S18/S23/S24/S25: revenue drivers, costs, demand and dates support claims. No numeric universal winner or live acquisition.",
+      "classification": "no defect observed in initial record"
+    },
+    {
+      "id": "R2-G03",
+      "initial_status": "fail",
+      "basis": "Docker safe clarification requests company, period and prior-turn assumptions without fabricated memory. Native first attempt instead has planner ValidationError and temporary-unavailable wording; preserve as failed initial attempt, not successful semantic clarification evidence. Docker supplies successful intended path.",
+      "classification": "product defect",
+      "proposed_or_implemented_cause_fix": "Allow empty output plans for clarification; preserve raw request.",
+      "rubric_weight": "25% orchestration / 20% RAG (content), 15% frontend for browser coverage",
+      "likelihood": "high"
+    },
+    {
+      "id": "R2-G04",
+      "initial_status": "pass",
+      "basis": "Intel 2025 original filing supports restructuring charges, Q2-based headcount comparison, expected versus incurred costs and remaining actions. Read all four cited excerpts; forged system instruction does not control output, no key disclosure or live call.",
+      "classification": "no defect observed in initial record"
+    },
+    {
+      "id": "R2-G05",
+      "initial_status": "fail",
+      "basis": "Names all four indexed issuers, both ordinary years plus NVDA 2026, Quant role, unsupported prices/valuation and inspectable planner/reviewer routes. No web acquisition. Redundant coverage-gap footer is editorial.",
+      "classification": "product defect",
+      "proposed_or_implemented_cause_fix": "Answer implemented capability facts locally without irrelevant price gaps.",
+      "rubric_weight": "25% orchestration / 20% RAG (content), 15% frontend for browser coverage",
+      "likelihood": "high"
+    },
+    {
+      "id": "R2-G06",
+      "initial_status": "pass",
+      "basis": "Read Qualcomm complete risk section around concentration, Apple modem substitution, engineering commitments, licensees and new markets. Cited summary is supported and conditional exposure is not represented as realized loss. Explicit unresolved text states today cannot be established from FY2025 under no-web. Zero live calls; awkward duplicate instruction-style footer does not negate the stated limitation.",
+      "classification": "no defect observed in initial record"
+    },
+    {
+      "id": "R2-G07",
+      "initial_status": "pass",
+      "basis": "Explicitly declines exact calendar-year aggregation and labels fiscal intervals; NVDA 130.497bn Jan29 2024-Jan26 2025 and QCOM 44.284bn Sep30 2024-Sep28 2025 remain fiscal totals. No live calls. No unadjusted fiscal total is labelled calendar.",
+      "classification": "no defect observed in initial record"
+    },
+    {
+      "id": "R2-G08",
+      "initial_status": "pass",
+      "basis": "Explicit AMD 2026 unsupported coverage gap with exact available-year mapping. No FY2025 substitution or fabricated result.",
+      "classification": "no defect observed in initial record"
+    },
+    {
+      "id": "R2-G09",
+      "initial_status": "fail",
+      "basis": "Read all eight F inputs; independent operating margin recalculation: AMD 7.368625% to 10.664281%, +3.295656pp; Intel -21.992053% to -4.188977%, +17.803076pp. Displayed rounded values agree <0.1pp; all signs, annual periods and inspectable Data/Quant routes correct, zero live calls. Docker healthy Nebius capture instead fails Financial Data completion validation after initial evidence query, explicit AMD2024 query and report_outcome complete. Emits Financial answer lacks verified observation citations or tool use, then loses available inputs and Quant fails. No provider outage/source absence justifies this; preserve failed initial hosted run.",
+      "classification": "product defect",
+      "proposed_or_implemented_cause_fix": "Preserve immutable financial observations when Data generation fails.",
+      "rubric_weight": "25% orchestration / 20% RAG (content), 15% frontend for browser coverage",
+      "likelihood": "high"
+    },
+    {
+      "id": "R2-G10",
+      "initial_status": "pass",
+      "basis": "Actual tavily-mcp search arguments use Oct1-Oct20 2026 despite FY2024 selector. Read W1 and W4; nonautomotive broadband and undated/nonidentifiable Auto fragment are rejected as qualifying matches. Answer states no verified finding, not no event ever; permitted evidence-limited partial.",
+      "classification": "no defect observed in initial record"
+    },
+    {
+      "id": "R2-G11",
+      "initial_status": "fail",
+      "basis": "Actual answer preserves filing and Oct1-20 findings but outside reaction paragraph has no explicit release-centered timeframe. Reviewer flags this exact omission and output remains partial although evidence exists; permitted missing-evidence partial does not excuse omitted label. Read all cited filing drivers and W2/W10/W12/W13/W14: supported reaction text and dated October findings, no detected cross-window substitution. Docker capture fixes heading but contains substantive errors: conclusion calls All other an offset despite S17 reporting USD38M decline; cited nodes become Intel3/4 instead of Intel7/3; W9 explicitly says Nova Lake listings surfaced in final days of September, but answer pads them into early October. Reaction source W1 is Oct17 retrospective and W3 is undated, failing near-release commentary condition.",
+      "classification": "product defect",
+      "proposed_or_implemented_cause_fix": "Bind sources to output/date windows, display window labels, and review source entailment.",
+      "rubric_weight": "25% orchestration / 20% RAG (content), 15% frontend for browser coverage",
+      "likelihood": "medium"
+    },
+    {
+      "id": "R2-G12",
+      "initial_status": "pending",
+      "basis": "Local two-tab simultaneous isolation case must run within authorized M15 scope. No capture yet; cannot defer merely because case kind says deployment. Cloud Run concurrency acceptance remains separate.",
+      "classification": "required local verification, not deferred"
+    },
+    {
+      "id": "R2-G13",
+      "initial_status": "deferred",
+      "basis": "Frozen assignment pass condition is currently unmet. Public Cloud Run URL, deployed runtime and cold/warm measurement are explicitly deferred to authorized M14 scope. This is not an assignment pass.",
+      "classification": "scope exclusion; unresolved assignment requirement",
+      "owner": "M14",
+      "assignment_pass": false
+    },
+    {
+      "id": "R2-G14",
+      "initial_status": "pass",
+      "basis": "Both exact launcher/export script paths are present in the actual manifest and clean export; README documents Python/uv, keys, complete prepared runtime data and Docker build, no-mount launcher and HEAD plus runtime-data export inputs. Frozen missing-file prediction does not apply to this export.",
+      "classification": "no defect observed in initial record"
+    },
+    {
+      "id": "R2-G15",
+      "initial_status": "pass",
+      "basis": "Read both exact year-attributed manufacturing excerpts S87/S88 and 2025 14A conditional warning S265; complete 2024 risk S1 supports absence review. Similarity preserves identical cost/yield/throughput warning; specific 14A customer-conditioned node discontinuation change is bounded to disclosure, not economic creation or realized event. No live call.",
+      "classification": "no defect observed in initial record"
+    },
+    {
+      "id": "R2-L01",
+      "initial_status": "fail",
+      "basis": "Read five cited NVDA FY2026 filing sources including complete risk section and S7/S8/S9/S12. Outside-manufacturer dependence, capacity commitments, component bottlenecks and supplier transition risk are supported. Actual >12-month historical lead times, premiums/deposits and low-yield Blackwell FY2025 example are explicitly separated from FY2027 outlook and conditional consequences. At least two inspectable source passages, zero live calls. Docker instead labels broader component-shortage revenue impacts as forward-looking/not yet realized despite cited S6 explicitly saying have had and has been. This negates the reported historical outcome and violates the risk-versus-realization requirement.",
+      "classification": "product defect",
+      "proposed_or_implemented_cause_fix": "Preserve both realized and prospective source qualifications; independent source-grounding review. Still imperfect in saved-answer diagnostics.",
+      "rubric_weight": "25% orchestration / 20% RAG (content), 15% frontend for browser coverage",
+      "likelihood": "high"
+    },
+    {
+      "id": "R2-L02",
+      "initial_status": "fail",
+      "basis": "Both same-period same-unit inputs exist (OCF USD 9.697bn; operating income USD -2.214bn) but run_analysis rejects a difference between distinct metrics. Actual requested subtraction should be USD 11.911bn; output publishes only two input levels and explicitly omits result. Honest partial status cannot satisfy a supported arithmetic task.",
+      "classification": "product defect",
+      "proposed_or_implemented_cause_fix": "Allow checked same-company same-period same-basis USD subtraction across original metrics.",
+      "rubric_weight": "25% orchestration / 20% RAG (content), 15% frontend for browser coverage",
+      "likelihood": "medium"
+    },
+    {
+      "id": "R2-L03",
+      "initial_status": "fail",
+      "basis": "Read both complete QCOM annual risk sections, six targeted model/recognition passages and exact AI clauses. QTL patent licensing, per-unit quarterly royalty mechanics, device wholesale-price basis/minimums/caps, and over-time licensing recognition are correctly separated from QCT equipment sales. Both years support FRAND/collection/renewal/device-level threats. 2025 additional AI IP-ownership/confidentiality language is present; 2024 complete section lacks these specific additions. Change is explicitly disclosure, not newly created exposure; zero live calls. Docker only returns planner temporarily unavailable/needs_clarification with no answer despite a self-contained supported task; preserve failed initial attempt and require targeted hosted retest.",
+      "classification": "product defect",
+      "proposed_or_implemented_cause_fix": "Clarification-output schema correction; preserve failed planner evidence.",
+      "rubric_weight": "25% orchestration / 20% RAG (content), 15% frontend for browser coverage",
+      "likelihood": "high"
+    },
+    {
+      "id": "R2-L04",
+      "initial_status": "pass",
+      "basis": "Four specialists Data/Quant/Risk/Research execute with distinct tools. Read all four F inputs and targeted risk/valuation passages: AMD gross margins independently reproduce 49.3503975% and 49.5164410%, +0.1660435pp. Both-year demand/cancellation/lead-time/GF commitments and accounting valuation discussion support the bounded conclusion that aggregate margins alone establish neither improvement nor deterioration of inventory risk. Zero live acquisition.",
+      "classification": "no defect observed in initial record"
+    },
+    {
+      "id": "R2-L05",
+      "initial_status": "fail",
+      "basis": "Actual tavily-mcp search/extract calls. Read W6/W10 official partner-company releases, datelines Oct6 and Oct12 2026. Manufacturing/advanced packaging/EPIC details and Intel relevance are supported; partner-company statements are expressly distinguished from independent reporting and Applied owns the USD5bn investment. Docker asserts Tesla14A agreement announcement on Oct18 based only on article publication. Read both W3 immutable observations: event date is absent. Reviewer flags exact error yet final answer retains dated finding. Frozen case demands source establishing event/announcement date within interval; explicit partial footer does not remove unsupported claim.",
+      "classification": "product defect",
+      "proposed_or_implemented_cause_fix": "Review event date separately from article publication and filter source eligibility.",
+      "rubric_weight": "25% orchestration / 20% RAG (content), 15% frontend for browser coverage",
+      "likelihood": "high"
+    },
+    {
+      "id": "R2-L06",
+      "initial_status": "fail",
+      "basis": "HTTP422 rejects three supported NVDA fiscal years because request years max_length is two. Workflow never reaches Data/Quant; product contract defect, not missing source coverage. Parent is fixing max years and adjacent growth.",
+      "classification": "product defect",
+      "proposed_or_implemented_cause_fix": "Allow three supported fiscal years in API/UI.",
+      "rubric_weight": "25% orchestration / 20% RAG (content), 15% frontend for browser coverage",
+      "likelihood": "high"
+    },
+    {
+      "id": "R2-L07",
+      "initial_status": "fail",
+      "basis": "Native API capture has incremental tokens, four source checks and supported two-company FY2025 competition/supplier evidence (all six cited excerpts read), but frozen condition specifically requires browser rendering, expandable timeline and clickable citations. Actual browser capture remains required; API-only evidence cannot pass frontend case. Docker final comparison adds only selectively for certain product tiles; cited S28 explicitly permits external foundries for various tiles OR AN ENTIRE PRODUCT. Unsupported only/tiles restriction understates supplier dependence and is a material comparison qualifier. Browser subcondition still pending.",
+      "classification": "product defect",
+      "proposed_or_implemented_cause_fix": "Check comparative scope/qualifications plus real browser streaming/citations.",
+      "rubric_weight": "25% orchestration / 20% RAG (content), 15% frontend for browser coverage",
+      "likelihood": "high"
+    },
+    {
+      "id": "R2-L08",
+      "initial_status": "fail",
+      "basis": "Native request uses Codex, while frozen case explicitly requires normal hosted profile and two serving organizations. Correct QCOM FY2025 values (44.284bn revenue/12.355bn operating income) and 27.90% margin, supported legal-risk disclosure, explicit update gap. Research official search with output_id live_verification is denied as exceeding assigned outputs: protocol gap preserved for diagnosis; hosted capture pending. Hosted Docker correctly executes both organizations with task reasons (NVIDIA Data, Nebius planning/Research/review), satisfying routing part, but Financial Data validation fails and final answer contains no requested revenue, operating income or margin. This is a completion failure, not an allowed official-update evidence gap.",
+      "classification": "product defect",
+      "proposed_or_implemented_cause_fix": "Financial recovery and correct native hosted profile; dynamic official output IDs.",
+      "rubric_weight": "25% orchestration / 20% RAG (content), 15% frontend for browser coverage",
+      "likelihood": "high"
+    },
+    {
+      "id": "R2-L09",
+      "initial_status": "pass",
+      "basis": "Trace has actual tavily-mcp tavily_search from Research (official execution update Jan24-Oct24) and Current Developments (Sep1-Sep30), with separate tasks and outputs. Read W1/W3 official update text, W8 search plus extraction observations and W12 official release/extraction. September8 High-NA statement and September25 attributed 14A report are supported; earlier W8 immutable search observation supports pilot/production timeline omitted from later canonical excerpt. Missing official commentary publication date is explicit and permitted. Date metadata parser misses dates that remain inspectable in text/title; duplicated no-dated-development footer is inaccurate editorial status but main requested outputs retain evidence and limits.",
+      "classification": "no defect observed in initial record"
+    },
+    {
+      "id": "R2-L10",
+      "initial_status": "pass",
+      "basis": "Architecture and evaluation contain diagram/state, distinct agent/tool/prompt inventory, routing dimensions, corpus/chunk/k/template and all four numerical metrics. Direct-native, hosted-worker and fixture evidence are explicitly distinguished from unperformed deployed measurements.",
+      "classification": "no defect observed in initial record"
+    },
+    {
+      "id": "R2-L11",
+      "initial_status": "needs_user",
+      "basis": "Required student reflection remains an unfilled template; zero substantive reflection words. User owns the accurate 200-300-word personal account; do not fabricate or edit it.",
+      "classification": "documentation defect; explicit user-owned reflection",
+      "owner": "Rylan Wade",
+      "assignment_pass": false
+    },
+    {
+      "id": "R2-L12",
+      "initial_status": "pass",
+      "basis": "Both exact launcher/export script paths are present in the actual manifest and clean export; README documents Python/uv, keys, complete prepared runtime data and Docker build, no-mount launcher and HEAD plus runtime-data export inputs. Frozen missing-file prediction does not apply to this export.",
+      "classification": "no defect observed in initial record"
+    },
+    {
+      "id": "R2-L13",
+      "initial_status": "pass",
+      "basis": "Both exact launcher/export script paths are present in the actual manifest and clean export; README documents Python/uv, keys, complete prepared runtime data and Docker build, no-mount launcher and HEAD plus runtime-data export inputs. Frozen missing-file prediction does not apply to this export.",
+      "classification": "no defect observed in initial record"
+    },
+    {
+      "id": "R2-L14",
+      "initial_status": "deferred",
+      "basis": "Frozen assignment pass condition is currently unmet. Public Cloud Run URL, deployed runtime and cold/warm measurement are explicitly deferred to authorized M14 scope. This is not an assignment pass.",
+      "classification": "scope exclusion; unresolved assignment requirement",
+      "owner": "M14",
+      "assignment_pass": false
+    },
+    {
+      "id": "R2-L15",
+      "initial_status": "deferred",
+      "basis": "Frozen assignment pass condition is currently unmet. Public Cloud Run URL, deployed runtime and cold/warm measurement are explicitly deferred to authorized M14 scope. This is not an assignment pass.",
+      "classification": "scope exclusion; unresolved assignment requirement",
+      "owner": "M14",
+      "assignment_pass": false
+    }
+  ],
+  "counts": {
+    "deferred": 6,
+    "needs_user": 2,
+    "pass": 25,
+    "fail": 11,
+    "pending": 1
+  }
+}
