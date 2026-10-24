@@ -13,3 +13,13 @@
 !web/vendor/*
 !data/
 !data/source_inventory.json
+!data/corpus/
+!data/corpus/**
+!data/financials/
+!data/financials/**
+!chroma_index/
+!chroma_index/**
+data/corpus/runs/
+data/financials/runs/
+**/__pycache__/
+**/*.pyc

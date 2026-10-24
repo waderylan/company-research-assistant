@@ -1,0 +1,21 @@
+# Cloud Build upload filter. Unlike .gitignore, it keeps the generated runtime data the image needs
+# (chroma_index/, data/corpus/, data/financials/) and excludes secrets and local state.
+.git
+.gitignore
+.codex-tmp/
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+artifacts/
+reports/
+AI_TRANSCRIPT.md
+tests/
+scripts/
+docs/
+data/corpus/runs/
+data/financials/runs/
