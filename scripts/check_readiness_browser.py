@@ -2,6 +2,7 @@
 import argparse
 import asyncio
 import json
+import re
 import time
 from pathlib import Path
 from playwright.async_api import async_playwright
@@ -52,7 +53,7 @@ async def capture(browser, url, question, companies, years):
         'render_changes': await page.evaluate('window.answerChanges'), 'errors': errors, 'bad_assets': bad_assets,
         'available_profiles': await page.locator('#generation-profile option').evaluate_all('(es)=>es.map(e=>({id:e.value,disabled:e.disabled}))'),
         'source_inspection': None}
-    citation = page.locator('#answer a.citation').first
+    citation = page.locator('#answer a').filter(has_text=re.compile(r'^\[[SFCW]\d+\]$')).first
     if await citation.count():
         await citation.click()
         await page.wait_for_function("document.getElementById('passage').textContent.length > 0")

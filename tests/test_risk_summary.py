@@ -247,3 +247,14 @@ async def test_single_year_summary_does_not_require_a_comparison(comparison):
     result = await risk_turn(RiskIndex(), {'companies': ['AMD'], 'years': [2025], 'question': question}, lambda e: None, model_stream=model)
     assert result['partial'] is comparison
     assert bool(result['missing_outputs']) is comparison
+
+
+@pytest.mark.asyncio
+async def test_generated_change_wording_cannot_require_an_unrequested_comparison():
+    async def model(prompt, schemas, handler, **kwargs):
+        handler('report_outcome', {'status': 'complete', 'missing': []})
+        yield {'type': 'token', 'data': 'Filed risk warning [S1].'}
+    state = {'companies': ['AMD'], 'years': [2025], 'question': 'Prepare a business-and-risk briefing.',
+        'request_plan': {'outputs': [{'kind': 'risk_changes', 'description': 'Summarize risks including notable changes'}]}}
+    result = await risk_turn(RiskIndex(), state, lambda e: None, model_stream=model)
+    assert not result['partial'] and not result['missing_outputs']
