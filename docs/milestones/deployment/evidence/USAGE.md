@@ -38,3 +38,17 @@ Cloud Run observations cover 2831.180 billable instance-seconds; baseline gross 
 ## UI-first startup follow-up — 2026-10-25 UTC
 
 Pre-batch estimate: Nebius **$0.30**, Gemini **$0.15**, NVIDIA **$0**, Tavily **10 credits** for bounded local/public filing, browser, comparison, concurrency and live-path checks. Cold/warm page and initialization measurements make no provider calls. Offline tests and retrieval-equivalence checks also make no provider calls. This estimate leaves the original milestone caps unchanged; measured follow-up usage is recorded separately below after capture.
+
+| Follow-up batch | Nebius USD | Gemini USD | NVIDIA USD | Tavily estimated credits |
+| --- | ---: | ---: | ---: | ---: |
+| Local filing and greeting | $0.01074920 | $0.00373950 | $0 | 0 |
+| Eight public regression requests | $0.02330174 | $0.03373800 | $0 | 6 |
+| Chrome completed filing answer | $0.00411236 | $0.00288450 | $0 | 0 |
+| Question during idle-cold initialization | $0.00482412 | $0.00258750 | $0 | 0 |
+| Three matched warm questions | $0.01369690 | $0.01292250 | $0 | 0 |
+
+The browser Stop check cancels one additional request before final usage capture; its spend is unobserved and is not assumed free. Tavily uses the existing conservative ledger basis of two estimated credits per uncached call (two searches and one extraction). These are token/trace estimates, not account invoices.
+
+Remaining batch estimate before execution: the question during natural-idle initialization plus three matched warm questions should use at most **$0.05 Nebius**, **$0.03 Gemini**, **$0 NVIDIA**, **0 Tavily credits**. This is within the overall follow-up estimate above. The page/initialization portion itself makes no provider calls.
+
+Completed follow-up known estimates: Nebius **$0.05668432**, Gemini **$0.05587200**, NVIDIA **$0**, Tavily **6 estimated credits**, plus the unobserved canceled-request usage. Cumulative known M14 plus follow-up estimates are Nebius **$0.80043796**, Gemini **$0.27719100**, NVIDIA **$0**, Tavily **96 estimated credits**. Earlier approximately $1.77 Gemini usage remains outside these milestone totals. No additional model judging was run; [startup evidence](STARTUP_MEASUREMENTS.json) records the capture basis. Cloud Run/storage/secret charges are separate and are not inferred from model traces.

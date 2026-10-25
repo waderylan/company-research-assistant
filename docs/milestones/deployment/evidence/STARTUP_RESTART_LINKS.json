@@ -1,0 +1,15 @@
+{
+  "original_filing_citation": {
+    "path": "/api/sources/026933755674163a77382565d16d0149c6523b36e682560a5ffa521a1a91a4eb",
+    "status": 200
+  },
+  "prior_instance_quant_artifact": {
+    "path": "/api/analysis/6c2fb56a87263e6ade83a84bf96ef61a49f2c429b26dac75417e1bad0fd9e489/calculations/C1",
+    "status": 404
+  },
+  "startup": {
+    "status": "ready",
+    "attempts": 1,
+    "elapsed_ms": 12372
+  }
+}

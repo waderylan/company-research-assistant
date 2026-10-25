@@ -1,0 +1,140 @@
+{
+  "baseline": "hw2-m14-local",
+  "candidate": "hw2-startup-ui-local-8127",
+  "network_generation_calls": 0,
+  "exact_match": true,
+  "results": [
+    {
+      "fingerprint": "ff72787c66808cdb032fefaa66667777a53e20364340f0016068b95094064c3b",
+      "count": 11764,
+      "cases": [
+        {
+          "id": "ragas_dev_01",
+          "passages": 4,
+          "sha256": "5f58add3096984204d3569aea318ed32238f6a55e4c525d437c188746633a298"
+        },
+        {
+          "id": "ragas_dev_02",
+          "passages": 8,
+          "sha256": "5cb4ed58cfecb9079cb06eb01f254bcf590b7dac551b2556c106679953d82083"
+        },
+        {
+          "id": "ragas_dev_03",
+          "passages": 4,
+          "sha256": "b96646564b5b4d8266ece596df95f13198e5bd6f7ac1eb73f63c3beafc52b31b"
+        },
+        {
+          "id": "ragas_dev_04",
+          "passages": 4,
+          "sha256": "98d86028b8b95ffea4c04e6990d9e7a342843b0630b96e2c4cecfb7777961e60"
+        },
+        {
+          "id": "ragas_dev_05",
+          "passages": 4,
+          "sha256": "c976d65931dc010898aea859fa3738bb8146b379b7cbff80780c25024119591c"
+        },
+        {
+          "id": "ragas_dev_06",
+          "passages": 4,
+          "sha256": "c54ab372768d253038c5530a9ee48d93c61f7c9a926f1662197a9805ddaa83e2"
+        },
+        {
+          "id": "ragas_dev_07",
+          "passages": 8,
+          "sha256": "e38f28b43f3afdc1a367cf1e749aca77dcbe954ef01b7b404c64e758caa9fbb0"
+        },
+        {
+          "id": "ragas_dev_08",
+          "passages": 4,
+          "sha256": "acf57fcacddc8e40fb8f0505fde8d594a5c027e83b81d7a64b432f938e4a07f9"
+        },
+        {
+          "id": "ragas_holdout_01",
+          "passages": 4,
+          "sha256": "0ffc405e9ac6debb1a5914d25701c51ab1ace615a7cabf98c56fb6283de9b562"
+        },
+        {
+          "id": "ragas_holdout_02",
+          "passages": 4,
+          "sha256": "2761a74201b4a6cd3bdbfd41c855cd74acd78b93e8a7e34b098c8b9e4a67ae03"
+        },
+        {
+          "id": "ragas_holdout_03",
+          "passages": 8,
+          "sha256": "ed1b47d8385c29e6d5ece7afcafd27e3ce46b78ffbdf5781b717bd98e9049402"
+        },
+        {
+          "id": "ragas_holdout_04",
+          "passages": 4,
+          "sha256": "d3b301978f795a334d17e3c5f15f9b980e3a66882589c09ee9d3eb8a8bccc797"
+        }
+      ]
+    },
+    {
+      "fingerprint": "ff72787c66808cdb032fefaa66667777a53e20364340f0016068b95094064c3b",
+      "count": 11764,
+      "cases": [
+        {
+          "id": "ragas_dev_01",
+          "passages": 4,
+          "sha256": "5f58add3096984204d3569aea318ed32238f6a55e4c525d437c188746633a298"
+        },
+        {
+          "id": "ragas_dev_02",
+          "passages": 8,
+          "sha256": "5cb4ed58cfecb9079cb06eb01f254bcf590b7dac551b2556c106679953d82083"
+        },
+        {
+          "id": "ragas_dev_03",
+          "passages": 4,
+          "sha256": "b96646564b5b4d8266ece596df95f13198e5bd6f7ac1eb73f63c3beafc52b31b"
+        },
+        {
+          "id": "ragas_dev_04",
+          "passages": 4,
+          "sha256": "98d86028b8b95ffea4c04e6990d9e7a342843b0630b96e2c4cecfb7777961e60"
+        },
+        {
+          "id": "ragas_dev_05",
+          "passages": 4,
+          "sha256": "c976d65931dc010898aea859fa3738bb8146b379b7cbff80780c25024119591c"
+        },
+        {
+          "id": "ragas_dev_06",
+          "passages": 4,
+          "sha256": "c54ab372768d253038c5530a9ee48d93c61f7c9a926f1662197a9805ddaa83e2"
+        },
+        {
+          "id": "ragas_dev_07",
+          "passages": 8,
+          "sha256": "e38f28b43f3afdc1a367cf1e749aca77dcbe954ef01b7b404c64e758caa9fbb0"
+        },
+        {
+          "id": "ragas_dev_08",
+          "passages": 4,
+          "sha256": "acf57fcacddc8e40fb8f0505fde8d594a5c027e83b81d7a64b432f938e4a07f9"
+        },
+        {
+          "id": "ragas_holdout_01",
+          "passages": 4,
+          "sha256": "0ffc405e9ac6debb1a5914d25701c51ab1ace615a7cabf98c56fb6283de9b562"
+        },
+        {
+          "id": "ragas_holdout_02",
+          "passages": 4,
+          "sha256": "2761a74201b4a6cd3bdbfd41c855cd74acd78b93e8a7e34b098c8b9e4a67ae03"
+        },
+        {
+          "id": "ragas_holdout_03",
+          "passages": 8,
+          "sha256": "ed1b47d8385c29e6d5ece7afcafd27e3ce46b78ffbdf5781b717bd98e9049402"
+        },
+        {
+          "id": "ragas_holdout_04",
+          "passages": 4,
+          "sha256": "d3b301978f795a334d17e3c5f15f9b980e3a66882589c09ee9d3eb8a8bccc797"
+        }
+      ]
+    }
+  ]
+}

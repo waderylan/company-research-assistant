@@ -4,7 +4,7 @@ Owner: Rylan Wade. The [milestone index](../README.md) owns status and order. [F
 
 ## Verified deployed behavior
 
-- Product release `caa841b` runs as public service `csci599-a2` in the existing `csci-599-hw2` project, region `us-west1`. The live URL stays in ignored `.cloud-run-url`; committed evidence redacts it.
+- The public service is `csci599-a2` in the existing `csci-599-hw2` project, region `us-west1`. Original M14 measurements use release `caa841b`; the [UI-first startup follow-up](evidence/STARTUP_REPORT.md) records release `b4640e2` and its separate verification. The live URL stays in ignored `.cloud-run-url`; committed evidence redacts it.
 - FastAPI serves `web/index.html` at `/`, static assets at `/static`, and SSE chat from the same service. Real Google Chrome checks timeline, citation inspection, Stop, provider/model cards and routing summary.
 - The image contains corpus, financial snapshots, Chroma and the ONNX embedding model. Runtime keys come from four Secret Manager bindings. The runtime account has per-secret access; no local Codex authentication enters Cloud Run.
 - API profile, risk live checks off, Gemini review capped at 15,000 input tokens; NVIDIA pacing retained. Service settings are 2 GiB, one CPU, concurrency four, 900-second timeout, minimum zero and maximum one instance.

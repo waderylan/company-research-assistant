@@ -1,0 +1,289 @@
+{
+  "release": "b4640e2",
+  "revision": "csci599-a2-00005-zxh",
+  "date_utc": "2026-10-25",
+  "tests": {
+    "passed": 408,
+    "command": "uv run --locked pytest -q"
+  },
+  "idle_shutdown": {
+    "revision": "csci599-a2-00005-zxh",
+    "ready_at": "2026-10-25T05:38:49.656164Z",
+    "image": "us-west1-docker.pkg.dev/csci-599-hw2/hw2/csci599-a2:startup-b4640e2",
+    "shutdown_at": "2026-10-25T06:00:00.659386Z",
+    "observed_at": "2026-10-25T06:00:21.497005+00:00",
+    "instance_id": "0010dd860753cca629548b2bf5d612618476706a4a411d33dc22dbc77ca8a25d2fc5a80d248807d2a19fe491530ca0a4fe7fcbe5955fa3f2e95b81695b9fdfff9e2502ac447a9a7000a5f6d60cd63d36c8cc20b41f61549920fef9",
+    "message": "INFO:     Finished server process [1]",
+    "method": "Cloud Logging reads only; no public HTTP polling or forced scaling changes"
+  },
+  "cold_log_proof": {
+    "natural_idle_log_evidence": [
+      {
+        "at": "2026-10-25T06:00:23.289210Z",
+        "instance_id": "0010dd8607004b42b67df96694d3cb226f8e837cc97015251cf354b3a47dd2a14143f64995ac06c8b1e5a343e04ad3b5624be3be3618243f4fefdf93c20efc87ac119b457a68f29c28399463cc27a56d6ad680d0321019d667abc6",
+        "root_status": 200,
+        "root_latency": "3.860316286s"
+      },
+      {
+        "at": "2026-10-25T06:00:23.298041Z",
+        "instance_id": "0010dd8607004b42b67df96694d3cb226f8e837cc97015251cf354b3a47dd2a14143f64995ac06c8b1e5a343e04ad3b5624be3be3618243f4fefdf93c20efc87ac119b457a68f29c28399463cc27a56d6ad680d0321019d667abc6",
+        "message": "Starting new instance. Reason: AUTOSCALING - Instance started due to configured scaling factors (e.g. CPU utilization, request throughput, etc.) or no existing capacity for current traffic."
+      },
+      {
+        "at": "2026-10-25T06:00:27.328072Z",
+        "instance_id": "0010dd8607004b42b67df96694d3cb226f8e837cc97015251cf354b3a47dd2a14143f64995ac06c8b1e5a343e04ad3b5624be3be3618243f4fefdf93c20efc87ac119b457a68f29c28399463cc27a56d6ad680d0321019d667abc6",
+        "message": "INFO:     Waiting for application startup."
+      },
+      {
+        "at": "2026-10-25T06:00:27.333717Z",
+        "instance_id": "0010dd8607004b42b67df96694d3cb226f8e837cc97015251cf354b3a47dd2a14143f64995ac06c8b1e5a343e04ad3b5624be3be3618243f4fefdf93c20efc87ac119b457a68f29c28399463cc27a56d6ad680d0321019d667abc6",
+        "message": "INFO:     Application startup complete."
+      },
+      {
+        "at": "2026-10-25T06:00:40.183866Z",
+        "instance_id": "0010dd8607004b42b67df96694d3cb226f8e837cc97015251cf354b3a47dd2a14143f64995ac06c8b1e5a343e04ad3b5624be3be3618243f4fefdf93c20efc87ac119b457a68f29c28399463cc27a56d6ad680d0321019d667abc6",
+        "message": "INFO:     research engine ready: elapsed_ms=12372 attempt=1"
+      },
+      {
+        "at": "2026-10-25T06:00:56.996487Z",
+        "instance_id": "0010dd8607004b42b67df96694d3cb226f8e837cc97015251cf354b3a47dd2a14143f64995ac06c8b1e5a343e04ad3b5624be3be3618243f4fefdf93c20efc87ac119b457a68f29c28399463cc27a56d6ad680d0321019d667abc6",
+        "root_status": 200,
+        "root_latency": "0.005419457s"
+      },
+      {
+        "at": "2026-10-25T06:00:58.065291Z",
+        "instance_id": "0010dd8607004b42b67df96694d3cb226f8e837cc97015251cf354b3a47dd2a14143f64995ac06c8b1e5a343e04ad3b5624be3be3618243f4fefdf93c20efc87ac119b457a68f29c28399463cc27a56d6ad680d0321019d667abc6",
+        "root_status": 200,
+        "root_latency": "0.005628802s"
+      }
+    ],
+    "highest_observed_memory_MiB": 1082.7148437500018,
+    "credential_value_found_in_cloud_logs": false,
+    "new_instance_after_first_navigation": true
+  },
+  "page": {
+    "cold_domcontentloaded_seconds": 4.6278,
+    "cold_first_contentful_paint_seconds": 4.624,
+    "cold_engine_ready_seconds": 17.9443,
+    "warm_domcontentloaded_seconds": [
+      0.3537,
+      0.4105
+    ],
+    "warm_engine_ready_seconds": [
+      0.4619,
+      0.5063
+    ]
+  },
+  "question_during_initialization": {
+    "total_seconds": 28.827,
+    "ttft_seconds": 25.8123,
+    "errors": [],
+    "complete": {
+      "status": "completed",
+      "verified_citations": true,
+      "provider_routes": [
+        {
+          "node": "provider_route",
+          "agent": "Request Planner",
+          "request_id": "51d9af158c4943209062a9025d62b474",
+          "activity_id": "plan",
+          "invocation_id": "2dbfbc69a8c54a299449a7e775e75fda",
+          "round": 0,
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "publisher": "DeepSeek",
+          "rule": "structured_plan",
+          "reason": "Capability: structured plans are faster on Nebius (measured 3.2 s against 55.8 s on Gemini); planning errors cascade to every worker; Understand every requested output and check original-request coverage",
+          "context_limit": 1024000,
+          "policy": "m11-v3",
+          "task_context": {
+            "request_id": "51d9af158c4943209062a9025d62b474",
+            "activity_id": "plan",
+            "phase": "planner",
+            "companies": 1,
+            "years": 1,
+            "output": "",
+            "evidence_kinds": [],
+            "source_conflict": true
+          },
+          "input_token_bound": 15420,
+          "max_output_tokens": 16384,
+          "maximum_cost_usd": "0.00674632",
+          "queue_seconds": 0.001
+        },
+        {
+          "node": "provider_route",
+          "agent": "Filings Research",
+          "request_id": "51d9af158c4943209062a9025d62b474",
+          "activity_id": "worker-1",
+          "invocation_id": "574990a8c6024c2c9ed3bd00e1980ebd",
+          "round": 0,
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "publisher": "DeepSeek",
+          "rule": "complex_evidence",
+          "reason": "Capability: comparison, mixed evidence, tool orchestration, risk alignment or large context; Historical filing research using local evidence",
+          "context_limit": 1024000,
+          "policy": "m11-v3",
+          "task_context": {
+            "request_id": "51d9af158c4943209062a9025d62b474",
+            "activity_id": "worker-1",
+            "phase": "worker",
+            "companies": 1,
+            "years": 1,
+            "output": "filing_explanation",
+            "evidence_kinds": [],
+            "source_conflict": true
+          },
+          "input_token_bound": 27046,
+          "max_output_tokens": 32768,
+          "maximum_cost_usd": "0.01296148",
+          "queue_seconds": 0.001
+        },
+        {
+          "node": "provider_route",
+          "agent": "Filings Research",
+          "request_id": "51d9af158c4943209062a9025d62b474",
+          "activity_id": "worker-1",
+          "invocation_id": "574990a8c6024c2c9ed3bd00e1980ebd",
+          "round": 1,
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "publisher": "DeepSeek",
+          "rule": "complex_evidence",
+          "reason": "Capability: comparison, mixed evidence, tool orchestration, risk alignment or large context; Historical filing research using local evidence",
+          "context_limit": 1024000,
+          "policy": "m11-v3",
+          "task_context": {
+            "request_id": "51d9af158c4943209062a9025d62b474",
+            "activity_id": "worker-1",
+            "phase": "worker",
+            "companies": 1,
+            "years": 1,
+            "output": "filing_explanation",
+            "evidence_kinds": [],
+            "source_conflict": true
+          },
+          "input_token_bound": 37793,
+          "max_output_tokens": 32768,
+          "maximum_cost_usd": "0.01446606",
+          "queue_seconds": 0.001
+        },
+        {
+          "node": "provider_route",
+          "agent": "Filings Research",
+          "request_id": "51d9af158c4943209062a9025d62b474",
+          "activity_id": "worker-1",
+          "invocation_id": "574990a8c6024c2c9ed3bd00e1980ebd",
+          "round": 2,
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "publisher": "DeepSeek",
+          "rule": "complex_evidence",
+          "reason": "Capability: comparison, mixed evidence, tool orchestration, risk alignment or large context; Historical filing research using local evidence",
+          "context_limit": 1024000,
+          "policy": "m11-v3",
+          "task_context": {
+            "request_id": "51d9af158c4943209062a9025d62b474",
+            "activity_id": "worker-1",
+            "phase": "worker",
+            "companies": 1,
+            "years": 1,
+            "output": "filing_explanation",
+            "evidence_kinds": [],
+            "source_conflict": true
+          },
+          "input_token_bound": 36821,
+          "max_output_tokens": 32768,
+          "maximum_cost_usd": "0.01432998",
+          "queue_seconds": 0.001
+        },
+        {
+          "node": "provider_route",
+          "agent": "Answer Reviewer",
+          "request_id": "51d9af158c4943209062a9025d62b474",
+          "activity_id": "review",
+          "invocation_id": "8c09e78de3584be7afc364cf8acffa2a",
+          "round": 0,
+          "provider": "gemini",
+          "model": "gemini-3.8-flash",
+          "publisher": "Google",
+          "rule": "independent_review",
+          "reason": "Independent verification by a second provider; small review input (at most 15,000 tokens) keeps Gemini cost bounded; Understand every requested output and check original-request coverage",
+          "context_limit": 1048576,
+          "policy": "m11-v3",
+          "task_context": {
+            "request_id": "51d9af158c4943209062a9025d62b474",
+            "activity_id": "review",
+            "phase": "reviewer",
+            "companies": 1,
+            "years": 1,
+            "output": "",
+            "evidence_kinds": [
+              "S"
+            ],
+            "source_conflict": true
+          },
+          "input_token_bound": 17432,
+          "max_output_tokens": 8192,
+          "maximum_cost_usd": "0.04379400",
+          "queue_seconds": 0.001
+        }
+      ],
+      "request_id": "51d9af158c4943209062a9025d62b474",
+      "coverage_checked": true
+    }
+  },
+  "matched_warm": {
+    "n": 3,
+    "median_ttft_seconds": 10.4047,
+    "median_total_seconds": 13.6141,
+    "mean_provider_cost_usd": "0.008873133333333333333333333333"
+  },
+  "usage": {
+    "local": {
+      "cost_usd": {
+        "nebius": "0.01074920",
+        "gemini": "0.00373950"
+      }
+    },
+    "public": {
+      "cost_usd": {
+        "nebius": "0.02330174",
+        "gemini": "0.03373800",
+        "nvidia": "0"
+      }
+    },
+    "browser": {
+      "cost_usd": {
+        "nebius": "0.00411236",
+        "gemini": "0.00288450"
+      }
+    },
+    "idle_early_question": {
+      "cost_usd": {
+        "nebius": "0.00482412",
+        "gemini": "0.00258750"
+      }
+    },
+    "matched_warm": {
+      "cost_usd": {
+        "nebius": "0.01369690",
+        "gemini": "0.01292250"
+      }
+    }
+  },
+  "provider_totals": {
+    "nebius": "0.05668432",
+    "gemini": "0.05587200",
+    "nvidia": "0"
+  },
+  "tavily_estimated_credits": 6,
+  "unobserved_usage": "one canceled browser request; not assumed free",
+  "limits": [
+    "Single natural-idle cold sample; no percentile guarantee.",
+    "Earlier RAGAS scores describe the earlier recorded release; no new judge run.",
+    "Temporary live and Quant artifacts do not survive instance replacement.",
+    "Provider/network availability and billing are external dependencies."
+  ]
+}

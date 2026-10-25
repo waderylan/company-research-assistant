@@ -224,3 +224,18 @@ Frozen query provider estimates: median **$0.00380266**, mean **$0.01402328**, m
 Cloud Run telemetry observes 2831.180 billable seconds, giving a baseline **$0.082104** at one CPU/2 GiB using [published request-based prices](https://cloud.google.com/run/pricing). This is an estimate, not an invoice: free allowances/credits, request fees, egress, storage, secrets and extra startup CPU boost are not included. Provider usage traces are reconciled against per-instance ledger totals, allowing microdollar truncation; dashboards remain authoritative. Routing is observed on NVIDIA, Nebius and capped Gemini. Different roles/input sizes prevent an isolated provider-speed comparison.
 
 All 10 live-source inspection links and 14 final Quant/source/artifact links return HTTP 200 across separate requests. The same Tavily tool is invoked by Research and Current Developments in one extra compound request. Chrome/SSE/Stop checks pass. Product limitations and the failed official-update probe remain explicit in the linked report; these results do not imply that every query passes.
+
+### UI-first startup follow-up — 2026-10-25 UTC
+
+**Basis:** release `b4640e2`, Cloud Run revision `csci599-a2-00005-zxh`, minimum zero, one natural-idle cold sample and separate warm samples. [Report](milestones/deployment/evidence/STARTUP_REPORT.md) and [measurement record](milestones/deployment/evidence/STARTUP_MEASUREMENTS.json) preserve browser/server timing, restart proof and usage. Earlier results above retain their original release and basis.
+
+| Check | Measured result |
+| --- | --- |
+| Cold root server response | 3.8603 s; earlier slow root request 16.6755 s on the same logging basis |
+| Cold browser first contentful paint / engine ready | 4.624 / 17.9443 s after navigation |
+| Warm browser DOM content loaded (n=2) | 0.3537 / 0.4105 s |
+| Question during initialization | 25.8123 s TTFT, 28.8270 s total; complete cited answer, no error |
+| Matched warm question (n=3) | Median 10.4047 s TTFT, 13.6141 s total; mean provider estimate $0.00887313 |
+| Highest observed memory sample | 1082.7 MiB under 2 GiB; sampling can miss short peaks |
+
+The primary improvement is earlier page display while preparation continues. Full engine readiness remains about 17 seconds from instance start in this sample. Warm answer differences do not isolate startup changes from variable tool rounds and provider latency. All eight bounded public regressions complete, all 78 source/artifact links return 200, and the four simultaneous requests complete in 89.832 s. Chrome verifies timeline, provider/model cards, routing, citations, Stop and SSE order. The suite passes 408 tests. Exact retrieval results match the earlier image across all 12 published RAGAS questions; no new generation/judge score is claimed. Provider spend is in [USAGE](milestones/deployment/evidence/USAGE.md). Original filing citations survive replacement; temporary Quant/live artifacts remain instance-local.

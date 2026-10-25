@@ -1,0 +1,31 @@
+{
+  "browser": "installed Google Chrome",
+  "root_status": 200,
+  "cards": [
+    "Supervisor2.5sCompletenebius \u00b7 deepseek-ai/DeepSeek-V4-Flash-0731",
+    "Filings Research7.9sCompletenebius \u00b7 deepseek-ai/DeepSeek-V4-Flash-0731",
+    "Answer Reviewer1.8sCompletegemini \u00b7 gemini-3.8-flash"
+  ],
+  "models": [
+    "nebius \u00b7 deepseek-ai/DeepSeek-V4-Flash-0731",
+    "nebius \u00b7 deepseek-ai/DeepSeek-V4-Flash-0731",
+    "gemini \u00b7 gemini-3.8-flash"
+  ],
+  "routing_summary": "Planner Nebius (capability) \u00b7 Research Nebius (capability) \u00b7 Review Gemini (independent check, small input)",
+  "timeline": true,
+  "citation_inspection": true,
+  "stop": true,
+  "sse_events": 114,
+  "sse_order": "route before usage; token before answer before complete",
+  "trace_nodes": [
+    "answer_coverage",
+    "handoff",
+    "provider_route",
+    "provider_usage",
+    "request_understanding",
+    "task_selection",
+    "termination",
+    "worker_outcome"
+  ],
+  "page_errors": []
+}

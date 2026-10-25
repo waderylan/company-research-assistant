@@ -1,0 +1,13 @@
+{
+  "image": "hw2-startup-ui:clean-build",
+  "main_import_seconds": 0.6999,
+  "root_seconds": 0.0216,
+  "warmup_seconds": 2.2311,
+  "chunks": 11764,
+  "retrieval_count": 4,
+  "fingerprint": "ff72787c66808cdb032fefaa66667777a53e20364340f0016068b95094064c3b",
+  "network": "none",
+  "mounts": false,
+  "startup_attempts": 1,
+  "container_exited": true
+}
