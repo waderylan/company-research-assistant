@@ -2,6 +2,12 @@
 
 Owner: Rylan Wade. The [milestone index](../README.md) owns status and order. The [README](../../../README.md#container-image-and-cloud-run) owns portable deployment commands; [evaluation](../../evaluation.md#cloud-run-deployment-2026-10-24) owns measured results. Recorded evidence below retains its original source and runtime identity.
 
+## Full company review preset follow-up
+
+Source `1fb53df` is deployed as revision `csci599-a2-00007-9hp`, verified ready with 100% traffic. The Full company review example loads the existing AMD five-specialist question and selects AMD with FY2024–FY2025. It fills the form; the user selects Research to submit. Other presets preserve their existing scope behavior.
+
+[Focused Chrome checks](evidence/UI_PRESET_2026-10-25.json) verify coverage readiness, exact fixture wording, submitted scope against a local mock, phone layout, and the public preset without page errors. No new model or Tavily call is made. The earlier full-workflow trace establishes that this question exercises all five specialists; its frozen-web partial outcome remains explicit. No new answer-quality, RAGAS, cold-start, or cost measurement is inferred from this UI update. Earlier integration results below retain their original source identity.
+
 ## Verified main integration release (2026-10-25)
 
 | Item | Verified identity or behavior |

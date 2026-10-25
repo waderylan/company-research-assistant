@@ -1,0 +1,54 @@
+{
+  "basis": "Focused UI verification of the tested AMD full-workflow preset; no new research answer or RAGAS score generated.",
+  "fixture": "tests/fixtures/provider_full_workflows.json#amd_full_workflow",
+  "local_browser": {
+    "browser": "installed Google Chrome",
+    "preset": "Full company review",
+    "coverage_loading_guard": true,
+    "scope_selected": {
+      "companies": [
+        "AMD"
+      ],
+      "years": [
+        "2024",
+        "2025"
+      ]
+    },
+    "question_matches_tested_fixture": true,
+    "click_does_not_submit": true,
+    "other_presets_preserve_scope": true,
+    "submitted_request_matches_fixture": true,
+    "phone_layout_no_overflow": true,
+    "page_errors": [],
+    "new_provider_or_tavily_calls": 0,
+    "prior_all_specialist_trace": {
+      "data": "completed",
+      "quant": "completed",
+      "risk": "completed",
+      "research": "completed",
+      "current": "partial"
+    }
+  },
+  "public_browser": {
+    "source_git_revision": "1fb53dfcb7d02f49d7a15640cbd2c14e80c0e5da",
+    "cloud_run_revision": "csci599-a2-00007-9hp",
+    "traffic_percent": 100,
+    "public_root_status": 200,
+    "browser": "installed Google Chrome",
+    "preset": "Full company review",
+    "scope": {
+      "companies": [
+        "AMD"
+      ],
+      "years": [
+        "2024",
+        "2025"
+      ]
+    },
+    "question_matches_tested_fixture": true,
+    "research_requests_sent": 0,
+    "page_errors": [],
+    "new_model_or_tavily_calls": 0,
+    "engine_ready": true
+  }
+}
