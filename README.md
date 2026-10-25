@@ -10,14 +10,18 @@ Rylan Wade's CSCI 599 Assignment 2. The [documentation map](docs/README.md) link
 
 ## Research workflows
 
-| Question | What the application returns |
-| --- | --- |
-| Company research brief (UI preset) | Selects NVIDIA and FY2024–FY2025 for revenue, checked growth, one filed driver, one risk-wording comparison, and one recent development. It exercises all five specialists. Select Research to run it. |
-| Full company review (UI preset) | Loads the longer AMD FY2024–FY2025 comparison, including gross profit and gross margins. |
-| What changed in Qualcomm's customer-concentration risks between FY2024 and FY2025? | A comparison of complete filing risk sections, with passages supporting the classifications and explicit comparison limits. |
-| Show AMD's FY2024 and FY2025 revenue and calculate growth. Use filings only. | Reported observations, a checked calculation, and an inspectable analysis bundle. |
-| Explain Qualcomm's revenue change, then research how outside commentators reacted. | Separate filing findings and outside reactions, with fiscal dates and the research window retained. |
-| What has happened at NVIDIA recently? Cite dated sources. | Current Developments research through Tavily Remote MCP, with publication dates and source inspection. |
+These sample calls come from the [public checks recorded on October 25, 2026](docs/milestones/deployment/evidence/RELIABILITY_2026-10-25.json). Responses are shortened examples from those runs; current web results and routing can vary. Citation IDs belong to each recorded request. The full answers include the other requested outputs and their evidence.
+
+Recorded model names: **NVIDIA** = `nvidia/nemotron-3.5-super-vl-120b-a12b`; **Nebius** = `deepseek-ai/DeepSeek-V4-Flash-0731`; **Gemini** = `gemini-3.8-flash`. Every row also uses Request Planner on Nebius and Answer Reviewer on Gemini; the table lists the specialist routes.
+
+| Sample call | Specialists used | Recorded models | Shortened recorded response |
+| --- | --- | --- | --- |
+| **Company research brief preset:** For NVIDIA FY2024 and FY2025: report revenue and calculate its growth; explain one filed growth driver; compare one materially rewritten export-control risk using a paragraph from each annual filing; and summarize one dated development from the last 90 days. Use before/after filing citations for the risk and separate web citations for news. Keep each part to one or two sentences. | Financial Data; Financial Analysis / Quant; Risk Summary; Filings Research; Current Developments | Financial Data: NVIDIA. The other four specialists: Nebius. | Revenue rises from $60.922 billion to $130.497 billion, or 114.20% `[F1][F2][C1]`. Export-control wording expands to Tier 2 countries and potential inventory charges under worldwide licensing requirements `[S256][S257]`. |
+| **Full company review preset:** For AMD FY2024 and FY2025, show reported revenue and gross profit, calculate revenue growth and gross margin, explain the filed business drivers, compare one material change in annual risk disclosures, and research one dated development from the last 90 days. Keep filing evidence separate from current web evidence and cite every part. | Financial Data; Financial Analysis / Quant; Risk Summary; Filings Research; Current Developments | Financial Data: NVIDIA. The other four specialists: Nebius. | Revenue rises from $25.785 billion to $34.639 billion, or 34.34% `[F1][F3][C1]`. Gross margin is 49.35% in FY2024 and 49.52% in FY2025 `[C2][C3]`. |
+| **Other company update preset:** recent developments at apple | Current Developments | Nebius | Web-only update, not filing-grounded. September 9, 2026: Apple's product event covers new iPhones, Apple Watch models, AirPods, and Siri capabilities, according to Wired and CBS News `[W3][W5]`. |
+| Summarize one dated recent development at Microsoft from the last 90 days, with a source. | Current Developments | Nebius | Web-only update, not filing-grounded. October 22, 2026: Microsoft announces Copilot Studio capabilities including agent accounts, business process memory, and event or schedule triggers `[W2]`. |
+
+Company research brief selects NVIDIA FY2024–FY2025; Full company review selects AMD FY2024–FY2025. Other company update fills the Apple question and leaves the filing controls unchanged. It demonstrates web research for a company outside the corpus; other public-company names can be entered directly. Select Research to submit any preset.
 
 Each question is self-contained. Browser company/year controls select historical evidence; web research follows the timeframe in the question. No conversation is remembered between turns. Trading, personal portfolio advice, live market prices, and valuation are outside scope. Some reasonable questions still produce incomplete or failed answers; [recorded limitations](docs/milestones/deployment/evidence/PROBE_REVIEW.md) remain part of the evaluation.
 
