@@ -73,3 +73,9 @@ gcloud run services update-traffic csci599-a2 --to-revisions csci599-a2-00001-fl
 Monitor with `uv run --locked python deploy/observe_cloud.py`, Cloud Run logs/metrics, the verified [HW2 budget](BUDGET.json), and the [provider dashboards](../../provider-routing/README.md#provider-dashboards). Per-instance records are advisory and reset on replacement. The budget emails are configured at 50/90/100% of $10 monthly; delivery at a spending threshold was not exercised.
 
 The [deployment checklist follow-up](../../documentation-audit/evidence/CHECKLIST.md) rechecks deployment-dependent rows. [Archive verification](ARCHIVE_CHECK.json) records its checked commit; the process log is still a template. Rylan Wade writes that personal reflection, rebuilds the final ZIP with `scripts/export_submission.py`, and submits the archive plus live URL. Ubuntu-22.04 was terminated at Rylan Wade's request; no remaining task uses it.
+
+## UI label follow-up — 2026-10-25 UTC
+
+After the measured M14 release above, commit `b5ffe77` updates the hosted selector to include Gemini review when configured and enabled. Revision `csci599-a2-00004-msx` uses image `us-west1-docker.pkg.dev/csci-599-hw2/hw2/csci599-a2:ui-label-b5ffe77`, built on the measured image with only `main.py` and `web/index.html` replaced. Routing and scaling settings are unchanged. The existing Cloud Run profile test passes; public runtime metadata and installed Google Chrome both show `Hosted (NVIDIA + Nebius + Gemini review)`. These checks make no generation calls.
+
+The reported slow page load matches an HTTP 200 root request at `2026-10-25T04:46:00.914493Z` with server latency 16.6755 s and an autoscaling instance start at `04:46:00.933789Z`. A subsequent warm external root request takes 0.72 s. This measures loading the page, separately from answer TTFT above. Minimum instances remains zero, so the first visit after idle can incur container startup delay.
