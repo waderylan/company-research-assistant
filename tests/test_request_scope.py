@@ -117,3 +117,30 @@ def test_risk_live_check_defaults_off(monkeypatch):
     assert RiskLiveChecks({"question": "Compare risks", "companies": ["AMD"]}, None, gateway=object()).enabled is False
     monkeypatch.setenv("RISK_LIVE_CHECK", "on")
     assert RiskLiveChecks({"question": "Compare risks", "companies": ["AMD"]}, None, gateway=object()).enabled is True
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("needs_prior_year, expected", [(True, [2024, 2025]), (False, [2025])])
+async def test_inferred_years_widen_only_when_the_plan_compares_years(monkeypatch, needs_prior_year, expected):
+    monkeypatch.setenv("REQUEST_PLANNER", "semantic")
+    seen = {}
+
+    async def model(prompt, tools, handler, **kwargs):
+        if kwargs["agent"] == "Request Planner":
+            handler("submit_plan", {"scope": "in_scope", "needs_prior_year": needs_prior_year, "outputs": [{"kind": "filing_explanation", "description": "Qualcomm revenue drivers"}]})
+        else:
+            handler("submit_coverage", {"results": [{"id": "R1", "addressed": True, "citations": ["S1"], "missing": ""}], "missing_requests": [], "unsupported_claims": []})
+        yield {"type": "token", "data": ""}
+
+    async def research(state, writer):
+        seen["years"] = state["years"]
+        return {"answer": "Qualcomm revenue grew [S1].", "research_sources": {"S1": {"source_id": "S1", "kind": "filing_passage", "company": "QCOM", "fiscal_year": 2025, "text": "Revenue grew.", "chunk_id": "c1", "inspection_url": "/api/sources/c1"}}}
+    [e async for e in events(Index(), "What changed for Qualcomm?", ["QCOM"], [2025], model_stream=model, years_inferred=True,
+                             worker_overrides={"research": research})]
+    assert seen["years"] == expected
+
+
+def test_coverage_gap_names_covered_years_and_the_nearest_year():
+    from src.research_workflow import scope_error
+    message = scope_error("Compare gross margin from FY2024 to FY2026", ["AMD", "INTC"], [2024], {"AMD": [2024, 2025], "INTC": [2024, 2025]})
+    assert "AMD: 2024, 2025" in message and "FY2025 (nearest to FY2026)" in message

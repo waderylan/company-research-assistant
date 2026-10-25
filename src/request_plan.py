@@ -36,6 +36,7 @@ class RequestPlan(BaseModel):
     timeframe: Literal["recent", "since_filing", "reaction", "specified"] = "recent"
     start_date: str | None = None
     end_date: str | None = None
+    needs_prior_year: bool = False
 
     @model_validator(mode="after")
     def consistent(self):
@@ -101,6 +102,12 @@ def fact_sheet(coverage):
             "Hosted generation routes planning, comparisons and tool-heavy work to Nebius DeepSeek V4 Flash, direct filing and number lookups to NVIDIA, and the independent answer review to Gemini 3.8 Flash for small review inputs (Nebius reviews larger ones); the Activity panel and trace show provider, model and reason per call.\n"
             "Each request is self-contained; earlier messages are not remembered. Market prices, valuation and personal trading advice are out of scope.\n"
             "Example questions: 'Compare AMD and Intel gross margin for FY2025'; 'What changed in Qualcomm's risk factors?'; 'What has NVIDIA announced recently?'")
+
+
+def prior_year_scope(companies, coverage):
+    """The two latest fiscal years every selected company covers, or None when fewer than two exist."""
+    common = set.intersection(*(set(coverage.get(c, [])) for c in companies)) if companies else set()
+    return sorted(common)[-2:] if len(common) >= 2 else None
 
 
 async def decompose(state, model_stream, emit, coverage=None):

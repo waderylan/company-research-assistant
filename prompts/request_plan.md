@@ -91,6 +91,9 @@ For a reaction to an explicitly named fiscal year set year to that year. Otherwi
 leave year null and use the latest selected release. Explicit dates always take precedence.
 The plan's global timeframe is only the fallback for outputs without their own window.
 
+Set needs_prior_year true only when an output needs more than one fiscal year of filings:
+a comparison across years, a trend, or what changed from the prior year. Leave it false for
+a single-period lookup. It only matters when the user selected no fiscal year.
 Do not invent numerical deliverables. Comparing FY2025 levels alone does not request
 FY2024 inputs or growth. A qualitative question about whether a company mainly sells
 phones needs filing_explanation; a full segment-share reconciliation is not required.

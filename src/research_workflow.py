@@ -99,6 +99,7 @@ class State(TypedDict, total=False):
     clarification: bool
     citation_verified: bool
     scope_inferred: bool
+    years_inferred: bool
 
 
 class ResearchTools:
@@ -202,12 +203,27 @@ class ResearchTools:
         return {"sources": self.register(passages), "retrieval_coverage": coverage}
 
 
+def uncovered_years_message(requested, companies, coverage):
+    """Name the covered fiscal years and the nearest covered year for each requested year the selected companies lack."""
+    covered = {c: sorted(coverage.get(c, [])) for c in companies}
+    common = sorted(set.intersection(*map(set, covered.values()))) if covered else []
+    pool = common or sorted(set().union(*map(set, covered.values())))
+    missing = sorted(y for y in requested if y not in common)
+    nearest = {y: min(pool, key=lambda p: (abs(p - y), -p)) for y in missing} if pool else {}
+    years = "; ".join(f"{c}: {', '.join(map(str, v))}" for c, v in covered.items())
+    offer = ", ".join(f"FY{y} (nearest to FY{m})" for m, y in nearest.items())
+    return f"FY{', FY'.join(map(str, missing))} is not covered for the selected companies. Covered fiscal years: {years}. Ask again with {offer} or another covered year."
+
+
 def scope_error(question, companies, years, coverage, *, check_years=True):
     if not companies or not years:
         return "Select at least one company and fiscal year. Each question is self-contained."
     missing = [(c, y) for c in companies for y in years if y not in coverage.get(c, [])]
     if missing:
-        return f"Unsupported coverage: {missing}. Available fiscal years: {coverage}."
+        return uncovered_years_message(set(years), companies, coverage)
+    outside = {y for y in mentioned_years(question) if any(y not in coverage.get(c, []) for c in companies)}
+    if check_years and outside:
+        return uncovered_years_message(outside, companies, coverage)
     if check_years and mentioned_years(question) - set(years):
         return f"Selected fiscal years: {years}. Your question asks about {sorted(mentioned_years(question))}. Select the requested years; fiscal labels can differ from calendar dates."
     requested = mentioned_companies(question)
@@ -437,6 +453,7 @@ async def events(
     gateway=None,
     worker_overrides=None,
     scope_inferred=False,
+    years_inferred=False,
 ):
     try:
         async with aclosing(
@@ -447,7 +464,7 @@ async def events(
                 gateway=gateway,
                 worker_overrides=worker_overrides,
             ).astream(
-                {"question": question, "companies": companies, "years": years, "generation_request_id": uuid.uuid4().hex, "scope_inferred": scope_inferred},
+                {"question": question, "companies": companies, "years": years, "generation_request_id": uuid.uuid4().hex, "scope_inferred": scope_inferred, "years_inferred": years_inferred},
                 stream_mode="custom",
             )
         ) as graph_events:

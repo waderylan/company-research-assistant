@@ -428,6 +428,14 @@ def cooperative_graph(
                 writer({"type": "trace", "data": {"agent": "Supervisor", "node": "request_understanding", "plan": semantic, "reason": "Preserve every requested output independently of worker selection"}})
             except Exception:
                 planning_gap.append("The complete request could not be checked; the answer covers the recognized filing tasks only.")
+        # A bare question gets one fiscal year by default; a plan that compares years needs the prior one too.
+        if state.get("years_inferred") and semantic.get("needs_prior_year") and len(state["years"]) < 2:
+            from src.request_plan import prior_year_scope
+            widened = prior_year_scope(companies, index.coverage())
+            if widened:
+                state = {**state, "years": widened}
+                writer({"type": "trace", "data": {"agent": "Supervisor", "node": "scope_inference", "inferred": ["years"], "companies": companies, "years": widened,
+                                                 "reason": "The plan compares fiscal years; the two latest years every selected company covers are used"}})
         if not error and os.getenv("REQUEST_PLANNER", "semantic") == "semantic":
             historical = not semantic or any(o["kind"] in ("financial_inputs", "checked_calculations", "filing_explanation", "risk_changes") and not (semantic.get("external_companies") and o.get("external")) for o in semantic["outputs"])
             if semantic.get("external_companies"):
@@ -524,6 +532,7 @@ def cooperative_graph(
             "original_question": original_question,
             "capability_answer": capability["answer"] if capability else "",
             "companies": companies,
+            "years": state["years"],
             "clarification": clarification,
             "error": error,
             "task": task.model_dump(),

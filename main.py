@@ -319,6 +319,7 @@ async def chat(
                         worker_overrides=services.worker_overrides,
                         model_stream=model_stream,
                         scope_inferred="companies" in inferred,
+                        years_inferred="years" in inferred,
                         **(
                             {"financials": services.financials or app.state.financials}
                             if services.financials is not None or app.state.financials.path.exists()
