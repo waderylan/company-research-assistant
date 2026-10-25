@@ -485,14 +485,22 @@ What has happened at the selected companies since their latest filings? Cite dat
         .then((r) => { if (!r.ok) throw Error(); return r.json(); })
         .then((runtime) => {
           const control = $("generation-profile");
-          control.replaceChildren(...runtime.profiles.map((profile) => {
+          // Only profiles that can run on this server are offered (Codex does not appear on Cloud Run).
+          const usable = runtime.profiles.filter((profile) => profile.available);
+          if (!usable.length) {
+            control.replaceChildren();
+            $("status").textContent = "No generation profile is available on this server";
+            $("status").className = "error";
+            return;
+          }
+          control.replaceChildren(...usable.map((profile) => {
             const option = document.createElement("option");
             option.value = profile.id;
             option.textContent = profile.label;
-            option.disabled = !profile.available;
             option.selected = profile.id === runtime.generation_profile;
             return option;
           }));
+          if (!usable.some((profile) => profile.id === runtime.generation_profile)) control.selectedIndex = 0;
           control.dataset.ready = "true";
           control.disabled = false;
         })

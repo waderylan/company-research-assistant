@@ -13,7 +13,11 @@ ENV PATH="/opt/venv/bin:$PATH" \
     PYTHONUNBUFFERED=1 \
     PORT=8080 \
     HOME=/home/appuser \
-    GENERATION_PROFILE=api
+    GENERATION_PROFILE=api \
+    LIVE_LEDGER=/tmp/live/usage.sqlite3 \
+    LIVE_CACHE=/tmp/live/cache \
+    PROVIDER_LEDGER=/tmp/providers/usage.sqlite3 \
+    QUANT_ARTIFACT_DIR=/tmp/quant
 WORKDIR /app
 COPY --from=build /opt/venv /opt/venv
 RUN useradd --create-home --uid 10001 appuser && mkdir -p /app/artifacts/quant /app/artifacts/live /app/artifacts/providers && chown -R appuser:appuser /app
