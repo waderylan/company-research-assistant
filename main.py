@@ -100,9 +100,13 @@ def runtime_profile():
     from src import provider_models, provider_policy
     # Codex uses a local subscription login; hosted generation runs anywhere with keys.
     local = not os.getenv("K_SERVICE")
+    hosted_label = "Hosted (NVIDIA + Nebius"
+    if os.getenv("GEMINI_API_KEY") and os.getenv("REVIEW_PROVIDER", "gemini") != "nebius":
+        hosted_label += " + Gemini review"
+    hosted_label += ")"
     return {"generation_profile": default_profile(),
             "profiles": [{"id": "codex", "label": "Codex", "available": local and bool(os.getenv("CODEX_BRIDGE_URL") or shutil.which("codex"))},
-                         {"id": "api", "label": "Hosted (NVIDIA + Nebius)",
+                         {"id": "api", "label": hosted_label,
                           "available": all(os.getenv(p + "_API_KEY") for p in ("NVIDIA", "NEBIUS"))}],
             "policy": provider_policy.POLICY,
             "models": list(provider_models.LIMITS),
