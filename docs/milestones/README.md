@@ -19,6 +19,7 @@ This is the authoritative order and status. Completed records describe verified 
 | M13 | [Experience and evaluation](experience-evaluation/README.md) | Static RAGAS implemented and measured; broader experience/agent checks remain |
 | M14 | [Deployment and submission](deployment/README.md) | Planned |
 | M15 | [Pre-deploy hardening](pre-deploy-hardening/README.md) | Verified locally; probes, image, routing, RAGAS rerun and documents in [FINAL_REPORT](pre-deploy-hardening/evidence/FINAL_REPORT.md) |
+| M16 | [Deploy-safety cleanup](deploy-safety/README.md) | Planned; precedes M14 |
 | C1 | [Codebase cleanup](cleanup/README.md) | Verified locally |
 
 The implementation contract is in [architecture](../architecture.md). Formal scores and deployment results belong in [evaluation](../evaluation.md) when measured. Further milestones require Rylan Wade's feedback and authorization.
