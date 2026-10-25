@@ -9,33 +9,33 @@ Status: **Met**, **Partial** or **Missing**. "Pending M14" marks items that need
 | 5.1 | Live deployment URL | – | deployment-dependent | Missing (pending M14) |
 | 5.2 | Source archive, pinned `requirements.txt`, `.env.example` | `scripts/export_submission.py`, `requirements.txt`, `.env.example` | `scripts/export_submission.py:1`; archive inspected in the M15 report | Met |
 | 5.3a | Orchestration diagram | `docs/architecture.md` | `docs/architecture.md:5` | Met |
-| 5.3b | Agent responsibilities and tool access | `docs/architecture.md` | `docs/architecture.md:61` | Met |
-| 5.3c | LLM routing table by dimension | `docs/architecture.md`, M11 page | `docs/architecture.md:113` | Met |
-| 5.3d | RAG pipeline shape (corpus, chunking, k, template) | `docs/architecture.md` | `docs/architecture.md:133` | Met |
-| 5.3e | Durable-state statement | `docs/architecture.md` | `docs/architecture.md:150` | Met |
-| 5.3f | State schema | `docs/architecture.md` | `docs/architecture.md:44` | Met |
-| 5.4a | RAGAS four metrics | `docs/evaluation.md` | `docs/evaluation.md:5`, `docs/evaluation.md:42` | Met |
-| 5.4b | Latency: retrieval, LLM, total, TTFT, cold vs warm | `docs/evaluation.md` | `docs/evaluation.md:113` | Partial (cold vs warm pending M14) |
-| 5.4c | Cost per query | `docs/evaluation.md`, `README.md` | `docs/evaluation.md:113`, `README.md:154` | Met |
-| 5.4d | Provider comparison | M11 page, research note | `docs/milestones/provider-routing/README.md`, `docs/research/routing-comparison-2026-10-24.md` | Partial (not summarized in `docs/evaluation.md`) |
+| 5.3b | Agent responsibilities and tool access | `docs/architecture.md` | `docs/architecture.md:63` | Met |
+| 5.3c | LLM routing table by dimension | `docs/architecture.md`, M11 page | `docs/architecture.md:115` | Met |
+| 5.3d | RAG pipeline shape (corpus, chunking, k, template) | `docs/architecture.md` | `docs/architecture.md:135` | Met |
+| 5.3e | Durable-state statement | `docs/architecture.md` | `docs/architecture.md:152` | Met |
+| 5.3f | State schema | `docs/architecture.md` | `docs/architecture.md:46` | Met |
+| 5.4a | RAGAS four metrics | `docs/evaluation.md` | `docs/evaluation.md:5`, `docs/evaluation.md:43` | Met |
+| 5.4b | Latency: retrieval, LLM, total, TTFT, cold vs warm | `docs/evaluation.md` | `docs/evaluation.md:134` | Partial (cold vs warm pending M14) |
+| 5.4c | Cost per query | `docs/evaluation.md`, `README.md` | `docs/evaluation.md:134`, `README.md:159` | Met |
+| 5.4d | Provider comparison | `docs/evaluation.md`, M11 page, research note | `docs/evaluation.md:61` (summary and per-provider table), `docs/research/routing-comparison-2026-10-24.md` | Met (after the audit fix; Partial before) |
 | 5.5 | PROCESS_LOG.md | `PROCESS_LOG.md` | template | Partial (Rylan Wade writes the 200–300 words) |
-| 5.6 | README: setup, run, deploy, providers, cost and access | `README.md` | `README.md:11`, `:52`, `:134`, `:154` | Met |
+| 5.6 | README: setup, run, deploy, providers, cost and access | `README.md` | `README.md:11`, `:52`, `:134`, `:159` | Met |
 
 ## §7.2 rubric lines
 
 | Criterion | Line | Evidence | Status |
 | --- | --- | --- | --- |
 | Orchestration | LangGraph graph compiles and executes | `src/supervisor.py:1006`, `tests/test_supervisor.py` | Met |
-| Orchestration | Supervisor pattern, 3+ agents, distinct tools and prompts | `docs/architecture.md:61` | Met |
-| Orchestration | Routes on state fields; worker failure does not crash | `src/supervisor.py:792`, `docs/architecture.md:44` | Met |
-| Orchestration | State schema documented | `docs/architecture.md:44` | Met |
-| RAG | Chroma ingestion with documented chunking | `docs/architecture.md:133`, `src/research_index.py:101` | Met |
+| Orchestration | Supervisor pattern, 3+ agents, distinct tools and prompts | `docs/architecture.md:63` | Met |
+| Orchestration | Routes on state fields; worker failure does not crash | `src/supervisor.py:792`, `docs/architecture.md:46` | Met |
+| Orchestration | State schema documented | `docs/architecture.md:46` | Met |
+| RAG | Chroma ingestion with documented chunking | `docs/architecture.md:135`, `src/research_index.py:101` | Met |
 | RAG | Retrieve, augment, generate | `src/research_workflow.py:221`, `:288` | Met |
-| RAG | Citations to source chunks | `docs/architecture.md:133` | Met |
-| RAG | RAGAS numbers over a fixed set | `docs/evaluation.md:5`, `:42` | Met |
+| RAG | Citations to source chunks | `docs/architecture.md:135` | Met |
+| RAG | RAGAS numbers over a fixed set | `docs/evaluation.md:5`, `:43` | Met |
 | Routing | Two or more providers | `src/provider_policy.py:35` | Met |
-| Routing | Decision inspectable in UI or trace | `web/index.html:347`, `docs/architecture.md:113` | Met |
-| Routing | Rationale documented | `docs/architecture.md:113`, M11 page | Met |
+| Routing | Decision inspectable in UI or trace | `web/index.html:347`, `docs/architecture.md:115` | Met |
+| Routing | Rationale documented | `docs/architecture.md:115`, M11 page | Met |
 | Frontend | SSE stream to a vanilla page | `main.py:371`, `web/index.html` | Met |
 | Frontend | Visible routing decision per turn | `web/index.html:347` | Met |
 | Frontend | Inspectable trace | `web/index.html:352` | Met |
@@ -44,9 +44,9 @@ Status: **Met**, **Partial** or **Missing**. "Pending M14" marks items that need
 | Deployment | Cold start without failure | – | Missing (pending M14) |
 | Deployment | Credentials outside source | `Dockerfile`, `README.md:134` | Met |
 | Deployment | README deploy commands a TA can run | `README.md:134` | Partial (draft; M14 verifies) |
-| Deployment | Durable state, if claimed | `docs/architecture.md:150` | Met (no claim) |
-| MCP sharing | One MCP server, two or more agents, same tool in different contexts | `docs/architecture.md:183` | Met |
-| MCP sharing | Rationale documented | `docs/architecture.md:183` | Met |
+| Deployment | Durable state, if claimed | `docs/architecture.md:152` | Met (no claim) |
+| MCP sharing | One MCP server, two or more agents, same tool in different contexts | `docs/architecture.md:185` | Met |
+| MCP sharing | Rationale documented | `docs/architecture.md:185` | Met |
 
 ## Counts
 

@@ -20,7 +20,7 @@ This is the authoritative order and status. Completed records describe verified 
 | M14 | [Deployment and submission](deployment/README.md) | Planned |
 | M15 | [Pre-deploy hardening](pre-deploy-hardening/README.md) | Verified locally; probes, image, routing, RAGAS rerun and documents in [FINAL_REPORT](pre-deploy-hardening/evidence/FINAL_REPORT.md) |
 | M16 | [Deploy-safety cleanup](deploy-safety/README.md) | Verified locally: read-only container starts and answers; precedes M14 |
-| M17 | [Submission documentation audit](documentation-audit/README.md) | Planned; precedes M14 |
+| M17 | [Submission documentation audit](documentation-audit/README.md) | Verified locally: two independent audits and fixes; precedes M14 |
 | C1 | [Codebase cleanup](cleanup/README.md) | Verified locally |
 
 The implementation contract is in [architecture](../architecture.md). Formal scores and deployment results belong in [evaluation](../evaluation.md) when measured. Further milestones require Rylan Wade's feedback and authorization.

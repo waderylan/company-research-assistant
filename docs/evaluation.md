@@ -11,7 +11,8 @@ The four required metrics use the actual `ragas.metrics.collections` implementat
 | Development baseline | 8 | 0.9792 | 0.8070 | 0.6654 | 0.9583 |
 | Development refined | 8 | 0.9821 | 0.7969 | 0.7430 | 1.0000 |
 | Native held-out | 4 | 1.0000 | 0.8060 | 0.8169 | 0.9375 |
-| Hosted held-out | 4 | 1.0000 | 0.8353 | 0.8025 | 1.0000 |
+| Hosted held-out, earlier run (2026-10-22) | 4 | 1.0000 | 0.8353 | 0.8025 | 1.0000 |
+| **Hosted held-out, m11-v3 rerun (2026-10-24)** | 4 | 0.9038 | 0.7508 | 0.8439 | 0.9500 |
 
 The [full report](milestones/experience-evaluation/evidence/RAGAS_2026-10-22.json) records unrounded values, each answer, source identities, every structured judgment, model versions, runtime hashes, valid/missing counts, dispersion and timings. The [CSV](milestones/experience-evaluation/evidence/SCORES_2026-10-22.csv) gives all 24 rows at full numeric precision. Values printed as 1.0000 can be slightly below one because context precision uses RAGAS' denominator epsilon.
 
@@ -55,13 +56,13 @@ The four hosted held-out questions were captured again with `--profile api` and 
 | ragas_holdout_03 | 1.0000 / 0.9091 | 0.8755 / 0.8738 | 0.4943 / 0.5019 | 1.0000 / 1.0000 |
 | ragas_holdout_04 | 1.0000 / 0.7895 | 0.8205 / 0.6835 | 1.0000 / 1.0000 | 1.0000 / 0.8000 |
 
-The rerun scores lower on faithfulness (−0.0962), answer relevance (−0.0845) and context recall (−0.0500) and higher on context precision (+0.0414). With n=4 and one generation per question these differences are not statistically meaningful; model sampling alone can move them, and the judge rates the same four questions with new answers. All 16 metric values are present; none is replaced with zero. Four captured question-runs cost an estimated $0.0036 in token-based hosted estimates. The [full report](milestones/pre-deploy-hardening/evidence/RAGAS_2026-10-24.json), [CSV](milestones/pre-deploy-hardening/evidence/SCORES_2026-10-24.csv) and [arithmetic replay](milestones/pre-deploy-hardening/evidence/RAGAS_VERIFY_2026-10-24.json) (16 values recomputed, zero model calls) hold the answers, judgments and timings.
+The rerun scores lower on faithfulness (−0.0962), answer relevance (−0.0845) and context recall (−0.0500) and higher on context precision (+0.0414). With n=4 and one generation per question these differences are not statistically meaningful; model sampling alone can move them, and the judge rates the same four questions with new answers. All 16 metric values are present; none is replaced with zero. The four rerun question-runs cost an estimated $0.0036 in total (about $0.0009 each) in token-based hosted estimates, against $0.0021 each in the earlier run. The [full report](milestones/pre-deploy-hardening/evidence/RAGAS_2026-10-24.json), [CSV](milestones/pre-deploy-hardening/evidence/SCORES_2026-10-24.csv) and [arithmetic replay](milestones/pre-deploy-hardening/evidence/RAGAS_VERIFY_2026-10-24.json) (16 values recomputed, zero model calls) hold the answers, judgments and timings.
 
 ## Provider comparison and per-query cost (2026-10-24)
 
 **Nebius against Gemini.** The [comparison note](research/routing-comparison-2026-10-24.md) ran ten identical streaming probes on each provider (one run per cell, one client and region): Nebius DeepSeek-V4-Flash had median time to first content token 1,588.5 ms and median total 2,088.5 ms at $0.0077 total; Gemini 3.8 Flash had 3,608.0 ms and 4,145.0 ms at $0.0760 total (hidden thinking billed as output). Both passed 10 of 10 heuristic checks, so the probes do not separate quality. The planner probe took 55.8 s on Gemini against 3.2 s on Nebius, and a 42,000-token context reached the first token in 3.1 s on Gemini against 4.9 s on Nebius at 5.8 times the cost. These measurements set the m11-v3 rows in [M11](milestones/provider-routing/README.md#models-and-routing).
 
-**Per-provider calls in the final run** (local container, [final.json](milestones/pre-deploy-hardening/evidence/final.json) `calls`):
+**Per-provider calls in the final run** (medians and counts computed over the records in final.json; local container, [final.json](milestones/pre-deploy-hardening/evidence/final.json) `calls`):
 
 | Provider | Role | Calls | Median call latency | Median input tokens | Estimated cost |
 | --- | --- | ---: | ---: | ---: | --- |
@@ -109,12 +110,14 @@ Faithfulness rejects the development AMD sentence saying no adjusted margin was 
 
 ## Independent source review
 
+This section covers the 2026-10-22 runs; the 2026-10-24 rerun answers were not reviewed.
+
 | Capture | Useful answers | Fully stated reference facts | Supported / unsupported reviewed claims | Verified returned contexts |
 | --- | ---: | ---: | ---: | ---: |
 | Development baseline | 8/8 | 24/28; four partial details | 90 / 0 | 96/96 |
 | Development refined | 8/8 | 28/28 | 93 / 0 | 80/80 |
 | Native held-out | 4/4 | 15/16; one partial detail | 54 / 0 | 38/38 |
-| Hosted held-out | 4/4 | 15/16; one partial detail | 67 / 2 | 35/35 |
+| Hosted held-out (earlier run) | 4/4 | 15/16; one partial detail | 67 / 2 | 35/35 |
 
 The [baseline](milestones/experience-evaluation/evidence/BASELINE_REVIEW_2026-10-22.json), [refined](milestones/experience-evaluation/evidence/REFINED_REVIEW_2026-10-22.json), [native held-out](milestones/experience-evaluation/evidence/HELDOUT_REVIEW_2026-10-22.json) and [hosted](milestones/experience-evaluation/evidence/HOSTED_REVIEW_2026-10-22.json) reviews retain per-fact judgments and claim rationale. Reviewer segmentation differs from RAGAS statement decomposition; those denominators are not interchangeable. All 249 returned contexts pass source-integrity checks. The two unanswerable/ambiguous controls independently pass honest coverage-gap and clarification behavior and remain outside metric denominators.
 
@@ -125,10 +128,12 @@ Remaining limits are substantive:
 - The held-out annual-segment wording is not recognized by the narrow annual-form parser, so two quarterly sources enter initial retrieval. The native final answer correctly uses annual figures and distinguishes market versus segment breakdowns. This unrecognized phrasing is retained as a held-out limitation, without post-holdout prompt tuning.
 - Mixed amendment/interim requests initially prioritize the two annual versions; the worker must explicitly request a 10-Q form for interim context. This combination is not covered by the twelve-question metric suite.
 - Native customer-definition coverage leaves one reference detail partial. Native context recall 0.9375 reflects one reference-support gap, despite all generated held-out statements receiving faithfulness 1.
-- Hosted customer-definition prose wrongly treats a licensing relationship as excluding chip purchases. Hosted segment prose overstates nesting of the whole Data Center market. Both are useful answers with unsupported interpretations. **RAGAS faithfulness scores all four hosted answers as 1 anyway.** That ceiling is not 100% factual accuracy; independent review catches errors the judge misses.
+- Hosted customer-definition prose wrongly treats a licensing relationship as excluding chip purchases. Hosted segment prose overstates nesting of the whole Data Center market. Both are useful answers with unsupported interpretations. **RAGAS faithfulness scores all four earlier hosted answers as 1 anyway** (the 2026-10-24 rerun scores 0.9038). That ceiling is not 100% factual accuracy; independent review catches errors the judge misses.
 - Native bounded source/calibration checks pass. Hosted semantic acceptance remains limited by those two material overstatements. No claim is made that the full five-agent application or deployment passes from these direct-worker results.
 
 ## Latency, providers and cost
+
+This section reports the 2026-10-22 runs and their routing (NVIDIA and Nebius, policy m11-v2 era). The 2026-10-24 rerun's routing (19 NVIDIA rounds, 3 Nebius rounds, policy m11-v3), timings and cost are in [Hosted RAGAS rerun](#hosted-ragas-rerun-with-policy-m11-v3-2026-10-24) and [Provider comparison and per-query cost](#provider-comparison-and-per-query-cost-2026-10-24).
 
 | Cohort | Median retrieval s | Median model wait s | Median answer TTFT s | Median total s | Total range s |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -147,7 +152,7 @@ Hosted generation routes to NVIDIA `nvidia/nemotron-3.5-super-vl-120b-a12b` and 
 | Nebius | 7 | 51,174 | 3,953 | 0.00827120 |
 | Total | 15 | 107,287 | 4,596 | 0.00827120 |
 
-The four hosted question-runs average **$0.00206780** in reported token-based estimates. All 15 usage-bearing rounds expose counts; failed attempts may lack usage and are not assumed to have verified zero billing. Prices are the versioned routing configuration, and these numbers are not an account invoice. Local Codex generation/judging and ONNX embeddings consume no direct provider-key API calls; subscription fees and unexposed token usage are excluded. Zero Tavily calls occur in this static evaluation. No Cloud Run operating cost is measured. [M11](milestones/provider-routing/README.md) owns the earlier controlled serving-model comparison and routing evidence.
+The four earlier hosted question-runs (2026-10-22) average **$0.00206780** in reported token-based estimates. All 15 usage-bearing rounds expose counts; failed attempts may lack usage and are not assumed to have verified zero billing. Prices are the versioned routing configuration, and these numbers are not an account invoice. Local Codex generation/judging and ONNX embeddings consume no direct provider-key API calls; subscription fees and unexposed token usage are excluded. Zero Tavily calls occur in this static evaluation. No Cloud Run operating cost is measured. [M11](milestones/provider-routing/README.md) owns the earlier controlled serving-model comparison and routing evidence.
 
 ## Reproduction and verification
 

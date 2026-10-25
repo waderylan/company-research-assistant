@@ -143,6 +143,7 @@ docker run --rm -p 8080:8080 --env-file .env -e REVIEW_PROVIDER=nebius hw2   # l
 export GCP_PROJECT_ID=your-project-id GCP_REGION=us-west1     # as in .env.example
 gcloud config set project ${GCP_PROJECT_ID}
 gcloud services enable run.googleapis.com cloudbuild.googleapis.com artifactregistry.googleapis.com secretmanager.googleapis.com
+# Export the four key values in your shell first. GEMINI_API_KEY is optional: drop it from this loop and from --set-secrets to run with Nebius reviews only.
 for k in NEBIUS_API_KEY NVIDIA_API_KEY GEMINI_API_KEY TAVILY_API_KEY; do printf "%s" "${!k}" | gcloud secrets create $k --data-file=-; done
 # Let the Cloud Run runtime service account read the secrets (default account: PROJECT_NUMBER-compute@developer.gserviceaccount.com).
 gcloud projects add-iam-policy-binding ${GCP_PROJECT_ID} --member="serviceAccount:$(gcloud projects describe ${GCP_PROJECT_ID} --format='value(projectNumber)')-compute@developer.gserviceaccount.com" --role=roles/secretmanager.secretAccessor
@@ -160,3 +161,7 @@ Cold start, concurrency, cross-instance behavior and public-URL checks are M14's
 Estimated token-based provider cost per request, from the [final probe run](docs/milestones/pre-deploy-hardening/evidence/SUMMARY.md) (single runs, not invoices): greeting, off-domain and clarification replies about $0.0005; a direct filing question $0.009–0.018; a multi-agent financial analysis $0.004–0.020; a news or web-only update $0.008–0.016 plus about 4–8 Tavily credits (two per uncached call); a four-section risk comparison $0.013–0.064. A Gemini answer review costs $0.003–0.007 at 3,000–8,000 input tokens (about $0.011 at the 15,000-token cap); Gemini is $0.75/M input and $3.75/M output through 2026-12-31 and $1.50/$7.50 from 2027-01-01. Nebius is $0.14/M and $0.28/M; NVIDIA developer access is free at 40 requests per minute. A request that fans out over many tool rounds on a large input is the main cost risk.
 
 Monitor spend in the [Nebius dashboard](https://tokenfactory.nebius.com/), [Google AI Studio usage](https://aistudio.google.com/usage), Google Cloud billing and the Tavily dashboard; set a Google Cloud budget alert and a Cloud Run `--max-instances` cap before sharing the URL. The usage record (`scripts/providers.py`, `artifacts/live/usage.sqlite3`) is per instance, advisory and not durable; the dashboards are the record of spend. [M11](docs/milestones/provider-routing/README.md#account-limits-and-usage) lists account limits.
+
+## Submission archive
+
+`uv run --locked python scripts/export_submission.py` writes `artifacts/submission.zip` and a manifest from tracked files only (`git archive HEAD`): source, `docs/`, `README.md`, `PROCESS_LOG.md`, `requirements.txt` and `.env.example`. It excludes `.env*` files, credentials, `artifacts/`, caches, `AI_TRANSCRIPT.md` and the generated `chroma_index/`, `data/corpus/` and `data/financials/`, which the commands in [Run locally](#run-locally) rebuild. `--with-runtime-data` adds that data for local verification only.
