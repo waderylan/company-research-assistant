@@ -1,0 +1,3 @@
+ARG BASE_IMAGE=us-west1-docker.pkg.dev/csci-599-hw2/hw2/csci599-a2:caa841b
+FROM ${BASE_IMAGE}
+COPY --chown=appuser:appuser deploy/measurement.py /app/deploy/measurement.py

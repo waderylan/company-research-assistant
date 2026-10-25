@@ -1,6 +1,8 @@
 **
 !requirements.txt
 !Dockerfile
+!deploy/
+!deploy/measurement.py
 !main.py
 !src/
 !src/*.py
