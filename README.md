@@ -47,7 +47,7 @@ uv run --locked python scripts/quant.py replay BUNDLE_ID
 uv run --locked pytest -q
 ```
 
-Use `--help` on each script for additional commands. [M4](docs/milestones/local-container/README.md) describes the local container profile. [Milestones](docs/milestones/README.md) own status; RAGAS results are in [evaluation](docs/evaluation.md); Cloud Run deployment and its cold/warm measurements remain pending (M14).
+Use `--help` on each script for additional commands. [M4](docs/milestones/local-container/README.md) describes the local container profile. [Milestones](docs/milestones/README.md) own status; RAGAS results are in [evaluation](docs/evaluation.md); Cloud Run deployment and cold/warm measurements are recorded in [M14](docs/milestones/deployment/evidence/FINAL_REPORT.md).
 
 ## Generation providers
 
@@ -165,6 +165,8 @@ The release above is the frozen product commit `caa841b`; use a new image tag an
 Usage records, Tavily snapshots and Quant artifacts live under `/tmp` on each instance, are advisory and not durable, and are not shared. Maximum one instance keeps links on the creating instance while it remains alive; restart or replacement discards them. NVIDIA pacing remains enabled. Codex is a local development profile and does not appear on Cloud Run. The temporary `deploy.measurement:app` entry point supports deployed static RAGAS; the final `main:app` entry point exposes no measurement routes.
 
 ## Cost and access
+
+**Cloud Run, measured 2026-10-24:** frozen public query provider cost is $0.00380266 median and $0.01402328 mean (55 attempts, including two rejected empty requests); maximum $0.10745938. The matched warm question averages $0.00808521, plus about $0.00065555 gross serial Cloud Run compute before free tier/credits. Deployed static RAGAS costs $0.02154250 for 12 captures, with no provider-key judge or embedding cost. These are usage estimates, not invoices; [evaluation](docs/evaluation.md#cloud-run-deployment-2026-10-24) and [M14 usage](docs/milestones/deployment/evidence/USAGE.md) retain dates, scope and exclusions.
 
 Estimated token-based provider cost per request, from the [final probe run](docs/milestones/pre-deploy-hardening/evidence/SUMMARY.md) (single runs, not invoices): greeting, off-domain and clarification replies about $0.0005; a direct filing question $0.009–0.018; a multi-agent financial analysis $0.004–0.020; a news or web-only update $0.008–0.016 plus about 4–8 Tavily credits (two per uncached call); a four-section risk comparison $0.013–0.064. A Gemini answer review costs $0.003–0.007 at 3,000–8,000 input tokens (about $0.011 at the 15,000-token cap); Gemini is $0.75/M input and $3.75/M output through 2026-12-31 and $1.50/$7.50 from 2027-01-01. Nebius is $0.14/M and $0.28/M; NVIDIA developer access is free at 40 requests per minute. A request that fans out over many tool rounds on a large input is the main cost risk.
 

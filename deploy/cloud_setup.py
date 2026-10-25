@@ -68,7 +68,7 @@ def secrets(env_file):
     names = ("NEBIUS_API_KEY", "NVIDIA_API_KEY", "GEMINI_API_KEY", "TAVILY_API_KEY")
     if not all(values.get(name) for name in names):
         raise RuntimeError("Required credential missing")
-    existing = gcloud("secrets", "list", "--format=value(name)").splitlines()
+    existing = {name.rsplit("/", 1)[-1] for name in gcloud("secrets", "list", "--format=value(name)").splitlines()}
     for name in names:
         if name not in existing:
             gcloud("secrets", "create", name, "--replication-policy=automatic", "--data-file=-", data=values[name].encode())

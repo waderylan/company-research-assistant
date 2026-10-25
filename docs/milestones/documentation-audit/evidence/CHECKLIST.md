@@ -6,7 +6,7 @@ Status: **Met**, **Partial** or **Missing**. "Pending M14" marks items that need
 
 | # | Item | Where | Evidence | Status |
 | --- | --- | --- | --- | --- |
-| 5.1 | Live deployment URL | – | deployment-dependent | Missing (pending M14) |
+| 5.1 | Live deployment URL | ignored `.cloud-run-url` | [M14 report](../../deployment/evidence/FINAL_REPORT.md), public root 200 and captured public answers | Met |
 | 5.2 | Source archive, pinned `requirements.txt`, `.env.example` | `scripts/export_submission.py`, `requirements.txt`, `.env.example` | `scripts/export_submission.py:1`; archive inspected in the M15 report | Met |
 | 5.3a | Orchestration diagram | `docs/architecture.md` | `docs/architecture.md:5` | Met |
 | 5.3b | Agent responsibilities and tool access | `docs/architecture.md` | `docs/architecture.md:63` | Met |
@@ -15,7 +15,7 @@ Status: **Met**, **Partial** or **Missing**. "Pending M14" marks items that need
 | 5.3e | Durable-state statement | `docs/architecture.md` | `docs/architecture.md:152` | Met |
 | 5.3f | State schema | `docs/architecture.md` | `docs/architecture.md:46` | Met |
 | 5.4a | RAGAS four metrics | `docs/evaluation.md` | `docs/evaluation.md:5`, `docs/evaluation.md:43` | Met |
-| 5.4b | Latency: retrieval, LLM, total, TTFT, cold vs warm | `docs/evaluation.md` | `docs/evaluation.md:134` | Partial (cold vs warm pending M14) |
+| 5.4b | Latency: retrieval, LLM, total, TTFT, cold vs warm | `docs/evaluation.md` | [M14 measurements](../../deployment/evidence/MEASUREMENTS.json), natural idle and matched warm; static-worker timing breakdown | Met |
 | 5.4c | Cost per query | `docs/evaluation.md`, `README.md` | `docs/evaluation.md:134`, `README.md:159` | Met |
 | 5.4d | Provider comparison | `docs/evaluation.md`, M11 page, research note | `docs/evaluation.md:61` (summary and per-provider table), `docs/research/routing-comparison-2026-10-24.md` | Met (after the audit fix; Partial before) |
 | 5.5 | PROCESS_LOG.md | `PROCESS_LOG.md` | template | Partial (Rylan Wade writes the 200–300 words) |
@@ -40,10 +40,10 @@ Status: **Met**, **Partial** or **Missing**. "Pending M14" marks items that need
 | Frontend | Visible routing decision per turn | `web/index.html:347` | Met |
 | Frontend | Inspectable trace | `web/index.html:352` | Met |
 | Frontend | Citations linked to sources | `web/index.html:348` | Met |
-| Deployment | Live Cloud Run URL answers arbitrary queries | – | Missing (pending M14) |
-| Deployment | Cold start without failure | – | Missing (pending M14) |
+| Deployment | Live Cloud Run URL answers arbitrary queries | [55 public probes and four fresh simultaneous questions](../../deployment/evidence/FINAL_REPORT.md); documented query failures remain | Met |
+| Deployment | Cold start without failure | [Natural idle cold capture](../../deployment/evidence/COLD_IDLE.json), HTTP 200 and complete cited answer; artificial re-enablement failure recorded separately | Met |
 | Deployment | Credentials outside source | `Dockerfile`, `README.md:134` | Met |
-| Deployment | README deploy commands a TA can run | `README.md:134` | Partial (draft; M14 verifies) |
+| Deployment | README deploy commands a TA can run | Verified README deployment path and helper scripts; replace project/billing identifiers for another project | Met |
 | Deployment | Durable state, if claimed | `docs/architecture.md:152` | Met (no claim) |
 | MCP sharing | One MCP server, two or more agents, same tool in different contexts | `docs/architecture.md:185` | Met |
 | MCP sharing | Rationale documented | `docs/architecture.md:185` | Met |
@@ -51,3 +51,5 @@ Status: **Met**, **Partial** or **Missing**. "Pending M14" marks items that need
 ## Counts
 
 Before the audit: 29 Met, 4 Partial, 3 Missing (36 rows; the three Missing rows and two of the four Partial rows are deployment-dependent or Rylan Wade's own).
+
+After the M14 deployment follow-up: **35 Met, 1 Partial, 0 Missing**. The remaining Partial is Rylan Wade's personal process log. These counts concern checklist evidence; they do not mean every public probe passes.

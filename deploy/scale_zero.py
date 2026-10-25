@@ -38,5 +38,9 @@ with httpx.Client(headers={"Authorization": "Bearer " + token, "x-goog-user-proj
         patch({"scalingMode": "AUTOMATIC", "minInstanceCount": 0, "maxInstanceCount": 1, "manualInstanceCount": None})
         report["restored_config"] = client.get(url).json().get("scaling")
         report["restored_at"] = datetime.now(timezone.utc).isoformat()
+        # The serving frontend can briefly retain the manual-disable state after
+        # the control-plane operation completes. Wait without pinging the app.
+        time.sleep(20)
+        report["ready_for_first_request_at"] = datetime.now(timezone.utc).isoformat()
         Path("artifacts/m14/scale-zero.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
         print("Automatic scaling restored: minimum zero, maximum one. No public request sent.", flush=True)

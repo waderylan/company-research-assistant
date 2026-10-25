@@ -6,6 +6,7 @@ import json
 import sys
 import time
 import traceback
+from datetime import datetime, timezone
 from decimal import Decimal
 from pathlib import Path
 
@@ -21,13 +22,20 @@ async def capture(identity, body, gate=None):
     if gate:
         await gate.wait()
     started = time.monotonic()
+    started_at = datetime.now(timezone.utc).isoformat()
     first = None
     events, kind = [], None
     async with httpx.AsyncClient(timeout=900) as client:
         async with client.stream("POST", BASE + "/api/chat", json=body) as response:
             status = response.status_code
             if status != 200:
-                raise RuntimeError(f"{identity}: HTTP {status}")
+                await response.aread()
+                row = {"id": identity, "body": body, "status": status, "started_at": started_at,
+                       "total_seconds": round(time.monotonic()-started, 4), "ttft_seconds": None,
+                       "events": [], "cost_usd": "0", "errors": [f"HTTP {status}"], "complete": None,
+                       "detail": response.text[:1000].replace(BASE, "[URL REDACTED]")}
+                print(json.dumps({k: row[k] for k in ("id", "status", "total_seconds", "errors")}), flush=True)
+                return row
             async for line in response.aiter_lines():
                 if line.startswith("event:"):
                     kind = line[6:].strip()
@@ -37,12 +45,13 @@ async def capture(identity, body, gate=None):
                     if kind == "token" and first is None:
                         first = event["elapsed_seconds"]
     usage = [e["data"] for e in events if e["type"] == "trace" and e["data"].get("node") == "provider_usage"]
-    row = {"id": identity, "body": body, "status": status, "total_seconds": round(time.monotonic()-started, 4),
+    row = {"id": identity, "body": body, "status": status, "started_at": started_at, "total_seconds": round(time.monotonic()-started, 4),
            "ttft_seconds": first, "events": events,
            "cost_usd": str(sum((Decimal(e["cost_usd"]) for e in usage if e.get("cost_usd")), Decimal(0))),
            "errors": [e["data"] for e in events if e["type"] == "error"],
            "complete": next((e["data"] for e in reversed(events) if e["type"] == "complete"), None)}
-    print(json.dumps({k: row[k] for k in ("id", "status", "total_seconds", "ttft_seconds", "cost_usd", "errors", "complete")}), flush=True)
+    print(json.dumps({**{k: row[k] for k in ("id", "status", "total_seconds", "ttft_seconds", "cost_usd", "errors")},
+                      "completion_status": (row["complete"] or {}).get("status")}), flush=True)
     return row
 
 
@@ -69,8 +78,11 @@ async def main(options):
         rows = await asyncio.gather(*tasks)
         report = {"kind": "Four simultaneously released public HTTP requests; application semaphore admits two workers",
                   "batch_seconds": round(time.monotonic()-began, 4), "cases": rows}
-    elif options.mode == "artifacts":
-        row = await capture("quant_artifacts", {"question": "Show Qualcomm FY2024 and FY2025 revenue and calculate revenue growth. Use filings only; do not browse.", "companies": ["QCOM"], "years": [2024, 2025], "generation_profile": "api"})
+    elif options.mode in ("artifacts", "live"):
+        body = ({"question": "Show Qualcomm FY2024 and FY2025 revenue and calculate revenue growth. Use filings only; do not browse.", "companies": ["QCOM"], "years": [2024, 2025], "generation_profile": "api"}
+                if options.mode == "artifacts" else
+                {"question": "Using NVIDIA's FY2026 10-K, summarize its export-control exposure, check for an official company update, and separately summarize recent NVIDIA product announcements. Cite sources and dates.", "companies": ["NVDA"], "years": [2026], "generation_profile": "api"})
+        row = await capture("quant_artifacts" if options.mode == "artifacts" else "shared_live_mcp", body)
         found, checked = paths(row["events"]), {}
         async with httpx.AsyncClient(timeout=90) as client:
             for _ in range(2):
@@ -85,8 +97,12 @@ async def main(options):
                                 checked[path]["first_chunk_bytes"] = len(chunk)
                                 break
         report = {"cases": [row], "links": checked, "link_lifetime": "same instance across separate HTTP requests; not durable across restart"}
+        options.output.write_text(json.dumps(report, indent=2).replace(BASE, "[URL REDACTED]"), encoding="utf-8")
         assert checked and all(check["status"] == 200 for check in checked.values())
-        assert any(path.startswith("/api/analysis/") for path in checked), "No Quant artifact was produced"
+        if options.mode == "artifacts":
+            assert any(path.startswith("/api/analysis/") for path in checked), "No Quant artifact was produced"
+        else:
+            assert any(path.startswith("/api/live/") for path in checked), "No live snapshot was produced"
     else:
         rows = [await capture(f"{options.mode}_{i+1}", MATCHED) for i in range(3 if options.mode == "warm" else 1)]
         report = {"kind": options.mode, "cases": rows}
@@ -96,6 +112,6 @@ async def main(options):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--mode", choices=("concurrent", "artifacts", "warm", "cold"), required=True)
+    parser.add_argument("--mode", choices=("concurrent", "artifacts", "live", "warm", "cold"), required=True)
     parser.add_argument("--output", type=Path, required=True)
     asyncio.run(main(parser.parse_args()))

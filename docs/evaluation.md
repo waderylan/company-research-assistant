@@ -1,6 +1,6 @@
 # Evaluation
 
-Static Filings Research has measured RAGAS results dated 2026-10-22; the hosted held-out cohort was rerun with the final routing on 2026-10-24, and that rerun is its headline result (development and native rows have no rerun). This report separates direct native worker runs, hosted worker runs, deterministic/container checks and earlier full-application evidence. Cloud Run cold/warm results remain pending. The tables under "Static RAGAS results" are the **earlier 2026-10-22 run**; the [2026-10-24 hosted rerun](#hosted-ragas-rerun-with-policy-m11-v3-2026-10-24) uses the final routing and is reported next to them.
+Static Filings Research has measured RAGAS results dated 2026-10-22; the hosted held-out cohort was rerun with the final routing on 2026-10-24, and that rerun is its headline result (development and native rows have no rerun). This report separates direct native worker runs, hosted worker runs, deterministic/container checks and earlier full-application evidence. Cloud Run cold/warm and deployed RAGAS results are measured separately [below](#cloud-run-deployment-2026-10-24). The tables under "Static RAGAS results" are the **earlier 2026-10-22 run**; the [2026-10-24 hosted rerun](#hosted-ragas-rerun-with-policy-m11-v3-2026-10-24) uses the final routing and is reported next to them.
 
 ## Static RAGAS results
 
@@ -74,7 +74,7 @@ The rerun scores lower on faithfulness (−0.0962), answer relevance (−0.0845)
 
 **Final probe run (local container, hosted routing, not Cloud Run).** Of 41 requests sent (two planned probes were skipped by the Tavily credit guard), 39 returned HTTP 200 with answers and 2 returned the expected HTTP 422 for the empty question ([final.json](milestones/pre-deploy-hardening/evidence/final.json), [summary](milestones/pre-deploy-hardening/evidence/SUMMARY.md)). Estimated token-based cost per request: median $0.0007 (greetings and replies that run no worker cost under $0.001), maximum $0.0644 (a four-section risk comparison); total time median 3.9 s, maximum 100.9 s. The 16 requests that streamed an answer after tool rounds had time to first token median 23.7 s (range 2.2–96.3 s), because workers retrieve and call tools before the answer text streams. Per-call model latency (`request_seconds`) and cost are in each record. The 16 answer reviews are summarized in the [M15 report](milestones/pre-deploy-hardening/evidence/FINAL_REPORT.md#6-gemini-reviewer-decision): 12 on Gemini (median 2.3 s, $0.0049 each) and 4 on Nebius for inputs over the 15,000-token cap (median 13.0 s, $0.0062 each). Estimated costs are not invoices.
 
-**Pending M14 deployment.** Cloud Run time to first token for a cold start against a warm instance, deployed total latency and Cloud Run cost are not measured; no number in this report represents them.
+**Deployed results:** [Cloud Run measurements](#cloud-run-deployment-2026-10-24) below distinguish public cold/warm serving from the earlier local numbers above.
 
 ## Dataset and run boundaries
 
@@ -160,7 +160,7 @@ The [root README](../README.md#static-filing-ragas) owns runnable commands. [Rec
 
 The [acceptance record](milestones/experience-evaluation/evidence/ACCEPTANCE_2026-10-22.json) contains final regression, link, credential and runtime checks. The [independent report audit](milestones/experience-evaluation/evidence/REPORT_REVIEW_2026-10-22.json) passes 164 consistency checks, including a second recomputation of all 96 values; maximum numeric error is 8.77e-8. The [Linux container check](milestones/experience-evaluation/evidence/CONTAINER_2026-10-22.json) uses actual scoped Chroma retrieval and citation verification with a deterministic model fixture, plus actual FastAPI capability SSE. It is not a hosted model benchmark. Its first ASGI harness omitted application lifespan initialization; initializing lifespan fixes that harness failure, and the repeated check passes.
 
-Broader M13 browser/agent-trajectory/adversarial coverage and M14 Cloud Run evaluation remain outside this completed static-RAG increment. Rylan Wade's personal process log remains a template.
+Those historical static-RAG measurements do not establish full-application or deployed behavior; the M14 results below are separate. Rylan Wade's personal process log remains a template.
 
 ## Earlier engineering evidence
 
@@ -184,4 +184,43 @@ The PM questions and original exploratory responses are in [research](research/p
 
 The final usefulness review uses four independently written questions withheld until one-shot captures complete on a frozen runtime. A separate reviewer checks requested-output coverage, useful synthesis, provenance and honest limits against returned source text. The release gate requires at least 85% useful answers and zero critical failures; this four-case result is a bounded engineering check, not a general accuracy estimate or formal RAGAS score. Median total latency is 91.256 seconds and median answer-token time to first token is 75.828 seconds, including application queue time and concurrent development requests. These are local subscription/Tavily measurements, with no Cloud Run cold-start or generation-provider comparison claim. One minor editorial defect remains in the captured answers.
 
-M14 measures deployed serving-provider routing, Cloud Run cold/warm latency, SSE, concurrency and actual operating costs. Current local timings do not establish those results.
+The earlier local timings do not establish the separately measured M14 results below.
+
+## Cloud Run deployment (2026-10-24)
+
+**Measured public Cloud Run**, UTC 2026-10-25, product `caa841b`; final revision `csci599-a2-00003-5c9`. [Deployment report](milestones/deployment/evidence/FINAL_REPORT.md), [measurements](milestones/deployment/evidence/MEASUREMENTS.json), [probe review](milestones/deployment/evidence/PROBE_REVIEW.md). URL redacted; ignored `.cloud-run-url` holds the live address.
+
+| Public SSE check | n | Answer TTFT s | Total s | Basis |
+| --- | ---: | ---: | ---: | --- |
+| Natural idle cold | 1 | 47.6834 | 51.1905 | First request after logged final-revision shutdown; startup follows request |
+| Matched warm | 3 | 19.0192 median | 22.6053 median | Same AMD amendment question; total range 16.8933–33.2428 |
+| Frozen public probes | 55 | 38.42 median (29 token-emitting requests) | 21.27 median, 201.92 max | Mixed workloads; 53 HTTP 200 and two expected 422; one G13 bare SSE error |
+| Four simultaneous requests | 4 | 16.45–87.62 | 20.58–92.09 | Batch 92.2496 s; all complete/cited; source/request isolation verified |
+
+Cold and warm adaptive model/tool rounds vary; n=1 cold and n=3 warm are descriptive observations, not a population benchmark. The forced manual-reactivation diagnostics (including one 500 and a container that restarted before the next request) are retained and excluded from the natural-idle headline.
+
+### Deployed static RAGAS
+
+The same static Research worker runs through the public service, web search disabled; local Codex judges the unchanged development and original held-out fixtures with the same four RAGAS 0.4.3 metrics and reference erratum. All 48 values are present and arithmetically replayed. These scores exclude supervisor, review and Tavily quality. [New JSON](evaluation-deployed-ragas.json), [method and prior-hosted comparison](milestones/deployment/evidence/RAGAS_DEPLOYED.md).
+
+| Cohort | n | Faithfulness | Answer relevance | Context precision | Context recall |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| deployed_development | 8 | 0.9693 | 0.7778 | 0.6881 | 0.9583 |
+| deployed_heldout | 4 | 0.9500 | 0.8043 | 0.8553 | 0.7000 |
+
+| Static worker cohort | Retrieval median s | Model wait median s | Worker TTFT median s | Total median s | Hosted generation estimate |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| deployed_development | 0.954 | 7.495 | 7.136 | 8.837 | $0.01781052 |
+| deployed_heldout | 0.889 | 3.928 | 3.250 | 4.614 | $0.00373198 |
+
+The 12 static captures cost $0.02154250 ($0.00179521/request), with zero Tavily/Gemini calls; local subscription judge/embedding fees are excluded. Held-out recall is 0.7000 (Intel 14A case 0, customer-definition case 0.8), retained unchanged. Small stochastic cohorts and judge limitations prevent causal claims about deployment quality. Two missing precision values caused by Windows process cleanup were retried without replacing available numeric scores.
+
+### Memory, cost and provider basis
+
+Highest observed Cloud Monitoring memory sample is **1087.1 MiB** under 2 GiB; process RSS high water is **502.3 MiB** on the measurement revision. SQLite is 213,553,152 bytes plus WAL/SHM, writable in place; no explicit `/tmp` index copy occurs. Local Docker shows a 233 MB writable layer. Cloud overlay copy-up bytes and instantaneous cgroup peak are not separately available; monitoring samples can miss short peaks.
+
+Frozen query provider estimates: median **$0.00380266**, mean **$0.01402328**, maximum **$0.10745938**, over 55 attempted requests including two 422s. Matched warm mean is **$0.00808521**, plus approximately **$0.00065555** gross serial Cloud Run compute before credits/free tier. Concurrency shares allocation, so do not sum serial compute estimates for simultaneous requests. All-phase model estimates and 90 estimated Tavily credits are in [USAGE](milestones/deployment/evidence/USAGE.md); one canceled request lacks final usage.
+
+Cloud Run telemetry observes 2831.180 billable seconds, giving a baseline **$0.082104** at one CPU/2 GiB using [published request-based prices](https://cloud.google.com/run/pricing). This is an estimate, not an invoice: free allowances/credits, request fees, egress, storage, secrets and extra startup CPU boost are not included. Provider usage traces are reconciled against per-instance ledger totals, allowing microdollar truncation; dashboards remain authoritative. Routing is observed on NVIDIA, Nebius and capped Gemini. Different roles/input sizes prevent an isolated provider-speed comparison.
+
+All 10 live-source inspection links and 14 final Quant/source/artifact links return HTTP 200 across separate requests. The same Tavily tool is invoked by Research and Current Developments in one extra compound request. Chrome/SSE/Stop checks pass. Product limitations and the failed official-update probe remain explicit in the linked report; these results do not imply that every query passes.

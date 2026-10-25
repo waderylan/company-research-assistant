@@ -1,0 +1,13 @@
+cohort,id,faithfulness,answer_relevancy,context_precision,context_recall,score_status,total_seconds,retrieval_seconds,model_wait_seconds_excluding_tools,answer_token_ttft_seconds,context_count,partial,api_cost_estimate_usd
+deployed_development,ragas_dev_01,1.0,0.8023345914868157,0.6428571428410713,1.0,scored,8.417,1.889,6.522,6.588,9,False,0
+deployed_development,ragas_dev_02,1.0,0.8220312975323885,0.3534382284293925,1.0,scored,22.298,2.549,19.742,21.187,16,False,0.01075956
+deployed_development,ragas_dev_03,1.0,0.6792446956752406,0.999999999975,1.0,scored,5.919,0.405,5.507,3.577,4,False,0
+deployed_development,ragas_dev_04,0.7857142857142857,0.89336622556351,0.7099999999858,0.6666666666666666,scored,6.252,0.887,5.349,4.622,7,False,0
+deployed_development,ragas_dev_05,1.0,0.7736459877607035,0.2916666666520833,1.0,scored,10.669,0.942,9.645,9.228,9,False,0
+deployed_development,ragas_dev_06,1.0,0.7870621832520411,0.7916666666553572,1.0,scored,6.339,0.965,5.368,4.863,10,False,0
+deployed_development,ragas_dev_07,0.96875,0.590047991349859,0.8388888888784028,1.0,scored,15.04,1.836,13.196,12.027,10,False,0.00413056
+deployed_development,ragas_dev_08,1.0,0.8744910568203926,0.8766666666491334,1.0,scored,9.256,0.783,8.468,7.683,6,False,0.00292040
+deployed_heldout,ragas_holdout_01,0.9,0.8309154048638753,0.999999999975,1.0,scored,4.053,0.956,3.069,2.626,4,False,0
+deployed_heldout,ragas_holdout_02,1.0,0.8305842338013262,0.9166666666361111,0.0,scored,4.148,0.532,3.602,2.748,4,False,0
+deployed_heldout,ragas_holdout_03,0.9,0.8085224067782333,0.5225018037452726,0.8,scored,15.798,1.012,14.703,11.766,12,False,0.00373198
+deployed_heldout,ragas_holdout_04,1.0,0.7471316444879991,0.9821428571288265,1.0,scored,5.081,0.823,4.254,3.751,8,False,0

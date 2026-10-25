@@ -1,0 +1,368 @@
+{
+  "date": "2026-10-24 Pacific / 2026-10-25 UTC",
+  "product_commit": "caa841bac918d380796e7c5fbc2d6542eaa4f3fb",
+  "production_revision": "csci599-a2-00003-5c9",
+  "url": "[REDACTED; ignored .cloud-run-url]",
+  "cold": {
+    "started_at": "2026-10-25T04:17:52.407889+00:00",
+    "status": 200,
+    "ttft_seconds": 47.6834,
+    "total_seconds": 51.1905,
+    "cost_usd": "0.00857089"
+  },
+  "cold_proof": {
+    "revision": "csci599-a2-00003-5c9",
+    "deployed_at": "2026-10-25T04:01:02.557066+00:00",
+    "shutdown_at": "2026-10-25T04:16:06.491042Z",
+    "observed_at": "2026-10-25T04:17:41.918711+00:00",
+    "message": "INFO:     Finished server process [1]",
+    "instance_id": "0010dd8607c5ed0989b2a8dce5dfc3bba3f8af11e0a3761e4c35698c526c77980a98f94bc242009d1374252fba6330f035704b953c8342728259fb8a8b7b7492fa9fa0fbf01b365bb9fecf4bf4375474e4505f96df2a5345",
+    "method": "Cloud Logging control-plane read only; no app HTTP request since final deploy",
+    "new_instance_started_at": "2026-10-25T04:18:02.668465Z"
+  },
+  "warm": {
+    "n": 3,
+    "ttft_median_seconds": 19.0192,
+    "total_median_seconds": 22.6053,
+    "total_range_seconds": [
+      16.8933,
+      33.2428
+    ],
+    "mean_provider_usd": 0.00808521
+  },
+  "frozen": {
+    "requests": 55,
+    "http_statuses": {
+      "200": 53,
+      "422": 2
+    },
+    "sse_errors": [
+      {
+        "id": "G13",
+        "mode": "bare",
+        "errors": [
+          "Provider repeatedly returned invalid tool arguments"
+        ]
+      }
+    ],
+    "total_median_seconds": 21.27,
+    "max_seconds": 201.92,
+    "ttft_median_seconds": 38.42,
+    "ttft_n": 29,
+    "provider_usd_median": 0.00380266,
+    "provider_usd_mean": 0.014023282181818182,
+    "provider_usd_max": 0.10745938,
+    "tavily_estimated_credits": 80
+  },
+  "concurrency": {
+    "requests": 4,
+    "batch_seconds": 92.2496,
+    "cases": [
+      {
+        "id": "NVDA",
+        "status": 200,
+        "ttft_seconds": 56.2412,
+        "total_seconds": 61.8283,
+        "cost_usd": "0.01093875"
+      },
+      {
+        "id": "AMD",
+        "status": 200,
+        "ttft_seconds": 87.615,
+        "total_seconds": 92.0928,
+        "cost_usd": "0.00703536"
+      },
+      {
+        "id": "INTC",
+        "status": 200,
+        "ttft_seconds": 80.9597,
+        "total_seconds": 87.2149,
+        "cost_usd": "0.00836979"
+      },
+      {
+        "id": "QCOM",
+        "status": 200,
+        "ttft_seconds": 16.4507,
+        "total_seconds": 20.5825,
+        "cost_usd": "0.00763320"
+      }
+    ],
+    "request_ids_distinct": true,
+    "citation_company_isolation_verified": true,
+    "application_worker_semaphore": 2
+  },
+  "memory": {
+    "highest_observed_cloud_sample_mib": 1087.0664062499964,
+    "process_rss_high_water_mib": 502.31640625,
+    "index_files_bytes": {
+      "chroma_index/chroma.sqlite3": 213553152,
+      "chroma_index/chroma.sqlite3-wal": 4152,
+      "chroma_index/chroma.sqlite3-shm": 32768
+    },
+    "index_copy_in_tmp": false,
+    "local_writable_layer": "233 MB",
+    "cloud_cgroup_peak_unavailable": true
+  },
+  "live_links": {
+    "/api/live/5932783ff87d0a71723623995f9095c390127c352d8d89578fc8e92784caea55": {
+      "status": 200,
+      "content_type": "application/json"
+    },
+    "/api/live/5f702993fa30291a56a5106c5a81d627829c8376b9c11ff1566a254cf431fa75": {
+      "status": 200,
+      "content_type": "application/json"
+    },
+    "/api/live/6937af3ad21f35653e15f7abacf8e6b3ecf36757830d8f4374b2e1fa14f0b853": {
+      "status": 200,
+      "content_type": "application/json"
+    },
+    "/api/live/8fefe0c66a33556ce1b579e009343fc01572d6ed3cfac4b0e60de7ed87b64310": {
+      "status": 200,
+      "content_type": "application/json"
+    },
+    "/api/live/f963b43f67158129613c5cdea59c9ffa7a58b5ec4d6a1133b496e1398fb30235": {
+      "status": 200,
+      "content_type": "application/json"
+    },
+    "/api/sources/1bf4bcf3fe9c13c1e777fd5f17b3c906219c09c833dff2c3fb4abf5c7158fb09": {
+      "status": 200,
+      "content_type": "application/json"
+    },
+    "/api/sources/38184d5f90889521c6d0b27180c0f1dc6ff88fb74f7e28531ef3694df9c58041": {
+      "status": 200,
+      "content_type": "application/json"
+    },
+    "/api/sources/7a3e438b97a935491f3b78361e78eed69f66c280349f87964ceed3957d419b66": {
+      "status": 200,
+      "content_type": "application/json"
+    },
+    "/api/sources/b6cfcc6c5b57c324b9a74f5357548a86738ab28a29bd6b3c8b079ea1ec017292": {
+      "status": 200,
+      "content_type": "application/json"
+    },
+    "/api/originals/nvda-0001045810-26-000021": {
+      "status": 200,
+      "content_type": "application/pdf",
+      "first_chunk_bytes": 954
+    }
+  },
+  "quant_links": {
+    "/api/analysis/1f836e90aea1582acef57405faa5d41ec80ad14b76e01c465cbdddd9f0cc7a14/calculations/C1": {
+      "status": 200,
+      "content_type": "application/json"
+    },
+    "/api/analysis/1f836e90aea1582acef57405faa5d41ec80ad14b76e01c465cbdddd9f0cc7a14/calculations/C2": {
+      "status": 200,
+      "content_type": "application/json"
+    },
+    "/api/analysis/1f836e90aea1582acef57405faa5d41ec80ad14b76e01c465cbdddd9f0cc7a14/files/analysis.py": {
+      "status": 200,
+      "content_type": "text/plain; charset=utf-8",
+      "first_chunk_bytes": 351
+    },
+    "/api/analysis/1f836e90aea1582acef57405faa5d41ec80ad14b76e01c465cbdddd9f0cc7a14/files/bundle.json": {
+      "status": 200,
+      "content_type": "application/json"
+    },
+    "/api/analysis/1f836e90aea1582acef57405faa5d41ec80ad14b76e01c465cbdddd9f0cc7a14/files/chart.png": {
+      "status": 200,
+      "content_type": "image/png",
+      "first_chunk_bytes": 1037
+    },
+    "/api/analysis/1f836e90aea1582acef57405faa5d41ec80ad14b76e01c465cbdddd9f0cc7a14/files/table.csv": {
+      "status": 200,
+      "content_type": "text/csv; charset=utf-8",
+      "first_chunk_bytes": 405
+    },
+    "/api/analysis/1f836e90aea1582acef57405faa5d41ec80ad14b76e01c465cbdddd9f0cc7a14/observations/F1": {
+      "status": 200,
+      "content_type": "application/json"
+    },
+    "/api/analysis/1f836e90aea1582acef57405faa5d41ec80ad14b76e01c465cbdddd9f0cc7a14/observations/F2": {
+      "status": 200,
+      "content_type": "application/json"
+    },
+    "/api/analysis/1f836e90aea1582acef57405faa5d41ec80ad14b76e01c465cbdddd9f0cc7a14/snapshots/bb7a668b9d54074b397cd3ada697e4db1ab09a0f8fd7837ef83cf5345a9728f2": {
+      "status": 200,
+      "content_type": "application/json"
+    },
+    "/api/financial/observations/489bdb470c3685532617178a77cf900deeb76ab7ca000f71788cbe093a0342ae": {
+      "status": 200,
+      "content_type": "application/json"
+    },
+    "/api/financial/observations/c1f2128bd74f5d689fa390b48ac548df3675c40f0edb2c39b6bea13333b954d6": {
+      "status": 200,
+      "content_type": "application/json"
+    },
+    "/api/originals/qcom-0000804328-24-000075": {
+      "status": 200,
+      "content_type": "application/pdf",
+      "first_chunk_bytes": 955
+    },
+    "/api/originals/qcom-0000804328-25-000085": {
+      "status": 200,
+      "content_type": "application/pdf",
+      "first_chunk_bytes": 955
+    },
+    "/api/financial/snapshots/bb7a668b9d54074b397cd3ada697e4db1ab09a0f8fd7837ef83cf5345a9728f2": {
+      "status": 200,
+      "content_type": "application/json"
+    }
+  },
+  "provider_ledger": {
+    "gemini": {
+      "calls": 10,
+      "estimated_usd": "0.03906",
+      "unknown_cost_calls": 0
+    },
+    "nebius": {
+      "calls": 59,
+      "estimated_usd": "0.0803",
+      "unknown_cost_calls": 0
+    },
+    "nvidia": {
+      "calls": 47,
+      "estimated_usd": "0",
+      "unknown_cost_calls": 0
+    }
+  },
+  "tavily_measurement_revision": {
+    "checked_at": "2026-10-25T04:00:16.167707+00:00",
+    "calls": [
+      {
+        "id": "aa41ac98-09e9-4efb-8db2-b4c93cdc889b",
+        "at": "2026-10-25T03:52:14.785982+00:00",
+        "tool": "tavily_search",
+        "credits": 2,
+        "outcome": "returned"
+      },
+      {
+        "id": "c7c70c95-918e-40ea-9eab-76fa692611eb",
+        "at": "2026-10-25T03:52:45.717970+00:00",
+        "tool": "tavily_search",
+        "credits": 2,
+        "outcome": "returned"
+      },
+      {
+        "id": "130bd009-a648-41fc-a655-e13fddb975d6",
+        "at": "2026-10-25T03:52:51.997768+00:00",
+        "tool": "tavily_search",
+        "credits": 2,
+        "outcome": "returned"
+      },
+      {
+        "id": "560a5ada-eee5-4966-8088-70d25aed3d4c",
+        "at": "2026-10-25T03:53:00.896199+00:00",
+        "tool": "tavily_extract",
+        "credits": 2,
+        "outcome": "returned"
+      },
+      {
+        "id": "01077061-5c47-45f9-85ec-746744d54982",
+        "at": "2026-10-25T03:53:06.557638+00:00",
+        "tool": "tavily_search",
+        "credits": 2,
+        "outcome": "returned"
+      }
+    ],
+    "estimated_credits": 10,
+    "estimated_credits_this_month": 10
+  },
+  "known_provider_totals_usd": {
+    "nebius": "0.74375364",
+    "nvidia": "0",
+    "gemini": "0.22131900"
+  },
+  "phase_provider_usd": {
+    "Local clean image": {
+      "nebius": "0.01867460",
+      "nvidia": "0",
+      "gemini": "0.00761550"
+    },
+    "Public frozen probes": {
+      "nebius": "0.61834052",
+      "nvidia": "0",
+      "gemini": "0.15294000"
+    },
+    "Chrome completed answer": {
+      "nebius": "0.00412692",
+      "gemini": "0.00457800"
+    },
+    "Forced activation diagnostic": {
+      "nebius": "0.01962660",
+      "gemini": "0.01304250"
+    },
+    "Four simultaneous requests": {
+      "nebius": "0.01757910",
+      "nvidia": "0",
+      "gemini": "0.01639800"
+    },
+    "Shared live MCP and links": {
+      "nebius": "0.02158548",
+      "nvidia": "0",
+      "gemini": "0.00962325"
+    },
+    "Deployed RAGAS development": {
+      "nvidia": "0",
+      "nebius": "0.01781052"
+    },
+    "Deployed RAGAS held-out": {
+      "nvidia": "0",
+      "nebius": "0.00373198"
+    },
+    "Final idle cold and warm": {
+      "nebius": "0.01853152",
+      "gemini": "0.01429500"
+    },
+    "Final Quant and links": {
+      "nebius": "0.00374640",
+      "nvidia": "0",
+      "gemini": "0.00282675"
+    }
+  },
+  "tavily_total_estimated_credits": 90,
+  "cost_limitations": "Token estimates, not invoices. One canceled Chrome request lacks final usage; not assumed free. Local subscription fees/unexposed judge tokens excluded.",
+  "cloud_cost": {
+    "billable_instance_seconds_observed": 2831.179500677613,
+    "baseline_gross_estimate_usd": 0.08210420551965077,
+    "serial_warm_gross_compute_usd_per_request": 0.0006555537,
+    "basis": "1 vCPU and 2 GiB at $0.000024/vCPU-s plus $0.0000025/GiB-s; before free tier/credits; excludes request, network, registry, secrets and extra startup CPU boost"
+  },
+  "credential_scan": {
+    "image_app_files_scanned": 307,
+    "provider_values_found": false,
+    "env_files_in_image": false,
+    "cloud_log_entries_scanned": 474,
+    "provider_values_in_logs": false
+  },
+  "final_runtime": {
+    "statuses": {
+      "root": 200,
+      "runtime": 200,
+      "measurement_route": 404,
+      "codex_local_only": 400
+    },
+    "runtime": {
+      "generation_profile": "api",
+      "profiles": [
+        {
+          "id": "codex",
+          "label": "Codex",
+          "available": false
+        },
+        {
+          "id": "api",
+          "label": "Hosted (NVIDIA + Nebius)",
+          "available": true
+        }
+      ],
+      "policy": "m11-v3",
+      "models": [
+        "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "deepseek-ai/DeepSeek-V4-Flash-0731",
+        "gemini-3.8-flash"
+      ],
+      "provider_coordination": "local rate pacing and usage record"
+    }
+  }
+}

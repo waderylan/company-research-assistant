@@ -1,0 +1,13 @@
+{
+  "started_at": "2026-10-25T03:42:57.633821+00:00",
+  "zero_config": {
+    "scalingMode": "MANUAL",
+    "manualInstanceCount": 0
+  },
+  "zero_confirmed_at": "2026-10-25T03:43:01.767639+00:00",
+  "restored_config": {
+    "scalingMode": "AUTOMATIC",
+    "maxInstanceCount": 1
+  },
+  "restored_at": "2026-10-25T03:44:05.633812+00:00"
+}

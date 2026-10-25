@@ -14,4 +14,23 @@ Milestone ceilings: Nebius $80, Gemini $1.00 additional, Tavily 2,000 project cr
 
 Google Cloud billing is linked to `csci-599-hw2` (read-only preflight). Cloud Run, registry and build charges are separate from model estimates. No budget guard changes the hosted application's availability.
 
-Public-URL probes are running against the first Cloud Run revision. Both image tags are pushed. Cloud infrastructure cost is not yet measured. The initial budget CLI failures are resolved through stable REST APIs: [budget evidence](BUDGET.json) records the verified $10 monthly project budget and email channel. The initial partial [report](FINAL_REPORT.md) remains pending final verification.
+Public-URL probes are complete against the first Cloud Run revision. Both image tags are pushed. Cloud infrastructure cost is not yet measured. The initial budget CLI failures are resolved through stable REST APIs: [budget evidence](BUDGET.json) records the verified $10 monthly project budget and email channel. The preserved [initial attempt](INITIAL_ATTEMPT.md) is superseded by the [final report](FINAL_REPORT.md).
+
+## Measured milestone totals (2026-10-24 Pacific)
+
+| Batch | Nebius USD | Gemini USD | NVIDIA USD | Tavily estimated credits |
+| --- | ---: | ---: | ---: | ---: |
+| Local clean image | $0.01867460 | $0.00761550 | $0 | 0 |
+| Public frozen probes | $0.61834052 | $0.15294000 | $0 | 80 |
+| Chrome completed answer | $0.00412692 | $0.00457800 | $0 | 0 |
+| Forced activation diagnostic | $0.01962660 | $0.01304250 | $0 | 0 |
+| Four simultaneous requests | $0.01757910 | $0.01639800 | $0 | 0 |
+| Shared live MCP and links | $0.02158548 | $0.00962325 | $0 | 10 |
+| Deployed RAGAS development | $0.01781052 | $0 | $0 | 0 |
+| Deployed RAGAS held-out | $0.00373198 | $0 | $0 | 0 |
+| Final idle cold and warm | $0.01853152 | $0.01429500 | $0 | 0 |
+| Final Quant and links | $0.00374640 | $0.00282675 | $0 | 0 |
+
+Known token estimates: Nebius **$0.74375364**, Gemini **$0.22131900**, NVIDIA **$0**; Tavily **90 estimated credits**. One canceled Chrome request lacks final usage and is not assumed free. Earlier approximately $1.77 Gemini usage remains outside these milestone totals. No runtime spend block is added.
+
+Cloud Run observations cover 2831.180 billable instance-seconds; baseline gross compute estimate **$0.082104** before free tier and credits. Request/network/registry/secret costs and extra startup CPU boost are excluded, so this is not an invoice. Cloud memory's highest observed sample is 1087.1 MiB. Dashboards remain authoritative; account-level usage may include other work.

@@ -1,0 +1,775 @@
+{
+  "checked_at": "2026-10-25T04:24:15.373204+00:00",
+  "method": "Recorded structured judgments and pinned local embeddings; no model/API calls",
+  "verified_metric_values": 48,
+  "tolerance": 1e-06,
+  "checks": [
+    {
+      "cohort": "deployed_development",
+      "id": "ragas_dev_01",
+      "metric": "context_recall",
+      "recorded": 1.0,
+      "recomputed": 1.0,
+      "attributed_reference_statements": 3,
+      "reference_statements": 3
+    },
+    {
+      "cohort": "deployed_development",
+      "id": "ragas_dev_01",
+      "metric": "faithfulness",
+      "recorded": 1.0,
+      "recomputed": 1.0,
+      "supported_statements": 15,
+      "total_statements": 15,
+      "rejected_statements": []
+    },
+    {
+      "cohort": "deployed_development",
+      "id": "ragas_dev_01",
+      "metric": "answer_relevancy",
+      "recorded": 0.8023345914868157,
+      "recomputed": 0.8023346066474915,
+      "generated_questions": [
+        "What did AMD's FY2025 Form 10-K/A correct in the Client revenue disclosure, and did the amendment change reported financial results?",
+        "What did AMD’s FY2025 Form 10-K/A correct in the Client revenue disclosure, and did the amendment change reported financial results?",
+        "What did AMD's FY2025 Form 10-K/A correct in the Client revenue disclosure, and did the amendment change reported financial results?"
+      ],
+      "cosine_similarities": [
+        0.8026472330093384,
+        0.8017094135284424,
+        0.8026471734046936
+      ],
+      "noncommittal": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "cohort": "deployed_development",
+      "id": "ragas_dev_01",
+      "metric": "context_precision",
+      "recorded": 0.6428571428410713,
+      "recomputed": 0.6428571428410713,
+      "relevant_contexts": 4,
+      "retrieved_contexts": 9,
+      "verdicts": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "cohort": "deployed_development",
+      "id": "ragas_dev_02",
+      "metric": "context_recall",
+      "recorded": 1.0,
+      "recomputed": 1.0,
+      "attributed_reference_statements": 3,
+      "reference_statements": 3
+    },
+    {
+      "cohort": "deployed_development",
+      "id": "ragas_dev_02",
+      "metric": "faithfulness",
+      "recorded": 1.0,
+      "recomputed": 1.0,
+      "supported_statements": 12,
+      "total_statements": 12,
+      "rejected_statements": []
+    },
+    {
+      "cohort": "deployed_development",
+      "id": "ragas_dev_02",
+      "metric": "answer_relevancy",
+      "recorded": 0.8220312975323885,
+      "recomputed": 0.8220313191413879,
+      "generated_questions": [
+        "How did NVIDIA's gross margin change from FY2025 to FY2026, and what factors did management identify as causing the decline?",
+        "How did NVIDIA's gross margin change from FY2025 to FY2026, and what factors did management identify as causing the decline?",
+        "How did NVIDIA's gross margin change from FY2025 to FY2026, and what factors did management identify as causing the decline?"
+      ],
+      "cosine_similarities": [
+        0.8220313191413879,
+        0.8220313191413879,
+        0.8220313191413879
+      ],
+      "noncommittal": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "cohort": "deployed_development",
+      "id": "ragas_dev_02",
+      "metric": "context_precision",
+      "recorded": 0.3534382284293925,
+      "recomputed": 0.3534382284293925,
+      "relevant_contexts": 4,
+      "retrieved_contexts": 16,
+      "verdicts": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "cohort": "deployed_development",
+      "id": "ragas_dev_03",
+      "metric": "context_recall",
+      "recorded": 1.0,
+      "recomputed": 1.0,
+      "attributed_reference_statements": 4,
+      "reference_statements": 4
+    },
+    {
+      "cohort": "deployed_development",
+      "id": "ragas_dev_03",
+      "metric": "answer_relevancy",
+      "recorded": 0.6792446956752406,
+      "recomputed": 0.6792446970939636,
+      "generated_questions": [
+        "How did the Altera divestiture affect fiscal 2025 revenue comparisons and prior-period reporting, and what pretax gain was recognized?",
+        "How did the Altera divestiture affect fiscal 2025 revenue comparisons and prior-period reporting, and what pretax gain was recognized?",
+        "How is Altera treated in 2025 revenue comparisons and prior-period reporting after its divestiture, and what pretax gain was recorded?"
+      ],
+      "cosine_similarities": [
+        0.6770696640014648,
+        0.6770696640014648,
+        0.6835947036743164
+      ],
+      "noncommittal": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "cohort": "deployed_development",
+      "id": "ragas_dev_03",
+      "metric": "faithfulness",
+      "recorded": 1.0,
+      "recomputed": 1.0,
+      "supported_statements": 16,
+      "total_statements": 16,
+      "rejected_statements": []
+    },
+    {
+      "cohort": "deployed_development",
+      "id": "ragas_dev_03",
+      "metric": "context_precision",
+      "recorded": 0.999999999975,
+      "recomputed": 0.999999999975,
+      "relevant_contexts": 4,
+      "retrieved_contexts": 4,
+      "verdicts": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "cohort": "deployed_development",
+      "id": "ragas_dev_04",
+      "metric": "context_recall",
+      "recorded": 0.6666666666666666,
+      "recomputed": 0.6666666666666666,
+      "attributed_reference_statements": 2,
+      "reference_statements": 3
+    },
+    {
+      "cohort": "deployed_development",
+      "id": "ragas_dev_04",
+      "metric": "answer_relevancy",
+      "recorded": 0.89336622556351,
+      "recomputed": 0.893366277217865,
+      "generated_questions": [
+        "Why did Qualcomm establish a $5.7 billion valuation allowance on federal deferred tax assets in fiscal 2025, and did the charge represent a cash tax payment?",
+        "Why did Qualcomm establish a $5.7 billion valuation allowance on federal deferred tax assets in fiscal 2025, and did it represent a cash tax payment?",
+        "Why did Qualcomm establish a $5.7 billion valuation allowance on federal deferred tax assets in the fourth quarter of fiscal 2025, and did it represent a cash tax payment?"
+      ],
+      "cosine_similarities": [
+        0.8955250382423401,
+        0.8948862552642822,
+        0.8896874785423279
+      ],
+      "noncommittal": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "cohort": "deployed_development",
+      "id": "ragas_dev_04",
+      "metric": "faithfulness",
+      "recorded": 0.7857142857142857,
+      "recomputed": 0.7857142857142857,
+      "supported_statements": 11,
+      "total_statements": 14,
+      "rejected_statements": [
+        {
+          "statement": "The $5.7 billion charge is a noncash income-tax accounting entry.",
+          "reason": "The context identifies an income-tax expense to establish a valuation allowance but does not explicitly establish its noncash classification.",
+          "verdict": 0
+        },
+        {
+          "statement": "The $5.7 billion charge reduces the carrying value of Qualcomm's deferred tax assets.",
+          "reason": "The context reports establishing a valuation allowance but does not state its effect on the carrying value of deferred tax assets.",
+          "verdict": 0
+        },
+        {
+          "statement": "The $5.7 billion charge does not represent an equal cash-tax payment in fiscal 2025.",
+          "reason": "The context does not identify the cash-tax payment associated with this charge or explicitly distinguish it from a cash payment.",
+          "verdict": 0
+        }
+      ]
+    },
+    {
+      "cohort": "deployed_development",
+      "id": "ragas_dev_04",
+      "metric": "context_precision",
+      "recorded": 0.7099999999858,
+      "recomputed": 0.7099999999858,
+      "relevant_contexts": 5,
+      "retrieved_contexts": 7,
+      "verdicts": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "cohort": "deployed_development",
+      "id": "ragas_dev_05",
+      "metric": "context_recall",
+      "recorded": 1.0,
+      "recomputed": 1.0,
+      "attributed_reference_statements": 4,
+      "reference_statements": 4
+    },
+    {
+      "cohort": "deployed_development",
+      "id": "ragas_dev_05",
+      "metric": "answer_relevancy",
+      "recorded": 0.7736459877607035,
+      "recomputed": 0.7736460566520691,
+      "generated_questions": [
+        "What were AMD's gross margins for the second quarter and first half ended June 28, 2025, how did they compare with the prior-year periods, and what primarily caused the declines?",
+        "What were AMD's gross margins for the second quarter and first half of FY2025, and what primarily caused their year-over-year declines?",
+        "What were AMD's gross margins for the second quarter and first half of FY2025 compared with the prior-year periods, and what primarily caused the declines?"
+      ],
+      "cosine_similarities": [
+        0.743306577205658,
+        0.7911838889122009,
+        0.7864475250244141
+      ],
+      "noncommittal": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "cohort": "deployed_development",
+      "id": "ragas_dev_05",
+      "metric": "faithfulness",
+      "recorded": 1.0,
+      "recomputed": 1.0,
+      "supported_statements": 13,
+      "total_statements": 13,
+      "rejected_statements": []
+    },
+    {
+      "cohort": "deployed_development",
+      "id": "ragas_dev_05",
+      "metric": "context_precision",
+      "recorded": 0.2916666666520833,
+      "recomputed": 0.2916666666520833,
+      "relevant_contexts": 2,
+      "retrieved_contexts": 9,
+      "verdicts": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "cohort": "deployed_development",
+      "id": "ragas_dev_06",
+      "metric": "context_recall",
+      "recorded": 1.0,
+      "recomputed": 1.0,
+      "attributed_reference_statements": 4,
+      "reference_statements": 4
+    },
+    {
+      "cohort": "deployed_development",
+      "id": "ragas_dev_06",
+      "metric": "context_precision",
+      "recorded": 0.7916666666553572,
+      "recomputed": 0.7916666666553572,
+      "relevant_contexts": 7,
+      "retrieved_contexts": 10,
+      "verdicts": [
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "cohort": "deployed_development",
+      "id": "ragas_dev_06",
+      "metric": "faithfulness",
+      "recorded": 1.0,
+      "recomputed": 1.0,
+      "supported_statements": 15,
+      "total_statements": 15,
+      "rejected_statements": []
+    },
+    {
+      "cohort": "deployed_development",
+      "id": "ragas_dev_06",
+      "metric": "answer_relevancy",
+      "recorded": 0.7870621832520411,
+      "recomputed": 0.7870621681213379,
+      "generated_questions": [
+        "What were FY2025 Q2 Data Center revenue and growth rates, what drove the growth, and when was the Blackwell production ramp planned?",
+        "What were FY2025 Q2 Data Center revenue, its growth drivers, and the planned timing of the Blackwell production ramp?",
+        "What were FY2025 Q2 Data Center revenue and growth rates, what drove the growth, and what was the planned Blackwell production ramp timeline?"
+      ],
+      "cosine_similarities": [
+        0.7810488343238831,
+        0.8088275790214539,
+        0.7713099718093872
+      ],
+      "noncommittal": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "cohort": "deployed_development",
+      "id": "ragas_dev_07",
+      "metric": "context_recall",
+      "recorded": 1.0,
+      "recomputed": 1.0,
+      "attributed_reference_statements": 4,
+      "reference_statements": 4
+    },
+    {
+      "cohort": "deployed_development",
+      "id": "ragas_dev_07",
+      "metric": "answer_relevancy",
+      "recorded": 0.590047991349859,
+      "recomputed": 0.5900480151176453,
+      "generated_questions": [
+        "How do NVIDIA and AMD compare in their fabless manufacturing strategies, supplier relationships, and supply-chain risks?",
+        "How do NVIDIA and AMD compare in their fabless manufacturing strategies, supplier relationships, and supply-chain risks?",
+        "How do NVIDIA and AMD compare in their fabless manufacturing strategies, supplier relationships, and supply-chain risks?"
+      ],
+      "cosine_similarities": [
+        0.5900480151176453,
+        0.5900480151176453,
+        0.59004807472229
+      ],
+      "noncommittal": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "cohort": "deployed_development",
+      "id": "ragas_dev_07",
+      "metric": "faithfulness",
+      "recorded": 0.96875,
+      "recomputed": 0.96875,
+      "supported_statements": 31,
+      "total_statements": 32,
+      "rejected_statements": [
+        {
+          "statement": "NVIDIA does not disclose an assembly-and-test joint-venture structure comparable to AMD’s two ATMP joint ventures [S5].",
+          "reason": "The excerpts describe AMD joint ventures but cannot establish that NVIDIA makes no comparable disclosure.",
+          "verdict": 0
+        }
+      ]
+    },
+    {
+      "cohort": "deployed_development",
+      "id": "ragas_dev_07",
+      "metric": "context_precision",
+      "recorded": 0.8388888888784028,
+      "recomputed": 0.8388888888784028,
+      "relevant_contexts": 8,
+      "retrieved_contexts": 10,
+      "verdicts": [
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "cohort": "deployed_development",
+      "id": "ragas_dev_08",
+      "metric": "context_recall",
+      "recorded": 1.0,
+      "recomputed": 1.0,
+      "attributed_reference_statements": 4,
+      "reference_statements": 4
+    },
+    {
+      "cohort": "deployed_development",
+      "id": "ragas_dev_08",
+      "metric": "faithfulness",
+      "recorded": 1.0,
+      "recomputed": 1.0,
+      "supported_statements": 12,
+      "total_statements": 12,
+      "rejected_statements": []
+    },
+    {
+      "cohort": "deployed_development",
+      "id": "ragas_dev_08",
+      "metric": "answer_relevancy",
+      "recorded": 0.8744910568203926,
+      "recomputed": 0.8744910359382629,
+      "generated_questions": [
+        "How did Qualcomm's QTL licensing revenue perform in the third quarter of fiscal 2025, what drove its growth, and how does its revenue recognition differ from QCT's?",
+        "What were Qualcomm QTL licensing revenues in the third quarter of fiscal 2025, what drove their year-over-year growth, and how does QTL revenue recognition differ from QCT?",
+        "How much QTL licensing revenue did Qualcomm report in the third quarter of fiscal 2025, what drove its growth, and how does its revenue recognition differ from QCT?"
+      ],
+      "cosine_similarities": [
+        0.8783586025238037,
+        0.8691022396087646,
+        0.8760122060775757
+      ],
+      "noncommittal": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "cohort": "deployed_development",
+      "id": "ragas_dev_08",
+      "metric": "context_precision",
+      "recorded": 0.8766666666491334,
+      "recomputed": 0.8766666666491334,
+      "relevant_contexts": 5,
+      "retrieved_contexts": 6,
+      "verdicts": [
+        1,
+        1,
+        0,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "cohort": "deployed_heldout",
+      "id": "ragas_holdout_01",
+      "metric": "context_recall",
+      "recorded": 1.0,
+      "recomputed": 1.0,
+      "attributed_reference_statements": 4,
+      "reference_statements": 4
+    },
+    {
+      "cohort": "deployed_heldout",
+      "id": "ragas_holdout_01",
+      "metric": "context_precision",
+      "recorded": 0.999999999975,
+      "recomputed": 0.999999999975,
+      "relevant_contexts": 4,
+      "retrieved_contexts": 4,
+      "verdicts": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "cohort": "deployed_heldout",
+      "id": "ragas_holdout_01",
+      "metric": "faithfulness",
+      "recorded": 0.9,
+      "recomputed": 0.9,
+      "supported_statements": 9,
+      "total_statements": 10,
+      "rejected_statements": [
+        {
+          "statement": "The answer claims that the ZT Systems acquisition closed within the reported quarter ending March 29, 2025.",
+          "reason": "The context gives a closing date of March 31, 2025, after the quarter ended March 29, and presents the acquisition as a subsequent event.",
+          "verdict": 0
+        }
+      ]
+    },
+    {
+      "cohort": "deployed_heldout",
+      "id": "ragas_holdout_01",
+      "metric": "answer_relevancy",
+      "recorded": 0.8309154048638753,
+      "recomputed": 0.8309154510498047,
+      "generated_questions": [
+        "What does AMD’s FY2025 Q1 Form 10-Q report about the acquisition of ZT Systems, its consideration, and the status of the planned sale of its manufacturing business?",
+        "What were the terms of AMD’s acquisition of ZT Systems, and what was the status of the planned sale of its manufacturing business?",
+        "What does AMD’s FY2025 Q1 Form 10-Q state about the acquisition of ZT Systems, its consideration, and the status of the manufacturing business sale?"
+      ],
+      "cosine_similarities": [
+        0.8674625158309937,
+        0.7573305368423462,
+        0.8679531812667847
+      ],
+      "noncommittal": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "cohort": "deployed_heldout",
+      "id": "ragas_holdout_02",
+      "metric": "context_recall",
+      "recorded": 0.0,
+      "recomputed": 0.0,
+      "attributed_reference_statements": 0,
+      "reference_statements": 4
+    },
+    {
+      "cohort": "deployed_heldout",
+      "id": "ragas_holdout_02",
+      "metric": "faithfulness",
+      "recorded": 1.0,
+      "recomputed": 1.0,
+      "supported_statements": 26,
+      "total_statements": 26,
+      "rejected_statements": []
+    },
+    {
+      "cohort": "deployed_heldout",
+      "id": "ragas_holdout_02",
+      "metric": "answer_relevancy",
+      "recorded": 0.8305842338013262,
+      "recomputed": 0.8305842280387878,
+      "generated_questions": [
+        "Under what condition might Intel pause or discontinue Intel 14A, and what potential consequences does its FY2025 Q2 filing describe?",
+        "Under what condition might Intel pause or discontinue Intel 14A, and what potential consequences does its FY2025 Q2 filing describe?",
+        "Under what condition might Intel pause or discontinue Intel 14A development, and what potential consequences does its FY2025 Q2 filing identify?"
+      ],
+      "cosine_similarities": [
+        0.8218274116516113,
+        0.8218274116516113,
+        0.8480977416038513
+      ],
+      "noncommittal": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "cohort": "deployed_heldout",
+      "id": "ragas_holdout_02",
+      "metric": "context_precision",
+      "recorded": 0.9166666666361111,
+      "recomputed": 0.9166666666361111,
+      "relevant_contexts": 3,
+      "retrieved_contexts": 4,
+      "verdicts": [
+        1,
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "cohort": "deployed_heldout",
+      "id": "ragas_holdout_03",
+      "metric": "context_recall",
+      "recorded": 0.8,
+      "recomputed": 0.8,
+      "attributed_reference_statements": 4,
+      "reference_statements": 5
+    },
+    {
+      "cohort": "deployed_heldout",
+      "id": "ragas_holdout_03",
+      "metric": "answer_relevancy",
+      "recorded": 0.8085224067782333,
+      "recomputed": 0.8085224628448486,
+      "generated_questions": [
+        "How do NVIDIA's indirect customers differ from Qualcomm's QTL licensees in their commercial relationships and revenue models?",
+        "How do NVIDIA's indirect customers differ from Qualcomm's QTL licensees in their commercial relationships and revenue models?",
+        "How do NVIDIA's indirect customers differ from Qualcomm's QTL licensees in their commercial relationships and revenue models?"
+      ],
+      "cosine_similarities": [
+        0.8085225224494934,
+        0.8085225224494934,
+        0.8085224032402039
+      ],
+      "noncommittal": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "cohort": "deployed_heldout",
+      "id": "ragas_holdout_03",
+      "metric": "faithfulness",
+      "recorded": 0.9,
+      "recomputed": 0.9,
+      "supported_statements": 27,
+      "total_statements": 30,
+      "rejected_statements": [
+        {
+          "statement": "An NVIDIA indirect customer is a downstream purchaser of NVIDIA chips.",
+          "reason": "S4 describes purchases of NVIDIA products, without specifying that these purchases are chips.",
+          "verdict": 0
+        },
+        {
+          "statement": "An NVIDIA indirect customer ultimately buys and uses NVIDIA products through a direct customer.",
+          "reason": "S4 establishes purchasing through direct customers but does not establish use by every indirect customer.",
+          "verdict": 0
+        },
+        {
+          "statement": "The product sold to an NVIDIA indirect customer is hardware.",
+          "reason": "The indirect customer definition does not restrict products to hardware; the context also describes software licenses.",
+          "verdict": 0
+        }
+      ]
+    },
+    {
+      "cohort": "deployed_heldout",
+      "id": "ragas_holdout_03",
+      "metric": "context_precision",
+      "recorded": 0.5225018037452726,
+      "recomputed": 0.5225018037452726,
+      "relevant_contexts": 8,
+      "retrieved_contexts": 12,
+      "verdicts": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "cohort": "deployed_heldout",
+      "id": "ragas_holdout_04",
+      "metric": "context_recall",
+      "recorded": 1.0,
+      "recomputed": 1.0,
+      "attributed_reference_statements": 5,
+      "reference_statements": 5
+    },
+    {
+      "cohort": "deployed_heldout",
+      "id": "ragas_holdout_04",
+      "metric": "faithfulness",
+      "recorded": 1.0,
+      "recomputed": 1.0,
+      "supported_statements": 22,
+      "total_statements": 22,
+      "rejected_statements": []
+    },
+    {
+      "cohort": "deployed_heldout",
+      "id": "ragas_holdout_04",
+      "metric": "answer_relevancy",
+      "recorded": 0.7471316444879991,
+      "recomputed": 0.7471316456794739,
+      "generated_questions": [
+        "What were NVIDIA’s FY2024 reportable segment revenues, how much did Compute & Networking revenue exceed Graphics revenue, and what drove their year-over-year growth?",
+        "What were NVIDIA's FY2024 reportable segment revenues, how much did Compute & Networking exceed Graphics, and what drove their growth?",
+        "What were NVIDIA’s FY2024 revenues for Compute & Networking and Graphics, how much did they differ, and what drove their growth?"
+      ],
+      "cosine_similarities": [
+        0.7636421918869019,
+        0.7567378282546997,
+        0.7210149765014648
+      ],
+      "noncommittal": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "cohort": "deployed_heldout",
+      "id": "ragas_holdout_04",
+      "metric": "context_precision",
+      "recorded": 0.9821428571288265,
+      "recomputed": 0.9821428571288265,
+      "relevant_contexts": 7,
+      "retrieved_contexts": 8,
+      "verdicts": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ]
+    }
+  ]
+}

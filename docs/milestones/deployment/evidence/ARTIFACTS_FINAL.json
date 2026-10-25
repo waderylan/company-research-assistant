@@ -1,0 +1,2757 @@
+{
+  "cases": [
+    {
+      "id": "quant_artifacts",
+      "body": {
+        "question": "Show Qualcomm FY2024 and FY2025 revenue and calculate revenue growth. Use filings only; do not browse.",
+        "companies": [
+          "QCOM"
+        ],
+        "years": [
+          2024,
+          2025
+        ],
+        "generation_profile": "api"
+      },
+      "status": 200,
+      "started_at": "2026-10-25T04:20:34.645128+00:00",
+      "total_seconds": 26.9578,
+      "ttft_seconds": 24.7655,
+      "events": [
+        {
+          "type": "activity",
+          "data": {
+            "id": "plan",
+            "agent": "Supervisor",
+            "status": "running",
+            "task": "Plan",
+            "elapsed_ms": 71
+          },
+          "elapsed_seconds": 8.1027
+        },
+        {
+          "type": "trace",
+          "data": {
+            "node": "provider_route",
+            "agent": "Request Planner",
+            "request_id": "78797776d8ce4e4fb5a679932dcae40f",
+            "activity_id": "plan",
+            "invocation_id": "e7456f46176d4a6dba91cb50bc1feb5a",
+            "round": 0,
+            "provider": "nebius",
+            "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+            "publisher": "DeepSeek",
+            "rule": "structured_plan",
+            "reason": "Capability: structured plans are faster on Nebius (measured 3.2 s against 55.8 s on Gemini); planning errors cascade to every worker; Understand every requested output and check original-request coverage",
+            "context_limit": 1024000,
+            "policy": "m11-v3",
+            "task_context": {
+              "request_id": "78797776d8ce4e4fb5a679932dcae40f",
+              "activity_id": "plan",
+              "phase": "planner",
+              "companies": 1,
+              "years": 2,
+              "output": "",
+              "evidence_kinds": [],
+              "source_conflict": false
+            },
+            "input_token_bound": 15433,
+            "max_output_tokens": 16384,
+            "maximum_cost_usd": "0.00674814",
+            "queue_seconds": 0.001
+          },
+          "elapsed_seconds": 8.1028
+        },
+        {
+          "type": "trace",
+          "data": {
+            "node": "provider_usage",
+            "agent": "Request Planner",
+            "activity_id": "plan",
+            "invocation_id": "e7456f46176d4a6dba91cb50bc1feb5a",
+            "provider": "nebius",
+            "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+            "round": 0,
+            "usage": {
+              "prompt_tokens": 3134,
+              "total_tokens": 3738,
+              "completion_tokens": 604,
+              "completion_tokens_details": {
+                "reasoning_tokens": 271
+              },
+              "prompt_tokens_details": null,
+              "prompt_cache_hit_tokens": 0,
+              "prompt_cache_miss_tokens": 3134,
+              "reasoning_tokens": 271
+            },
+            "cost_usd": "0.00060788",
+            "cost_basis": "token estimate",
+            "request_seconds": 4.849,
+            "answer_ttft_seconds": null,
+            "total_seconds": 4.859
+          },
+          "elapsed_seconds": 12.97
+        },
+        {
+          "type": "trace",
+          "data": {
+            "agent": "Supervisor",
+            "node": "request_understanding",
+            "plan": {
+              "scope": "in_scope",
+              "reply": null,
+              "external_companies": [],
+              "outputs": [
+                {
+                  "kind": "financial_inputs",
+                  "description": "Reported Qualcomm GAAP revenue for fiscal year 2024 and fiscal year 2025, using filings only (no browsing).",
+                  "timeframe": "specified",
+                  "year": null,
+                  "start_date": "2024-01-01",
+                  "end_date": "2025-12-31",
+                  "external": false,
+                  "id": "R1"
+                },
+                {
+                  "kind": "checked_calculations",
+                  "description": "Calculate Qualcomm revenue growth between FY2025 and FY2024 (dollar change and percentage), from the reported revenue values.",
+                  "timeframe": "specified",
+                  "year": null,
+                  "start_date": "2024-01-01",
+                  "end_date": "2025-12-31",
+                  "external": false,
+                  "id": "R2"
+                }
+              ],
+              "timeframe": "specified",
+              "start_date": "2024-01-01",
+              "end_date": "2025-12-31",
+              "needs_prior_year": false
+            },
+            "reason": "Preserve every requested output independently of worker selection"
+          },
+          "elapsed_seconds": 12.9705
+        },
+        {
+          "type": "trace",
+          "data": {
+            "agent": "Supervisor",
+            "node": "task_selection",
+            "live_intent": "none",
+            "matched_phrase": null,
+            "price_gap": false,
+            "decision": "Financial Data → Financial Analysis / Quant",
+            "reason": "Requested disclosure/metric is outside the structured financial schema; search the collected filings",
+            "companies": [
+              "QCOM"
+            ],
+            "selected_companies": [
+              "QCOM"
+            ],
+            "years": [
+              2024,
+              2025
+            ],
+            "task": {
+              "requested_outputs": [
+                "Reported Qualcomm GAAP revenue for fiscal year 2024 and fiscal year 2025, using filings only (no browsing).",
+                "Calculate Qualcomm revenue growth between FY2025 and FY2024 (dollar change and percentage), from the reported revenue values."
+              ],
+              "required_workers": [
+                "data",
+                "quant"
+              ],
+              "plan": [
+                {
+                  "worker": "data",
+                  "output": "financial_inputs",
+                  "reason": "Requested reported figures require original-accession financial evidence",
+                  "depends_on": []
+                },
+                {
+                  "worker": "quant",
+                  "output": "checked_calculations",
+                  "reason": "Requested arithmetic must follow verified financial selection",
+                  "depends_on": [
+                    "data"
+                  ]
+                }
+              ],
+              "completed_outputs": [],
+              "worker_outcomes": {},
+              "registered_evidence": {},
+              "missing_inputs": [],
+              "reported_gaps": [],
+              "followups": 0,
+              "tool_calls": 0,
+              "steps": 0,
+              "terminal": "running"
+            },
+            "limits": {
+              "steps": 7,
+              "followups": 1,
+              "model_tool_calls": 64,
+              "worker_seconds": 210
+            }
+          },
+          "elapsed_seconds": 12.9778
+        },
+        {
+          "type": "activity",
+          "data": {
+            "id": "plan",
+            "agent": "Supervisor",
+            "status": "completed",
+            "elapsed_ms": 4944
+          },
+          "elapsed_seconds": 12.9782
+        },
+        {
+          "type": "activity",
+          "data": {
+            "id": "worker-1",
+            "agent": "Financial Data",
+            "status": "running",
+            "task": "Requested reported figures require original-accession financial evidence",
+            "elapsed_ms": 5606
+          },
+          "elapsed_seconds": 13.6317
+        },
+        {
+          "type": "trace",
+          "data": {
+            "agent": "Supervisor",
+            "node": "handoff",
+            "decision": "Financial Data",
+            "reason": "Requested reported figures require original-accession financial evidence",
+            "depends_on": [],
+            "evidence": [],
+            "step": 1
+          },
+          "elapsed_seconds": 13.6318
+        },
+        {
+          "type": "tool",
+          "data": {
+            "name": "initial_financial_query",
+            "arguments": [
+              {
+                "period": "FY",
+                "basis": "annual",
+                "metrics": [
+                  "revenue"
+                ]
+              }
+            ]
+          },
+          "elapsed_seconds": 13.6318
+        },
+        {
+          "type": "evidence",
+          "data": {
+            "sources": [
+              {
+                "kind": "financial_observation",
+                "company": "QCOM",
+                "fiscal_year": 2024,
+                "period": "FY",
+                "basis": "annual",
+                "start": "2023-09-25",
+                "end": "2024-09-29",
+                "fiscal_start": "2023-09-25",
+                "fiscal_end": "2024-09-29",
+                "metric": "revenue",
+                "unit": "USD",
+                "accounting_basis": "US GAAP consolidated",
+                "revision_basis": "original_report",
+                "version": "original",
+                "document_id": "qcom-0000804328-24-000075",
+                "accession": "0000804328-24-000075",
+                "form": "10-K",
+                "filed": "2024-11-06",
+                "canonical_url": "https://www.sec.gov/Archives/edgar/data/804328/000080432824000075/qcom-20240929.htm",
+                "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000804328.json",
+                "snapshot_sha256": "bb7a668b9d54074b397cd3ada697e4db1ab09a0f8fd7837ef83cf5345a9728f2",
+                "retrieved_at": "2026-10-15T17:14:02.024934+00:00",
+                "warnings": [
+                  "FY2024 contains 53 weeks; FY2025 contains 52. Do not silently normalize."
+                ],
+                "inputs": [],
+                "formula": null,
+                "status": "available",
+                "tag": "us-gaap:Revenues",
+                "value": 38962000000,
+                "conflicting_comparatives": [],
+                "observation_id": "c1f2128bd74f5d689fa390b48ac548df3675c40f0edb2c39b6bea13333b954d6",
+                "source_id": "F1",
+                "section": "financial_observation",
+                "inspection_url": "/api/financial/observations/c1f2128bd74f5d689fa390b48ac548df3675c40f0edb2c39b6bea13333b954d6",
+                "text": "QCOM FY2024 FY annual: revenue = 38962000000 USD; 2023-09-25 through 2024-09-29; original accession 0000804328-24-000075."
+              },
+              {
+                "kind": "financial_observation",
+                "company": "QCOM",
+                "fiscal_year": 2025,
+                "period": "FY",
+                "basis": "annual",
+                "start": "2024-09-30",
+                "end": "2025-09-28",
+                "fiscal_start": "2024-09-30",
+                "fiscal_end": "2025-09-28",
+                "metric": "revenue",
+                "unit": "USD",
+                "accounting_basis": "US GAAP consolidated",
+                "revision_basis": "original_report",
+                "version": "original",
+                "document_id": "qcom-0000804328-25-000085",
+                "accession": "0000804328-25-000085",
+                "form": "10-K",
+                "filed": "2025-11-05",
+                "canonical_url": "https://www.sec.gov/Archives/edgar/data/804328/000080432825000085/qcom-20250928.htm",
+                "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000804328.json",
+                "snapshot_sha256": "bb7a668b9d54074b397cd3ada697e4db1ab09a0f8fd7837ef83cf5345a9728f2",
+                "retrieved_at": "2026-10-15T17:14:02.024934+00:00",
+                "warnings": [],
+                "inputs": [],
+                "formula": null,
+                "status": "available",
+                "tag": "us-gaap:Revenues",
+                "value": 44284000000,
+                "conflicting_comparatives": [],
+                "observation_id": "489bdb470c3685532617178a77cf900deeb76ab7ca000f71788cbe093a0342ae",
+                "source_id": "F2",
+                "section": "financial_observation",
+                "inspection_url": "/api/financial/observations/489bdb470c3685532617178a77cf900deeb76ab7ca000f71788cbe093a0342ae",
+                "text": "QCOM FY2025 FY annual: revenue = 44284000000 USD; 2024-09-30 through 2025-09-28; original accession 0000804328-25-000085."
+              }
+            ],
+            "gaps": []
+          },
+          "elapsed_seconds": 13.6326
+        },
+        {
+          "type": "trace",
+          "data": {
+            "node": "provider_route",
+            "agent": "Financial Data",
+            "request_id": "78797776d8ce4e4fb5a679932dcae40f",
+            "activity_id": "worker-1",
+            "invocation_id": "b3abbca3f7b74e64a0dde33ecd8b12ee",
+            "round": 0,
+            "provider": "nvidia",
+            "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+            "publisher": "NVIDIA",
+            "rule": "grounded_synthesis",
+            "reason": "Cost: the tools return the numbers; the free model formats source-linked rows; Select source-linked financial observations with exact fiscal intervals and original accessions",
+            "context_limit": 1048576,
+            "policy": "m11-v3",
+            "task_context": {
+              "request_id": "78797776d8ce4e4fb5a679932dcae40f",
+              "activity_id": "worker-1",
+              "phase": "worker",
+              "companies": 1,
+              "years": 2,
+              "output": "financial_inputs",
+              "evidence_kinds": [],
+              "source_conflict": false
+            },
+            "input_token_bound": 11631,
+            "max_output_tokens": 4096,
+            "maximum_cost_usd": "0",
+            "queue_seconds": 0.001
+          },
+          "elapsed_seconds": 13.6329
+        },
+        {
+          "type": "trace",
+          "data": {
+            "node": "provider_usage",
+            "agent": "Financial Data",
+            "activity_id": "worker-1",
+            "invocation_id": "b3abbca3f7b74e64a0dde33ecd8b12ee",
+            "provider": "nvidia",
+            "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+            "round": 0,
+            "usage": {
+              "prompt_tokens": 3117,
+              "completion_tokens": 34,
+              "total_tokens": 3151,
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cached_tokens": 0
+              },
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": null,
+                "audio_tokens": null,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": null
+              }
+            },
+            "cost_usd": "0",
+            "cost_basis": "free developer endpoint",
+            "request_seconds": 0.682,
+            "answer_ttft_seconds": null,
+            "total_seconds": 0.695
+          },
+          "elapsed_seconds": 14.3175
+        },
+        {
+          "type": "tool",
+          "data": {
+            "name": "report_outcome",
+            "arguments": {
+              "status": "complete",
+              "missing": []
+            }
+          },
+          "elapsed_seconds": 14.3175
+        },
+        {
+          "type": "evidence",
+          "data": {
+            "status": "complete",
+            "missing_outputs": []
+          },
+          "elapsed_seconds": 14.3176
+        },
+        {
+          "type": "trace",
+          "data": {
+            "node": "provider_route",
+            "agent": "Financial Data",
+            "request_id": "78797776d8ce4e4fb5a679932dcae40f",
+            "activity_id": "worker-1",
+            "invocation_id": "b3abbca3f7b74e64a0dde33ecd8b12ee",
+            "round": 1,
+            "provider": "nvidia",
+            "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+            "publisher": "NVIDIA",
+            "rule": "grounded_synthesis",
+            "reason": "Cost: the tools return the numbers; the free model formats source-linked rows; Select source-linked financial observations with exact fiscal intervals and original accessions",
+            "context_limit": 1048576,
+            "policy": "m11-v3",
+            "task_context": {
+              "request_id": "78797776d8ce4e4fb5a679932dcae40f",
+              "activity_id": "worker-1",
+              "phase": "worker",
+              "companies": 1,
+              "years": 2,
+              "output": "financial_inputs",
+              "evidence_kinds": [],
+              "source_conflict": false
+            },
+            "input_token_bound": 10959,
+            "max_output_tokens": 4096,
+            "maximum_cost_usd": "0",
+            "queue_seconds": 0.001
+          },
+          "elapsed_seconds": 14.3182
+        },
+        {
+          "type": "trace",
+          "data": {
+            "node": "provider_fallback",
+            "agent": "Financial Data",
+            "activity_id": "worker-1",
+            "invocation_id": "b3abbca3f7b74e64a0dde33ecd8b12ee",
+            "blocked_provider": "nvidia",
+            "provider": "nebius",
+            "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+            "publisher": "DeepSeek",
+            "rule": "provider_recovery",
+            "reason": "nvidia generation unavailable (HTTP 500)",
+            "context_limit": 1024000,
+            "policy": "m11-v3"
+          },
+          "elapsed_seconds": 14.4907
+        },
+        {
+          "type": "trace",
+          "data": {
+            "node": "provider_route",
+            "agent": "Financial Data",
+            "request_id": "78797776d8ce4e4fb5a679932dcae40f",
+            "activity_id": "worker-1",
+            "invocation_id": "b3abbca3f7b74e64a0dde33ecd8b12ee",
+            "round": 2,
+            "provider": "nebius",
+            "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+            "publisher": "DeepSeek",
+            "rule": "provider_recovery",
+            "reason": "NVIDIA unavailable or rate limited; route to DeepSeek; Select source-linked financial observations with exact fiscal intervals and original accessions",
+            "context_limit": 1024000,
+            "policy": "m11-v3",
+            "task_context": {
+              "request_id": "78797776d8ce4e4fb5a679932dcae40f",
+              "activity_id": "worker-1",
+              "phase": "worker",
+              "companies": 1,
+              "years": 2,
+              "output": "financial_inputs",
+              "evidence_kinds": [],
+              "source_conflict": false
+            },
+            "input_token_bound": 10869,
+            "max_output_tokens": 32768,
+            "maximum_cost_usd": "0.01069670",
+            "queue_seconds": 0.001
+          },
+          "elapsed_seconds": 14.4912
+        },
+        {
+          "type": "trace",
+          "data": {
+            "node": "provider_usage",
+            "agent": "Financial Data",
+            "activity_id": "worker-1",
+            "invocation_id": "b3abbca3f7b74e64a0dde33ecd8b12ee",
+            "provider": "nebius",
+            "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+            "round": 2,
+            "usage": {
+              "prompt_tokens": 2134,
+              "total_tokens": 2350,
+              "completion_tokens": 216,
+              "completion_tokens_details": {
+                "reasoning_tokens": 1
+              },
+              "prompt_tokens_details": null,
+              "prompt_cache_hit_tokens": 0,
+              "prompt_cache_miss_tokens": 2134,
+              "reasoning_tokens": 1
+            },
+            "cost_usd": "0.00035924",
+            "cost_basis": "token estimate",
+            "request_seconds": 1.56,
+            "answer_ttft_seconds": 1.626,
+            "total_seconds": 2.432
+          },
+          "elapsed_seconds": 16.0522
+        },
+        {
+          "type": "trace",
+          "data": {
+            "agent": "Financial Data",
+            "node": "summary_unverified",
+            "reason": "The model's summary lacked verified observation citations or a tool check; the store's observations are used without it"
+          },
+          "elapsed_seconds": 16.0523
+        },
+        {
+          "type": "trace",
+          "data": {
+            "agent": "Supervisor",
+            "node": "worker_outcome",
+            "worker": "data",
+            "outcome": "completed",
+            "evidence_count": 2,
+            "tool_calls": 1,
+            "missing_inputs": []
+          },
+          "elapsed_seconds": 16.0523
+        },
+        {
+          "type": "activity",
+          "data": {
+            "id": "worker-1",
+            "agent": "Financial Data",
+            "status": "completed",
+            "sources": [
+              {
+                "kind": "financial_observation",
+                "company": "QCOM",
+                "fiscal_year": 2024,
+                "period": "FY",
+                "basis": "annual",
+                "start": "2023-09-25",
+                "end": "2024-09-29",
+                "fiscal_start": "2023-09-25",
+                "fiscal_end": "2024-09-29",
+                "metric": "revenue",
+                "unit": "USD",
+                "accounting_basis": "US GAAP consolidated",
+                "revision_basis": "original_report",
+                "version": "original",
+                "document_id": "qcom-0000804328-24-000075",
+                "accession": "0000804328-24-000075",
+                "form": "10-K",
+                "filed": "2024-11-06",
+                "canonical_url": "https://www.sec.gov/Archives/edgar/data/804328/000080432824000075/qcom-20240929.htm",
+                "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000804328.json",
+                "snapshot_sha256": "bb7a668b9d54074b397cd3ada697e4db1ab09a0f8fd7837ef83cf5345a9728f2",
+                "retrieved_at": "2026-10-15T17:14:02.024934+00:00",
+                "warnings": [
+                  "FY2024 contains 53 weeks; FY2025 contains 52. Do not silently normalize."
+                ],
+                "inputs": [],
+                "formula": null,
+                "status": "available",
+                "tag": "us-gaap:Revenues",
+                "value": 38962000000,
+                "conflicting_comparatives": [],
+                "observation_id": "c1f2128bd74f5d689fa390b48ac548df3675c40f0edb2c39b6bea13333b954d6",
+                "source_id": "F1",
+                "section": "financial_observation",
+                "inspection_url": "/api/financial/observations/c1f2128bd74f5d689fa390b48ac548df3675c40f0edb2c39b6bea13333b954d6",
+                "text": "QCOM FY2024 FY annual: revenue = 38962000000 USD; 2023-09-25 through 2024-09-29; original accession 0000804328-24-000075."
+              },
+              {
+                "kind": "financial_observation",
+                "company": "QCOM",
+                "fiscal_year": 2025,
+                "period": "FY",
+                "basis": "annual",
+                "start": "2024-09-30",
+                "end": "2025-09-28",
+                "fiscal_start": "2024-09-30",
+                "fiscal_end": "2025-09-28",
+                "metric": "revenue",
+                "unit": "USD",
+                "accounting_basis": "US GAAP consolidated",
+                "revision_basis": "original_report",
+                "version": "original",
+                "document_id": "qcom-0000804328-25-000085",
+                "accession": "0000804328-25-000085",
+                "form": "10-K",
+                "filed": "2025-11-05",
+                "canonical_url": "https://www.sec.gov/Archives/edgar/data/804328/000080432825000085/qcom-20250928.htm",
+                "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000804328.json",
+                "snapshot_sha256": "bb7a668b9d54074b397cd3ada697e4db1ab09a0f8fd7837ef83cf5345a9728f2",
+                "retrieved_at": "2026-10-15T17:14:02.024934+00:00",
+                "warnings": [],
+                "inputs": [],
+                "formula": null,
+                "status": "available",
+                "tag": "us-gaap:Revenues",
+                "value": 44284000000,
+                "conflicting_comparatives": [],
+                "observation_id": "489bdb470c3685532617178a77cf900deeb76ab7ca000f71788cbe093a0342ae",
+                "source_id": "F2",
+                "section": "financial_observation",
+                "inspection_url": "/api/financial/observations/489bdb470c3685532617178a77cf900deeb76ab7ca000f71788cbe093a0342ae",
+                "text": "QCOM FY2025 FY annual: revenue = 44284000000 USD; 2024-09-30 through 2025-09-28; original accession 0000804328-25-000085."
+              }
+            ],
+            "elapsed_ms": 8026
+          },
+          "elapsed_seconds": 16.0568
+        },
+        {
+          "type": "activity",
+          "data": {
+            "id": "worker-2",
+            "agent": "Financial Analysis / Quant",
+            "status": "running",
+            "task": "Requested arithmetic must follow verified financial selection",
+            "elapsed_ms": 8043
+          },
+          "elapsed_seconds": 16.0736
+        },
+        {
+          "type": "trace",
+          "data": {
+            "agent": "Supervisor",
+            "node": "handoff",
+            "decision": "Financial Analysis / Quant",
+            "reason": "Requested arithmetic must follow verified financial selection",
+            "depends_on": [
+              "data"
+            ],
+            "evidence": [
+              {
+                "source_id": "F1",
+                "owner": "data",
+                "kind": "financial_observation",
+                "company": "QCOM",
+                "start": "2023-09-25",
+                "end": "2024-09-29",
+                "fiscal_year": 2024,
+                "fiscal_start": "2023-09-25",
+                "fiscal_end": "2024-09-29",
+                "value": "38962000000",
+                "unit": "USD",
+                "accounting_basis": "US GAAP consolidated",
+                "period": "FY",
+                "basis": "annual",
+                "metric": "revenue",
+                "status": "available",
+                "freshness": null,
+                "currency": null,
+                "url": null,
+                "publisher": null,
+                "source_tier": null,
+                "published_date": null,
+                "as_of": null,
+                "inspection_url": "/api/financial/observations/c1f2128bd74f5d689fa390b48ac548df3675c40f0edb2c39b6bea13333b954d6",
+                "source_ids": [],
+                "bundle_id": null,
+                "identity": "638017a1097a75485d71cd2a66b996494ff008a3570e5a736444227cc3cf41b3"
+              },
+              {
+                "source_id": "F2",
+                "owner": "data",
+                "kind": "financial_observation",
+                "company": "QCOM",
+                "start": "2024-09-30",
+                "end": "2025-09-28",
+                "fiscal_year": 2025,
+                "fiscal_start": "2024-09-30",
+                "fiscal_end": "2025-09-28",
+                "value": "44284000000",
+                "unit": "USD",
+                "accounting_basis": "US GAAP consolidated",
+                "period": "FY",
+                "basis": "annual",
+                "metric": "revenue",
+                "status": "available",
+                "freshness": null,
+                "currency": null,
+                "url": null,
+                "publisher": null,
+                "source_tier": null,
+                "published_date": null,
+                "as_of": null,
+                "inspection_url": "/api/financial/observations/489bdb470c3685532617178a77cf900deeb76ab7ca000f71788cbe093a0342ae",
+                "source_ids": [],
+                "bundle_id": null,
+                "identity": "6dcdc1415dd4087fbb836cbd87e33b718f2448128288e306871942d3f3bbdb24"
+              }
+            ],
+            "step": 2
+          },
+          "elapsed_seconds": 16.0741
+        },
+        {
+          "type": "trace",
+          "data": {
+            "node": "provider_route",
+            "agent": "Financial Analysis / Quant",
+            "request_id": "78797776d8ce4e4fb5a679932dcae40f",
+            "activity_id": "worker-2",
+            "invocation_id": "e7046b841e124257a90073fe33d7e9ee",
+            "round": 0,
+            "provider": "nebius",
+            "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+            "publisher": "DeepSeek",
+            "rule": "complex_evidence",
+            "reason": "Capability: comparison, mixed evidence, tool orchestration, risk alignment or large context; Generate bounded analysis code; independently check financial calculations and source lineage",
+            "context_limit": 1024000,
+            "policy": "m11-v3",
+            "task_context": {
+              "request_id": "78797776d8ce4e4fb5a679932dcae40f",
+              "activity_id": "worker-2",
+              "phase": "worker",
+              "companies": 1,
+              "years": 2,
+              "output": "checked_calculations",
+              "evidence_kinds": [
+                "F"
+              ],
+              "source_conflict": false
+            },
+            "input_token_bound": 16585,
+            "max_output_tokens": 32768,
+            "maximum_cost_usd": "0.01149694",
+            "queue_seconds": 0.001
+          },
+          "elapsed_seconds": 16.0744
+        },
+        {
+          "type": "trace",
+          "data": {
+            "node": "provider_usage",
+            "agent": "Financial Analysis / Quant",
+            "activity_id": "worker-2",
+            "invocation_id": "e7046b841e124257a90073fe33d7e9ee",
+            "provider": "nebius",
+            "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+            "round": 0,
+            "usage": {
+              "prompt_tokens": 3605,
+              "total_tokens": 3870,
+              "completion_tokens": 265,
+              "completion_tokens_details": {
+                "reasoning_tokens": 99
+              },
+              "prompt_tokens_details": null,
+              "prompt_cache_hit_tokens": 0,
+              "prompt_cache_miss_tokens": 3605,
+              "reasoning_tokens": 99
+            },
+            "cost_usd": "0.00057890",
+            "cost_basis": "token estimate",
+            "request_seconds": 2.108,
+            "answer_ttft_seconds": null,
+            "total_seconds": 2.118
+          },
+          "elapsed_seconds": 18.1806
+        },
+        {
+          "type": "tool",
+          "data": {
+            "name": "run_analysis",
+            "arguments": {
+              "code": "growth = (values['F2'] / values['F1'] - 1) * 100\ndollar_change = values['F2'] - values['F1']\nresults = [\n    {'label': 'QCOM FY2025 revenue growth vs FY2024', 'kind': 'growth', 'inputs': ['F2', 'F1'], 'value': growth},\n    {'label': 'QCOM FY2025 revenue dollar change vs FY2024', 'kind': 'difference', 'inputs': ['F2', 'F1'], 'value': dollar_change}\n]"
+            }
+          },
+          "elapsed_seconds": 18.1806
+        },
+        {
+          "type": "evidence",
+          "data": {
+            "calculations": [
+              {
+                "company": "QCOM",
+                "fiscal_year": 2025,
+                "period": "FY",
+                "basis": "annual",
+                "start": "2024-09-30",
+                "end": "2025-09-28",
+                "fiscal_start": "2024-09-30",
+                "fiscal_end": "2025-09-28",
+                "metric": "revenue_growth",
+                "unit": "percent",
+                "revision_basis": "original_report",
+                "accounting_basis": "US GAAP consolidated",
+                "filed": "2025-11-05",
+                "kind": "calculation",
+                "calculation_kind": "growth",
+                "source_id": "C1",
+                "label": "QCOM FY2025 revenue growth vs FY2024",
+                "requested_label": "QCOM FY2025 revenue growth vs FY2024",
+                "inputs": [
+                  "F2",
+                  "F1"
+                ],
+                "source_ids": [
+                  "F1",
+                  "F2"
+                ],
+                "formula": "(F2 / F1 - 1) * 100",
+                "value": "13.65946306657769108361993740",
+                "display_value": "13.6595",
+                "warnings": [
+                  "FY2024 contains 53 weeks; FY2025 contains 52. Do not silently normalize."
+                ],
+                "bundle_id": "1f836e90aea1582acef57405faa5d41ec80ad14b76e01c465cbdddd9f0cc7a14",
+                "inspection_url": "/api/analysis/1f836e90aea1582acef57405faa5d41ec80ad14b76e01c465cbdddd9f0cc7a14/calculations/C1",
+                "text": "QCOM FY2025 revenue growth vs FY2024: 13.65946306657769108361993740 percent; (F2 / F1 - 1) * 100"
+              },
+              {
+                "company": "QCOM",
+                "fiscal_year": 2025,
+                "period": "FY",
+                "basis": "annual",
+                "start": "2024-09-30",
+                "end": "2025-09-28",
+                "fiscal_start": "2024-09-30",
+                "fiscal_end": "2025-09-28",
+                "metric": "revenue_change",
+                "unit": "USD",
+                "revision_basis": "original_report",
+                "accounting_basis": "US GAAP consolidated",
+                "filed": "2025-11-05",
+                "kind": "calculation",
+                "calculation_kind": "difference",
+                "source_id": "C2",
+                "label": "QCOM FY2025 revenue change vs FY2024",
+                "requested_label": "QCOM FY2025 revenue dollar change vs FY2024",
+                "inputs": [
+                  "F2",
+                  "F1"
+                ],
+                "source_ids": [
+                  "F1",
+                  "F2"
+                ],
+                "formula": "F2 - F1",
+                "value": "5322000000",
+                "display_value": "5,322,000,000",
+                "warnings": [
+                  "FY2024 contains 53 weeks; FY2025 contains 52. Do not silently normalize."
+                ],
+                "bundle_id": "1f836e90aea1582acef57405faa5d41ec80ad14b76e01c465cbdddd9f0cc7a14",
+                "inspection_url": "/api/analysis/1f836e90aea1582acef57405faa5d41ec80ad14b76e01c465cbdddd9f0cc7a14/calculations/C2",
+                "text": "QCOM FY2025 revenue change vs FY2024: 5322000000 USD; F2 - F1"
+              }
+            ],
+            "downloads": [
+              {
+                "name": "CSV table",
+                "url": "/api/analysis/1f836e90aea1582acef57405faa5d41ec80ad14b76e01c465cbdddd9f0cc7a14/files/table.csv"
+              },
+              {
+                "name": "PNG chart",
+                "url": "/api/analysis/1f836e90aea1582acef57405faa5d41ec80ad14b76e01c465cbdddd9f0cc7a14/files/chart.png"
+              },
+              {
+                "name": "Analysis code",
+                "url": "/api/analysis/1f836e90aea1582acef57405faa5d41ec80ad14b76e01c465cbdddd9f0cc7a14/files/analysis.py"
+              },
+              {
+                "name": "Calculation ledger",
+                "url": "/api/analysis/1f836e90aea1582acef57405faa5d41ec80ad14b76e01c465cbdddd9f0cc7a14/files/bundle.json"
+              }
+            ],
+            "assessment": null
+          },
+          "elapsed_seconds": 20.4782
+        },
+        {
+          "type": "trace",
+          "data": {
+            "node": "provider_route",
+            "agent": "Financial Analysis / Quant",
+            "request_id": "78797776d8ce4e4fb5a679932dcae40f",
+            "activity_id": "worker-2",
+            "invocation_id": "e7046b841e124257a90073fe33d7e9ee",
+            "round": 1,
+            "provider": "nebius",
+            "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+            "publisher": "DeepSeek",
+            "rule": "complex_evidence",
+            "reason": "Capability: comparison, mixed evidence, tool orchestration, risk alignment or large context; Generate bounded analysis code; independently check financial calculations and source lineage",
+            "context_limit": 1024000,
+            "policy": "m11-v3",
+            "task_context": {
+              "request_id": "78797776d8ce4e4fb5a679932dcae40f",
+              "activity_id": "worker-2",
+              "phase": "worker",
+              "companies": 1,
+              "years": 2,
+              "output": "checked_calculations",
+              "evidence_kinds": [
+                "F"
+              ],
+              "source_conflict": false
+            },
+            "input_token_bound": 20358,
+            "max_output_tokens": 32768,
+            "maximum_cost_usd": "0.01202516",
+            "queue_seconds": 0.001
+          },
+          "elapsed_seconds": 20.4801
+        },
+        {
+          "type": "trace",
+          "data": {
+            "node": "provider_usage",
+            "agent": "Financial Analysis / Quant",
+            "activity_id": "worker-2",
+            "invocation_id": "e7046b841e124257a90073fe33d7e9ee",
+            "provider": "nebius",
+            "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+            "round": 1,
+            "usage": {
+              "prompt_tokens": 4860,
+              "total_tokens": 4910,
+              "completion_tokens": 50,
+              "completion_tokens_details": {
+                "reasoning_tokens": 1
+              },
+              "prompt_tokens_details": {
+                "cached_tokens": 3584
+              },
+              "prompt_cache_hit_tokens": 3584,
+              "prompt_cache_miss_tokens": 1276,
+              "reasoning_tokens": 1
+            },
+            "cost_usd": "0.00069440",
+            "cost_basis": "token estimate",
+            "request_seconds": 1.525,
+            "answer_ttft_seconds": null,
+            "total_seconds": 5.94
+          },
+          "elapsed_seconds": 22.0048
+        },
+        {
+          "type": "tool",
+          "data": {
+            "name": "inspect_calculation",
+            "arguments": {
+              "source_id": "C1"
+            }
+          },
+          "elapsed_seconds": 22.0049
+        },
+        {
+          "type": "evidence",
+          "data": {
+            "company": "QCOM",
+            "fiscal_year": 2025,
+            "period": "FY",
+            "basis": "annual",
+            "start": "2024-09-30",
+            "end": "2025-09-28",
+            "fiscal_start": "2024-09-30",
+            "fiscal_end": "2025-09-28",
+            "metric": "revenue_growth",
+            "unit": "percent",
+            "revision_basis": "original_report",
+            "accounting_basis": "US GAAP consolidated",
+            "filed": "2025-11-05",
+            "kind": "calculation",
+            "calculation_kind": "growth",
+            "source_id": "C1",
+            "label": "QCOM FY2025 revenue growth vs FY2024",
+            "requested_label": "QCOM FY2025 revenue growth vs FY2024",
+            "inputs": [
+              "F2",
+              "F1"
+            ],
+            "source_ids": [
+              "F1",
+              "F2"
+            ],
+            "formula": "(F2 / F1 - 1) * 100",
+            "value": "13.65946306657769108361993740",
+            "display_value": "13.6595",
+            "warnings": [
+              "FY2024 contains 53 weeks; FY2025 contains 52. Do not silently normalize."
+            ],
+            "bundle_id": "1f836e90aea1582acef57405faa5d41ec80ad14b76e01c465cbdddd9f0cc7a14",
+            "inspection_url": "/api/analysis/1f836e90aea1582acef57405faa5d41ec80ad14b76e01c465cbdddd9f0cc7a14/calculations/C1",
+            "text": "QCOM FY2025 revenue growth vs FY2024: 13.65946306657769108361993740 percent; (F2 / F1 - 1) * 100"
+          },
+          "elapsed_seconds": 22.0054
+        },
+        {
+          "type": "trace",
+          "data": {
+            "node": "provider_route",
+            "agent": "Financial Analysis / Quant",
+            "request_id": "78797776d8ce4e4fb5a679932dcae40f",
+            "activity_id": "worker-2",
+            "invocation_id": "e7046b841e124257a90073fe33d7e9ee",
+            "round": 2,
+            "provider": "nebius",
+            "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+            "publisher": "DeepSeek",
+            "rule": "complex_evidence",
+            "reason": "Capability: comparison, mixed evidence, tool orchestration, risk alignment or large context; Generate bounded analysis code; independently check financial calculations and source lineage",
+            "context_limit": 1024000,
+            "policy": "m11-v3",
+            "task_context": {
+              "request_id": "78797776d8ce4e4fb5a679932dcae40f",
+              "activity_id": "worker-2",
+              "phase": "worker",
+              "companies": 1,
+              "years": 2,
+              "output": "checked_calculations",
+              "evidence_kinds": [
+                "F"
+              ],
+              "source_conflict": false
+            },
+            "input_token_bound": 22044,
+            "max_output_tokens": 32768,
+            "maximum_cost_usd": "0.01226120",
+            "queue_seconds": 0.001
+          },
+          "elapsed_seconds": 22.0108
+        },
+        {
+          "type": "trace",
+          "data": {
+            "node": "provider_usage",
+            "agent": "Financial Analysis / Quant",
+            "activity_id": "worker-2",
+            "invocation_id": "e7046b841e124257a90073fe33d7e9ee",
+            "provider": "nebius",
+            "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+            "round": 2,
+            "usage": {
+              "prompt_tokens": 5363,
+              "total_tokens": 5425,
+              "completion_tokens": 62,
+              "completion_tokens_details": {
+                "reasoning_tokens": 1
+              },
+              "prompt_tokens_details": {
+                "cached_tokens": 4864
+              },
+              "prompt_cache_hit_tokens": 4864,
+              "prompt_cache_miss_tokens": 499,
+              "reasoning_tokens": 1
+            },
+            "cost_usd": "0.00076818",
+            "cost_basis": "token estimate",
+            "request_seconds": 1.347,
+            "answer_ttft_seconds": null,
+            "total_seconds": 7.289
+          },
+          "elapsed_seconds": 23.351
+        },
+        {
+          "type": "tool",
+          "data": {
+            "name": "report_outcome",
+            "arguments": {
+              "status": "complete",
+              "missing": []
+            }
+          },
+          "elapsed_seconds": 23.3511
+        },
+        {
+          "type": "evidence",
+          "data": {
+            "status": "complete",
+            "missing_outputs": []
+          },
+          "elapsed_seconds": 23.356
+        },
+        {
+          "type": "trace",
+          "data": {
+            "node": "provider_route",
+            "agent": "Financial Analysis / Quant",
+            "request_id": "78797776d8ce4e4fb5a679932dcae40f",
+            "activity_id": "worker-2",
+            "invocation_id": "e7046b841e124257a90073fe33d7e9ee",
+            "round": 3,
+            "provider": "nebius",
+            "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+            "publisher": "DeepSeek",
+            "rule": "complex_evidence",
+            "reason": "Capability: comparison, mixed evidence, tool orchestration, risk alignment or large context; Generate bounded analysis code; independently check financial calculations and source lineage",
+            "context_limit": 1024000,
+            "policy": "m11-v3",
+            "task_context": {
+              "request_id": "78797776d8ce4e4fb5a679932dcae40f",
+              "activity_id": "worker-2",
+              "phase": "worker",
+              "companies": 1,
+              "years": 2,
+              "output": "checked_calculations",
+              "evidence_kinds": [
+                "F"
+              ],
+              "source_conflict": false
+            },
+            "input_token_bound": 21622,
+            "max_output_tokens": 32768,
+            "maximum_cost_usd": "0.01220212",
+            "queue_seconds": 0.001
+          },
+          "elapsed_seconds": 23.3561
+        },
+        {
+          "type": "token",
+          "data": "-",
+          "elapsed_seconds": 24.7655
+        },
+        {
+          "type": "token",
+          "data": " Q",
+          "elapsed_seconds": 24.7821
+        },
+        {
+          "type": "token",
+          "data": "COM",
+          "elapsed_seconds": 24.7978
+        },
+        {
+          "type": "token",
+          "data": " FY2025 revenue: $",
+          "elapsed_seconds": 24.8048
+        },
+        {
+          "type": "token",
+          "data": "44,284",
+          "elapsed_seconds": 24.8147
+        },
+        {
+          "type": "token",
+          "data": ",000,000 [F",
+          "elapsed_seconds": 24.844
+        },
+        {
+          "type": "token",
+          "data": "2]; FY2024 revenue",
+          "elapsed_seconds": 24.844
+        },
+        {
+          "type": "token",
+          "data": ": $38",
+          "elapsed_seconds": 24.85
+        },
+        {
+          "type": "token",
+          "data": ",962,000,000",
+          "elapsed_seconds": 24.8617
+        },
+        {
+          "type": "token",
+          "data": " [F1].\n- Dollar",
+          "elapsed_seconds": 24.8722
+        },
+        {
+          "type": "token",
+          "data": " change: **$5,",
+          "elapsed_seconds": 24.8863
+        },
+        {
+          "type": "token",
+          "data": "322,000,000**",
+          "elapsed_seconds": 24.8944
+        },
+        {
+          "type": "token",
+          "data": " [C2].\n- Percentage",
+          "elapsed_seconds": 24.9064
+        },
+        {
+          "type": "token",
+          "data": " growth: **13",
+          "elapsed_seconds": 24.9195
+        },
+        {
+          "type": "token",
+          "data": ".66",
+          "elapsed_seconds": 24.9306
+        },
+        {
+          "type": "token",
+          "data": "%** [C1].\n",
+          "elapsed_seconds": 24.9482
+        },
+        {
+          "type": "token",
+          "data": "- Qualification: FY",
+          "elapsed_seconds": 24.9534
+        },
+        {
+          "type": "token",
+          "data": "2024 includes",
+          "elapsed_seconds": 24.9649
+        },
+        {
+          "type": "token",
+          "data": " 53 weeks versus",
+          "elapsed_seconds": 24.9736
+        },
+        {
+          "type": "token",
+          "data": " FY2025's",
+          "elapsed_seconds": 24.9838
+        },
+        {
+          "type": "token",
+          "data": " 52 weeks; the growth",
+          "elapsed_seconds": 24.9973
+        },
+        {
+          "type": "token",
+          "data": " comparison",
+          "elapsed_seconds": 25.0079
+        },
+        {
+          "type": "token",
+          "data": " does",
+          "elapsed_seconds": 25.021
+        },
+        {
+          "type": "token",
+          "data": " not normalize for",
+          "elapsed_seconds": 25.0311
+        },
+        {
+          "type": "token",
+          "data": " this week-count difference [F",
+          "elapsed_seconds": 25.0457
+        },
+        {
+          "type": "token",
+          "data": "1][",
+          "elapsed_seconds": 25.0552
+        },
+        {
+          "type": "token",
+          "data": "C1",
+          "elapsed_seconds": 25.0645
+        },
+        {
+          "type": "token",
+          "data": "].\n- Table and",
+          "elapsed_seconds": 25.0766
+        },
+        {
+          "type": "token",
+          "data": " chart are available from the verified",
+          "elapsed_seconds": 25.0877
+        },
+        {
+          "type": "token",
+          "data": " calculation ledger",
+          "elapsed_seconds": 25.1008
+        },
+        {
+          "type": "token",
+          "data": ".",
+          "elapsed_seconds": 25.1164
+        },
+        {
+          "type": "trace",
+          "data": {
+            "node": "provider_usage",
+            "agent": "Financial Analysis / Quant",
+            "activity_id": "worker-2",
+            "invocation_id": "e7046b841e124257a90073fe33d7e9ee",
+            "provider": "nebius",
+            "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+            "round": 3,
+            "usage": {
+              "prompt_tokens": 5002,
+              "total_tokens": 5136,
+              "completion_tokens": 134,
+              "completion_tokens_details": {
+                "reasoning_tokens": 15
+              },
+              "prompt_tokens_details": null,
+              "prompt_cache_hit_tokens": 0,
+              "prompt_cache_miss_tokens": 5002,
+              "reasoning_tokens": 15
+            },
+            "cost_usd": "0.00073780",
+            "cost_basis": "token estimate",
+            "request_seconds": 1.767,
+            "answer_ttft_seconds": 8.706,
+            "total_seconds": 9.059
+          },
+          "elapsed_seconds": 25.1248
+        },
+        {
+          "type": "sources",
+          "data": [
+            {
+              "company": "QCOM",
+              "fiscal_year": 2025,
+              "period": "FY",
+              "basis": "annual",
+              "start": "2024-09-30",
+              "end": "2025-09-28",
+              "fiscal_start": "2024-09-30",
+              "fiscal_end": "2025-09-28",
+              "metric": "revenue_growth",
+              "unit": "percent",
+              "revision_basis": "original_report",
+              "accounting_basis": "US GAAP consolidated",
+              "filed": "2025-11-05",
+              "kind": "calculation",
+              "calculation_kind": "growth",
+              "source_id": "C1",
+              "label": "QCOM FY2025 revenue growth vs FY2024",
+              "requested_label": "QCOM FY2025 revenue growth vs FY2024",
+              "inputs": [
+                "F2",
+                "F1"
+              ],
+              "source_ids": [
+                "F1",
+                "F2"
+              ],
+              "formula": "(F2 / F1 - 1) * 100",
+              "value": "13.65946306657769108361993740",
+              "display_value": "13.6595",
+              "warnings": [
+                "FY2024 contains 53 weeks; FY2025 contains 52. Do not silently normalize."
+              ],
+              "bundle_id": "1f836e90aea1582acef57405faa5d41ec80ad14b76e01c465cbdddd9f0cc7a14",
+              "inspection_url": "/api/analysis/1f836e90aea1582acef57405faa5d41ec80ad14b76e01c465cbdddd9f0cc7a14/calculations/C1",
+              "text": "QCOM FY2025 revenue growth vs FY2024: 13.65946306657769108361993740 percent; (F2 / F1 - 1) * 100"
+            },
+            {
+              "company": "QCOM",
+              "fiscal_year": 2025,
+              "period": "FY",
+              "basis": "annual",
+              "start": "2024-09-30",
+              "end": "2025-09-28",
+              "fiscal_start": "2024-09-30",
+              "fiscal_end": "2025-09-28",
+              "metric": "revenue_change",
+              "unit": "USD",
+              "revision_basis": "original_report",
+              "accounting_basis": "US GAAP consolidated",
+              "filed": "2025-11-05",
+              "kind": "calculation",
+              "calculation_kind": "difference",
+              "source_id": "C2",
+              "label": "QCOM FY2025 revenue change vs FY2024",
+              "requested_label": "QCOM FY2025 revenue dollar change vs FY2024",
+              "inputs": [
+                "F2",
+                "F1"
+              ],
+              "source_ids": [
+                "F1",
+                "F2"
+              ],
+              "formula": "F2 - F1",
+              "value": "5322000000",
+              "display_value": "5,322,000,000",
+              "warnings": [
+                "FY2024 contains 53 weeks; FY2025 contains 52. Do not silently normalize."
+              ],
+              "bundle_id": "1f836e90aea1582acef57405faa5d41ec80ad14b76e01c465cbdddd9f0cc7a14",
+              "inspection_url": "/api/analysis/1f836e90aea1582acef57405faa5d41ec80ad14b76e01c465cbdddd9f0cc7a14/calculations/C2",
+              "text": "QCOM FY2025 revenue change vs FY2024: 5322000000 USD; F2 - F1"
+            },
+            {
+              "kind": "financial_observation",
+              "company": "QCOM",
+              "fiscal_year": 2024,
+              "period": "FY",
+              "basis": "annual",
+              "start": "2023-09-25",
+              "end": "2024-09-29",
+              "fiscal_start": "2023-09-25",
+              "fiscal_end": "2024-09-29",
+              "metric": "revenue",
+              "unit": "USD",
+              "accounting_basis": "US GAAP consolidated",
+              "revision_basis": "original_report",
+              "version": "original",
+              "document_id": "qcom-0000804328-24-000075",
+              "accession": "0000804328-24-000075",
+              "form": "10-K",
+              "filed": "2024-11-06",
+              "canonical_url": "https://www.sec.gov/Archives/edgar/data/804328/000080432824000075/qcom-20240929.htm",
+              "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000804328.json",
+              "snapshot_sha256": "bb7a668b9d54074b397cd3ada697e4db1ab09a0f8fd7837ef83cf5345a9728f2",
+              "retrieved_at": "2026-10-15T17:14:02.024934+00:00",
+              "warnings": [
+                "FY2024 contains 53 weeks; FY2025 contains 52. Do not silently normalize."
+              ],
+              "inputs": [],
+              "formula": null,
+              "status": "available",
+              "tag": "us-gaap:Revenues",
+              "value": 38962000000,
+              "conflicting_comparatives": [],
+              "observation_id": "c1f2128bd74f5d689fa390b48ac548df3675c40f0edb2c39b6bea13333b954d6",
+              "source_id": "F1",
+              "section": "financial_observation",
+              "inspection_url": "/api/analysis/1f836e90aea1582acef57405faa5d41ec80ad14b76e01c465cbdddd9f0cc7a14/observations/F1",
+              "text": "QCOM FY2024 FY annual: revenue = 38962000000 USD; 2023-09-25 through 2024-09-29; original accession 0000804328-24-000075.",
+              "original_url": "/api/originals/qcom-0000804328-24-000075",
+              "snapshot_url": "/api/analysis/1f836e90aea1582acef57405faa5d41ec80ad14b76e01c465cbdddd9f0cc7a14/snapshots/bb7a668b9d54074b397cd3ada697e4db1ab09a0f8fd7837ef83cf5345a9728f2"
+            },
+            {
+              "kind": "financial_observation",
+              "company": "QCOM",
+              "fiscal_year": 2025,
+              "period": "FY",
+              "basis": "annual",
+              "start": "2024-09-30",
+              "end": "2025-09-28",
+              "fiscal_start": "2024-09-30",
+              "fiscal_end": "2025-09-28",
+              "metric": "revenue",
+              "unit": "USD",
+              "accounting_basis": "US GAAP consolidated",
+              "revision_basis": "original_report",
+              "version": "original",
+              "document_id": "qcom-0000804328-25-000085",
+              "accession": "0000804328-25-000085",
+              "form": "10-K",
+              "filed": "2025-11-05",
+              "canonical_url": "https://www.sec.gov/Archives/edgar/data/804328/000080432825000085/qcom-20250928.htm",
+              "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000804328.json",
+              "snapshot_sha256": "bb7a668b9d54074b397cd3ada697e4db1ab09a0f8fd7837ef83cf5345a9728f2",
+              "retrieved_at": "2026-10-15T17:14:02.024934+00:00",
+              "warnings": [],
+              "inputs": [],
+              "formula": null,
+              "status": "available",
+              "tag": "us-gaap:Revenues",
+              "value": 44284000000,
+              "conflicting_comparatives": [],
+              "observation_id": "489bdb470c3685532617178a77cf900deeb76ab7ca000f71788cbe093a0342ae",
+              "source_id": "F2",
+              "section": "financial_observation",
+              "inspection_url": "/api/analysis/1f836e90aea1582acef57405faa5d41ec80ad14b76e01c465cbdddd9f0cc7a14/observations/F2",
+              "text": "QCOM FY2025 FY annual: revenue = 44284000000 USD; 2024-09-30 through 2025-09-28; original accession 0000804328-25-000085.",
+              "original_url": "/api/originals/qcom-0000804328-25-000085",
+              "snapshot_url": "/api/analysis/1f836e90aea1582acef57405faa5d41ec80ad14b76e01c465cbdddd9f0cc7a14/snapshots/bb7a668b9d54074b397cd3ada697e4db1ab09a0f8fd7837ef83cf5345a9728f2"
+            }
+          ],
+          "elapsed_seconds": 25.1262
+        },
+        {
+          "type": "artifacts",
+          "data": {
+            "bundle_id": "1f836e90aea1582acef57405faa5d41ec80ad14b76e01c465cbdddd9f0cc7a14",
+            "calculations": [
+              {
+                "company": "QCOM",
+                "fiscal_year": 2025,
+                "period": "FY",
+                "basis": "annual",
+                "start": "2024-09-30",
+                "end": "2025-09-28",
+                "fiscal_start": "2024-09-30",
+                "fiscal_end": "2025-09-28",
+                "metric": "revenue_growth",
+                "unit": "percent",
+                "revision_basis": "original_report",
+                "accounting_basis": "US GAAP consolidated",
+                "filed": "2025-11-05",
+                "kind": "calculation",
+                "calculation_kind": "growth",
+                "source_id": "C1",
+                "label": "QCOM FY2025 revenue growth vs FY2024",
+                "requested_label": "QCOM FY2025 revenue growth vs FY2024",
+                "inputs": [
+                  "F2",
+                  "F1"
+                ],
+                "source_ids": [
+                  "F1",
+                  "F2"
+                ],
+                "formula": "(F2 / F1 - 1) * 100",
+                "value": "13.65946306657769108361993740",
+                "display_value": "13.6595",
+                "warnings": [
+                  "FY2024 contains 53 weeks; FY2025 contains 52. Do not silently normalize."
+                ],
+                "bundle_id": "1f836e90aea1582acef57405faa5d41ec80ad14b76e01c465cbdddd9f0cc7a14",
+                "inspection_url": "/api/analysis/1f836e90aea1582acef57405faa5d41ec80ad14b76e01c465cbdddd9f0cc7a14/calculations/C1",
+                "text": "QCOM FY2025 revenue growth vs FY2024: 13.65946306657769108361993740 percent; (F2 / F1 - 1) * 100"
+              },
+              {
+                "company": "QCOM",
+                "fiscal_year": 2025,
+                "period": "FY",
+                "basis": "annual",
+                "start": "2024-09-30",
+                "end": "2025-09-28",
+                "fiscal_start": "2024-09-30",
+                "fiscal_end": "2025-09-28",
+                "metric": "revenue_change",
+                "unit": "USD",
+                "revision_basis": "original_report",
+                "accounting_basis": "US GAAP consolidated",
+                "filed": "2025-11-05",
+                "kind": "calculation",
+                "calculation_kind": "difference",
+                "source_id": "C2",
+                "label": "QCOM FY2025 revenue change vs FY2024",
+                "requested_label": "QCOM FY2025 revenue dollar change vs FY2024",
+                "inputs": [
+                  "F2",
+                  "F1"
+                ],
+                "source_ids": [
+                  "F1",
+                  "F2"
+                ],
+                "formula": "F2 - F1",
+                "value": "5322000000",
+                "display_value": "5,322,000,000",
+                "warnings": [
+                  "FY2024 contains 53 weeks; FY2025 contains 52. Do not silently normalize."
+                ],
+                "bundle_id": "1f836e90aea1582acef57405faa5d41ec80ad14b76e01c465cbdddd9f0cc7a14",
+                "inspection_url": "/api/analysis/1f836e90aea1582acef57405faa5d41ec80ad14b76e01c465cbdddd9f0cc7a14/calculations/C2",
+                "text": "QCOM FY2025 revenue change vs FY2024: 5322000000 USD; F2 - F1"
+              }
+            ],
+            "downloads": [
+              {
+                "name": "CSV table",
+                "url": "/api/analysis/1f836e90aea1582acef57405faa5d41ec80ad14b76e01c465cbdddd9f0cc7a14/files/table.csv"
+              },
+              {
+                "name": "PNG chart",
+                "url": "/api/analysis/1f836e90aea1582acef57405faa5d41ec80ad14b76e01c465cbdddd9f0cc7a14/files/chart.png"
+              },
+              {
+                "name": "Analysis code",
+                "url": "/api/analysis/1f836e90aea1582acef57405faa5d41ec80ad14b76e01c465cbdddd9f0cc7a14/files/analysis.py"
+              },
+              {
+                "name": "Calculation ledger",
+                "url": "/api/analysis/1f836e90aea1582acef57405faa5d41ec80ad14b76e01c465cbdddd9f0cc7a14/files/bundle.json"
+              }
+            ]
+          },
+          "elapsed_seconds": 25.1284
+        },
+        {
+          "type": "trace",
+          "data": {
+            "agent": "Supervisor",
+            "node": "worker_outcome",
+            "worker": "quant",
+            "outcome": "completed",
+            "evidence_count": 4,
+            "tool_calls": 4,
+            "missing_inputs": []
+          },
+          "elapsed_seconds": 25.1285
+        },
+        {
+          "type": "activity",
+          "data": {
+            "id": "worker-2",
+            "agent": "Financial Analysis / Quant",
+            "status": "completed",
+            "sources": [
+              {
+                "company": "QCOM",
+                "fiscal_year": 2025,
+                "period": "FY",
+                "basis": "annual",
+                "start": "2024-09-30",
+                "end": "2025-09-28",
+                "fiscal_start": "2024-09-30",
+                "fiscal_end": "2025-09-28",
+                "metric": "revenue_growth",
+                "unit": "percent",
+                "revision_basis": "original_report",
+                "accounting_basis": "US GAAP consolidated",
+                "filed": "2025-11-05",
+                "kind": "calculation",
+                "calculation_kind": "growth",
+                "source_id": "C1",
+                "label": "QCOM FY2025 revenue growth vs FY2024",
+                "requested_label": "QCOM FY2025 revenue growth vs FY2024",
+                "inputs": [
+                  "F2",
+                  "F1"
+                ],
+                "source_ids": [
+                  "F1",
+                  "F2"
+                ],
+                "formula": "(F2 / F1 - 1) * 100",
+                "value": "13.65946306657769108361993740",
+                "display_value": "13.6595",
+                "warnings": [
+                  "FY2024 contains 53 weeks; FY2025 contains 52. Do not silently normalize."
+                ],
+                "bundle_id": "1f836e90aea1582acef57405faa5d41ec80ad14b76e01c465cbdddd9f0cc7a14",
+                "inspection_url": "/api/analysis/1f836e90aea1582acef57405faa5d41ec80ad14b76e01c465cbdddd9f0cc7a14/calculations/C1",
+                "text": "QCOM FY2025 revenue growth vs FY2024: 13.65946306657769108361993740 percent; (F2 / F1 - 1) * 100"
+              },
+              {
+                "company": "QCOM",
+                "fiscal_year": 2025,
+                "period": "FY",
+                "basis": "annual",
+                "start": "2024-09-30",
+                "end": "2025-09-28",
+                "fiscal_start": "2024-09-30",
+                "fiscal_end": "2025-09-28",
+                "metric": "revenue_change",
+                "unit": "USD",
+                "revision_basis": "original_report",
+                "accounting_basis": "US GAAP consolidated",
+                "filed": "2025-11-05",
+                "kind": "calculation",
+                "calculation_kind": "difference",
+                "source_id": "C2",
+                "label": "QCOM FY2025 revenue change vs FY2024",
+                "requested_label": "QCOM FY2025 revenue dollar change vs FY2024",
+                "inputs": [
+                  "F2",
+                  "F1"
+                ],
+                "source_ids": [
+                  "F1",
+                  "F2"
+                ],
+                "formula": "F2 - F1",
+                "value": "5322000000",
+                "display_value": "5,322,000,000",
+                "warnings": [
+                  "FY2024 contains 53 weeks; FY2025 contains 52. Do not silently normalize."
+                ],
+                "bundle_id": "1f836e90aea1582acef57405faa5d41ec80ad14b76e01c465cbdddd9f0cc7a14",
+                "inspection_url": "/api/analysis/1f836e90aea1582acef57405faa5d41ec80ad14b76e01c465cbdddd9f0cc7a14/calculations/C2",
+                "text": "QCOM FY2025 revenue change vs FY2024: 5322000000 USD; F2 - F1"
+              }
+            ],
+            "elapsed_ms": 17095
+          },
+          "elapsed_seconds": 25.1298
+        },
+        {
+          "type": "activity",
+          "data": {
+            "id": "review",
+            "agent": "Answer Reviewer",
+            "status": "running",
+            "task": "Check answer",
+            "elapsed_ms": 17113
+          },
+          "elapsed_seconds": 25.153
+        },
+        {
+          "type": "trace",
+          "data": {
+            "node": "provider_route",
+            "agent": "Answer Reviewer",
+            "request_id": "78797776d8ce4e4fb5a679932dcae40f",
+            "activity_id": "review",
+            "invocation_id": "4709dc2ca02443cb989515ac7a55ba93",
+            "round": 0,
+            "provider": "gemini",
+            "model": "gemini-3.8-flash",
+            "publisher": "Google",
+            "rule": "independent_review",
+            "reason": "Independent verification by a second provider; small review input (at most 15,000 tokens) keeps Gemini cost bounded; Understand every requested output and check original-request coverage",
+            "context_limit": 1048576,
+            "policy": "m11-v3",
+            "task_context": {
+              "request_id": "78797776d8ce4e4fb5a679932dcae40f",
+              "activity_id": "review",
+              "phase": "reviewer",
+              "companies": 1,
+              "years": 2,
+              "output": "",
+              "evidence_kinds": [
+                "C",
+                "F"
+              ],
+              "source_conflict": false
+            },
+            "input_token_bound": 16196,
+            "max_output_tokens": 8192,
+            "maximum_cost_usd": "0.04286700",
+            "queue_seconds": 0.001
+          },
+          "elapsed_seconds": 25.1532
+        },
+        {
+          "type": "trace",
+          "data": {
+            "node": "provider_usage",
+            "agent": "Answer Reviewer",
+            "activity_id": "review",
+            "invocation_id": "4709dc2ca02443cb989515ac7a55ba93",
+            "provider": "gemini",
+            "model": "gemini-3.8-flash",
+            "round": 0,
+            "usage": {
+              "completion_tokens": 80,
+              "prompt_tokens": 3369,
+              "total_tokens": 3449
+            },
+            "cost_usd": "0.00282675",
+            "cost_basis": "token estimate",
+            "request_seconds": 1.8,
+            "answer_ttft_seconds": null,
+            "total_seconds": 1.812
+          },
+          "elapsed_seconds": 26.9446
+        },
+        {
+          "type": "trace",
+          "data": {
+            "agent": "Supervisor",
+            "node": "answer_coverage",
+            "results": [
+              {
+                "id": "R1",
+                "addressed": true,
+                "citations": [
+                  "F1",
+                  "F2"
+                ],
+                "missing": ""
+              },
+              {
+                "id": "R2",
+                "addressed": true,
+                "citations": [
+                  "C1",
+                  "C2"
+                ],
+                "missing": ""
+              }
+            ],
+            "missing": [],
+            "unsupported_claims": []
+          },
+          "elapsed_seconds": 26.9451
+        },
+        {
+          "type": "activity",
+          "data": {
+            "id": "review",
+            "agent": "Answer Reviewer",
+            "status": "completed",
+            "elapsed_ms": 18915
+          },
+          "elapsed_seconds": 26.9451
+        },
+        {
+          "type": "answer",
+          "data": "- QCOM FY2025 revenue: $44,284,000,000 [F2]; FY2024 revenue: $38,962,000,000 [F1].\n- Dollar change: **$5,322,000,000** [C2].\n- Percentage growth: **13.66%** [C1].\n- Qualification: FY2024 includes 53 weeks versus FY2025's 52 weeks; the growth comparison does not normalize for this week-count difference [F1][C1].\n- Table and chart are available from the verified calculation ledger.",
+          "elapsed_seconds": 26.9451
+        },
+        {
+          "type": "sources",
+          "data": [
+            {
+              "company": "QCOM",
+              "fiscal_year": 2025,
+              "period": "FY",
+              "basis": "annual",
+              "start": "2024-09-30",
+              "end": "2025-09-28",
+              "fiscal_start": "2024-09-30",
+              "fiscal_end": "2025-09-28",
+              "metric": "revenue_growth",
+              "unit": "percent",
+              "revision_basis": "original_report",
+              "accounting_basis": "US GAAP consolidated",
+              "filed": "2025-11-05",
+              "kind": "calculation",
+              "calculation_kind": "growth",
+              "source_id": "C1",
+              "label": "QCOM FY2025 revenue growth vs FY2024",
+              "requested_label": "QCOM FY2025 revenue growth vs FY2024",
+              "inputs": [
+                "F2",
+                "F1"
+              ],
+              "source_ids": [
+                "F1",
+                "F2"
+              ],
+              "formula": "(F2 / F1 - 1) * 100",
+              "value": "13.65946306657769108361993740",
+              "display_value": "13.6595",
+              "warnings": [
+                "FY2024 contains 53 weeks; FY2025 contains 52. Do not silently normalize."
+              ],
+              "bundle_id": "1f836e90aea1582acef57405faa5d41ec80ad14b76e01c465cbdddd9f0cc7a14",
+              "inspection_url": "/api/analysis/1f836e90aea1582acef57405faa5d41ec80ad14b76e01c465cbdddd9f0cc7a14/calculations/C1",
+              "text": "QCOM FY2025 revenue growth vs FY2024: 13.65946306657769108361993740 percent; (F2 / F1 - 1) * 100"
+            },
+            {
+              "company": "QCOM",
+              "fiscal_year": 2025,
+              "period": "FY",
+              "basis": "annual",
+              "start": "2024-09-30",
+              "end": "2025-09-28",
+              "fiscal_start": "2024-09-30",
+              "fiscal_end": "2025-09-28",
+              "metric": "revenue_change",
+              "unit": "USD",
+              "revision_basis": "original_report",
+              "accounting_basis": "US GAAP consolidated",
+              "filed": "2025-11-05",
+              "kind": "calculation",
+              "calculation_kind": "difference",
+              "source_id": "C2",
+              "label": "QCOM FY2025 revenue change vs FY2024",
+              "requested_label": "QCOM FY2025 revenue dollar change vs FY2024",
+              "inputs": [
+                "F2",
+                "F1"
+              ],
+              "source_ids": [
+                "F1",
+                "F2"
+              ],
+              "formula": "F2 - F1",
+              "value": "5322000000",
+              "display_value": "5,322,000,000",
+              "warnings": [
+                "FY2024 contains 53 weeks; FY2025 contains 52. Do not silently normalize."
+              ],
+              "bundle_id": "1f836e90aea1582acef57405faa5d41ec80ad14b76e01c465cbdddd9f0cc7a14",
+              "inspection_url": "/api/analysis/1f836e90aea1582acef57405faa5d41ec80ad14b76e01c465cbdddd9f0cc7a14/calculations/C2",
+              "text": "QCOM FY2025 revenue change vs FY2024: 5322000000 USD; F2 - F1"
+            },
+            {
+              "kind": "financial_observation",
+              "company": "QCOM",
+              "fiscal_year": 2024,
+              "period": "FY",
+              "basis": "annual",
+              "start": "2023-09-25",
+              "end": "2024-09-29",
+              "fiscal_start": "2023-09-25",
+              "fiscal_end": "2024-09-29",
+              "metric": "revenue",
+              "unit": "USD",
+              "accounting_basis": "US GAAP consolidated",
+              "revision_basis": "original_report",
+              "version": "original",
+              "document_id": "qcom-0000804328-24-000075",
+              "accession": "0000804328-24-000075",
+              "form": "10-K",
+              "filed": "2024-11-06",
+              "canonical_url": "https://www.sec.gov/Archives/edgar/data/804328/000080432824000075/qcom-20240929.htm",
+              "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000804328.json",
+              "snapshot_sha256": "bb7a668b9d54074b397cd3ada697e4db1ab09a0f8fd7837ef83cf5345a9728f2",
+              "retrieved_at": "2026-10-15T17:14:02.024934+00:00",
+              "warnings": [
+                "FY2024 contains 53 weeks; FY2025 contains 52. Do not silently normalize."
+              ],
+              "inputs": [],
+              "formula": null,
+              "status": "available",
+              "tag": "us-gaap:Revenues",
+              "value": 38962000000,
+              "conflicting_comparatives": [],
+              "observation_id": "c1f2128bd74f5d689fa390b48ac548df3675c40f0edb2c39b6bea13333b954d6",
+              "source_id": "F1",
+              "section": "financial_observation",
+              "inspection_url": "/api/financial/observations/c1f2128bd74f5d689fa390b48ac548df3675c40f0edb2c39b6bea13333b954d6",
+              "text": "QCOM FY2024 FY annual: revenue = 38962000000 USD; 2023-09-25 through 2024-09-29; original accession 0000804328-24-000075."
+            },
+            {
+              "kind": "financial_observation",
+              "company": "QCOM",
+              "fiscal_year": 2025,
+              "period": "FY",
+              "basis": "annual",
+              "start": "2024-09-30",
+              "end": "2025-09-28",
+              "fiscal_start": "2024-09-30",
+              "fiscal_end": "2025-09-28",
+              "metric": "revenue",
+              "unit": "USD",
+              "accounting_basis": "US GAAP consolidated",
+              "revision_basis": "original_report",
+              "version": "original",
+              "document_id": "qcom-0000804328-25-000085",
+              "accession": "0000804328-25-000085",
+              "form": "10-K",
+              "filed": "2025-11-05",
+              "canonical_url": "https://www.sec.gov/Archives/edgar/data/804328/000080432825000085/qcom-20250928.htm",
+              "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000804328.json",
+              "snapshot_sha256": "bb7a668b9d54074b397cd3ada697e4db1ab09a0f8fd7837ef83cf5345a9728f2",
+              "retrieved_at": "2026-10-15T17:14:02.024934+00:00",
+              "warnings": [],
+              "inputs": [],
+              "formula": null,
+              "status": "available",
+              "tag": "us-gaap:Revenues",
+              "value": 44284000000,
+              "conflicting_comparatives": [],
+              "observation_id": "489bdb470c3685532617178a77cf900deeb76ab7ca000f71788cbe093a0342ae",
+              "source_id": "F2",
+              "section": "financial_observation",
+              "inspection_url": "/api/financial/observations/489bdb470c3685532617178a77cf900deeb76ab7ca000f71788cbe093a0342ae",
+              "text": "QCOM FY2025 FY annual: revenue = 44284000000 USD; 2024-09-30 through 2025-09-28; original accession 0000804328-25-000085."
+            }
+          ],
+          "elapsed_seconds": 26.9479
+        },
+        {
+          "type": "trace",
+          "data": {
+            "agent": "Supervisor",
+            "node": "termination",
+            "reason": "All requested outputs have verified worker outcomes",
+            "task": {
+              "requested_outputs": [
+                "Reported Qualcomm GAAP revenue for fiscal year 2024 and fiscal year 2025, using filings only (no browsing).",
+                "Calculate Qualcomm revenue growth between FY2025 and FY2024 (dollar change and percentage), from the reported revenue values."
+              ],
+              "required_workers": [
+                "data",
+                "quant"
+              ],
+              "plan": [
+                {
+                  "worker": "data",
+                  "output": "financial_inputs",
+                  "reason": "Requested reported figures require original-accession financial evidence",
+                  "depends_on": []
+                },
+                {
+                  "worker": "quant",
+                  "output": "checked_calculations",
+                  "reason": "Requested arithmetic must follow verified financial selection",
+                  "depends_on": [
+                    "data"
+                  ]
+                }
+              ],
+              "completed_outputs": [
+                "financial_inputs",
+                "checked_calculations"
+              ],
+              "worker_outcomes": {
+                "data": "completed",
+                "quant": "completed"
+              },
+              "registered_evidence": {
+                "F1": {
+                  "source_id": "F1",
+                  "owner": "data",
+                  "kind": "financial_observation",
+                  "company": "QCOM",
+                  "start": "2023-09-25",
+                  "end": "2024-09-29",
+                  "fiscal_year": 2024,
+                  "fiscal_start": "2023-09-25",
+                  "fiscal_end": "2024-09-29",
+                  "value": "38962000000",
+                  "unit": "USD",
+                  "accounting_basis": "US GAAP consolidated",
+                  "period": "FY",
+                  "basis": "annual",
+                  "metric": "revenue",
+                  "status": "available",
+                  "freshness": null,
+                  "currency": null,
+                  "url": null,
+                  "publisher": null,
+                  "source_tier": null,
+                  "published_date": null,
+                  "as_of": null,
+                  "inspection_url": "/api/analysis/1f836e90aea1582acef57405faa5d41ec80ad14b76e01c465cbdddd9f0cc7a14/observations/F1",
+                  "source_ids": [],
+                  "bundle_id": null,
+                  "identity": "638017a1097a75485d71cd2a66b996494ff008a3570e5a736444227cc3cf41b3"
+                },
+                "F2": {
+                  "source_id": "F2",
+                  "owner": "data",
+                  "kind": "financial_observation",
+                  "company": "QCOM",
+                  "start": "2024-09-30",
+                  "end": "2025-09-28",
+                  "fiscal_year": 2025,
+                  "fiscal_start": "2024-09-30",
+                  "fiscal_end": "2025-09-28",
+                  "value": "44284000000",
+                  "unit": "USD",
+                  "accounting_basis": "US GAAP consolidated",
+                  "period": "FY",
+                  "basis": "annual",
+                  "metric": "revenue",
+                  "status": "available",
+                  "freshness": null,
+                  "currency": null,
+                  "url": null,
+                  "publisher": null,
+                  "source_tier": null,
+                  "published_date": null,
+                  "as_of": null,
+                  "inspection_url": "/api/analysis/1f836e90aea1582acef57405faa5d41ec80ad14b76e01c465cbdddd9f0cc7a14/observations/F2",
+                  "source_ids": [],
+                  "bundle_id": null,
+                  "identity": "6dcdc1415dd4087fbb836cbd87e33b718f2448128288e306871942d3f3bbdb24"
+                },
+                "C1": {
+                  "source_id": "C1",
+                  "owner": "quant",
+                  "kind": "calculation",
+                  "company": "QCOM",
+                  "start": "2024-09-30",
+                  "end": "2025-09-28",
+                  "fiscal_year": 2025,
+                  "fiscal_start": "2024-09-30",
+                  "fiscal_end": "2025-09-28",
+                  "value": "13.65946306657769108361993740",
+                  "unit": "percent",
+                  "accounting_basis": "US GAAP consolidated",
+                  "period": "FY",
+                  "basis": "annual",
+                  "metric": "revenue_growth",
+                  "status": null,
+                  "freshness": null,
+                  "currency": null,
+                  "url": null,
+                  "publisher": null,
+                  "source_tier": null,
+                  "published_date": null,
+                  "as_of": null,
+                  "inspection_url": "/api/analysis/1f836e90aea1582acef57405faa5d41ec80ad14b76e01c465cbdddd9f0cc7a14/calculations/C1",
+                  "source_ids": [
+                    "F1",
+                    "F2"
+                  ],
+                  "bundle_id": "1f836e90aea1582acef57405faa5d41ec80ad14b76e01c465cbdddd9f0cc7a14",
+                  "identity": "0ebcd39c2cd48fc75790c767c814245f1bf0c9723a8c0f669a1dcece9f45f00a"
+                },
+                "C2": {
+                  "source_id": "C2",
+                  "owner": "quant",
+                  "kind": "calculation",
+                  "company": "QCOM",
+                  "start": "2024-09-30",
+                  "end": "2025-09-28",
+                  "fiscal_year": 2025,
+                  "fiscal_start": "2024-09-30",
+                  "fiscal_end": "2025-09-28",
+                  "value": "5322000000",
+                  "unit": "USD",
+                  "accounting_basis": "US GAAP consolidated",
+                  "period": "FY",
+                  "basis": "annual",
+                  "metric": "revenue_change",
+                  "status": null,
+                  "freshness": null,
+                  "currency": null,
+                  "url": null,
+                  "publisher": null,
+                  "source_tier": null,
+                  "published_date": null,
+                  "as_of": null,
+                  "inspection_url": "/api/analysis/1f836e90aea1582acef57405faa5d41ec80ad14b76e01c465cbdddd9f0cc7a14/calculations/C2",
+                  "source_ids": [
+                    "F1",
+                    "F2"
+                  ],
+                  "bundle_id": "1f836e90aea1582acef57405faa5d41ec80ad14b76e01c465cbdddd9f0cc7a14",
+                  "identity": "7a82fa64b9c69e0227671758175304475163c74370f073b08a8c7db57f838133"
+                }
+              },
+              "missing_inputs": [],
+              "reported_gaps": [],
+              "followups": 0,
+              "tool_calls": 4,
+              "steps": 2,
+              "terminal": "completed"
+            }
+          },
+          "elapsed_seconds": 26.9503
+        },
+        {
+          "type": "complete",
+          "data": {
+            "status": "completed",
+            "verified_citations": true,
+            "provider_routes": [
+              {
+                "node": "provider_route",
+                "agent": "Request Planner",
+                "request_id": "78797776d8ce4e4fb5a679932dcae40f",
+                "activity_id": "plan",
+                "invocation_id": "e7456f46176d4a6dba91cb50bc1feb5a",
+                "round": 0,
+                "provider": "nebius",
+                "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+                "publisher": "DeepSeek",
+                "rule": "structured_plan",
+                "reason": "Capability: structured plans are faster on Nebius (measured 3.2 s against 55.8 s on Gemini); planning errors cascade to every worker; Understand every requested output and check original-request coverage",
+                "context_limit": 1024000,
+                "policy": "m11-v3",
+                "task_context": {
+                  "request_id": "78797776d8ce4e4fb5a679932dcae40f",
+                  "activity_id": "plan",
+                  "phase": "planner",
+                  "companies": 1,
+                  "years": 2,
+                  "output": "",
+                  "evidence_kinds": [],
+                  "source_conflict": false
+                },
+                "input_token_bound": 15433,
+                "max_output_tokens": 16384,
+                "maximum_cost_usd": "0.00674814",
+                "queue_seconds": 0.001
+              },
+              {
+                "node": "provider_route",
+                "agent": "Financial Data",
+                "request_id": "78797776d8ce4e4fb5a679932dcae40f",
+                "activity_id": "worker-1",
+                "invocation_id": "b3abbca3f7b74e64a0dde33ecd8b12ee",
+                "round": 0,
+                "provider": "nvidia",
+                "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+                "publisher": "NVIDIA",
+                "rule": "grounded_synthesis",
+                "reason": "Cost: the tools return the numbers; the free model formats source-linked rows; Select source-linked financial observations with exact fiscal intervals and original accessions",
+                "context_limit": 1048576,
+                "policy": "m11-v3",
+                "task_context": {
+                  "request_id": "78797776d8ce4e4fb5a679932dcae40f",
+                  "activity_id": "worker-1",
+                  "phase": "worker",
+                  "companies": 1,
+                  "years": 2,
+                  "output": "financial_inputs",
+                  "evidence_kinds": [],
+                  "source_conflict": false
+                },
+                "input_token_bound": 11631,
+                "max_output_tokens": 4096,
+                "maximum_cost_usd": "0",
+                "queue_seconds": 0.001
+              },
+              {
+                "node": "provider_route",
+                "agent": "Financial Data",
+                "request_id": "78797776d8ce4e4fb5a679932dcae40f",
+                "activity_id": "worker-1",
+                "invocation_id": "b3abbca3f7b74e64a0dde33ecd8b12ee",
+                "round": 1,
+                "provider": "nvidia",
+                "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+                "publisher": "NVIDIA",
+                "rule": "grounded_synthesis",
+                "reason": "Cost: the tools return the numbers; the free model formats source-linked rows; Select source-linked financial observations with exact fiscal intervals and original accessions",
+                "context_limit": 1048576,
+                "policy": "m11-v3",
+                "task_context": {
+                  "request_id": "78797776d8ce4e4fb5a679932dcae40f",
+                  "activity_id": "worker-1",
+                  "phase": "worker",
+                  "companies": 1,
+                  "years": 2,
+                  "output": "financial_inputs",
+                  "evidence_kinds": [],
+                  "source_conflict": false
+                },
+                "input_token_bound": 10959,
+                "max_output_tokens": 4096,
+                "maximum_cost_usd": "0",
+                "queue_seconds": 0.001
+              },
+              {
+                "node": "provider_route",
+                "agent": "Financial Data",
+                "request_id": "78797776d8ce4e4fb5a679932dcae40f",
+                "activity_id": "worker-1",
+                "invocation_id": "b3abbca3f7b74e64a0dde33ecd8b12ee",
+                "round": 2,
+                "provider": "nebius",
+                "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+                "publisher": "DeepSeek",
+                "rule": "provider_recovery",
+                "reason": "NVIDIA unavailable or rate limited; route to DeepSeek; Select source-linked financial observations with exact fiscal intervals and original accessions",
+                "context_limit": 1024000,
+                "policy": "m11-v3",
+                "task_context": {
+                  "request_id": "78797776d8ce4e4fb5a679932dcae40f",
+                  "activity_id": "worker-1",
+                  "phase": "worker",
+                  "companies": 1,
+                  "years": 2,
+                  "output": "financial_inputs",
+                  "evidence_kinds": [],
+                  "source_conflict": false
+                },
+                "input_token_bound": 10869,
+                "max_output_tokens": 32768,
+                "maximum_cost_usd": "0.01069670",
+                "queue_seconds": 0.001
+              },
+              {
+                "node": "provider_route",
+                "agent": "Financial Analysis / Quant",
+                "request_id": "78797776d8ce4e4fb5a679932dcae40f",
+                "activity_id": "worker-2",
+                "invocation_id": "e7046b841e124257a90073fe33d7e9ee",
+                "round": 0,
+                "provider": "nebius",
+                "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+                "publisher": "DeepSeek",
+                "rule": "complex_evidence",
+                "reason": "Capability: comparison, mixed evidence, tool orchestration, risk alignment or large context; Generate bounded analysis code; independently check financial calculations and source lineage",
+                "context_limit": 1024000,
+                "policy": "m11-v3",
+                "task_context": {
+                  "request_id": "78797776d8ce4e4fb5a679932dcae40f",
+                  "activity_id": "worker-2",
+                  "phase": "worker",
+                  "companies": 1,
+                  "years": 2,
+                  "output": "checked_calculations",
+                  "evidence_kinds": [
+                    "F"
+                  ],
+                  "source_conflict": false
+                },
+                "input_token_bound": 16585,
+                "max_output_tokens": 32768,
+                "maximum_cost_usd": "0.01149694",
+                "queue_seconds": 0.001
+              },
+              {
+                "node": "provider_route",
+                "agent": "Financial Analysis / Quant",
+                "request_id": "78797776d8ce4e4fb5a679932dcae40f",
+                "activity_id": "worker-2",
+                "invocation_id": "e7046b841e124257a90073fe33d7e9ee",
+                "round": 1,
+                "provider": "nebius",
+                "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+                "publisher": "DeepSeek",
+                "rule": "complex_evidence",
+                "reason": "Capability: comparison, mixed evidence, tool orchestration, risk alignment or large context; Generate bounded analysis code; independently check financial calculations and source lineage",
+                "context_limit": 1024000,
+                "policy": "m11-v3",
+                "task_context": {
+                  "request_id": "78797776d8ce4e4fb5a679932dcae40f",
+                  "activity_id": "worker-2",
+                  "phase": "worker",
+                  "companies": 1,
+                  "years": 2,
+                  "output": "checked_calculations",
+                  "evidence_kinds": [
+                    "F"
+                  ],
+                  "source_conflict": false
+                },
+                "input_token_bound": 20358,
+                "max_output_tokens": 32768,
+                "maximum_cost_usd": "0.01202516",
+                "queue_seconds": 0.001
+              },
+              {
+                "node": "provider_route",
+                "agent": "Financial Analysis / Quant",
+                "request_id": "78797776d8ce4e4fb5a679932dcae40f",
+                "activity_id": "worker-2",
+                "invocation_id": "e7046b841e124257a90073fe33d7e9ee",
+                "round": 2,
+                "provider": "nebius",
+                "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+                "publisher": "DeepSeek",
+                "rule": "complex_evidence",
+                "reason": "Capability: comparison, mixed evidence, tool orchestration, risk alignment or large context; Generate bounded analysis code; independently check financial calculations and source lineage",
+                "context_limit": 1024000,
+                "policy": "m11-v3",
+                "task_context": {
+                  "request_id": "78797776d8ce4e4fb5a679932dcae40f",
+                  "activity_id": "worker-2",
+                  "phase": "worker",
+                  "companies": 1,
+                  "years": 2,
+                  "output": "checked_calculations",
+                  "evidence_kinds": [
+                    "F"
+                  ],
+                  "source_conflict": false
+                },
+                "input_token_bound": 22044,
+                "max_output_tokens": 32768,
+                "maximum_cost_usd": "0.01226120",
+                "queue_seconds": 0.001
+              },
+              {
+                "node": "provider_route",
+                "agent": "Financial Analysis / Quant",
+                "request_id": "78797776d8ce4e4fb5a679932dcae40f",
+                "activity_id": "worker-2",
+                "invocation_id": "e7046b841e124257a90073fe33d7e9ee",
+                "round": 3,
+                "provider": "nebius",
+                "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+                "publisher": "DeepSeek",
+                "rule": "complex_evidence",
+                "reason": "Capability: comparison, mixed evidence, tool orchestration, risk alignment or large context; Generate bounded analysis code; independently check financial calculations and source lineage",
+                "context_limit": 1024000,
+                "policy": "m11-v3",
+                "task_context": {
+                  "request_id": "78797776d8ce4e4fb5a679932dcae40f",
+                  "activity_id": "worker-2",
+                  "phase": "worker",
+                  "companies": 1,
+                  "years": 2,
+                  "output": "checked_calculations",
+                  "evidence_kinds": [
+                    "F"
+                  ],
+                  "source_conflict": false
+                },
+                "input_token_bound": 21622,
+                "max_output_tokens": 32768,
+                "maximum_cost_usd": "0.01220212",
+                "queue_seconds": 0.001
+              },
+              {
+                "node": "provider_route",
+                "agent": "Answer Reviewer",
+                "request_id": "78797776d8ce4e4fb5a679932dcae40f",
+                "activity_id": "review",
+                "invocation_id": "4709dc2ca02443cb989515ac7a55ba93",
+                "round": 0,
+                "provider": "gemini",
+                "model": "gemini-3.8-flash",
+                "publisher": "Google",
+                "rule": "independent_review",
+                "reason": "Independent verification by a second provider; small review input (at most 15,000 tokens) keeps Gemini cost bounded; Understand every requested output and check original-request coverage",
+                "context_limit": 1048576,
+                "policy": "m11-v3",
+                "task_context": {
+                  "request_id": "78797776d8ce4e4fb5a679932dcae40f",
+                  "activity_id": "review",
+                  "phase": "reviewer",
+                  "companies": 1,
+                  "years": 2,
+                  "output": "",
+                  "evidence_kinds": [
+                    "C",
+                    "F"
+                  ],
+                  "source_conflict": false
+                },
+                "input_token_bound": 16196,
+                "max_output_tokens": 8192,
+                "maximum_cost_usd": "0.04286700",
+                "queue_seconds": 0.001
+              }
+            ],
+            "request_id": "78797776d8ce4e4fb5a679932dcae40f",
+            "coverage_checked": true
+          },
+          "elapsed_seconds": 26.9558
+        }
+      ],
+      "cost_usd": "0.00657315",
+      "errors": [],
+      "complete": {
+        "status": "completed",
+        "verified_citations": true,
+        "provider_routes": [
+          {
+            "node": "provider_route",
+            "agent": "Request Planner",
+            "request_id": "78797776d8ce4e4fb5a679932dcae40f",
+            "activity_id": "plan",
+            "invocation_id": "e7456f46176d4a6dba91cb50bc1feb5a",
+            "round": 0,
+            "provider": "nebius",
+            "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+            "publisher": "DeepSeek",
+            "rule": "structured_plan",
+            "reason": "Capability: structured plans are faster on Nebius (measured 3.2 s against 55.8 s on Gemini); planning errors cascade to every worker; Understand every requested output and check original-request coverage",
+            "context_limit": 1024000,
+            "policy": "m11-v3",
+            "task_context": {
+              "request_id": "78797776d8ce4e4fb5a679932dcae40f",
+              "activity_id": "plan",
+              "phase": "planner",
+              "companies": 1,
+              "years": 2,
+              "output": "",
+              "evidence_kinds": [],
+              "source_conflict": false
+            },
+            "input_token_bound": 15433,
+            "max_output_tokens": 16384,
+            "maximum_cost_usd": "0.00674814",
+            "queue_seconds": 0.001
+          },
+          {
+            "node": "provider_route",
+            "agent": "Financial Data",
+            "request_id": "78797776d8ce4e4fb5a679932dcae40f",
+            "activity_id": "worker-1",
+            "invocation_id": "b3abbca3f7b74e64a0dde33ecd8b12ee",
+            "round": 0,
+            "provider": "nvidia",
+            "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+            "publisher": "NVIDIA",
+            "rule": "grounded_synthesis",
+            "reason": "Cost: the tools return the numbers; the free model formats source-linked rows; Select source-linked financial observations with exact fiscal intervals and original accessions",
+            "context_limit": 1048576,
+            "policy": "m11-v3",
+            "task_context": {
+              "request_id": "78797776d8ce4e4fb5a679932dcae40f",
+              "activity_id": "worker-1",
+              "phase": "worker",
+              "companies": 1,
+              "years": 2,
+              "output": "financial_inputs",
+              "evidence_kinds": [],
+              "source_conflict": false
+            },
+            "input_token_bound": 11631,
+            "max_output_tokens": 4096,
+            "maximum_cost_usd": "0",
+            "queue_seconds": 0.001
+          },
+          {
+            "node": "provider_route",
+            "agent": "Financial Data",
+            "request_id": "78797776d8ce4e4fb5a679932dcae40f",
+            "activity_id": "worker-1",
+            "invocation_id": "b3abbca3f7b74e64a0dde33ecd8b12ee",
+            "round": 1,
+            "provider": "nvidia",
+            "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+            "publisher": "NVIDIA",
+            "rule": "grounded_synthesis",
+            "reason": "Cost: the tools return the numbers; the free model formats source-linked rows; Select source-linked financial observations with exact fiscal intervals and original accessions",
+            "context_limit": 1048576,
+            "policy": "m11-v3",
+            "task_context": {
+              "request_id": "78797776d8ce4e4fb5a679932dcae40f",
+              "activity_id": "worker-1",
+              "phase": "worker",
+              "companies": 1,
+              "years": 2,
+              "output": "financial_inputs",
+              "evidence_kinds": [],
+              "source_conflict": false
+            },
+            "input_token_bound": 10959,
+            "max_output_tokens": 4096,
+            "maximum_cost_usd": "0",
+            "queue_seconds": 0.001
+          },
+          {
+            "node": "provider_route",
+            "agent": "Financial Data",
+            "request_id": "78797776d8ce4e4fb5a679932dcae40f",
+            "activity_id": "worker-1",
+            "invocation_id": "b3abbca3f7b74e64a0dde33ecd8b12ee",
+            "round": 2,
+            "provider": "nebius",
+            "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+            "publisher": "DeepSeek",
+            "rule": "provider_recovery",
+            "reason": "NVIDIA unavailable or rate limited; route to DeepSeek; Select source-linked financial observations with exact fiscal intervals and original accessions",
+            "context_limit": 1024000,
+            "policy": "m11-v3",
+            "task_context": {
+              "request_id": "78797776d8ce4e4fb5a679932dcae40f",
+              "activity_id": "worker-1",
+              "phase": "worker",
+              "companies": 1,
+              "years": 2,
+              "output": "financial_inputs",
+              "evidence_kinds": [],
+              "source_conflict": false
+            },
+            "input_token_bound": 10869,
+            "max_output_tokens": 32768,
+            "maximum_cost_usd": "0.01069670",
+            "queue_seconds": 0.001
+          },
+          {
+            "node": "provider_route",
+            "agent": "Financial Analysis / Quant",
+            "request_id": "78797776d8ce4e4fb5a679932dcae40f",
+            "activity_id": "worker-2",
+            "invocation_id": "e7046b841e124257a90073fe33d7e9ee",
+            "round": 0,
+            "provider": "nebius",
+            "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+            "publisher": "DeepSeek",
+            "rule": "complex_evidence",
+            "reason": "Capability: comparison, mixed evidence, tool orchestration, risk alignment or large context; Generate bounded analysis code; independently check financial calculations and source lineage",
+            "context_limit": 1024000,
+            "policy": "m11-v3",
+            "task_context": {
+              "request_id": "78797776d8ce4e4fb5a679932dcae40f",
+              "activity_id": "worker-2",
+              "phase": "worker",
+              "companies": 1,
+              "years": 2,
+              "output": "checked_calculations",
+              "evidence_kinds": [
+                "F"
+              ],
+              "source_conflict": false
+            },
+            "input_token_bound": 16585,
+            "max_output_tokens": 32768,
+            "maximum_cost_usd": "0.01149694",
+            "queue_seconds": 0.001
+          },
+          {
+            "node": "provider_route",
+            "agent": "Financial Analysis / Quant",
+            "request_id": "78797776d8ce4e4fb5a679932dcae40f",
+            "activity_id": "worker-2",
+            "invocation_id": "e7046b841e124257a90073fe33d7e9ee",
+            "round": 1,
+            "provider": "nebius",
+            "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+            "publisher": "DeepSeek",
+            "rule": "complex_evidence",
+            "reason": "Capability: comparison, mixed evidence, tool orchestration, risk alignment or large context; Generate bounded analysis code; independently check financial calculations and source lineage",
+            "context_limit": 1024000,
+            "policy": "m11-v3",
+            "task_context": {
+              "request_id": "78797776d8ce4e4fb5a679932dcae40f",
+              "activity_id": "worker-2",
+              "phase": "worker",
+              "companies": 1,
+              "years": 2,
+              "output": "checked_calculations",
+              "evidence_kinds": [
+                "F"
+              ],
+              "source_conflict": false
+            },
+            "input_token_bound": 20358,
+            "max_output_tokens": 32768,
+            "maximum_cost_usd": "0.01202516",
+            "queue_seconds": 0.001
+          },
+          {
+            "node": "provider_route",
+            "agent": "Financial Analysis / Quant",
+            "request_id": "78797776d8ce4e4fb5a679932dcae40f",
+            "activity_id": "worker-2",
+            "invocation_id": "e7046b841e124257a90073fe33d7e9ee",
+            "round": 2,
+            "provider": "nebius",
+            "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+            "publisher": "DeepSeek",
+            "rule": "complex_evidence",
+            "reason": "Capability: comparison, mixed evidence, tool orchestration, risk alignment or large context; Generate bounded analysis code; independently check financial calculations and source lineage",
+            "context_limit": 1024000,
+            "policy": "m11-v3",
+            "task_context": {
+              "request_id": "78797776d8ce4e4fb5a679932dcae40f",
+              "activity_id": "worker-2",
+              "phase": "worker",
+              "companies": 1,
+              "years": 2,
+              "output": "checked_calculations",
+              "evidence_kinds": [
+                "F"
+              ],
+              "source_conflict": false
+            },
+            "input_token_bound": 22044,
+            "max_output_tokens": 32768,
+            "maximum_cost_usd": "0.01226120",
+            "queue_seconds": 0.001
+          },
+          {
+            "node": "provider_route",
+            "agent": "Financial Analysis / Quant",
+            "request_id": "78797776d8ce4e4fb5a679932dcae40f",
+            "activity_id": "worker-2",
+            "invocation_id": "e7046b841e124257a90073fe33d7e9ee",
+            "round": 3,
+            "provider": "nebius",
+            "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+            "publisher": "DeepSeek",
+            "rule": "complex_evidence",
+            "reason": "Capability: comparison, mixed evidence, tool orchestration, risk alignment or large context; Generate bounded analysis code; independently check financial calculations and source lineage",
+            "context_limit": 1024000,
+            "policy": "m11-v3",
+            "task_context": {
+              "request_id": "78797776d8ce4e4fb5a679932dcae40f",
+              "activity_id": "worker-2",
+              "phase": "worker",
+              "companies": 1,
+              "years": 2,
+              "output": "checked_calculations",
+              "evidence_kinds": [
+                "F"
+              ],
+              "source_conflict": false
+            },
+            "input_token_bound": 21622,
+            "max_output_tokens": 32768,
+            "maximum_cost_usd": "0.01220212",
+            "queue_seconds": 0.001
+          },
+          {
+            "node": "provider_route",
+            "agent": "Answer Reviewer",
+            "request_id": "78797776d8ce4e4fb5a679932dcae40f",
+            "activity_id": "review",
+            "invocation_id": "4709dc2ca02443cb989515ac7a55ba93",
+            "round": 0,
+            "provider": "gemini",
+            "model": "gemini-3.8-flash",
+            "publisher": "Google",
+            "rule": "independent_review",
+            "reason": "Independent verification by a second provider; small review input (at most 15,000 tokens) keeps Gemini cost bounded; Understand every requested output and check original-request coverage",
+            "context_limit": 1048576,
+            "policy": "m11-v3",
+            "task_context": {
+              "request_id": "78797776d8ce4e4fb5a679932dcae40f",
+              "activity_id": "review",
+              "phase": "reviewer",
+              "companies": 1,
+              "years": 2,
+              "output": "",
+              "evidence_kinds": [
+                "C",
+                "F"
+              ],
+              "source_conflict": false
+            },
+            "input_token_bound": 16196,
+            "max_output_tokens": 8192,
+            "maximum_cost_usd": "0.04286700",
+            "queue_seconds": 0.001
+          }
+        ],
+        "request_id": "78797776d8ce4e4fb5a679932dcae40f",
+        "coverage_checked": true
+      }
+    }
+  ],
+  "links": {
+    "/api/analysis/1f836e90aea1582acef57405faa5d41ec80ad14b76e01c465cbdddd9f0cc7a14/calculations/C1": {
+      "status": 200,
+      "content_type": "application/json"
+    },
+    "/api/analysis/1f836e90aea1582acef57405faa5d41ec80ad14b76e01c465cbdddd9f0cc7a14/calculations/C2": {
+      "status": 200,
+      "content_type": "application/json"
+    },
+    "/api/analysis/1f836e90aea1582acef57405faa5d41ec80ad14b76e01c465cbdddd9f0cc7a14/files/analysis.py": {
+      "status": 200,
+      "content_type": "text/plain; charset=utf-8",
+      "first_chunk_bytes": 351
+    },
+    "/api/analysis/1f836e90aea1582acef57405faa5d41ec80ad14b76e01c465cbdddd9f0cc7a14/files/bundle.json": {
+      "status": 200,
+      "content_type": "application/json"
+    },
+    "/api/analysis/1f836e90aea1582acef57405faa5d41ec80ad14b76e01c465cbdddd9f0cc7a14/files/chart.png": {
+      "status": 200,
+      "content_type": "image/png",
+      "first_chunk_bytes": 1037
+    },
+    "/api/analysis/1f836e90aea1582acef57405faa5d41ec80ad14b76e01c465cbdddd9f0cc7a14/files/table.csv": {
+      "status": 200,
+      "content_type": "text/csv; charset=utf-8",
+      "first_chunk_bytes": 405
+    },
+    "/api/analysis/1f836e90aea1582acef57405faa5d41ec80ad14b76e01c465cbdddd9f0cc7a14/observations/F1": {
+      "status": 200,
+      "content_type": "application/json"
+    },
+    "/api/analysis/1f836e90aea1582acef57405faa5d41ec80ad14b76e01c465cbdddd9f0cc7a14/observations/F2": {
+      "status": 200,
+      "content_type": "application/json"
+    },
+    "/api/analysis/1f836e90aea1582acef57405faa5d41ec80ad14b76e01c465cbdddd9f0cc7a14/snapshots/bb7a668b9d54074b397cd3ada697e4db1ab09a0f8fd7837ef83cf5345a9728f2": {
+      "status": 200,
+      "content_type": "application/json"
+    },
+    "/api/financial/observations/489bdb470c3685532617178a77cf900deeb76ab7ca000f71788cbe093a0342ae": {
+      "status": 200,
+      "content_type": "application/json"
+    },
+    "/api/financial/observations/c1f2128bd74f5d689fa390b48ac548df3675c40f0edb2c39b6bea13333b954d6": {
+      "status": 200,
+      "content_type": "application/json"
+    },
+    "/api/originals/qcom-0000804328-24-000075": {
+      "status": 200,
+      "content_type": "application/pdf",
+      "first_chunk_bytes": 955
+    },
+    "/api/originals/qcom-0000804328-25-000085": {
+      "status": 200,
+      "content_type": "application/pdf",
+      "first_chunk_bytes": 955
+    },
+    "/api/financial/snapshots/bb7a668b9d54074b397cd3ada697e4db1ab09a0f8fd7837ef83cf5345a9728f2": {
+      "status": 200,
+      "content_type": "application/json"
+    }
+  },
+  "link_lifetime": "same instance across separate HTTP requests; not durable across restart"
+}

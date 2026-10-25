@@ -36,7 +36,11 @@ Second audit (21 line items: Met 16, Partial 4, Missing 1, which is `PROCESS_LOG
 - Archive: 341 files, no `.env`, credentials or generated data; includes `README.md`, `docs/architecture.md`, `docs/evaluation.md`, `PROCESS_LOG.md` (template), `requirements.txt` and `.env.example`; matches assignment §5 item 2 (source zip excluding `.env`, generated vector-index artifacts and secrets, with pinned requirements and `.env.example`).
 - The re-verification after the second fix pass used scripted and targeted checks rather than a third full audit.
 
-## Code defects found and not fixed
+## Code defects at the M17 audit
+
+The year-inference and Financial Data validation items below were subsequently addressed in the pre-deploy finish-up commits; current deployment limitations are in M14.
+
+### Historical findings
 
 - `main.py` `provider_coordination` reports "local rate pacing and usage record" in `/api/runtime`; accurate but it does not say per instance.
 - Bare questions infer only the latest common fiscal year, so year-over-year requests lack the prior year (M15 probes B01, B03, B11).
@@ -45,5 +49,5 @@ Second audit (21 line items: Met 16, Partial 4, Missing 1, which is `PROCESS_LOG
 
 ## Pending
 
-- M14: live URL, cold/warm latency and Cloud Run cost, cross-instance behavior, deployed MCP exercise.
+- M14 follow-up: [deployment evidence](../../deployment/evidence/FINAL_REPORT.md) now verifies public URL, natural-idle cold/warm latency, estimated operating cost, source/artifact links and both MCP callers. The three Missing deployment rows and two dependent Partial rows are rechecked; current counts are 35 Met, 1 Partial, 0 Missing.
 - Rylan Wade: `PROCESS_LOG.md`, a 200–300-word reflection across four sections.

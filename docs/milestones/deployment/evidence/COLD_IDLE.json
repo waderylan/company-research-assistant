@@ -1,0 +1,2550 @@
+{
+  "kind": "cold",
+  "cases": [
+    {
+      "id": "cold_1",
+      "body": {
+        "question": "What does AMD's FY2025 10-K/A amendment correct? Use only the local filing corpus; do not browse.",
+        "companies": [
+          "AMD"
+        ],
+        "years": [
+          2025
+        ],
+        "generation_profile": "api"
+      },
+      "status": 200,
+      "started_at": "2026-10-25T04:17:52.407889+00:00",
+      "total_seconds": 51.1905,
+      "ttft_seconds": 47.6834,
+      "events": [
+        {
+          "type": "activity",
+          "data": {
+            "id": "plan",
+            "agent": "Supervisor",
+            "status": "running",
+            "task": "Plan",
+            "elapsed_ms": 1439
+          },
+          "elapsed_seconds": 19.1909
+        },
+        {
+          "type": "trace",
+          "data": {
+            "node": "provider_route",
+            "agent": "Request Planner",
+            "request_id": "45fb6a81656e4064b9fe4f99b1d51fad",
+            "activity_id": "plan",
+            "invocation_id": "214086f38008475bab9b1b80c6e847e7",
+            "round": 0,
+            "provider": "nebius",
+            "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+            "publisher": "DeepSeek",
+            "rule": "structured_plan",
+            "reason": "Capability: structured plans are faster on Nebius (measured 3.2 s against 55.8 s on Gemini); planning errors cascade to every worker; Understand every requested output and check original-request coverage",
+            "context_limit": 1024000,
+            "policy": "m11-v3",
+            "task_context": {
+              "request_id": "45fb6a81656e4064b9fe4f99b1d51fad",
+              "activity_id": "plan",
+              "phase": "planner",
+              "companies": 1,
+              "years": 1,
+              "output": "",
+              "evidence_kinds": [],
+              "source_conflict": true
+            },
+            "input_token_bound": 15420,
+            "max_output_tokens": 16384,
+            "maximum_cost_usd": "0.00674632",
+            "queue_seconds": 0.001
+          },
+          "elapsed_seconds": 19.191
+        },
+        {
+          "type": "trace",
+          "data": {
+            "node": "provider_usage",
+            "agent": "Request Planner",
+            "activity_id": "plan",
+            "invocation_id": "214086f38008475bab9b1b80c6e847e7",
+            "provider": "nebius",
+            "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+            "round": 0,
+            "usage": {
+              "prompt_tokens": 3129,
+              "total_tokens": 3809,
+              "completion_tokens": 680,
+              "completion_tokens_details": {
+                "reasoning_tokens": 488
+              },
+              "prompt_tokens_details": null,
+              "prompt_cache_hit_tokens": 0,
+              "prompt_cache_miss_tokens": 3129,
+              "reasoning_tokens": 488
+            },
+            "cost_usd": "0.00062846",
+            "cost_basis": "token estimate",
+            "request_seconds": 8.193,
+            "answer_ttft_seconds": null,
+            "total_seconds": 8.412
+          },
+          "elapsed_seconds": 27.3871
+        },
+        {
+          "type": "trace",
+          "data": {
+            "node": "provider_tool_rejected",
+            "agent": "Request Planner",
+            "tool": "submit_plan",
+            "reason": "Tool schema violation: Additional properties are not allowed ('year' was unexpected)",
+            "validation": [
+              "Additional properties are not allowed ('year' was unexpected)"
+            ]
+          },
+          "elapsed_seconds": 27.3872
+        },
+        {
+          "type": "trace",
+          "data": {
+            "node": "provider_route",
+            "agent": "Request Planner",
+            "request_id": "45fb6a81656e4064b9fe4f99b1d51fad",
+            "activity_id": "plan",
+            "invocation_id": "214086f38008475bab9b1b80c6e847e7",
+            "round": 1,
+            "provider": "nebius",
+            "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+            "publisher": "DeepSeek",
+            "rule": "structured_plan",
+            "reason": "Capability: structured plans are faster on Nebius (measured 3.2 s against 55.8 s on Gemini); planning errors cascade to every worker; Understand every requested output and check original-request coverage",
+            "context_limit": 1024000,
+            "policy": "m11-v3",
+            "task_context": {
+              "request_id": "45fb6a81656e4064b9fe4f99b1d51fad",
+              "activity_id": "plan",
+              "phase": "planner",
+              "companies": 1,
+              "years": 1,
+              "output": "",
+              "evidence_kinds": [],
+              "source_conflict": true
+            },
+            "input_token_bound": 16753,
+            "max_output_tokens": 16384,
+            "maximum_cost_usd": "0.00693294",
+            "queue_seconds": 0.001
+          },
+          "elapsed_seconds": 27.3876
+        },
+        {
+          "type": "trace",
+          "data": {
+            "node": "provider_usage",
+            "agent": "Request Planner",
+            "activity_id": "plan",
+            "invocation_id": "214086f38008475bab9b1b80c6e847e7",
+            "provider": "nebius",
+            "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+            "round": 1,
+            "usage": {
+              "prompt_tokens": 3443,
+              "total_tokens": 3670,
+              "completion_tokens": 227,
+              "completion_tokens_details": {
+                "reasoning_tokens": 38
+              },
+              "prompt_tokens_details": {
+                "cached_tokens": 3072
+              },
+              "prompt_cache_hit_tokens": 3072,
+              "prompt_cache_miss_tokens": 371,
+              "reasoning_tokens": 38
+            },
+            "cost_usd": "0.00054558",
+            "cost_basis": "token estimate",
+            "request_seconds": 2.9,
+            "answer_ttft_seconds": null,
+            "total_seconds": 11.314
+          },
+          "elapsed_seconds": 30.2986
+        },
+        {
+          "type": "trace",
+          "data": {
+            "agent": "Supervisor",
+            "node": "request_understanding",
+            "plan": {
+              "scope": "in_scope",
+              "reply": null,
+              "external_companies": [],
+              "outputs": [
+                {
+                  "kind": "filing_explanation",
+                  "description": "Explain what AMD's FY2025 10-K/A amendment corrects relative to the original 10-K: identify each corrected disclosure or restated figure, the affected item/note within the filing, and the stated reason for the amendment. Use only the local filing corpus with S citations; do not browse.",
+                  "timeframe": "specified",
+                  "year": 2025,
+                  "start_date": null,
+                  "end_date": null,
+                  "external": false,
+                  "id": "R1"
+                }
+              ],
+              "timeframe": "specified",
+              "start_date": null,
+              "end_date": null,
+              "needs_prior_year": false
+            },
+            "reason": "Preserve every requested output independently of worker selection"
+          },
+          "elapsed_seconds": 30.299
+        },
+        {
+          "type": "trace",
+          "data": {
+            "agent": "Supervisor",
+            "node": "task_selection",
+            "live_intent": "none",
+            "matched_phrase": null,
+            "price_gap": false,
+            "decision": "Filings Research",
+            "reason": "Search filing evidence for requests outside a supported structured lookup",
+            "companies": [
+              "AMD"
+            ],
+            "selected_companies": [
+              "AMD"
+            ],
+            "years": [
+              2025
+            ],
+            "task": {
+              "requested_outputs": [
+                "Explain what AMD's FY2025 10-K/A amendment corrects relative to the original 10-K: identify each corrected disclosure or restated figure, the affected item/note within the filing, and the stated reason for the amendment. Use only the local filing corpus with S citations; do not browse."
+              ],
+              "required_workers": [
+                "research"
+              ],
+              "plan": [
+                {
+                  "worker": "research",
+                  "output": "filing_explanation",
+                  "reason": "Explain requested disclosure context after checked figures and risk evidence",
+                  "depends_on": []
+                }
+              ],
+              "completed_outputs": [],
+              "worker_outcomes": {},
+              "registered_evidence": {},
+              "missing_inputs": [],
+              "reported_gaps": [],
+              "followups": 0,
+              "tool_calls": 0,
+              "steps": 0,
+              "terminal": "running"
+            },
+            "limits": {
+              "steps": 7,
+              "followups": 1,
+              "model_tool_calls": 64,
+              "worker_seconds": 210
+            }
+          },
+          "elapsed_seconds": 30.2991
+        },
+        {
+          "type": "activity",
+          "data": {
+            "id": "plan",
+            "agent": "Supervisor",
+            "status": "completed",
+            "elapsed_ms": 12546
+          },
+          "elapsed_seconds": 30.2991
+        },
+        {
+          "type": "activity",
+          "data": {
+            "id": "worker-1",
+            "agent": "Filings Research",
+            "status": "running",
+            "task": "Explain requested disclosure context after checked figures and risk evidence",
+            "elapsed_ms": 12549
+          },
+          "elapsed_seconds": 30.3015
+        },
+        {
+          "type": "trace",
+          "data": {
+            "agent": "Supervisor",
+            "node": "handoff",
+            "decision": "Filings Research",
+            "reason": "Explain requested disclosure context after checked figures and risk evidence",
+            "depends_on": [],
+            "evidence": [],
+            "step": 1
+          },
+          "elapsed_seconds": 30.3015
+        },
+        {
+          "type": "tool",
+          "data": {
+            "name": "initial_retrieval",
+            "arguments": {
+              "question": "What does AMD's FY2025 10-K/A amendment correct? Use only the local filing corpus; do not browse.",
+              "companies": [
+                "AMD"
+              ],
+              "years": [
+                2025
+              ]
+            }
+          },
+          "elapsed_seconds": 30.3015
+        },
+        {
+          "type": "evidence",
+          "data": {
+            "sources": [
+              {
+                "source_id": "S1",
+                "chunk_id": "026933755674163a77382565d16d0149c6523b36e682560a5ffa521a1a91a4eb",
+                "text": "7.1 billion in 2024, primarily driven by a 15% increase in unit shipments of processors and a 31% increase in average selling price of processors, reflecting strong demand for AMD desktop and mobile Ryzen processors.” The corrected MD&A disclosure is included in Part II of this Amendment.\nExcept as described above, this Amendment does not amend, update or change any other items or disclosures contained in the Original Filing. This Amendment does not reflect or purport to reflect any information or events occurring after the date of the Original Filing nor does it modify or update the disclosures contained in the Original Filing that may be affected by subsequent events. Accordingly, this Amendment should be read in conjunction with the Original Filing and the Company’s other filings made with the SEC subsequent to the filing of the Original Filing.\nPART II",
+                "text_sha256": "f0225112341cafc712f1f52d1e811e70393f816bffb56c9a528bcb820138dd53",
+                "version": "amendment",
+                "canonical_url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000021/amd-20251227.htm",
+                "section": "other",
+                "page": 0,
+                "company": "AMD",
+                "kind": "filing",
+                "start": 6106,
+                "end": 6974,
+                "fiscal_year": 2025,
+                "document_id": "amd-0000002488-26-000021",
+                "form": "10-K/A",
+                "period_end": "2025-12-27",
+                "distance": 0.386202335357666,
+                "inspection_url": "/api/sources/026933755674163a77382565d16d0149c6523b36e682560a5ffa521a1a91a4eb"
+              },
+              {
+                "source_id": "S2",
+                "chunk_id": "41ce9ecdb53480f98fd2c42501213d8527c3e26122f52b21fe38e1c79fbdef7e",
+                "text": "make certain voluntary disclosures in this report and on our website, which are informed by various standards and frameworks (including standards for the measurement of underlying data), and the interests of various stakeholders. As such, these voluntary disclosures may not necessarily be “material” under the federal securities laws for SEC reporting purposes. Furthermore, much of this information is subject to methodological considerations or information, including from third-parties, that is still evolving and subject to change, and which AMD does not independently verify. For example, our disclosures based on any standards may change due to revisions in framework requirements, availability of information, changes in our business or applicable government policies, or other factors, some of which may be beyond our control.\n1\nTable of Contents\nReferences in this Annual Report on Form 10-K to “AMD,” “we,” “us,” “management,” “our” or the “Company” mean Advanced Micro Devices, Inc. and our consolidated subsidiaries.\nOverview\nAMD drives innovation in high performance and AI computing to solve the world’s most important challenges",
+                "page": 0,
+                "company": "AMD",
+                "text_sha256": "6817ef4c0babfc854211a04133624156a0de8045703a5550cc144941e3afd90c",
+                "version": "original",
+                "kind": "filing",
+                "start": 10438,
+                "period_end": "2025-12-27",
+                "form": "10-K",
+                "canonical_url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm",
+                "document_id": "amd-0000002488-26-000018",
+                "section": "other",
+                "fiscal_year": 2025,
+                "end": 11582,
+                "distance": 0.46805131435394287,
+                "inspection_url": "/api/sources/41ce9ecdb53480f98fd2c42501213d8527c3e26122f52b21fe38e1c79fbdef7e"
+              },
+              {
+                "source_id": "S3",
+                "chunk_id": "e95472515b2207eba08b61d200b5082a33affe7033e924e6ad66e9173c737ecf",
+                "text": "for Executive and Senior Vice Presidents Amended and Restated Effective August 19, 2025, , filed as Exhibit 10.75 to AMD’s Annual Report on Form 10-K for the fiscal year ended December 27, 2025, is hereby incorporated by reference. |\n| | | |\n| | | | | | | | | | | | | |\n| 19.1 | | | Advanced Micro Devices, Inc. Stock Trading Policy, filed as Exhibit 19.1 to AMD’s Annual Report on Form 10-K for the fiscal year ended December 27, 2025, is hereby incorporated by reference. |\n| | | |\n| 21 | | | List of AMD subsidiaries, filed as Exhibit 21 to AMD’s Annual Report on Form 10-K for the fiscal year ended December 27, 2025, is hereby incorporated by reference. |\n| | | |\n| 23 | | | Consent of Independent Registered Public Accounting Firm, filed as Exhibit 23 to AMD’s Annual Report on Form 10-K for the fiscal year ended December 27, 2025",
+                "start": 70412,
+                "form": "10-K/A",
+                "company": "AMD",
+                "period_end": "2025-12-27",
+                "section": "other",
+                "canonical_url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000021/amd-20251227.htm",
+                "document_id": "amd-0000002488-26-000021",
+                "text_sha256": "f0225112341cafc712f1f52d1e811e70393f816bffb56c9a528bcb820138dd53",
+                "version": "amendment",
+                "end": 71249,
+                "fiscal_year": 2025,
+                "kind": "filing",
+                "page": 0,
+                "distance": 0.47416532039642334,
+                "inspection_url": "/api/sources/e95472515b2207eba08b61d200b5082a33affe7033e924e6ad66e9173c737ecf"
+              },
+              {
+                "source_id": "S4",
+                "chunk_id": "f3476abb3be7d16cc1305537bd93d5da4a720a82a35646cbb4e4b314f266b5e8",
+                "text": "10-K for the fiscal year ended December 29, 2007, is hereby incorporated by reference. |\n| | | |\n| *10.7 | | Form of Change in Control Agreement, filed as Exhibit 10.11 to AMD’s Annual Report on Form 10-K for the fiscal year ended December 26, 2009, is hereby incorporated by reference. |\n| | | |\n| *10.8 | | Offer Letter, between Advanced Micro Devices, Inc. and Mark D. Papermaster, dated October 7, 2011, filed as Exhibit 10.63 to AMD’s Annual Report on Form 10-K for the period ended December 31, 2011, is hereby incorporated by reference. |\n| | | |\n| 10.9 | | Settlement Agreement, between Advanced Micro Devices, Inc. and Intel Corporation, dated November 11, 2009, filed as Exhibit 10.1 to AMD’s Current Report on Form 8-K dated November 11, 2009, is hereby incorporated by reference. |\n| | | |\n99\nTable of Contents\n| | | | | |",
+                "canonical_url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm",
+                "fiscal_year": 2025,
+                "kind": "filing",
+                "version": "original",
+                "period_end": "2025-12-27",
+                "end": 382501,
+                "text_sha256": "6817ef4c0babfc854211a04133624156a0de8045703a5550cc144941e3afd90c",
+                "page": 0,
+                "section": "other",
+                "document_id": "amd-0000002488-26-000018",
+                "form": "10-K",
+                "company": "AMD",
+                "start": 381667,
+                "distance": 0.4912506937980652,
+                "inspection_url": "/api/sources/f3476abb3be7d16cc1305537bd93d5da4a720a82a35646cbb4e4b314f266b5e8"
+              },
+              {
+                "source_id": "S5",
+                "chunk_id": "6e586de9e12c32b78c6c062996ed0bd93fae2854c3a85a33a74ca12d4cf581b9",
+                "text": "| | | $ | 1,900 |\nData Center\nData Center net revenue of $16.6 billion in 2025 increased by 32%, compared to net revenue of $12.6 billion in 2024. The increase was primarily driven by strong demand for our AMD EPYC™ processors and AMD Instinct™ GPU accelerators.\nData Center operating income was $3.6 billion in 2025, compared to operating income of $3.5 billion in 2024. The increase in operating income was primarily due to higher revenue, partially offset by higher cost of sales, approximately $440 million of net inventory and related charges associated with the U.S. government export control on AMD Instinct™ MI308 Data Center GPU products and higher operating expenses.\nClient and Gaming\nClient and Gaming net revenue of $14.6 billion in 2025 increased by 51%, compared to net revenue of $9.6 billion in 2024.\nClient net revenue of $10.6 billion in 2025 increased by 51%, compared to net revenue of $7.1 billion in",
+                "fiscal_year": 2025,
+                "company": "AMD",
+                "page": 0,
+                "period_end": "2025-12-27",
+                "form": "10-K",
+                "canonical_url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm",
+                "kind": "filing",
+                "section": "mda",
+                "end": 230676,
+                "document_id": "amd-0000002488-26-000018",
+                "start": 229754,
+                "text_sha256": "6817ef4c0babfc854211a04133624156a0de8045703a5550cc144941e3afd90c",
+                "version": "original",
+                "distance": 0.5621795654296875,
+                "inspection_url": "/api/sources/6e586de9e12c32b78c6c062996ed0bd93fae2854c3a85a33a74ca12d4cf581b9"
+              },
+              {
+                "source_id": "S6",
+                "chunk_id": "dca58d801c54728b1b85a2ad768bee7cc5244a8211acb2694969f2531c6e3fd3",
+                "text": "net revenue of $9.6 billion in 2024.\nClient net revenue of $10.6 billion in 2025 increased by 51%, compared to net revenue of $7.1 billion in 2024, primarily driven by a 31% increase in unit shipments of processors and a 15% increase in average selling price of processors, reflecting strong demand for AMD desktop and mobile Ryzen processors.\nGaming net revenue of $3.9 billion in 2025 increased by 51%, compared to net revenue of $2.6 billion in 2024. The increase was primarily driven by higher semi-custom revenue and strong demand of our Radeon™ gaming GPUs.\nClient and Gaming operating income was $2.9 billion in 2025, compared to operating income of $1.2 billion in 2024. The increase in operating income was primarily driven by higher revenue, partially offset by higher cost of sales and operating expenses.\n52\nTable of Contents\nEmbedded\nEmbedded net revenue of $3.5 billion in 2025 decreased by 3%, compared to net revenue of $3.6 billion in",
+                "fiscal_year": 2025,
+                "version": "original",
+                "document_id": "amd-0000002488-26-000018",
+                "canonical_url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm",
+                "start": 230535,
+                "text_sha256": "6817ef4c0babfc854211a04133624156a0de8045703a5550cc144941e3afd90c",
+                "company": "AMD",
+                "kind": "filing",
+                "form": "10-K",
+                "end": 231486,
+                "period_end": "2025-12-27",
+                "section": "mda",
+                "page": 0,
+                "distance": 0.5862610340118408,
+                "inspection_url": "/api/sources/dca58d801c54728b1b85a2ad768bee7cc5244a8211acb2694969f2531c6e3fd3"
+              },
+              {
+                "source_id": "S7",
+                "chunk_id": "b85c1aca137b716c121c4f9eb1e9ff270e2128015e3047dd68abd6566d82ec5b",
+                "text": "billion in 2025 increased by 32%, compared to net revenue of $12.6 billion in 2024. The increase was primarily driven by strong demand for our AMD EPYC™ processors and AMD Instinct™ GPU accelerators.\nData Center operating income was $3.6 billion in 2025, compared to operating income of $3.5 billion in 2024. The increase in operating income was primarily due to higher revenue, partially offset by higher cost of sales, approximately $440 million of net inventory and related charges associated with the U.S. government export control on AMD Instinct™ MI308 Data Center GPU products and higher operating expenses.\nClient and Gaming\nClient and Gaming net revenue of $14.6 billion in 2025 increased by 51%, compared to net revenue of $9.6 billion in 2024.\nClient net revenue of $10.6 billion in 2025 increased by 51%, compared to net revenue of $7.1 billion in 2024, primarily driven by a 15% increase in unit shipments of processors and a 31% increase",
+                "company": "AMD",
+                "page": 0,
+                "period_end": "2025-12-27",
+                "form": "10-K/A",
+                "section": "mda",
+                "start": 29510,
+                "text_sha256": "f0225112341cafc712f1f52d1e811e70393f816bffb56c9a528bcb820138dd53",
+                "canonical_url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000021/amd-20251227.htm",
+                "document_id": "amd-0000002488-26-000021",
+                "kind": "filing",
+                "version": "amendment",
+                "fiscal_year": 2025,
+                "end": 30461,
+                "distance": 0.5275907516479492,
+                "inspection_url": "/api/sources/b85c1aca137b716c121c4f9eb1e9ff270e2128015e3047dd68abd6566d82ec5b"
+              },
+              {
+                "source_id": "S8",
+                "chunk_id": "333ea270963fff944c8fed762548820d5a0e15c14969dbfb524d884cbafc814c",
+                "text": "| | 946 | |\nGross profit | 17,152 | | | | 12,725 | |\nGross margin | 50 | % | | 49 | %\nResearch and development | 8,091 | | | | 6,456 | |\nMarketing, general and administrative | 4,144 | | | | 2,735 | |\nAmortization of acquisition-related intangibles | 1,223 | | | | 1,448 | |\nInterest expense | (131) | | | | (92) | |\nOther income (expense), net | 577 | | | | 181 | |\nIncome tax provision (benefit) | (103) | | | | 381 | |\nIncome from discontinued operations, net of tax | 66 | | | | — | |\nGross Margin\nGross margin of 50% increased by 1% compared to 49% in 2024, primarily due to product mix, partially offset by approximately $440 million of net inventory and related charges associated with the U.S. government export control on AMD Instinct™ MI308 Data Center GP",
+                "form": "10-K/A",
+                "version": "amendment",
+                "fiscal_year": 2025,
+                "document_id": "amd-0000002488-26-000021",
+                "canonical_url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000021/amd-20251227.htm",
+                "end": 33331,
+                "section": "mda",
+                "page": 0,
+                "text_sha256": "f0225112341cafc712f1f52d1e811e70393f816bffb56c9a528bcb820138dd53",
+                "start": 32566,
+                "period_end": "2025-12-27",
+                "kind": "filing",
+                "company": "AMD",
+                "distance": 0.5826368927955627,
+                "inspection_url": "/api/sources/333ea270963fff944c8fed762548820d5a0e15c14969dbfb524d884cbafc814c"
+              },
+              {
+                "source_id": "S9",
+                "chunk_id": "ea268741878c96538d2cf47a81e689398434aefd7ff9023e66b6b3c614e85fe4",
+                "text": "Indenture governing 2.125% Convertible Senior Notes due 2026, including Form of 2.125% Note, between Advanced Micro Devices, Inc. and Wells Fargo Bank, N.A. dated September 14, 2016, filed as Exhibit 4.2 to AMD's Current Report on Form 8-K dated September 14, 2016, is hereby incorporated by reference. |\n| | | |\n| | | | | | | | | | | | | |\n| 4.4 | | First Supplemental Indenture by and among Advanced Micro Devices, Inc. and Wells Fargo Bank N.A., dated September 23, 2016, filed as Exhibit 4.1 to AMD's Quarterly Report on Form 10-Q for the fiscal quarter ended September 24, 2016, is hereby incorporated by reference. |\n| | | |\n| 4.5 | | Second Supplemental Indenture governing the Xilinx 2.2375% Senior Notes due 2030, by and among Xilinx, Inc., Advanced Micro Devices, Inc. and U.S. Bank",
+                "version": "amendment",
+                "start": 47796,
+                "text_sha256": "f0225112341cafc712f1f52d1e811e70393f816bffb56c9a528bcb820138dd53",
+                "kind": "filing",
+                "canonical_url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000021/amd-20251227.htm",
+                "fiscal_year": 2025,
+                "period_end": "2025-12-27",
+                "form": "10-K/A",
+                "end": 48588,
+                "company": "AMD",
+                "document_id": "amd-0000002488-26-000021",
+                "section": "other",
+                "page": 0,
+                "distance": 0.6284152269363403,
+                "inspection_url": "/api/sources/ea268741878c96538d2cf47a81e689398434aefd7ff9023e66b6b3c614e85fe4"
+              }
+            ]
+          },
+          "elapsed_seconds": 34.4103
+        },
+        {
+          "type": "trace",
+          "data": {
+            "node": "provider_route",
+            "agent": "Filings Research",
+            "request_id": "45fb6a81656e4064b9fe4f99b1d51fad",
+            "activity_id": "worker-1",
+            "invocation_id": "a0d216f2ed624bf79f5c8276c7ddbd11",
+            "round": 0,
+            "provider": "nebius",
+            "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+            "publisher": "DeepSeek",
+            "rule": "complex_evidence",
+            "reason": "Capability: comparison, mixed evidence, tool orchestration, risk alignment or large context; Historical filing research using local evidence",
+            "context_limit": 1024000,
+            "policy": "m11-v3",
+            "task_context": {
+              "request_id": "45fb6a81656e4064b9fe4f99b1d51fad",
+              "activity_id": "worker-1",
+              "phase": "worker",
+              "companies": 1,
+              "years": 1,
+              "output": "filing_explanation",
+              "evidence_kinds": [],
+              "source_conflict": true
+            },
+            "input_token_bound": 27092,
+            "max_output_tokens": 32768,
+            "maximum_cost_usd": "0.01296792",
+            "queue_seconds": 0.001
+          },
+          "elapsed_seconds": 34.4106
+        },
+        {
+          "type": "trace",
+          "data": {
+            "node": "provider_usage",
+            "agent": "Filings Research",
+            "activity_id": "worker-1",
+            "invocation_id": "a0d216f2ed624bf79f5c8276c7ddbd11",
+            "provider": "nebius",
+            "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+            "round": 0,
+            "usage": {
+              "prompt_tokens": 7095,
+              "total_tokens": 7786,
+              "completion_tokens": 691,
+              "completion_tokens_details": {
+                "reasoning_tokens": 562
+              },
+              "prompt_tokens_details": null,
+              "prompt_cache_hit_tokens": 0,
+              "prompt_cache_miss_tokens": 7095,
+              "reasoning_tokens": 562
+            },
+            "cost_usd": "0.00118678",
+            "cost_basis": "token estimate",
+            "request_seconds": 6.506,
+            "answer_ttft_seconds": null,
+            "total_seconds": 6.521
+          },
+          "elapsed_seconds": 40.9027
+        },
+        {
+          "type": "tool",
+          "data": {
+            "name": "search_sources",
+            "arguments": {
+              "query": "Amendment corrects typographical error MD&A Client net revenue unit shipments average selling price",
+              "company": "AMD",
+              "year": 2025,
+              "form": "10-K/A",
+              "version": "amendment"
+            }
+          },
+          "elapsed_seconds": 40.9028
+        },
+        {
+          "type": "evidence",
+          "data": {
+            "sources": [
+              {
+                "source_id": "S10",
+                "chunk_id": "e01380d73522ded6c0e8fceba2f543e21718eb271f8bf8177d5d0c76c3b8e7ad",
+                "text": "to its Annual Report on Form 10-K for the fiscal year ended December 27, 2025, previously filed with the Securities and Exchange Commission (“SEC”) on February 4, 2026 (the “Original Filing”), solely for the purpose of correcting an inadvertent error in the presentation of certain numerical disclosures in the Management’s Discussion and Analysis of Financial Condition and Results of Operations (“MD&A”). After filing the Original Filing, the Company identified that the year-over-year changes in average selling price (“ASP”) and unit shipment figures within the Client revenue disclosure were inadvertently transposed, resulting in an incorrect depiction of the year‑over‑year changes in ASP and unit shipments. The correct presentation is “Client net revenue of $10.6 billion in 2025 increased by 51%, compared to net revenue of $7.1 billion in 2024, primarily driven by a 15% increase in unit shipments of processors and a 31% increase in average selling price of processors, reflecting strong demand for AMD desktop and",
+                "fiscal_year": 2025,
+                "document_id": "amd-0000002488-26-000021",
+                "company": "AMD",
+                "page": 0,
+                "end": 6297,
+                "section": "other",
+                "start": 5271,
+                "kind": "filing",
+                "form": "10-K/A",
+                "version": "amendment",
+                "canonical_url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000021/amd-20251227.htm",
+                "text_sha256": "f0225112341cafc712f1f52d1e811e70393f816bffb56c9a528bcb820138dd53",
+                "period_end": "2025-12-27",
+                "distance": 0.37038153409957886,
+                "inspection_url": "/api/sources/e01380d73522ded6c0e8fceba2f543e21718eb271f8bf8177d5d0c76c3b8e7ad"
+              },
+              {
+                "source_id": "S8",
+                "chunk_id": "333ea270963fff944c8fed762548820d5a0e15c14969dbfb524d884cbafc814c",
+                "text": "| | 946 | |\nGross profit | 17,152 | | | | 12,725 | |\nGross margin | 50 | % | | 49 | %\nResearch and development | 8,091 | | | | 6,456 | |\nMarketing, general and administrative | 4,144 | | | | 2,735 | |\nAmortization of acquisition-related intangibles | 1,223 | | | | 1,448 | |\nInterest expense | (131) | | | | (92) | |\nOther income (expense), net | 577 | | | | 181 | |\nIncome tax provision (benefit) | (103) | | | | 381 | |\nIncome from discontinued operations, net of tax | 66 | | | | — | |\nGross Margin\nGross margin of 50% increased by 1% compared to 49% in 2024, primarily due to product mix, partially offset by approximately $440 million of net inventory and related charges associated with the U.S. government export control on AMD Instinct™ MI308 Data Center GP",
+                "form": "10-K/A",
+                "version": "amendment",
+                "fiscal_year": 2025,
+                "document_id": "amd-0000002488-26-000021",
+                "canonical_url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000021/amd-20251227.htm",
+                "end": 33331,
+                "section": "mda",
+                "page": 0,
+                "text_sha256": "f0225112341cafc712f1f52d1e811e70393f816bffb56c9a528bcb820138dd53",
+                "start": 32566,
+                "period_end": "2025-12-27",
+                "kind": "filing",
+                "company": "AMD",
+                "distance": 0.5826368927955627,
+                "inspection_url": "/api/sources/333ea270963fff944c8fed762548820d5a0e15c14969dbfb524d884cbafc814c"
+              },
+              {
+                "source_id": "S11",
+                "chunk_id": "b5eded304eeae318a71288a0d429c50fc80a453974b249fa43c505177b9eedb1",
+                "text": "most significant to the presentation of our financial statements and require the most difficult, subjective and complex judgments.\nRevenue Allowances. Revenue contracts with our customers include variable amounts which we evaluate under ASC 606-10-32-8 through 14 in order to determine the net amount of consideration to which we are entitled and which we recognize as revenue. We determine the net amount of consideration to which we are entitled by estimating the most likely amount of consideration we expect to receive from the customer after adjustments to the contract price for rights of return and rebates to our original equipment manufacturer (OEM) and original design manufacturer (ODM) customers and rights of return, rebates and price protection on unsold merchandise to our distributor customers.\nWe base our determination of necessary adjustments to the contract price by reference to actual historical activity and experience, including actual historical returns, rebates and credits issued to OEM and distributor customers adjusted, as applicable, to include adjustments, if any, for known events or current economic conditions, or both.\nOur estimates of necessary adjustments for distributor price incentives and",
+                "page": 0,
+                "fiscal_year": 2025,
+                "version": "amendment",
+                "end": 18761,
+                "period_end": "2025-12-27",
+                "start": 17531,
+                "form": "10-K/A",
+                "kind": "filing",
+                "canonical_url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000021/amd-20251227.htm",
+                "section": "mda",
+                "document_id": "amd-0000002488-26-000021",
+                "text_sha256": "f0225112341cafc712f1f52d1e811e70393f816bffb56c9a528bcb820138dd53",
+                "company": "AMD",
+                "distance": 0.5255534052848816,
+                "inspection_url": "/api/sources/b5eded304eeae318a71288a0d429c50fc80a453974b249fa43c505177b9eedb1"
+              },
+              {
+                "source_id": "S12",
+                "chunk_id": "b6c473a09247adc609ad3fe50ad902018b4fc04af9300d1504574a612c39f55f",
+                "text": "66% in 2024. We expect that international sales will continue to be a significant portion of total sales in the foreseeable future. Substantially all of our sales transactions are denominated in U.S. dollars.\nComparison of Gross Margin, Expenses, Interest Expense, Other Income (expense) and Income Taxes\nThe following is a summary of certain Consolidated Statement of Operations data for 2025 and 2024:\n| | | | | | | | | | | | | | | | |\n| December 27, 2025 | | | December 28, 2024 |\n| (In millions, except for percentages)\nNet revenue | $ | 34,639 | | | | $ | 25,785 | |\nCost of sales | 16,456 | | | | 12,114 | |\nAmortization of acquisition-related intangibles | 1,031 | | | | 946 | |\nGross profit | 17,152 | | | | 12,725 | |\nGross margin | 50 | % | | 49 | %\nResearch and development | 8,09",
+                "end": 32683,
+                "company": "AMD",
+                "kind": "filing",
+                "page": 0,
+                "period_end": "2025-12-27",
+                "form": "10-K/A",
+                "document_id": "amd-0000002488-26-000021",
+                "canonical_url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000021/amd-20251227.htm",
+                "fiscal_year": 2025,
+                "start": 31892,
+                "section": "mda",
+                "text_sha256": "f0225112341cafc712f1f52d1e811e70393f816bffb56c9a528bcb820138dd53",
+                "version": "amendment",
+                "distance": 0.5256795883178711,
+                "inspection_url": "/api/sources/b6c473a09247adc609ad3fe50ad902018b4fc04af9300d1504574a612c39f55f"
+              },
+              {
+                "source_id": "S1",
+                "chunk_id": "026933755674163a77382565d16d0149c6523b36e682560a5ffa521a1a91a4eb",
+                "text": "7.1 billion in 2024, primarily driven by a 15% increase in unit shipments of processors and a 31% increase in average selling price of processors, reflecting strong demand for AMD desktop and mobile Ryzen processors.” The corrected MD&A disclosure is included in Part II of this Amendment.\nExcept as described above, this Amendment does not amend, update or change any other items or disclosures contained in the Original Filing. This Amendment does not reflect or purport to reflect any information or events occurring after the date of the Original Filing nor does it modify or update the disclosures contained in the Original Filing that may be affected by subsequent events. Accordingly, this Amendment should be read in conjunction with the Original Filing and the Company’s other filings made with the SEC subsequent to the filing of the Original Filing.\nPART II",
+                "text_sha256": "f0225112341cafc712f1f52d1e811e70393f816bffb56c9a528bcb820138dd53",
+                "version": "amendment",
+                "canonical_url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000021/amd-20251227.htm",
+                "section": "other",
+                "page": 0,
+                "company": "AMD",
+                "kind": "filing",
+                "start": 6106,
+                "end": 6974,
+                "fiscal_year": 2025,
+                "document_id": "amd-0000002488-26-000021",
+                "form": "10-K/A",
+                "period_end": "2025-12-27",
+                "distance": 0.386202335357666,
+                "inspection_url": "/api/sources/026933755674163a77382565d16d0149c6523b36e682560a5ffa521a1a91a4eb"
+              },
+              {
+                "source_id": "S13",
+                "chunk_id": "027df151bbb7c5c104dc8710aa8235394a945954f7020d97ecca2d94b48f16dd",
+                "text": "decreased by 3%, compared to net revenue of $3.6 billion in 2024. Net revenue decreased as certain end market demand remained mixed.\nEmbedded operating income was $1.2 billion in 2025, compared to operating income of $1.4 billion in 2024. The decrease in operating income was primarily driven by lower revenue.\nAll Other\nAll Other operating loss of $4.0 billion in 2025 primarily consisted of $2.3 billion of amortization of acquisition-related intangibles and $1.6 billion of stock-based compensation expense. All Other operating loss of $4.2 billion in 2024 primarily consisted of $2.4 billion of amortization of acquisition-related intangibles and $1.4 billion of stock-based compensation expense.\nInternational Sales\nInternational sales as a percentage of net revenue were 67% in 2025 and 66% in 2024. We expect that international sales will continue to be a significant portion of total sales in the foreseeable future. Substantially all of our sales transactions are denominated in U",
+                "kind": "filing",
+                "period_end": "2025-12-27",
+                "section": "mda",
+                "canonical_url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000021/amd-20251227.htm",
+                "end": 32088,
+                "start": 31099,
+                "company": "AMD",
+                "form": "10-K/A",
+                "page": 0,
+                "version": "amendment",
+                "document_id": "amd-0000002488-26-000021",
+                "fiscal_year": 2025,
+                "text_sha256": "f0225112341cafc712f1f52d1e811e70393f816bffb56c9a528bcb820138dd53",
+                "distance": 0.5602656006813049,
+                "inspection_url": "/api/sources/027df151bbb7c5c104dc8710aa8235394a945954f7020d97ecca2d94b48f16dd"
+              }
+            ],
+            "retrieval_coverage": [
+              {
+                "company": "AMD",
+                "fiscal_year": 2025,
+                "passages": 6
+              }
+            ]
+          },
+          "elapsed_seconds": 41.1884
+        },
+        {
+          "type": "trace",
+          "data": {
+            "node": "provider_route",
+            "agent": "Filings Research",
+            "request_id": "45fb6a81656e4064b9fe4f99b1d51fad",
+            "activity_id": "worker-1",
+            "invocation_id": "a0d216f2ed624bf79f5c8276c7ddbd11",
+            "round": 1,
+            "provider": "nebius",
+            "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+            "publisher": "DeepSeek",
+            "rule": "complex_evidence",
+            "reason": "Capability: comparison, mixed evidence, tool orchestration, risk alignment or large context; Historical filing research using local evidence",
+            "context_limit": 1024000,
+            "policy": "m11-v3",
+            "task_context": {
+              "request_id": "45fb6a81656e4064b9fe4f99b1d51fad",
+              "activity_id": "worker-1",
+              "phase": "worker",
+              "companies": 1,
+              "years": 1,
+              "output": "filing_explanation",
+              "evidence_kinds": [],
+              "source_conflict": true
+            },
+            "input_token_bound": 38037,
+            "max_output_tokens": 32768,
+            "maximum_cost_usd": "0.01450022",
+            "queue_seconds": 0.001
+          },
+          "elapsed_seconds": 41.1885
+        },
+        {
+          "type": "trace",
+          "data": {
+            "node": "provider_usage",
+            "agent": "Filings Research",
+            "activity_id": "worker-1",
+            "invocation_id": "a0d216f2ed624bf79f5c8276c7ddbd11",
+            "provider": "nebius",
+            "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+            "round": 1,
+            "usage": {
+              "prompt_tokens": 10379,
+              "total_tokens": 10778,
+              "completion_tokens": 399,
+              "completion_tokens_details": {
+                "reasoning_tokens": 338
+              },
+              "prompt_tokens_details": {
+                "cached_tokens": 6912
+              },
+              "prompt_cache_hit_tokens": 6912,
+              "prompt_cache_miss_tokens": 3467,
+              "reasoning_tokens": 338
+            },
+            "cost_usd": "0.00156478",
+            "cost_basis": "token estimate",
+            "request_seconds": 4.502,
+            "answer_ttft_seconds": null,
+            "total_seconds": 11.305
+          },
+          "elapsed_seconds": 45.687
+        },
+        {
+          "type": "tool",
+          "data": {
+            "name": "report_outcome",
+            "arguments": {
+              "status": "complete",
+              "missing": []
+            }
+          },
+          "elapsed_seconds": 45.6871
+        },
+        {
+          "type": "evidence",
+          "data": {
+            "status": "complete",
+            "missing_outputs": []
+          },
+          "elapsed_seconds": 45.6871
+        },
+        {
+          "type": "trace",
+          "data": {
+            "node": "provider_route",
+            "agent": "Filings Research",
+            "request_id": "45fb6a81656e4064b9fe4f99b1d51fad",
+            "activity_id": "worker-1",
+            "invocation_id": "a0d216f2ed624bf79f5c8276c7ddbd11",
+            "round": 2,
+            "provider": "nebius",
+            "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+            "publisher": "DeepSeek",
+            "rule": "complex_evidence",
+            "reason": "Capability: comparison, mixed evidence, tool orchestration, risk alignment or large context; Historical filing research using local evidence",
+            "context_limit": 1024000,
+            "policy": "m11-v3",
+            "task_context": {
+              "request_id": "45fb6a81656e4064b9fe4f99b1d51fad",
+              "activity_id": "worker-1",
+              "phase": "worker",
+              "companies": 1,
+              "years": 1,
+              "output": "filing_explanation",
+              "evidence_kinds": [],
+              "source_conflict": true
+            },
+            "input_token_bound": 37067,
+            "max_output_tokens": 32768,
+            "maximum_cost_usd": "0.01436442",
+            "queue_seconds": 0.001
+          },
+          "elapsed_seconds": 45.6876
+        },
+        {
+          "type": "token",
+          "data": "AMD filed",
+          "elapsed_seconds": 47.6834
+        },
+        {
+          "type": "token",
+          "data": " a",
+          "elapsed_seconds": 47.7053
+        },
+        {
+          "type": "token",
+          "data": " 10-K/A",
+          "elapsed_seconds": 47.7288
+        },
+        {
+          "type": "token",
+          "data": " on February",
+          "elapsed_seconds": 47.7476
+        },
+        {
+          "type": "token",
+          "data": " 4",
+          "elapsed_seconds": 47.7697
+        },
+        {
+          "type": "token",
+          "data": ", 2026, solely",
+          "elapsed_seconds": 47.7954
+        },
+        {
+          "type": "token",
+          "data": " to correct an",
+          "elapsed_seconds": 47.8155
+        },
+        {
+          "type": "token",
+          "data": " inadvertent typ",
+          "elapsed_seconds": 47.8353
+        },
+        {
+          "type": "token",
+          "data": "ographical error in",
+          "elapsed_seconds": 47.9889
+        },
+        {
+          "type": "token",
+          "data": " the Client",
+          "elapsed_seconds": 48.0305
+        },
+        {
+          "type": "token",
+          "data": " revenue",
+          "elapsed_seconds": 48.0565
+        },
+        {
+          "type": "token",
+          "data": " disclosure within Management",
+          "elapsed_seconds": 48.0781
+        },
+        {
+          "type": "token",
+          "data": "'s",
+          "elapsed_seconds": 48.1041
+        },
+        {
+          "type": "token",
+          "data": " Discussion and Analysis (",
+          "elapsed_seconds": 48.1219
+        },
+        {
+          "type": "token",
+          "data": "MD&A) in Part",
+          "elapsed_seconds": 48.1439
+        },
+        {
+          "type": "token",
+          "data": " II of the filing",
+          "elapsed_seconds": 48.166
+        },
+        {
+          "type": "token",
+          "data": " [S10][",
+          "elapsed_seconds": 48.1867
+        },
+        {
+          "type": "token",
+          "data": "S1]. \n\n",
+          "elapsed_seconds": 48.2094
+        },
+        {
+          "type": "token",
+          "data": "The corrected",
+          "elapsed_seconds": 48.2356
+        },
+        {
+          "type": "token",
+          "data": " disclosure is:",
+          "elapsed_seconds": 48.2544
+        },
+        {
+          "type": "token",
+          "data": " \"Client net revenue of $",
+          "elapsed_seconds": 48.2762
+        },
+        {
+          "type": "token",
+          "data": "10.6 billion in ",
+          "elapsed_seconds": 48.2987
+        },
+        {
+          "type": "token",
+          "data": "2025 increased by 51",
+          "elapsed_seconds": 48.3221
+        },
+        {
+          "type": "token",
+          "data": "%, compared to net",
+          "elapsed_seconds": 48.3449
+        },
+        {
+          "type": "token",
+          "data": " revenue of $7.1",
+          "elapsed_seconds": 48.3676
+        },
+        {
+          "type": "token",
+          "data": " billion in 2024,",
+          "elapsed_seconds": 48.3936
+        },
+        {
+          "type": "token",
+          "data": " primarily driven by a 15",
+          "elapsed_seconds": 48.4135
+        },
+        {
+          "type": "token",
+          "data": "% increase in unit",
+          "elapsed_seconds": 48.4368
+        },
+        {
+          "type": "token",
+          "data": " shipments of processors and a",
+          "elapsed_seconds": 48.4562
+        },
+        {
+          "type": "token",
+          "data": " 31% increase in average",
+          "elapsed_seconds": 48.4779
+        },
+        {
+          "type": "token",
+          "data": " selling price of processors\"",
+          "elapsed_seconds": 48.5063
+        },
+        {
+          "type": "token",
+          "data": " [S10]. The original",
+          "elapsed_seconds": 48.528
+        },
+        {
+          "type": "token",
+          "data": " filing had the year",
+          "elapsed_seconds": 48.5483
+        },
+        {
+          "type": "token",
+          "data": "-over-year changes in",
+          "elapsed_seconds": 48.569
+        },
+        {
+          "type": "token",
+          "data": " average",
+          "elapsed_seconds": 48.5937
+        },
+        {
+          "type": "token",
+          "data": " selling price (ASP) and",
+          "elapsed_seconds": 48.614
+        },
+        {
+          "type": "token",
+          "data": " unit shipments transposed; the",
+          "elapsed_seconds": 48.6379
+        },
+        {
+          "type": "token",
+          "data": " correct presentation attributes a",
+          "elapsed_seconds": 48.6636
+        },
+        {
+          "type": "token",
+          "data": " 15% increase to",
+          "elapsed_seconds": 48.6839
+        },
+        {
+          "type": "token",
+          "data": " unit shipments and a 31",
+          "elapsed_seconds": 48.7072
+        },
+        {
+          "type": "token",
+          "data": "% increase to ASP",
+          "elapsed_seconds": 48.7275
+        },
+        {
+          "type": "token",
+          "data": " [S10][",
+          "elapsed_seconds": 48.7523
+        },
+        {
+          "type": "token",
+          "data": "S5][",
+          "elapsed_seconds": 48.7764
+        },
+        {
+          "type": "token",
+          "data": "S6]. The corrected",
+          "elapsed_seconds": 48.7999
+        },
+        {
+          "type": "token",
+          "data": " MD&A disclosure",
+          "elapsed_seconds": 48.8235
+        },
+        {
+          "type": "token",
+          "data": " is included in Part",
+          "elapsed_seconds": 48.8428
+        },
+        {
+          "type": "token",
+          "data": " II of the Amendment",
+          "elapsed_seconds": 48.8657
+        },
+        {
+          "type": "token",
+          "data": " [S1].",
+          "elapsed_seconds": 48.8875
+        },
+        {
+          "type": "token",
+          "data": " \n\nThe Amendment",
+          "elapsed_seconds": 48.9107
+        },
+        {
+          "type": "token",
+          "data": " does",
+          "elapsed_seconds": 48.9404
+        },
+        {
+          "type": "token",
+          "data": " not amend, update",
+          "elapsed_seconds": 48.9572
+        },
+        {
+          "type": "token",
+          "data": ", or change any other items",
+          "elapsed_seconds": 48.9877
+        },
+        {
+          "type": "token",
+          "data": " or disclosures in the original",
+          "elapsed_seconds": 49.0013
+        },
+        {
+          "type": "token",
+          "data": " ",
+          "elapsed_seconds": 49.0239
+        },
+        {
+          "type": "token",
+          "data": "10-K, does",
+          "elapsed_seconds": 49.0452
+        },
+        {
+          "type": "token",
+          "data": " not reflect events",
+          "elapsed_seconds": 49.0724
+        },
+        {
+          "type": "token",
+          "data": " after the original",
+          "elapsed_seconds": 49.0923
+        },
+        {
+          "type": "token",
+          "data": " filing date",
+          "elapsed_seconds": 49.1156
+        },
+        {
+          "type": "token",
+          "data": ", and does not modify",
+          "elapsed_seconds": 49.3142
+        },
+        {
+          "type": "token",
+          "data": " or update",
+          "elapsed_seconds": 49.3149
+        },
+        {
+          "type": "token",
+          "data": " disclosures affected by subsequent",
+          "elapsed_seconds": 49.335
+        },
+        {
+          "type": "token",
+          "data": " events [S1]. \n\n",
+          "elapsed_seconds": 49.3633
+        },
+        {
+          "type": "token",
+          "data": "This is the only",
+          "elapsed_seconds": 49.3904
+        },
+        {
+          "type": "token",
+          "data": " identified",
+          "elapsed_seconds": 49.4109
+        },
+        {
+          "type": "token",
+          "data": " correction; no other rest",
+          "elapsed_seconds": 49.4313
+        },
+        {
+          "type": "token",
+          "data": "ated figures or affected",
+          "elapsed_seconds": 49.4518
+        },
+        {
+          "type": "token",
+          "data": " notes were identified within the retrieved",
+          "elapsed_seconds": 49.4825
+        },
+        {
+          "type": "token",
+          "data": " corpus.",
+          "elapsed_seconds": 49.5106
+        },
+        {
+          "type": "trace",
+          "data": {
+            "node": "provider_usage",
+            "agent": "Filings Research",
+            "activity_id": "worker-1",
+            "invocation_id": "a0d216f2ed624bf79f5c8276c7ddbd11",
+            "provider": "nebius",
+            "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+            "round": 2,
+            "usage": {
+              "prompt_tokens": 9856,
+              "total_tokens": 10121,
+              "completion_tokens": 265,
+              "completion_tokens_details": {
+                "reasoning_tokens": 1
+              },
+              "prompt_tokens_details": null,
+              "prompt_cache_hit_tokens": 0,
+              "prompt_cache_miss_tokens": 9856,
+              "reasoning_tokens": 1
+            },
+            "cost_usd": "0.00145404",
+            "cost_basis": "token estimate",
+            "request_seconds": 3.829,
+            "answer_ttft_seconds": 13.302,
+            "total_seconds": 15.137
+          },
+          "elapsed_seconds": 49.5167
+        },
+        {
+          "type": "sources",
+          "data": [
+            {
+              "source_id": "S1",
+              "chunk_id": "026933755674163a77382565d16d0149c6523b36e682560a5ffa521a1a91a4eb",
+              "text": "7.1 billion in 2024, primarily driven by a 15% increase in unit shipments of processors and a 31% increase in average selling price of processors, reflecting strong demand for AMD desktop and mobile Ryzen processors.” The corrected MD&A disclosure is included in Part II of this Amendment.\nExcept as described above, this Amendment does not amend, update or change any other items or disclosures contained in the Original Filing. This Amendment does not reflect or purport to reflect any information or events occurring after the date of the Original Filing nor does it modify or update the disclosures contained in the Original Filing that may be affected by subsequent events. Accordingly, this Amendment should be read in conjunction with the Original Filing and the Company’s other filings made with the SEC subsequent to the filing of the Original Filing.\nPART II",
+              "text_sha256": "f0225112341cafc712f1f52d1e811e70393f816bffb56c9a528bcb820138dd53",
+              "version": "amendment",
+              "canonical_url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000021/amd-20251227.htm",
+              "section": "other",
+              "page": 0,
+              "company": "AMD",
+              "kind": "filing",
+              "start": 6106,
+              "end": 6974,
+              "fiscal_year": 2025,
+              "document_id": "amd-0000002488-26-000021",
+              "form": "10-K/A",
+              "period_end": "2025-12-27",
+              "distance": 0.386202335357666,
+              "inspection_url": "/api/sources/026933755674163a77382565d16d0149c6523b36e682560a5ffa521a1a91a4eb"
+            },
+            {
+              "source_id": "S5",
+              "chunk_id": "6e586de9e12c32b78c6c062996ed0bd93fae2854c3a85a33a74ca12d4cf581b9",
+              "text": "| | | $ | 1,900 |\nData Center\nData Center net revenue of $16.6 billion in 2025 increased by 32%, compared to net revenue of $12.6 billion in 2024. The increase was primarily driven by strong demand for our AMD EPYC™ processors and AMD Instinct™ GPU accelerators.\nData Center operating income was $3.6 billion in 2025, compared to operating income of $3.5 billion in 2024. The increase in operating income was primarily due to higher revenue, partially offset by higher cost of sales, approximately $440 million of net inventory and related charges associated with the U.S. government export control on AMD Instinct™ MI308 Data Center GPU products and higher operating expenses.\nClient and Gaming\nClient and Gaming net revenue of $14.6 billion in 2025 increased by 51%, compared to net revenue of $9.6 billion in 2024.\nClient net revenue of $10.6 billion in 2025 increased by 51%, compared to net revenue of $7.1 billion in",
+              "fiscal_year": 2025,
+              "company": "AMD",
+              "page": 0,
+              "period_end": "2025-12-27",
+              "form": "10-K",
+              "canonical_url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm",
+              "kind": "filing",
+              "section": "mda",
+              "end": 230676,
+              "document_id": "amd-0000002488-26-000018",
+              "start": 229754,
+              "text_sha256": "6817ef4c0babfc854211a04133624156a0de8045703a5550cc144941e3afd90c",
+              "version": "original",
+              "distance": 0.5621795654296875,
+              "inspection_url": "/api/sources/6e586de9e12c32b78c6c062996ed0bd93fae2854c3a85a33a74ca12d4cf581b9"
+            },
+            {
+              "source_id": "S6",
+              "chunk_id": "dca58d801c54728b1b85a2ad768bee7cc5244a8211acb2694969f2531c6e3fd3",
+              "text": "net revenue of $9.6 billion in 2024.\nClient net revenue of $10.6 billion in 2025 increased by 51%, compared to net revenue of $7.1 billion in 2024, primarily driven by a 31% increase in unit shipments of processors and a 15% increase in average selling price of processors, reflecting strong demand for AMD desktop and mobile Ryzen processors.\nGaming net revenue of $3.9 billion in 2025 increased by 51%, compared to net revenue of $2.6 billion in 2024. The increase was primarily driven by higher semi-custom revenue and strong demand of our Radeon™ gaming GPUs.\nClient and Gaming operating income was $2.9 billion in 2025, compared to operating income of $1.2 billion in 2024. The increase in operating income was primarily driven by higher revenue, partially offset by higher cost of sales and operating expenses.\n52\nTable of Contents\nEmbedded\nEmbedded net revenue of $3.5 billion in 2025 decreased by 3%, compared to net revenue of $3.6 billion in",
+              "fiscal_year": 2025,
+              "version": "original",
+              "document_id": "amd-0000002488-26-000018",
+              "canonical_url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm",
+              "start": 230535,
+              "text_sha256": "6817ef4c0babfc854211a04133624156a0de8045703a5550cc144941e3afd90c",
+              "company": "AMD",
+              "kind": "filing",
+              "form": "10-K",
+              "end": 231486,
+              "period_end": "2025-12-27",
+              "section": "mda",
+              "page": 0,
+              "distance": 0.5862610340118408,
+              "inspection_url": "/api/sources/dca58d801c54728b1b85a2ad768bee7cc5244a8211acb2694969f2531c6e3fd3"
+            },
+            {
+              "source_id": "S10",
+              "chunk_id": "e01380d73522ded6c0e8fceba2f543e21718eb271f8bf8177d5d0c76c3b8e7ad",
+              "text": "to its Annual Report on Form 10-K for the fiscal year ended December 27, 2025, previously filed with the Securities and Exchange Commission (“SEC”) on February 4, 2026 (the “Original Filing”), solely for the purpose of correcting an inadvertent error in the presentation of certain numerical disclosures in the Management’s Discussion and Analysis of Financial Condition and Results of Operations (“MD&A”). After filing the Original Filing, the Company identified that the year-over-year changes in average selling price (“ASP”) and unit shipment figures within the Client revenue disclosure were inadvertently transposed, resulting in an incorrect depiction of the year‑over‑year changes in ASP and unit shipments. The correct presentation is “Client net revenue of $10.6 billion in 2025 increased by 51%, compared to net revenue of $7.1 billion in 2024, primarily driven by a 15% increase in unit shipments of processors and a 31% increase in average selling price of processors, reflecting strong demand for AMD desktop and",
+              "fiscal_year": 2025,
+              "document_id": "amd-0000002488-26-000021",
+              "company": "AMD",
+              "page": 0,
+              "end": 6297,
+              "section": "other",
+              "start": 5271,
+              "kind": "filing",
+              "form": "10-K/A",
+              "version": "amendment",
+              "canonical_url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000021/amd-20251227.htm",
+              "text_sha256": "f0225112341cafc712f1f52d1e811e70393f816bffb56c9a528bcb820138dd53",
+              "period_end": "2025-12-27",
+              "distance": 0.37038153409957886,
+              "inspection_url": "/api/sources/e01380d73522ded6c0e8fceba2f543e21718eb271f8bf8177d5d0c76c3b8e7ad"
+            }
+          ],
+          "elapsed_seconds": 49.5919
+        },
+        {
+          "type": "trace",
+          "data": {
+            "agent": "Supervisor",
+            "node": "worker_outcome",
+            "worker": "research",
+            "outcome": "completed",
+            "evidence_count": 13,
+            "tool_calls": 2,
+            "missing_inputs": []
+          },
+          "elapsed_seconds": 49.592
+        },
+        {
+          "type": "activity",
+          "data": {
+            "id": "worker-1",
+            "agent": "Filings Research",
+            "status": "completed",
+            "sources": [
+              {
+                "source_id": "S1",
+                "chunk_id": "026933755674163a77382565d16d0149c6523b36e682560a5ffa521a1a91a4eb",
+                "text": "7.1 billion in 2024, primarily driven by a 15% increase in unit shipments of processors and a 31% increase in average selling price of processors, reflecting strong demand for AMD desktop and mobile Ryzen processors.” The corrected MD&A disclosure is included in Part II of this Amendment.\nExcept as described above, this Amendment does not amend, update or change any other items or disclosures contained in the Original Filing. This Amendment does not reflect or purport to reflect any information or events occurring after the date of the Original Filing nor does it modify or update the disclosures contained in the Original Filing that may be affected by subsequent events. Accordingly, this Amendment should be read in conjunction with the Original Filing and the Company’s other filings made with the SEC subsequent to the filing of the Original Filing.\nPART II",
+                "text_sha256": "f0225112341cafc712f1f52d1e811e70393f816bffb56c9a528bcb820138dd53",
+                "version": "amendment",
+                "canonical_url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000021/amd-20251227.htm",
+                "section": "other",
+                "page": 0,
+                "company": "AMD",
+                "kind": "filing",
+                "start": 6106,
+                "end": 6974,
+                "fiscal_year": 2025,
+                "document_id": "amd-0000002488-26-000021",
+                "form": "10-K/A",
+                "period_end": "2025-12-27",
+                "distance": 0.386202335357666,
+                "inspection_url": "/api/sources/026933755674163a77382565d16d0149c6523b36e682560a5ffa521a1a91a4eb"
+              },
+              {
+                "source_id": "S10",
+                "chunk_id": "e01380d73522ded6c0e8fceba2f543e21718eb271f8bf8177d5d0c76c3b8e7ad",
+                "text": "to its Annual Report on Form 10-K for the fiscal year ended December 27, 2025, previously filed with the Securities and Exchange Commission (“SEC”) on February 4, 2026 (the “Original Filing”), solely for the purpose of correcting an inadvertent error in the presentation of certain numerical disclosures in the Management’s Discussion and Analysis of Financial Condition and Results of Operations (“MD&A”). After filing the Original Filing, the Company identified that the year-over-year changes in average selling price (“ASP”) and unit shipment figures within the Client revenue disclosure were inadvertently transposed, resulting in an incorrect depiction of the year‑over‑year changes in ASP and unit shipments. The correct presentation is “Client net revenue of $10.6 billion in 2025 increased by 51%, compared to net revenue of $7.1 billion in 2024, primarily driven by a 15% increase in unit shipments of processors and a 31% increase in average selling price of processors, reflecting strong demand for AMD desktop and",
+                "fiscal_year": 2025,
+                "document_id": "amd-0000002488-26-000021",
+                "company": "AMD",
+                "page": 0,
+                "end": 6297,
+                "section": "other",
+                "start": 5271,
+                "kind": "filing",
+                "form": "10-K/A",
+                "version": "amendment",
+                "canonical_url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000021/amd-20251227.htm",
+                "text_sha256": "f0225112341cafc712f1f52d1e811e70393f816bffb56c9a528bcb820138dd53",
+                "period_end": "2025-12-27",
+                "distance": 0.37038153409957886,
+                "inspection_url": "/api/sources/e01380d73522ded6c0e8fceba2f543e21718eb271f8bf8177d5d0c76c3b8e7ad"
+              },
+              {
+                "source_id": "S11",
+                "chunk_id": "b5eded304eeae318a71288a0d429c50fc80a453974b249fa43c505177b9eedb1",
+                "text": "most significant to the presentation of our financial statements and require the most difficult, subjective and complex judgments.\nRevenue Allowances. Revenue contracts with our customers include variable amounts which we evaluate under ASC 606-10-32-8 through 14 in order to determine the net amount of consideration to which we are entitled and which we recognize as revenue. We determine the net amount of consideration to which we are entitled by estimating the most likely amount of consideration we expect to receive from the customer after adjustments to the contract price for rights of return and rebates to our original equipment manufacturer (OEM) and original design manufacturer (ODM) customers and rights of return, rebates and price protection on unsold merchandise to our distributor customers.\nWe base our determination of necessary adjustments to the contract price by reference to actual historical activity and experience, including actual historical returns, rebates and credits issued to OEM and distributor customers adjusted, as applicable, to include adjustments, if any, for known events or current economic conditions, or both.\nOur estimates of necessary adjustments for distributor price incentives and",
+                "page": 0,
+                "fiscal_year": 2025,
+                "version": "amendment",
+                "end": 18761,
+                "period_end": "2025-12-27",
+                "start": 17531,
+                "form": "10-K/A",
+                "kind": "filing",
+                "canonical_url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000021/amd-20251227.htm",
+                "section": "mda",
+                "document_id": "amd-0000002488-26-000021",
+                "text_sha256": "f0225112341cafc712f1f52d1e811e70393f816bffb56c9a528bcb820138dd53",
+                "company": "AMD",
+                "distance": 0.5255534052848816,
+                "inspection_url": "/api/sources/b5eded304eeae318a71288a0d429c50fc80a453974b249fa43c505177b9eedb1"
+              },
+              {
+                "source_id": "S12",
+                "chunk_id": "b6c473a09247adc609ad3fe50ad902018b4fc04af9300d1504574a612c39f55f",
+                "text": "66% in 2024. We expect that international sales will continue to be a significant portion of total sales in the foreseeable future. Substantially all of our sales transactions are denominated in U.S. dollars.\nComparison of Gross Margin, Expenses, Interest Expense, Other Income (expense) and Income Taxes\nThe following is a summary of certain Consolidated Statement of Operations data for 2025 and 2024:\n| | | | | | | | | | | | | | | | |\n| December 27, 2025 | | | December 28, 2024 |\n| (In millions, except for percentages)\nNet revenue | $ | 34,639 | | | | $ | 25,785 | |\nCost of sales | 16,456 | | | | 12,114 | |\nAmortization of acquisition-related intangibles | 1,031 | | | | 946 | |\nGross profit | 17,152 | | | | 12,725 | |\nGross margin | 50 | % | | 49 | %\nResearch and development | 8,09",
+                "end": 32683,
+                "company": "AMD",
+                "kind": "filing",
+                "page": 0,
+                "period_end": "2025-12-27",
+                "form": "10-K/A",
+                "document_id": "amd-0000002488-26-000021",
+                "canonical_url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000021/amd-20251227.htm",
+                "fiscal_year": 2025,
+                "start": 31892,
+                "section": "mda",
+                "text_sha256": "f0225112341cafc712f1f52d1e811e70393f816bffb56c9a528bcb820138dd53",
+                "version": "amendment",
+                "distance": 0.5256795883178711,
+                "inspection_url": "/api/sources/b6c473a09247adc609ad3fe50ad902018b4fc04af9300d1504574a612c39f55f"
+              },
+              {
+                "source_id": "S13",
+                "chunk_id": "027df151bbb7c5c104dc8710aa8235394a945954f7020d97ecca2d94b48f16dd",
+                "text": "decreased by 3%, compared to net revenue of $3.6 billion in 2024. Net revenue decreased as certain end market demand remained mixed.\nEmbedded operating income was $1.2 billion in 2025, compared to operating income of $1.4 billion in 2024. The decrease in operating income was primarily driven by lower revenue.\nAll Other\nAll Other operating loss of $4.0 billion in 2025 primarily consisted of $2.3 billion of amortization of acquisition-related intangibles and $1.6 billion of stock-based compensation expense. All Other operating loss of $4.2 billion in 2024 primarily consisted of $2.4 billion of amortization of acquisition-related intangibles and $1.4 billion of stock-based compensation expense.\nInternational Sales\nInternational sales as a percentage of net revenue were 67% in 2025 and 66% in 2024. We expect that international sales will continue to be a significant portion of total sales in the foreseeable future. Substantially all of our sales transactions are denominated in U",
+                "kind": "filing",
+                "period_end": "2025-12-27",
+                "section": "mda",
+                "canonical_url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000021/amd-20251227.htm",
+                "end": 32088,
+                "start": 31099,
+                "company": "AMD",
+                "form": "10-K/A",
+                "page": 0,
+                "version": "amendment",
+                "document_id": "amd-0000002488-26-000021",
+                "fiscal_year": 2025,
+                "text_sha256": "f0225112341cafc712f1f52d1e811e70393f816bffb56c9a528bcb820138dd53",
+                "distance": 0.5602656006813049,
+                "inspection_url": "/api/sources/027df151bbb7c5c104dc8710aa8235394a945954f7020d97ecca2d94b48f16dd"
+              },
+              {
+                "source_id": "S2",
+                "chunk_id": "41ce9ecdb53480f98fd2c42501213d8527c3e26122f52b21fe38e1c79fbdef7e",
+                "text": "make certain voluntary disclosures in this report and on our website, which are informed by various standards and frameworks (including standards for the measurement of underlying data), and the interests of various stakeholders. As such, these voluntary disclosures may not necessarily be “material” under the federal securities laws for SEC reporting purposes. Furthermore, much of this information is subject to methodological considerations or information, including from third-parties, that is still evolving and subject to change, and which AMD does not independently verify. For example, our disclosures based on any standards may change due to revisions in framework requirements, availability of information, changes in our business or applicable government policies, or other factors, some of which may be beyond our control.\n1\nTable of Contents\nReferences in this Annual Report on Form 10-K to “AMD,” “we,” “us,” “management,” “our” or the “Company” mean Advanced Micro Devices, Inc. and our consolidated subsidiaries.\nOverview\nAMD drives innovation in high performance and AI computing to solve the world’s most important challenges",
+                "page": 0,
+                "company": "AMD",
+                "text_sha256": "6817ef4c0babfc854211a04133624156a0de8045703a5550cc144941e3afd90c",
+                "version": "original",
+                "kind": "filing",
+                "start": 10438,
+                "period_end": "2025-12-27",
+                "form": "10-K",
+                "canonical_url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm",
+                "document_id": "amd-0000002488-26-000018",
+                "section": "other",
+                "fiscal_year": 2025,
+                "end": 11582,
+                "distance": 0.46805131435394287,
+                "inspection_url": "/api/sources/41ce9ecdb53480f98fd2c42501213d8527c3e26122f52b21fe38e1c79fbdef7e"
+              },
+              {
+                "source_id": "S3",
+                "chunk_id": "e95472515b2207eba08b61d200b5082a33affe7033e924e6ad66e9173c737ecf",
+                "text": "for Executive and Senior Vice Presidents Amended and Restated Effective August 19, 2025, , filed as Exhibit 10.75 to AMD’s Annual Report on Form 10-K for the fiscal year ended December 27, 2025, is hereby incorporated by reference. |\n| | | |\n| | | | | | | | | | | | | |\n| 19.1 | | | Advanced Micro Devices, Inc. Stock Trading Policy, filed as Exhibit 19.1 to AMD’s Annual Report on Form 10-K for the fiscal year ended December 27, 2025, is hereby incorporated by reference. |\n| | | |\n| 21 | | | List of AMD subsidiaries, filed as Exhibit 21 to AMD’s Annual Report on Form 10-K for the fiscal year ended December 27, 2025, is hereby incorporated by reference. |\n| | | |\n| 23 | | | Consent of Independent Registered Public Accounting Firm, filed as Exhibit 23 to AMD’s Annual Report on Form 10-K for the fiscal year ended December 27, 2025",
+                "start": 70412,
+                "form": "10-K/A",
+                "company": "AMD",
+                "period_end": "2025-12-27",
+                "section": "other",
+                "canonical_url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000021/amd-20251227.htm",
+                "document_id": "amd-0000002488-26-000021",
+                "text_sha256": "f0225112341cafc712f1f52d1e811e70393f816bffb56c9a528bcb820138dd53",
+                "version": "amendment",
+                "end": 71249,
+                "fiscal_year": 2025,
+                "kind": "filing",
+                "page": 0,
+                "distance": 0.47416532039642334,
+                "inspection_url": "/api/sources/e95472515b2207eba08b61d200b5082a33affe7033e924e6ad66e9173c737ecf"
+              },
+              {
+                "source_id": "S4",
+                "chunk_id": "f3476abb3be7d16cc1305537bd93d5da4a720a82a35646cbb4e4b314f266b5e8",
+                "text": "10-K for the fiscal year ended December 29, 2007, is hereby incorporated by reference. |\n| | | |\n| *10.7 | | Form of Change in Control Agreement, filed as Exhibit 10.11 to AMD’s Annual Report on Form 10-K for the fiscal year ended December 26, 2009, is hereby incorporated by reference. |\n| | | |\n| *10.8 | | Offer Letter, between Advanced Micro Devices, Inc. and Mark D. Papermaster, dated October 7, 2011, filed as Exhibit 10.63 to AMD’s Annual Report on Form 10-K for the period ended December 31, 2011, is hereby incorporated by reference. |\n| | | |\n| 10.9 | | Settlement Agreement, between Advanced Micro Devices, Inc. and Intel Corporation, dated November 11, 2009, filed as Exhibit 10.1 to AMD’s Current Report on Form 8-K dated November 11, 2009, is hereby incorporated by reference. |\n| | | |\n99\nTable of Contents\n| | | | | |",
+                "canonical_url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm",
+                "fiscal_year": 2025,
+                "kind": "filing",
+                "version": "original",
+                "period_end": "2025-12-27",
+                "end": 382501,
+                "text_sha256": "6817ef4c0babfc854211a04133624156a0de8045703a5550cc144941e3afd90c",
+                "page": 0,
+                "section": "other",
+                "document_id": "amd-0000002488-26-000018",
+                "form": "10-K",
+                "company": "AMD",
+                "start": 381667,
+                "distance": 0.4912506937980652,
+                "inspection_url": "/api/sources/f3476abb3be7d16cc1305537bd93d5da4a720a82a35646cbb4e4b314f266b5e8"
+              },
+              {
+                "source_id": "S5",
+                "chunk_id": "6e586de9e12c32b78c6c062996ed0bd93fae2854c3a85a33a74ca12d4cf581b9",
+                "text": "| | | $ | 1,900 |\nData Center\nData Center net revenue of $16.6 billion in 2025 increased by 32%, compared to net revenue of $12.6 billion in 2024. The increase was primarily driven by strong demand for our AMD EPYC™ processors and AMD Instinct™ GPU accelerators.\nData Center operating income was $3.6 billion in 2025, compared to operating income of $3.5 billion in 2024. The increase in operating income was primarily due to higher revenue, partially offset by higher cost of sales, approximately $440 million of net inventory and related charges associated with the U.S. government export control on AMD Instinct™ MI308 Data Center GPU products and higher operating expenses.\nClient and Gaming\nClient and Gaming net revenue of $14.6 billion in 2025 increased by 51%, compared to net revenue of $9.6 billion in 2024.\nClient net revenue of $10.6 billion in 2025 increased by 51%, compared to net revenue of $7.1 billion in",
+                "fiscal_year": 2025,
+                "company": "AMD",
+                "page": 0,
+                "period_end": "2025-12-27",
+                "form": "10-K",
+                "canonical_url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm",
+                "kind": "filing",
+                "section": "mda",
+                "end": 230676,
+                "document_id": "amd-0000002488-26-000018",
+                "start": 229754,
+                "text_sha256": "6817ef4c0babfc854211a04133624156a0de8045703a5550cc144941e3afd90c",
+                "version": "original",
+                "distance": 0.5621795654296875,
+                "inspection_url": "/api/sources/6e586de9e12c32b78c6c062996ed0bd93fae2854c3a85a33a74ca12d4cf581b9"
+              },
+              {
+                "source_id": "S6",
+                "chunk_id": "dca58d801c54728b1b85a2ad768bee7cc5244a8211acb2694969f2531c6e3fd3",
+                "text": "net revenue of $9.6 billion in 2024.\nClient net revenue of $10.6 billion in 2025 increased by 51%, compared to net revenue of $7.1 billion in 2024, primarily driven by a 31% increase in unit shipments of processors and a 15% increase in average selling price of processors, reflecting strong demand for AMD desktop and mobile Ryzen processors.\nGaming net revenue of $3.9 billion in 2025 increased by 51%, compared to net revenue of $2.6 billion in 2024. The increase was primarily driven by higher semi-custom revenue and strong demand of our Radeon™ gaming GPUs.\nClient and Gaming operating income was $2.9 billion in 2025, compared to operating income of $1.2 billion in 2024. The increase in operating income was primarily driven by higher revenue, partially offset by higher cost of sales and operating expenses.\n52\nTable of Contents\nEmbedded\nEmbedded net revenue of $3.5 billion in 2025 decreased by 3%, compared to net revenue of $3.6 billion in",
+                "fiscal_year": 2025,
+                "version": "original",
+                "document_id": "amd-0000002488-26-000018",
+                "canonical_url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm",
+                "start": 230535,
+                "text_sha256": "6817ef4c0babfc854211a04133624156a0de8045703a5550cc144941e3afd90c",
+                "company": "AMD",
+                "kind": "filing",
+                "form": "10-K",
+                "end": 231486,
+                "period_end": "2025-12-27",
+                "section": "mda",
+                "page": 0,
+                "distance": 0.5862610340118408,
+                "inspection_url": "/api/sources/dca58d801c54728b1b85a2ad768bee7cc5244a8211acb2694969f2531c6e3fd3"
+              },
+              {
+                "source_id": "S7",
+                "chunk_id": "b85c1aca137b716c121c4f9eb1e9ff270e2128015e3047dd68abd6566d82ec5b",
+                "text": "billion in 2025 increased by 32%, compared to net revenue of $12.6 billion in 2024. The increase was primarily driven by strong demand for our AMD EPYC™ processors and AMD Instinct™ GPU accelerators.\nData Center operating income was $3.6 billion in 2025, compared to operating income of $3.5 billion in 2024. The increase in operating income was primarily due to higher revenue, partially offset by higher cost of sales, approximately $440 million of net inventory and related charges associated with the U.S. government export control on AMD Instinct™ MI308 Data Center GPU products and higher operating expenses.\nClient and Gaming\nClient and Gaming net revenue of $14.6 billion in 2025 increased by 51%, compared to net revenue of $9.6 billion in 2024.\nClient net revenue of $10.6 billion in 2025 increased by 51%, compared to net revenue of $7.1 billion in 2024, primarily driven by a 15% increase in unit shipments of processors and a 31% increase",
+                "company": "AMD",
+                "page": 0,
+                "period_end": "2025-12-27",
+                "form": "10-K/A",
+                "section": "mda",
+                "start": 29510,
+                "text_sha256": "f0225112341cafc712f1f52d1e811e70393f816bffb56c9a528bcb820138dd53",
+                "canonical_url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000021/amd-20251227.htm",
+                "document_id": "amd-0000002488-26-000021",
+                "kind": "filing",
+                "version": "amendment",
+                "fiscal_year": 2025,
+                "end": 30461,
+                "distance": 0.5275907516479492,
+                "inspection_url": "/api/sources/b85c1aca137b716c121c4f9eb1e9ff270e2128015e3047dd68abd6566d82ec5b"
+              },
+              {
+                "source_id": "S8",
+                "chunk_id": "333ea270963fff944c8fed762548820d5a0e15c14969dbfb524d884cbafc814c",
+                "text": "| | 946 | |\nGross profit | 17,152 | | | | 12,725 | |\nGross margin | 50 | % | | 49 | %\nResearch and development | 8,091 | | | | 6,456 | |\nMarketing, general and administrative | 4,144 | | | | 2,735 | |\nAmortization of acquisition-related intangibles | 1,223 | | | | 1,448 | |\nInterest expense | (131) | | | | (92) | |\nOther income (expense), net | 577 | | | | 181 | |\nIncome tax provision (benefit) | (103) | | | | 381 | |\nIncome from discontinued operations, net of tax | 66 | | | | — | |\nGross Margin\nGross margin of 50% increased by 1% compared to 49% in 2024, primarily due to product mix, partially offset by approximately $440 million of net inventory and related charges associated with the U.S. government export control on AMD Instinct™ MI308 Data Center GP",
+                "form": "10-K/A",
+                "version": "amendment",
+                "fiscal_year": 2025,
+                "document_id": "amd-0000002488-26-000021",
+                "canonical_url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000021/amd-20251227.htm",
+                "end": 33331,
+                "section": "mda",
+                "page": 0,
+                "text_sha256": "f0225112341cafc712f1f52d1e811e70393f816bffb56c9a528bcb820138dd53",
+                "start": 32566,
+                "period_end": "2025-12-27",
+                "kind": "filing",
+                "company": "AMD",
+                "distance": 0.5826368927955627,
+                "inspection_url": "/api/sources/333ea270963fff944c8fed762548820d5a0e15c14969dbfb524d884cbafc814c"
+              },
+              {
+                "source_id": "S9",
+                "chunk_id": "ea268741878c96538d2cf47a81e689398434aefd7ff9023e66b6b3c614e85fe4",
+                "text": "Indenture governing 2.125% Convertible Senior Notes due 2026, including Form of 2.125% Note, between Advanced Micro Devices, Inc. and Wells Fargo Bank, N.A. dated September 14, 2016, filed as Exhibit 4.2 to AMD's Current Report on Form 8-K dated September 14, 2016, is hereby incorporated by reference. |\n| | | |\n| | | | | | | | | | | | | |\n| 4.4 | | First Supplemental Indenture by and among Advanced Micro Devices, Inc. and Wells Fargo Bank N.A., dated September 23, 2016, filed as Exhibit 4.1 to AMD's Quarterly Report on Form 10-Q for the fiscal quarter ended September 24, 2016, is hereby incorporated by reference. |\n| | | |\n| 4.5 | | Second Supplemental Indenture governing the Xilinx 2.2375% Senior Notes due 2030, by and among Xilinx, Inc., Advanced Micro Devices, Inc. and U.S. Bank",
+                "version": "amendment",
+                "start": 47796,
+                "text_sha256": "f0225112341cafc712f1f52d1e811e70393f816bffb56c9a528bcb820138dd53",
+                "kind": "filing",
+                "canonical_url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000021/amd-20251227.htm",
+                "fiscal_year": 2025,
+                "period_end": "2025-12-27",
+                "form": "10-K/A",
+                "end": 48588,
+                "company": "AMD",
+                "document_id": "amd-0000002488-26-000021",
+                "section": "other",
+                "page": 0,
+                "distance": 0.6284152269363403,
+                "inspection_url": "/api/sources/ea268741878c96538d2cf47a81e689398434aefd7ff9023e66b6b3c614e85fe4"
+              }
+            ],
+            "elapsed_ms": 31802
+          },
+          "elapsed_seconds": 49.5966
+        },
+        {
+          "type": "activity",
+          "data": {
+            "id": "review",
+            "agent": "Answer Reviewer",
+            "status": "running",
+            "task": "Check answer",
+            "elapsed_ms": 31826
+          },
+          "elapsed_seconds": 49.597
+        },
+        {
+          "type": "trace",
+          "data": {
+            "node": "provider_route",
+            "agent": "Answer Reviewer",
+            "request_id": "45fb6a81656e4064b9fe4f99b1d51fad",
+            "activity_id": "review",
+            "invocation_id": "4f9ade3ec7834079bf6646ab4420da9b",
+            "round": 0,
+            "provider": "gemini",
+            "model": "gemini-3.8-flash",
+            "publisher": "Google",
+            "rule": "independent_review",
+            "reason": "Independent verification by a second provider; small review input (at most 15,000 tokens) keeps Gemini cost bounded; Understand every requested output and check original-request coverage",
+            "context_limit": 1048576,
+            "policy": "m11-v3",
+            "task_context": {
+              "request_id": "45fb6a81656e4064b9fe4f99b1d51fad",
+              "activity_id": "review",
+              "phase": "reviewer",
+              "companies": 1,
+              "years": 1,
+              "output": "",
+              "evidence_kinds": [
+                "S"
+              ],
+              "source_conflict": true
+            },
+            "input_token_bound": 19950,
+            "max_output_tokens": 8192,
+            "maximum_cost_usd": "0.04568250",
+            "queue_seconds": 0.001
+          },
+          "elapsed_seconds": 49.5971
+        },
+        {
+          "type": "trace",
+          "data": {
+            "node": "provider_usage",
+            "agent": "Answer Reviewer",
+            "activity_id": "review",
+            "invocation_id": "4f9ade3ec7834079bf6646ab4420da9b",
+            "provider": "gemini",
+            "model": "gemini-3.8-flash",
+            "round": 0,
+            "usage": {
+              "completion_tokens": 63,
+              "prompt_tokens": 3940,
+              "total_tokens": 4003
+            },
+            "cost_usd": "0.00319125",
+            "cost_basis": "token estimate",
+            "request_seconds": 1.587,
+            "answer_ttft_seconds": null,
+            "total_seconds": 1.6
+          },
+          "elapsed_seconds": 51.1765
+        },
+        {
+          "type": "trace",
+          "data": {
+            "agent": "Supervisor",
+            "node": "answer_coverage",
+            "results": [
+              {
+                "id": "R1",
+                "addressed": true,
+                "citations": [
+                  "S1",
+                  "S5",
+                  "S6",
+                  "S10"
+                ],
+                "missing": ""
+              }
+            ],
+            "missing": [],
+            "unsupported_claims": []
+          },
+          "elapsed_seconds": 51.1815
+        },
+        {
+          "type": "activity",
+          "data": {
+            "id": "review",
+            "agent": "Answer Reviewer",
+            "status": "completed",
+            "elapsed_ms": 33422
+          },
+          "elapsed_seconds": 51.1816
+        },
+        {
+          "type": "answer",
+          "data": "AMD filed a 10-K/A on February 4, 2026, solely to correct an inadvertent typographical error in the Client revenue disclosure within Management's Discussion and Analysis (MD&A) in Part II of the filing [S10][S1]. \n\nThe corrected disclosure is: \"Client net revenue of $10.6 billion in 2025 increased by 51%, compared to net revenue of $7.1 billion in 2024, primarily driven by a 15% increase in unit shipments of processors and a 31% increase in average selling price of processors\" [S10]. The original filing had the year-over-year changes in average selling price (ASP) and unit shipments transposed; the correct presentation attributes a 15% increase to unit shipments and a 31% increase to ASP [S10][S5][S6]. The corrected MD&A disclosure is included in Part II of the Amendment [S1]. \n\nThe Amendment does not amend, update, or change any other items or disclosures in the original 10-K, does not reflect events after the original filing date, and does not modify or update disclosures affected by subsequent events [S1]. \n\nThis is the only identified correction; no other restated figures or affected notes were identified within the retrieved corpus.",
+          "elapsed_seconds": 51.182
+        },
+        {
+          "type": "sources",
+          "data": [
+            {
+              "source_id": "S1",
+              "chunk_id": "026933755674163a77382565d16d0149c6523b36e682560a5ffa521a1a91a4eb",
+              "text": "7.1 billion in 2024, primarily driven by a 15% increase in unit shipments of processors and a 31% increase in average selling price of processors, reflecting strong demand for AMD desktop and mobile Ryzen processors.” The corrected MD&A disclosure is included in Part II of this Amendment.\nExcept as described above, this Amendment does not amend, update or change any other items or disclosures contained in the Original Filing. This Amendment does not reflect or purport to reflect any information or events occurring after the date of the Original Filing nor does it modify or update the disclosures contained in the Original Filing that may be affected by subsequent events. Accordingly, this Amendment should be read in conjunction with the Original Filing and the Company’s other filings made with the SEC subsequent to the filing of the Original Filing.\nPART II",
+              "text_sha256": "f0225112341cafc712f1f52d1e811e70393f816bffb56c9a528bcb820138dd53",
+              "version": "amendment",
+              "canonical_url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000021/amd-20251227.htm",
+              "section": "other",
+              "page": 0,
+              "company": "AMD",
+              "kind": "filing",
+              "start": 6106,
+              "end": 6974,
+              "fiscal_year": 2025,
+              "document_id": "amd-0000002488-26-000021",
+              "form": "10-K/A",
+              "period_end": "2025-12-27",
+              "distance": 0.386202335357666,
+              "inspection_url": "/api/sources/026933755674163a77382565d16d0149c6523b36e682560a5ffa521a1a91a4eb"
+            },
+            {
+              "source_id": "S5",
+              "chunk_id": "6e586de9e12c32b78c6c062996ed0bd93fae2854c3a85a33a74ca12d4cf581b9",
+              "text": "| | | $ | 1,900 |\nData Center\nData Center net revenue of $16.6 billion in 2025 increased by 32%, compared to net revenue of $12.6 billion in 2024. The increase was primarily driven by strong demand for our AMD EPYC™ processors and AMD Instinct™ GPU accelerators.\nData Center operating income was $3.6 billion in 2025, compared to operating income of $3.5 billion in 2024. The increase in operating income was primarily due to higher revenue, partially offset by higher cost of sales, approximately $440 million of net inventory and related charges associated with the U.S. government export control on AMD Instinct™ MI308 Data Center GPU products and higher operating expenses.\nClient and Gaming\nClient and Gaming net revenue of $14.6 billion in 2025 increased by 51%, compared to net revenue of $9.6 billion in 2024.\nClient net revenue of $10.6 billion in 2025 increased by 51%, compared to net revenue of $7.1 billion in",
+              "fiscal_year": 2025,
+              "company": "AMD",
+              "page": 0,
+              "period_end": "2025-12-27",
+              "form": "10-K",
+              "canonical_url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm",
+              "kind": "filing",
+              "section": "mda",
+              "end": 230676,
+              "document_id": "amd-0000002488-26-000018",
+              "start": 229754,
+              "text_sha256": "6817ef4c0babfc854211a04133624156a0de8045703a5550cc144941e3afd90c",
+              "version": "original",
+              "distance": 0.5621795654296875,
+              "inspection_url": "/api/sources/6e586de9e12c32b78c6c062996ed0bd93fae2854c3a85a33a74ca12d4cf581b9"
+            },
+            {
+              "source_id": "S6",
+              "chunk_id": "dca58d801c54728b1b85a2ad768bee7cc5244a8211acb2694969f2531c6e3fd3",
+              "text": "net revenue of $9.6 billion in 2024.\nClient net revenue of $10.6 billion in 2025 increased by 51%, compared to net revenue of $7.1 billion in 2024, primarily driven by a 31% increase in unit shipments of processors and a 15% increase in average selling price of processors, reflecting strong demand for AMD desktop and mobile Ryzen processors.\nGaming net revenue of $3.9 billion in 2025 increased by 51%, compared to net revenue of $2.6 billion in 2024. The increase was primarily driven by higher semi-custom revenue and strong demand of our Radeon™ gaming GPUs.\nClient and Gaming operating income was $2.9 billion in 2025, compared to operating income of $1.2 billion in 2024. The increase in operating income was primarily driven by higher revenue, partially offset by higher cost of sales and operating expenses.\n52\nTable of Contents\nEmbedded\nEmbedded net revenue of $3.5 billion in 2025 decreased by 3%, compared to net revenue of $3.6 billion in",
+              "fiscal_year": 2025,
+              "version": "original",
+              "document_id": "amd-0000002488-26-000018",
+              "canonical_url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm",
+              "start": 230535,
+              "text_sha256": "6817ef4c0babfc854211a04133624156a0de8045703a5550cc144941e3afd90c",
+              "company": "AMD",
+              "kind": "filing",
+              "form": "10-K",
+              "end": 231486,
+              "period_end": "2025-12-27",
+              "section": "mda",
+              "page": 0,
+              "distance": 0.5862610340118408,
+              "inspection_url": "/api/sources/dca58d801c54728b1b85a2ad768bee7cc5244a8211acb2694969f2531c6e3fd3"
+            },
+            {
+              "source_id": "S10",
+              "chunk_id": "e01380d73522ded6c0e8fceba2f543e21718eb271f8bf8177d5d0c76c3b8e7ad",
+              "text": "to its Annual Report on Form 10-K for the fiscal year ended December 27, 2025, previously filed with the Securities and Exchange Commission (“SEC”) on February 4, 2026 (the “Original Filing”), solely for the purpose of correcting an inadvertent error in the presentation of certain numerical disclosures in the Management’s Discussion and Analysis of Financial Condition and Results of Operations (“MD&A”). After filing the Original Filing, the Company identified that the year-over-year changes in average selling price (“ASP”) and unit shipment figures within the Client revenue disclosure were inadvertently transposed, resulting in an incorrect depiction of the year‑over‑year changes in ASP and unit shipments. The correct presentation is “Client net revenue of $10.6 billion in 2025 increased by 51%, compared to net revenue of $7.1 billion in 2024, primarily driven by a 15% increase in unit shipments of processors and a 31% increase in average selling price of processors, reflecting strong demand for AMD desktop and",
+              "fiscal_year": 2025,
+              "document_id": "amd-0000002488-26-000021",
+              "company": "AMD",
+              "page": 0,
+              "end": 6297,
+              "section": "other",
+              "start": 5271,
+              "kind": "filing",
+              "form": "10-K/A",
+              "version": "amendment",
+              "canonical_url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000021/amd-20251227.htm",
+              "text_sha256": "f0225112341cafc712f1f52d1e811e70393f816bffb56c9a528bcb820138dd53",
+              "period_end": "2025-12-27",
+              "distance": 0.37038153409957886,
+              "inspection_url": "/api/sources/e01380d73522ded6c0e8fceba2f543e21718eb271f8bf8177d5d0c76c3b8e7ad"
+            }
+          ],
+          "elapsed_seconds": 51.1833
+        },
+        {
+          "type": "trace",
+          "data": {
+            "agent": "Supervisor",
+            "node": "termination",
+            "reason": "All requested outputs have verified worker outcomes",
+            "task": {
+              "requested_outputs": [
+                "Explain what AMD's FY2025 10-K/A amendment corrects relative to the original 10-K: identify each corrected disclosure or restated figure, the affected item/note within the filing, and the stated reason for the amendment. Use only the local filing corpus with S citations; do not browse."
+              ],
+              "required_workers": [
+                "research"
+              ],
+              "plan": [
+                {
+                  "worker": "research",
+                  "output": "filing_explanation",
+                  "reason": "Explain requested disclosure context after checked figures and risk evidence",
+                  "depends_on": []
+                }
+              ],
+              "completed_outputs": [
+                "filing_explanation"
+              ],
+              "worker_outcomes": {
+                "research": "completed"
+              },
+              "registered_evidence": {
+                "S1": {
+                  "source_id": "S1",
+                  "owner": "research",
+                  "kind": "filing",
+                  "company": "AMD",
+                  "start": 6106,
+                  "end": 6974,
+                  "fiscal_year": 2025,
+                  "fiscal_start": null,
+                  "fiscal_end": null,
+                  "value": null,
+                  "unit": null,
+                  "accounting_basis": null,
+                  "period": null,
+                  "basis": null,
+                  "metric": null,
+                  "status": null,
+                  "freshness": null,
+                  "currency": null,
+                  "url": null,
+                  "publisher": null,
+                  "source_tier": null,
+                  "published_date": null,
+                  "as_of": null,
+                  "inspection_url": "/api/sources/026933755674163a77382565d16d0149c6523b36e682560a5ffa521a1a91a4eb",
+                  "source_ids": [],
+                  "bundle_id": null,
+                  "identity": "ebed9e53788f88862992f02352fec8e99c03744e006a55999cc5453489bcf539"
+                },
+                "S2": {
+                  "source_id": "S2",
+                  "owner": "research",
+                  "kind": "filing",
+                  "company": "AMD",
+                  "start": 10438,
+                  "end": 11582,
+                  "fiscal_year": 2025,
+                  "fiscal_start": null,
+                  "fiscal_end": null,
+                  "value": null,
+                  "unit": null,
+                  "accounting_basis": null,
+                  "period": null,
+                  "basis": null,
+                  "metric": null,
+                  "status": null,
+                  "freshness": null,
+                  "currency": null,
+                  "url": null,
+                  "publisher": null,
+                  "source_tier": null,
+                  "published_date": null,
+                  "as_of": null,
+                  "inspection_url": "/api/sources/41ce9ecdb53480f98fd2c42501213d8527c3e26122f52b21fe38e1c79fbdef7e",
+                  "source_ids": [],
+                  "bundle_id": null,
+                  "identity": "9213af1a79c92f82750737632701e41a1453d534210844e17e5a99e72ce29c0c"
+                },
+                "S3": {
+                  "source_id": "S3",
+                  "owner": "research",
+                  "kind": "filing",
+                  "company": "AMD",
+                  "start": 70412,
+                  "end": 71249,
+                  "fiscal_year": 2025,
+                  "fiscal_start": null,
+                  "fiscal_end": null,
+                  "value": null,
+                  "unit": null,
+                  "accounting_basis": null,
+                  "period": null,
+                  "basis": null,
+                  "metric": null,
+                  "status": null,
+                  "freshness": null,
+                  "currency": null,
+                  "url": null,
+                  "publisher": null,
+                  "source_tier": null,
+                  "published_date": null,
+                  "as_of": null,
+                  "inspection_url": "/api/sources/e95472515b2207eba08b61d200b5082a33affe7033e924e6ad66e9173c737ecf",
+                  "source_ids": [],
+                  "bundle_id": null,
+                  "identity": "c13e8ff2f3ceb23637991265314c453e05b9cce1c66713de31de9a8c41aea756"
+                },
+                "S4": {
+                  "source_id": "S4",
+                  "owner": "research",
+                  "kind": "filing",
+                  "company": "AMD",
+                  "start": 381667,
+                  "end": 382501,
+                  "fiscal_year": 2025,
+                  "fiscal_start": null,
+                  "fiscal_end": null,
+                  "value": null,
+                  "unit": null,
+                  "accounting_basis": null,
+                  "period": null,
+                  "basis": null,
+                  "metric": null,
+                  "status": null,
+                  "freshness": null,
+                  "currency": null,
+                  "url": null,
+                  "publisher": null,
+                  "source_tier": null,
+                  "published_date": null,
+                  "as_of": null,
+                  "inspection_url": "/api/sources/f3476abb3be7d16cc1305537bd93d5da4a720a82a35646cbb4e4b314f266b5e8",
+                  "source_ids": [],
+                  "bundle_id": null,
+                  "identity": "44fcc5ed0afc1aadbc7d65989308456f30fb12c3f3ee85e60f008394a07b57d4"
+                },
+                "S5": {
+                  "source_id": "S5",
+                  "owner": "research",
+                  "kind": "filing",
+                  "company": "AMD",
+                  "start": 229754,
+                  "end": 230676,
+                  "fiscal_year": 2025,
+                  "fiscal_start": null,
+                  "fiscal_end": null,
+                  "value": null,
+                  "unit": null,
+                  "accounting_basis": null,
+                  "period": null,
+                  "basis": null,
+                  "metric": null,
+                  "status": null,
+                  "freshness": null,
+                  "currency": null,
+                  "url": null,
+                  "publisher": null,
+                  "source_tier": null,
+                  "published_date": null,
+                  "as_of": null,
+                  "inspection_url": "/api/sources/6e586de9e12c32b78c6c062996ed0bd93fae2854c3a85a33a74ca12d4cf581b9",
+                  "source_ids": [],
+                  "bundle_id": null,
+                  "identity": "419772fad1b5bedd1595e7932b9c180135ddab78302c5f6e3e9df8b3aff2048b"
+                },
+                "S6": {
+                  "source_id": "S6",
+                  "owner": "research",
+                  "kind": "filing",
+                  "company": "AMD",
+                  "start": 230535,
+                  "end": 231486,
+                  "fiscal_year": 2025,
+                  "fiscal_start": null,
+                  "fiscal_end": null,
+                  "value": null,
+                  "unit": null,
+                  "accounting_basis": null,
+                  "period": null,
+                  "basis": null,
+                  "metric": null,
+                  "status": null,
+                  "freshness": null,
+                  "currency": null,
+                  "url": null,
+                  "publisher": null,
+                  "source_tier": null,
+                  "published_date": null,
+                  "as_of": null,
+                  "inspection_url": "/api/sources/dca58d801c54728b1b85a2ad768bee7cc5244a8211acb2694969f2531c6e3fd3",
+                  "source_ids": [],
+                  "bundle_id": null,
+                  "identity": "b048d366351594042499f98279afc27fe8bd359c63792c72d966108a0ba42316"
+                },
+                "S7": {
+                  "source_id": "S7",
+                  "owner": "research",
+                  "kind": "filing",
+                  "company": "AMD",
+                  "start": 29510,
+                  "end": 30461,
+                  "fiscal_year": 2025,
+                  "fiscal_start": null,
+                  "fiscal_end": null,
+                  "value": null,
+                  "unit": null,
+                  "accounting_basis": null,
+                  "period": null,
+                  "basis": null,
+                  "metric": null,
+                  "status": null,
+                  "freshness": null,
+                  "currency": null,
+                  "url": null,
+                  "publisher": null,
+                  "source_tier": null,
+                  "published_date": null,
+                  "as_of": null,
+                  "inspection_url": "/api/sources/b85c1aca137b716c121c4f9eb1e9ff270e2128015e3047dd68abd6566d82ec5b",
+                  "source_ids": [],
+                  "bundle_id": null,
+                  "identity": "32541ea932827cfa7dfaa73f49114dfb2d3488c552bd65a65f0b6b0b445f7531"
+                },
+                "S8": {
+                  "source_id": "S8",
+                  "owner": "research",
+                  "kind": "filing",
+                  "company": "AMD",
+                  "start": 32566,
+                  "end": 33331,
+                  "fiscal_year": 2025,
+                  "fiscal_start": null,
+                  "fiscal_end": null,
+                  "value": null,
+                  "unit": null,
+                  "accounting_basis": null,
+                  "period": null,
+                  "basis": null,
+                  "metric": null,
+                  "status": null,
+                  "freshness": null,
+                  "currency": null,
+                  "url": null,
+                  "publisher": null,
+                  "source_tier": null,
+                  "published_date": null,
+                  "as_of": null,
+                  "inspection_url": "/api/sources/333ea270963fff944c8fed762548820d5a0e15c14969dbfb524d884cbafc814c",
+                  "source_ids": [],
+                  "bundle_id": null,
+                  "identity": "70213d23217d16b031e6307a779bc2c79f6f6af09dd90cbec17a1d62bb76059b"
+                },
+                "S9": {
+                  "source_id": "S9",
+                  "owner": "research",
+                  "kind": "filing",
+                  "company": "AMD",
+                  "start": 47796,
+                  "end": 48588,
+                  "fiscal_year": 2025,
+                  "fiscal_start": null,
+                  "fiscal_end": null,
+                  "value": null,
+                  "unit": null,
+                  "accounting_basis": null,
+                  "period": null,
+                  "basis": null,
+                  "metric": null,
+                  "status": null,
+                  "freshness": null,
+                  "currency": null,
+                  "url": null,
+                  "publisher": null,
+                  "source_tier": null,
+                  "published_date": null,
+                  "as_of": null,
+                  "inspection_url": "/api/sources/ea268741878c96538d2cf47a81e689398434aefd7ff9023e66b6b3c614e85fe4",
+                  "source_ids": [],
+                  "bundle_id": null,
+                  "identity": "c7555c50d5071182a10467632a79016963ab67acb27b54f7991440badf60251f"
+                },
+                "S10": {
+                  "source_id": "S10",
+                  "owner": "research",
+                  "kind": "filing",
+                  "company": "AMD",
+                  "start": 5271,
+                  "end": 6297,
+                  "fiscal_year": 2025,
+                  "fiscal_start": null,
+                  "fiscal_end": null,
+                  "value": null,
+                  "unit": null,
+                  "accounting_basis": null,
+                  "period": null,
+                  "basis": null,
+                  "metric": null,
+                  "status": null,
+                  "freshness": null,
+                  "currency": null,
+                  "url": null,
+                  "publisher": null,
+                  "source_tier": null,
+                  "published_date": null,
+                  "as_of": null,
+                  "inspection_url": "/api/sources/e01380d73522ded6c0e8fceba2f543e21718eb271f8bf8177d5d0c76c3b8e7ad",
+                  "source_ids": [],
+                  "bundle_id": null,
+                  "identity": "6548be01b8823790c122a293d0940f423ad7405acab07ef329226a31e96fd481"
+                },
+                "S11": {
+                  "source_id": "S11",
+                  "owner": "research",
+                  "kind": "filing",
+                  "company": "AMD",
+                  "start": 17531,
+                  "end": 18761,
+                  "fiscal_year": 2025,
+                  "fiscal_start": null,
+                  "fiscal_end": null,
+                  "value": null,
+                  "unit": null,
+                  "accounting_basis": null,
+                  "period": null,
+                  "basis": null,
+                  "metric": null,
+                  "status": null,
+                  "freshness": null,
+                  "currency": null,
+                  "url": null,
+                  "publisher": null,
+                  "source_tier": null,
+                  "published_date": null,
+                  "as_of": null,
+                  "inspection_url": "/api/sources/b5eded304eeae318a71288a0d429c50fc80a453974b249fa43c505177b9eedb1",
+                  "source_ids": [],
+                  "bundle_id": null,
+                  "identity": "4815f0ede047028f4518338320215c4c43be45ab8284e3dcad30d48cb5983acb"
+                },
+                "S12": {
+                  "source_id": "S12",
+                  "owner": "research",
+                  "kind": "filing",
+                  "company": "AMD",
+                  "start": 31892,
+                  "end": 32683,
+                  "fiscal_year": 2025,
+                  "fiscal_start": null,
+                  "fiscal_end": null,
+                  "value": null,
+                  "unit": null,
+                  "accounting_basis": null,
+                  "period": null,
+                  "basis": null,
+                  "metric": null,
+                  "status": null,
+                  "freshness": null,
+                  "currency": null,
+                  "url": null,
+                  "publisher": null,
+                  "source_tier": null,
+                  "published_date": null,
+                  "as_of": null,
+                  "inspection_url": "/api/sources/b6c473a09247adc609ad3fe50ad902018b4fc04af9300d1504574a612c39f55f",
+                  "source_ids": [],
+                  "bundle_id": null,
+                  "identity": "e5c457da298df49b634117e7e69bb47755cfc28e90b81de50dda688f475b585c"
+                },
+                "S13": {
+                  "source_id": "S13",
+                  "owner": "research",
+                  "kind": "filing",
+                  "company": "AMD",
+                  "start": 31099,
+                  "end": 32088,
+                  "fiscal_year": 2025,
+                  "fiscal_start": null,
+                  "fiscal_end": null,
+                  "value": null,
+                  "unit": null,
+                  "accounting_basis": null,
+                  "period": null,
+                  "basis": null,
+                  "metric": null,
+                  "status": null,
+                  "freshness": null,
+                  "currency": null,
+                  "url": null,
+                  "publisher": null,
+                  "source_tier": null,
+                  "published_date": null,
+                  "as_of": null,
+                  "inspection_url": "/api/sources/027df151bbb7c5c104dc8710aa8235394a945954f7020d97ecca2d94b48f16dd",
+                  "source_ids": [],
+                  "bundle_id": null,
+                  "identity": "47610a47a359ecd873016308cd74c7df79ed178e6b9d2250e9a86336250f7213"
+                }
+              },
+              "missing_inputs": [],
+              "reported_gaps": [],
+              "followups": 0,
+              "tool_calls": 2,
+              "steps": 1,
+              "terminal": "completed"
+            }
+          },
+          "elapsed_seconds": 51.1856
+        },
+        {
+          "type": "complete",
+          "data": {
+            "status": "completed",
+            "verified_citations": true,
+            "provider_routes": [
+              {
+                "node": "provider_route",
+                "agent": "Request Planner",
+                "request_id": "45fb6a81656e4064b9fe4f99b1d51fad",
+                "activity_id": "plan",
+                "invocation_id": "214086f38008475bab9b1b80c6e847e7",
+                "round": 0,
+                "provider": "nebius",
+                "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+                "publisher": "DeepSeek",
+                "rule": "structured_plan",
+                "reason": "Capability: structured plans are faster on Nebius (measured 3.2 s against 55.8 s on Gemini); planning errors cascade to every worker; Understand every requested output and check original-request coverage",
+                "context_limit": 1024000,
+                "policy": "m11-v3",
+                "task_context": {
+                  "request_id": "45fb6a81656e4064b9fe4f99b1d51fad",
+                  "activity_id": "plan",
+                  "phase": "planner",
+                  "companies": 1,
+                  "years": 1,
+                  "output": "",
+                  "evidence_kinds": [],
+                  "source_conflict": true
+                },
+                "input_token_bound": 15420,
+                "max_output_tokens": 16384,
+                "maximum_cost_usd": "0.00674632",
+                "queue_seconds": 0.001
+              },
+              {
+                "node": "provider_route",
+                "agent": "Request Planner",
+                "request_id": "45fb6a81656e4064b9fe4f99b1d51fad",
+                "activity_id": "plan",
+                "invocation_id": "214086f38008475bab9b1b80c6e847e7",
+                "round": 1,
+                "provider": "nebius",
+                "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+                "publisher": "DeepSeek",
+                "rule": "structured_plan",
+                "reason": "Capability: structured plans are faster on Nebius (measured 3.2 s against 55.8 s on Gemini); planning errors cascade to every worker; Understand every requested output and check original-request coverage",
+                "context_limit": 1024000,
+                "policy": "m11-v3",
+                "task_context": {
+                  "request_id": "45fb6a81656e4064b9fe4f99b1d51fad",
+                  "activity_id": "plan",
+                  "phase": "planner",
+                  "companies": 1,
+                  "years": 1,
+                  "output": "",
+                  "evidence_kinds": [],
+                  "source_conflict": true
+                },
+                "input_token_bound": 16753,
+                "max_output_tokens": 16384,
+                "maximum_cost_usd": "0.00693294",
+                "queue_seconds": 0.001
+              },
+              {
+                "node": "provider_route",
+                "agent": "Filings Research",
+                "request_id": "45fb6a81656e4064b9fe4f99b1d51fad",
+                "activity_id": "worker-1",
+                "invocation_id": "a0d216f2ed624bf79f5c8276c7ddbd11",
+                "round": 0,
+                "provider": "nebius",
+                "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+                "publisher": "DeepSeek",
+                "rule": "complex_evidence",
+                "reason": "Capability: comparison, mixed evidence, tool orchestration, risk alignment or large context; Historical filing research using local evidence",
+                "context_limit": 1024000,
+                "policy": "m11-v3",
+                "task_context": {
+                  "request_id": "45fb6a81656e4064b9fe4f99b1d51fad",
+                  "activity_id": "worker-1",
+                  "phase": "worker",
+                  "companies": 1,
+                  "years": 1,
+                  "output": "filing_explanation",
+                  "evidence_kinds": [],
+                  "source_conflict": true
+                },
+                "input_token_bound": 27092,
+                "max_output_tokens": 32768,
+                "maximum_cost_usd": "0.01296792",
+                "queue_seconds": 0.001
+              },
+              {
+                "node": "provider_route",
+                "agent": "Filings Research",
+                "request_id": "45fb6a81656e4064b9fe4f99b1d51fad",
+                "activity_id": "worker-1",
+                "invocation_id": "a0d216f2ed624bf79f5c8276c7ddbd11",
+                "round": 1,
+                "provider": "nebius",
+                "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+                "publisher": "DeepSeek",
+                "rule": "complex_evidence",
+                "reason": "Capability: comparison, mixed evidence, tool orchestration, risk alignment or large context; Historical filing research using local evidence",
+                "context_limit": 1024000,
+                "policy": "m11-v3",
+                "task_context": {
+                  "request_id": "45fb6a81656e4064b9fe4f99b1d51fad",
+                  "activity_id": "worker-1",
+                  "phase": "worker",
+                  "companies": 1,
+                  "years": 1,
+                  "output": "filing_explanation",
+                  "evidence_kinds": [],
+                  "source_conflict": true
+                },
+                "input_token_bound": 38037,
+                "max_output_tokens": 32768,
+                "maximum_cost_usd": "0.01450022",
+                "queue_seconds": 0.001
+              },
+              {
+                "node": "provider_route",
+                "agent": "Filings Research",
+                "request_id": "45fb6a81656e4064b9fe4f99b1d51fad",
+                "activity_id": "worker-1",
+                "invocation_id": "a0d216f2ed624bf79f5c8276c7ddbd11",
+                "round": 2,
+                "provider": "nebius",
+                "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+                "publisher": "DeepSeek",
+                "rule": "complex_evidence",
+                "reason": "Capability: comparison, mixed evidence, tool orchestration, risk alignment or large context; Historical filing research using local evidence",
+                "context_limit": 1024000,
+                "policy": "m11-v3",
+                "task_context": {
+                  "request_id": "45fb6a81656e4064b9fe4f99b1d51fad",
+                  "activity_id": "worker-1",
+                  "phase": "worker",
+                  "companies": 1,
+                  "years": 1,
+                  "output": "filing_explanation",
+                  "evidence_kinds": [],
+                  "source_conflict": true
+                },
+                "input_token_bound": 37067,
+                "max_output_tokens": 32768,
+                "maximum_cost_usd": "0.01436442",
+                "queue_seconds": 0.001
+              },
+              {
+                "node": "provider_route",
+                "agent": "Answer Reviewer",
+                "request_id": "45fb6a81656e4064b9fe4f99b1d51fad",
+                "activity_id": "review",
+                "invocation_id": "4f9ade3ec7834079bf6646ab4420da9b",
+                "round": 0,
+                "provider": "gemini",
+                "model": "gemini-3.8-flash",
+                "publisher": "Google",
+                "rule": "independent_review",
+                "reason": "Independent verification by a second provider; small review input (at most 15,000 tokens) keeps Gemini cost bounded; Understand every requested output and check original-request coverage",
+                "context_limit": 1048576,
+                "policy": "m11-v3",
+                "task_context": {
+                  "request_id": "45fb6a81656e4064b9fe4f99b1d51fad",
+                  "activity_id": "review",
+                  "phase": "reviewer",
+                  "companies": 1,
+                  "years": 1,
+                  "output": "",
+                  "evidence_kinds": [
+                    "S"
+                  ],
+                  "source_conflict": true
+                },
+                "input_token_bound": 19950,
+                "max_output_tokens": 8192,
+                "maximum_cost_usd": "0.04568250",
+                "queue_seconds": 0.001
+              }
+            ],
+            "request_id": "45fb6a81656e4064b9fe4f99b1d51fad",
+            "coverage_checked": true
+          },
+          "elapsed_seconds": 51.1881
+        }
+      ],
+      "cost_usd": "0.00857089",
+      "errors": [],
+      "complete": {
+        "status": "completed",
+        "verified_citations": true,
+        "provider_routes": [
+          {
+            "node": "provider_route",
+            "agent": "Request Planner",
+            "request_id": "45fb6a81656e4064b9fe4f99b1d51fad",
+            "activity_id": "plan",
+            "invocation_id": "214086f38008475bab9b1b80c6e847e7",
+            "round": 0,
+            "provider": "nebius",
+            "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+            "publisher": "DeepSeek",
+            "rule": "structured_plan",
+            "reason": "Capability: structured plans are faster on Nebius (measured 3.2 s against 55.8 s on Gemini); planning errors cascade to every worker; Understand every requested output and check original-request coverage",
+            "context_limit": 1024000,
+            "policy": "m11-v3",
+            "task_context": {
+              "request_id": "45fb6a81656e4064b9fe4f99b1d51fad",
+              "activity_id": "plan",
+              "phase": "planner",
+              "companies": 1,
+              "years": 1,
+              "output": "",
+              "evidence_kinds": [],
+              "source_conflict": true
+            },
+            "input_token_bound": 15420,
+            "max_output_tokens": 16384,
+            "maximum_cost_usd": "0.00674632",
+            "queue_seconds": 0.001
+          },
+          {
+            "node": "provider_route",
+            "agent": "Request Planner",
+            "request_id": "45fb6a81656e4064b9fe4f99b1d51fad",
+            "activity_id": "plan",
+            "invocation_id": "214086f38008475bab9b1b80c6e847e7",
+            "round": 1,
+            "provider": "nebius",
+            "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+            "publisher": "DeepSeek",
+            "rule": "structured_plan",
+            "reason": "Capability: structured plans are faster on Nebius (measured 3.2 s against 55.8 s on Gemini); planning errors cascade to every worker; Understand every requested output and check original-request coverage",
+            "context_limit": 1024000,
+            "policy": "m11-v3",
+            "task_context": {
+              "request_id": "45fb6a81656e4064b9fe4f99b1d51fad",
+              "activity_id": "plan",
+              "phase": "planner",
+              "companies": 1,
+              "years": 1,
+              "output": "",
+              "evidence_kinds": [],
+              "source_conflict": true
+            },
+            "input_token_bound": 16753,
+            "max_output_tokens": 16384,
+            "maximum_cost_usd": "0.00693294",
+            "queue_seconds": 0.001
+          },
+          {
+            "node": "provider_route",
+            "agent": "Filings Research",
+            "request_id": "45fb6a81656e4064b9fe4f99b1d51fad",
+            "activity_id": "worker-1",
+            "invocation_id": "a0d216f2ed624bf79f5c8276c7ddbd11",
+            "round": 0,
+            "provider": "nebius",
+            "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+            "publisher": "DeepSeek",
+            "rule": "complex_evidence",
+            "reason": "Capability: comparison, mixed evidence, tool orchestration, risk alignment or large context; Historical filing research using local evidence",
+            "context_limit": 1024000,
+            "policy": "m11-v3",
+            "task_context": {
+              "request_id": "45fb6a81656e4064b9fe4f99b1d51fad",
+              "activity_id": "worker-1",
+              "phase": "worker",
+              "companies": 1,
+              "years": 1,
+              "output": "filing_explanation",
+              "evidence_kinds": [],
+              "source_conflict": true
+            },
+            "input_token_bound": 27092,
+            "max_output_tokens": 32768,
+            "maximum_cost_usd": "0.01296792",
+            "queue_seconds": 0.001
+          },
+          {
+            "node": "provider_route",
+            "agent": "Filings Research",
+            "request_id": "45fb6a81656e4064b9fe4f99b1d51fad",
+            "activity_id": "worker-1",
+            "invocation_id": "a0d216f2ed624bf79f5c8276c7ddbd11",
+            "round": 1,
+            "provider": "nebius",
+            "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+            "publisher": "DeepSeek",
+            "rule": "complex_evidence",
+            "reason": "Capability: comparison, mixed evidence, tool orchestration, risk alignment or large context; Historical filing research using local evidence",
+            "context_limit": 1024000,
+            "policy": "m11-v3",
+            "task_context": {
+              "request_id": "45fb6a81656e4064b9fe4f99b1d51fad",
+              "activity_id": "worker-1",
+              "phase": "worker",
+              "companies": 1,
+              "years": 1,
+              "output": "filing_explanation",
+              "evidence_kinds": [],
+              "source_conflict": true
+            },
+            "input_token_bound": 38037,
+            "max_output_tokens": 32768,
+            "maximum_cost_usd": "0.01450022",
+            "queue_seconds": 0.001
+          },
+          {
+            "node": "provider_route",
+            "agent": "Filings Research",
+            "request_id": "45fb6a81656e4064b9fe4f99b1d51fad",
+            "activity_id": "worker-1",
+            "invocation_id": "a0d216f2ed624bf79f5c8276c7ddbd11",
+            "round": 2,
+            "provider": "nebius",
+            "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+            "publisher": "DeepSeek",
+            "rule": "complex_evidence",
+            "reason": "Capability: comparison, mixed evidence, tool orchestration, risk alignment or large context; Historical filing research using local evidence",
+            "context_limit": 1024000,
+            "policy": "m11-v3",
+            "task_context": {
+              "request_id": "45fb6a81656e4064b9fe4f99b1d51fad",
+              "activity_id": "worker-1",
+              "phase": "worker",
+              "companies": 1,
+              "years": 1,
+              "output": "filing_explanation",
+              "evidence_kinds": [],
+              "source_conflict": true
+            },
+            "input_token_bound": 37067,
+            "max_output_tokens": 32768,
+            "maximum_cost_usd": "0.01436442",
+            "queue_seconds": 0.001
+          },
+          {
+            "node": "provider_route",
+            "agent": "Answer Reviewer",
+            "request_id": "45fb6a81656e4064b9fe4f99b1d51fad",
+            "activity_id": "review",
+            "invocation_id": "4f9ade3ec7834079bf6646ab4420da9b",
+            "round": 0,
+            "provider": "gemini",
+            "model": "gemini-3.8-flash",
+            "publisher": "Google",
+            "rule": "independent_review",
+            "reason": "Independent verification by a second provider; small review input (at most 15,000 tokens) keeps Gemini cost bounded; Understand every requested output and check original-request coverage",
+            "context_limit": 1048576,
+            "policy": "m11-v3",
+            "task_context": {
+              "request_id": "45fb6a81656e4064b9fe4f99b1d51fad",
+              "activity_id": "review",
+              "phase": "reviewer",
+              "companies": 1,
+              "years": 1,
+              "output": "",
+              "evidence_kinds": [
+                "S"
+              ],
+              "source_conflict": true
+            },
+            "input_token_bound": 19950,
+            "max_output_tokens": 8192,
+            "maximum_cost_usd": "0.04568250",
+            "queue_seconds": 0.001
+          }
+        ],
+        "request_id": "45fb6a81656e4064b9fe4f99b1d51fad",
+        "coverage_checked": true
+      }
+    }
+  ]
+}
