@@ -14,4 +14,4 @@ Milestone ceilings: Nebius $80, Gemini $1.00 additional, Tavily 2,000 project cr
 
 Google Cloud billing is linked to `csci-599-hw2` (read-only preflight). Cloud Run, registry and build charges are separate from model estimates. No budget guard changes the hosted application's availability.
 
-No public-URL batch or deployed RAGAS run started. No image was pushed. Cloud infrastructure cost is not yet measured; an empty Artifact Registry repository and runtime service account were created. Budget-alert setup stopped after two failed CLI attempts; see [report](FINAL_REPORT.md).
+Public-URL probes are running against the first Cloud Run revision. Both image tags are pushed. Cloud infrastructure cost is not yet measured. The initial budget CLI failures are resolved through stable REST APIs: [budget evidence](BUDGET.json) records the verified $10 monthly project budget and email channel. The initial partial [report](FINAL_REPORT.md) remains pending final verification.

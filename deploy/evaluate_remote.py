@@ -4,6 +4,7 @@ import argparse
 import json
 import sys
 import time
+import traceback
 from pathlib import Path
 
 import httpx
@@ -13,6 +14,9 @@ from scripts.evaluate_ragas import dataset, metadata, verify_references
 from scripts.ragas_support import observed_contexts, runtime_hashes
 from src.research_index import ResearchIndex
 from src.source_collection import digest, now, write_json
+
+sys.excepthook = lambda kind, error, tb: print("".join(traceback.format_exception(kind, error, tb)).replace(
+    Path(".cloud-run-url").read_text().strip(), "[URL REDACTED]"), file=sys.stderr)
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--dataset", type=Path, required=True)
@@ -25,6 +29,7 @@ spans = verify_references(cases, index)
 with httpx.Client(timeout=600) as client:
     before = client.get(base + "/_m14/runtime").raise_for_status().json()
     assert before["runtime_hashes"] == runtime_hashes(), "Deployed source differs from scoring source"
+    assert before["corpus_fingerprint"] == index.fingerprint, "Deployed corpus differs from reviewed references"
     report = {**metadata(), "kind": "Public Cloud Run direct static Filings Research worker; web disabled",
               "base_url": "[URL REDACTED; ignored .cloud-run-url]", "profile": "api",
               "dataset_sha256": digest(args.dataset.read_bytes()), "corpus_fingerprint": index.fingerprint,

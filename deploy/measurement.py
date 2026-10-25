@@ -27,7 +27,9 @@ def measurements():
             return None
 
     index = app.state.index
-    return {"revision": os.getenv("K_REVISION"), "rss_peak_bytes": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * 1024,
+    return {"revision": os.getenv("K_REVISION"), "corpus_fingerprint": index.fingerprint,
+            "index_copy_in_tmp": Path("/tmp/chroma_index").exists(),
+            "rss_peak_bytes": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * 1024,
             "process_status": [line for line in Path("/proc/self/status").read_text().splitlines() if line.startswith(("VmRSS:", "VmHWM:"))],
             "cgroup_memory_bytes": number("/sys/fs/cgroup/memory.current"),
             "cgroup_memory_peak_bytes": number("/sys/fs/cgroup/memory.peak"),

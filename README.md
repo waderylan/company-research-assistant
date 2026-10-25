@@ -131,32 +131,38 @@ Generation defaults to the local Codex subscription; Tavily still uses real acco
 
 Each chat turn prints two JSON lines to stdout (`chat_request`, then `chat_response` with the answer capped at 6,000 characters); Cloud Run stores them in Cloud Logging. Set `REQUEST_LOG=off` to disable it. Trace events carry provider, model, routing rule and estimated cost per call.
 
-## Container image and Cloud Run (draft; M14 verifies)
+## Container image and Cloud Run
 
-The [2026-10-24 M14 attempt](docs/milestones/deployment/evidence/FINAL_REPORT.md) verifies the clean image and two local requests, confirms linked billing, enables the required APIs, and creates the `hw2` Artifact Registry repository and runtime service account in `csci-599-hw2`. Budget-alert setup stops after two CLI failures. No service is deployed; the commands below remain an unverified draft. The approved target is `us-west1` / `csci599-a2`, with maximum one instance, all four secrets, and Gemini reviews capped at 15,000 input tokens. Do not run the older generic project, registry or scaling values below unchanged.
+The service runs in the existing `csci-599-hw2` project, `us-west1`, as `csci599-a2`. [M14 evidence](docs/milestones/deployment/evidence/FINAL_REPORT.md) records verification and limits. The service URL is stored only in ignored `.cloud-run-url`. FastAPI serves the page at `/` and assets under `/static`; there is no separate frontend deployment.
 
 The image holds everything the app reads at run time (index, filings, SEC snapshots, embedding model, all `web/` assets) and needs only environment variables; it defaults to `GENERATION_PROFILE=api`. Generated data is not in git, so run the setup commands in [Run locally](#run-locally) (`collect_sources.py collect`, `research.py ingest`, `financials.py collect`) before building. [P4 evidence](docs/milestones/pre-deploy-hardening/evidence/P4_IMAGE.md) records the 1.76 GB size, about 440 MB resident memory after a RAG query and a 214 MB writable index copy; use 2 GiB of memory.
 
-```bash
-docker build -t hw2 .
-docker run --rm -p 8080:8080 --env-file .env -e REVIEW_PROVIDER=nebius hw2   # local check; .env stays outside the image
+```powershell
+# Authenticated gcloud; billing must already be linked. No default-project change.
+gcloud billing projects describe csci-599-hw2 --project csci-599-hw2 --format=json
+gcloud services enable run.googleapis.com artifactregistry.googleapis.com secretmanager.googleapis.com cloudbuild.googleapis.com monitoring.googleapis.com billingbudgets.googleapis.com --project csci-599-hw2 --quiet
 
-# Draft Cloud Run deployment: do not run before M14 verifies it.
-export GCP_PROJECT_ID=your-project-id GCP_REGION=us-west1     # as in .env.example
-gcloud config set project ${GCP_PROJECT_ID}
-gcloud services enable run.googleapis.com cloudbuild.googleapis.com artifactregistry.googleapis.com secretmanager.googleapis.com
-# Export the four key values in your shell first. GEMINI_API_KEY is optional: drop it from this loop and from --set-secrets to run with Nebius reviews only.
-for k in NEBIUS_API_KEY NVIDIA_API_KEY GEMINI_API_KEY TAVILY_API_KEY; do printf "%s" "${!k}" | gcloud secrets create $k --data-file=-; done
-# Let the Cloud Run runtime service account read the secrets (default account: PROJECT_NUMBER-compute@developer.gserviceaccount.com).
-gcloud projects add-iam-policy-binding ${GCP_PROJECT_ID} --member="serviceAccount:$(gcloud projects describe ${GCP_PROJECT_ID} --format='value(projectNumber)')-compute@developer.gserviceaccount.com" --role=roles/secretmanager.secretAccessor
-gcloud builds submit --tag gcr.io/${GCP_PROJECT_ID}/multi-agent-rag          # .gcloudignore keeps the generated data and drops secrets
-gcloud run deploy multi-agent-rag --image gcr.io/${GCP_PROJECT_ID}/multi-agent-rag --platform managed --region ${GCP_REGION} \
-  --allow-unauthenticated --memory 2Gi --cpu 1 --concurrency 4 --timeout 300 --min-instances 0 --max-instances 3 \
-  --set-env-vars GENERATION_PROFILE=api,RISK_LIVE_CHECK=off \
-  --set-secrets NEBIUS_API_KEY=NEBIUS_API_KEY:latest,NVIDIA_API_KEY=NVIDIA_API_KEY:latest,GEMINI_API_KEY=GEMINI_API_KEY:latest,TAVILY_API_KEY=TAVILY_API_KEY:latest
+# First provisioning only: preserve these resources on subsequent releases.
+gcloud artifacts repositories create hw2 --repository-format=docker --location us-west1 --description='CSCI 599 Assignment 2 images' --project csci-599-hw2 --quiet
+gcloud iam service-accounts create csci599-a2-runtime --display-name='CSCI 599 A2 runtime' --project csci-599-hw2 --quiet
+uv run --locked python deploy/cloud_setup.py budget
+uv run --locked python deploy/cloud_setup.py secrets --env-file .env
+
+# Build locally; provider credentials enter only through Secret Manager at runtime.
+docker build -t hw2-m14:caa841b .
+gcloud auth configure-docker us-west1-docker.pkg.dev --project csci-599-hw2 --quiet
+docker tag hw2-m14:caa841b us-west1-docker.pkg.dev/csci-599-hw2/hw2/csci599-a2:caa841b
+docker push us-west1-docker.pkg.dev/csci-599-hw2/hw2/csci599-a2:caa841b
+uv run --locked python deploy/deploy_service.py
+
+# Read the ignored URL file without publishing its contents.
+$serviceUrl=(Get-Content -LiteralPath .cloud-run-url -Raw).Trim()
+uv run --locked python scripts/run_probes.py --base $serviceUrl --out artifacts/public-check.json --ids G01 G05 --modes bare --timeout 900 --max-gemini-usd 0.05
 ```
 
-Cold start, concurrency, cross-instance behavior and public-URL checks are M14's. Usage records, Tavily snapshots and Quant artifacts live under `/tmp` on each instance, are advisory and not durable, and are not shared; with one maximum instance an artifact link works only on the instance that created it (M14 verifies). Codex is an optional local development profile and does not appear on Cloud Run.
+The release above is the frozen product commit `caa841b`; use a new image tag and `deploy/deploy_service.py --image IMAGE` for a later release. The deployment helper passes `--project csci-599-hw2`, binds all four secrets, and configures 2 GiB, one CPU, concurrency four, a 900-second timeout, minimum zero and maximum one instance. It sets `GENERATION_PROFILE=api`, `RISK_LIVE_CHECK=off`, `REVIEW_PROVIDER=gemini` and `REVIEW_GEMINI_MAX_INPUT_TOKENS=15000`. Secret access is granted on each secret to the dedicated runtime account, and key values never enter command arguments or printed output. The budget helper creates/reuses a $10 monthly HW2 budget with 50%, 90% and 100% email alerts to the configured account; it uses stable REST APIs, without the optional gcloud beta component. These scripts deliberately target HW2; a different project needs its own project number, billing account and runtime identity.
+
+Usage records, Tavily snapshots and Quant artifacts live under `/tmp` on each instance, are advisory and not durable, and are not shared. Maximum one instance keeps links on the creating instance while it remains alive; restart or replacement discards them. NVIDIA pacing remains enabled. Codex is a local development profile and does not appear on Cloud Run. The temporary `deploy.measurement:app` entry point supports deployed static RAGAS; the final `main:app` entry point exposes no measurement routes.
 
 ## Cost and access
 
