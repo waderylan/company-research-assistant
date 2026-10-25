@@ -2,7 +2,7 @@
 
 Owner: Rylan Wade.
 
-The multi-stage Python 3.13 image is digest-pinned, runs as UID 10001, honors `PORT`, and excludes credentials and local data from its build context. It mounts the corpus/model read-only and a separate writable index. An authenticated host bridge owns local Codex app-server children; container users do not receive the CLI login. Disconnect and timeout close owned processes.
+The original M4 verification covers the mounted local Codex profile at commit `66e5517`: a digest-pinned Python 3.13 image, UID 10001, injected `PORT`, read-only source/model mounts, and a separate writable index. An authenticated host bridge owns local Codex app-server children; container users do not receive the CLI login. The current standard image instead bakes prepared data and the model into the image and defaults to API generation; the [README](../../../README.md#container-image-and-cloud-run) owns that deployment path.
 
 ## Runtime boundary
 
@@ -20,4 +20,4 @@ The demonstration checks startup, assets, non-root identity, absent credentials,
 
 Verified milestone commit: `66e5517`. [Container](evidence/M4_CONTAINER_RESULTS.json) and [browser](evidence/M4_BROWSER_RESULTS.json) retain the run.
 
-After changing dependencies, index content, mounts, or streaming/cancellation, rebuild the image and repeat the browser/disconnect checks. M14 replaces the local bridge with deployment providers and verifies cold starts and Cloud Run concurrency.
+After changing dependencies, index content, mounts, or streaming/cancellation, repeat the relevant container checks. [M14](../deployment/README.md) records hosted providers without the bridge, the self-contained image, public startup, and concurrent requests. M4 measurements below retain the original mounted-profile basis.

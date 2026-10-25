@@ -4,7 +4,7 @@ Owner: Rylan Wade. The [milestone index](../README.md) owns status and order.
 
 Current Developments researches dated external events and identifiable outside reactions for selected companies. Filings Research shares Tavily search for an official update to a specific filed statement. The application has five specialists. Prices, multiples and analyst forecasts are outside scope; Quant valuation is unsupported.
 
-[M12](../risk-live-check/README.md) adds Risk Summary as a third caller of the shared search tool. It automatically checks each registered risk finding for focused post-filing context. Broad news/reactions remain with Current Developments; the dated M10 evidence below records its original two-caller integration.
+[M12](../risk-live-check/README.md) adds Risk Summary as a third caller of the shared search tool. When enabled with `RISK_LIVE_CHECK=on`, it checks each registered risk finding for focused post-filing context. The current default is off; Research and Current Developments remain the two default shared-tool callers. Broad news/reactions remain with Current Developments; the dated M10 evidence below records its original two-caller integration.
 
 ## Verified behavior
 
@@ -36,7 +36,7 @@ Two additional [fresh filings-only checks](evidence/HOLDOUT_VALIDATION_2026-10-1
 
 ## Acceptance — 2026-10-19
 
-The acceptance records below describe version `1df22b7`; the usefulness evidence describes the current request-planning, evidence-processing and answer-coverage behavior.
+The acceptance records below describe version `1df22b7`; the usefulness evidence describes its separately recorded request-planning, evidence-processing and answer-coverage version. [M14](../deployment/README.md) records the deployed release.
 
 | Item | Result and evidence |
 | --- | --- |
@@ -52,7 +52,7 @@ The acceptance records below describe version `1df22b7`; the usefulness evidence
 | 11. Transcript | One local M10 event is finalized after documentation; [acceptance metadata](evidence/ACCEPTANCE_2026-10-19.json) identifies the entry and its final read-only checks. |
 
 ```powershell
-uv run --locked pytest -q
+uv run --locked pytest -q tests
 uv run --locked python scripts/demo_current.py --direct --output artifacts/current-direct.json
 uv run --locked python scripts/demo_current.py --url http://127.0.0.1:8088 --output artifacts/current-app.json
 uv run --locked python scripts/demo_current.py --browser --url http://127.0.0.1:8088 --output artifacts/current-browser.json
@@ -62,4 +62,4 @@ uv run --locked python scripts/demo_current.py --url http://127.0.0.1:8084 --cas
 
 ## Evidence limits
 
-Native, direct-worker, fixture, Chromium and Linux-container evidence are distinct; these runs do not establish Cloud Run or serving-provider behavior. Partial results retain supported findings and identify missing requested evidence. Publication metadata, source tier and model coverage review do not prove every narrative claim true. The SQLite monthly floor is per host; M14 decides cross-instance coordination. Coverage is limited to the four selected companies. Raw runs and cached snapshots stay in ignored `artifacts/`; the evidence links retain credential-free summaries.
+Native, direct-worker, fixture, Chromium and Linux-container evidence are distinct; these runs do not establish Cloud Run or serving-provider behavior. Partial results retain supported findings and identify missing requested evidence. Publication metadata, source tier and model coverage review do not prove every narrative claim true. The former monthly credit stop is historical and removed. Current ledgers are per instance, advisory, and not durable; [M14](../deployment/README.md) records the single-instance setting and replacement limits. Filing coverage is limited to the four selected companies; unindexed public companies receive the labeled web-only behavior defined in [project scope](../../project.md). Raw runs and cached snapshots stay in ignored `artifacts/`; the evidence links retain credential-free summaries.

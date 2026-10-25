@@ -28,10 +28,10 @@ When `RISK_LIVE_CHECK=on`, Risk Summary checks every registered risk finding for
 - Matched cases cover risk comparisons, specific official updates and full five-agent workflows. An independent subagent authors sealed cases and reviews the resulting answers against actual returned evidence after capture.
 - Capture records actual answers, trace-attributed calls, source inspections, runtime hashes, total/first-answer-token time and estimated credits. A two-credit-per-uncached-tool estimate is not an account bill. Shared ledger deltas can include concurrent runs; request traces own attribution.
 - Research tests whether an official source updates a particular filed statement. Risk Summary connects each registered disclosure comparison to later dated events or continuing exposure. The comparison judges useful incremental information rather than rewarding call counts.
-- Rylan Wade selects which uses to keep after reviewing the comparison. No caller is removed in this milestone.
+- The recorded M15 decision keeps Research and Current Developments as default callers and leaves automatic Risk Summary checks opt-in. The risk-check implementation remains available.
 
 ```powershell
-uv run --locked pytest -q
+uv run --locked pytest -q tests
 uv run --locked python scripts/compare_risk_live.py --variant research=http://127.0.0.1:8093 --variant both=http://127.0.0.1:8092 --output artifacts/m12/comparison.json
 ```
 

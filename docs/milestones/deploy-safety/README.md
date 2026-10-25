@@ -1,11 +1,11 @@
 # M16 — Deploy-safety cleanup
 
-Owner: Rylan Wade. The [milestone index](../README.md) owns status and order. This bounded local increment follows [M15](../pre-deploy-hardening/README.md) and precedes [M14](../deployment/README.md). Cloud Run's file system is in memory and per instance, and the app must start and answer with only environment variables.
+Owner: Rylan Wade. The [milestone index](../README.md) owns status and order. This records local deploy-safety verification after [M15](../pre-deploy-hardening/README.md) and before [M14](../deployment/README.md). Cloud Run's writable container storage is per instance and ephemeral; the image contains prepared data and receives credentials through runtime configuration.
 
 ## Outcome
 
 - A usage-ledger or cache write error never stops startup, a search or a generation call.
-- Writable runtime paths sit under `/tmp` in the image; the app starts from a read-only root file system.
+- Ledgers, live snapshots, and Quant output sit under `/tmp`; the local image also starts with a read-only root file system. A writable production index is used in place, with a temporary-copy fallback when unwritable.
 - One function chooses the default generation profile: `api` on Cloud Run, `codex` locally.
 - The model selector lists only profiles the server reports as available.
 
@@ -22,7 +22,7 @@ Owner: Rylan Wade. The [milestone index](../README.md) owns status and order. Th
 
 Cloud Run deployment, durable state, new agents and model calls, and `PROCESS_LOG.md`.
 
-## Acceptance
+## Recorded acceptance
 
 1. Tests cover ledger failure during startup and generation, the profile default with and without `K_SERVICE`, and the selector's available-only list.
 2. The built image runs with `--read-only`, a `/tmp` tmpfs, `K_SERVICE=1` and only provider environment variables: it starts, `/api/runtime` reports `api` without Codex, and one filing question and one current-events question are answered with no write errors.

@@ -1,6 +1,6 @@
 # Evaluation
 
-Static Filings Research has measured RAGAS results dated 2026-10-22; the hosted held-out cohort was rerun with the final routing on 2026-10-24, and that rerun is its headline result (development and native rows have no rerun). This report separates direct native worker runs, hosted worker runs, deterministic/container checks and earlier full-application evidence. Cloud Run cold/warm and deployed RAGAS results are measured separately [below](#cloud-run-deployment-2026-10-24). The tables under "Static RAGAS results" are the **earlier 2026-10-22 run**; the [2026-10-24 hosted rerun](#hosted-ragas-rerun-with-policy-m11-v3-2026-10-24) uses the final routing and is reported next to them.
+This report separates static Filings Research RAGAS, hosted provider comparisons, full-application checks, and public Cloud Run measurements. The latest formal metric cohorts are the [deployed static RAGAS results](#deployed-static-ragas); the earlier 2026-10-22 runs and 2026-10-24 hosted rerun retain their original versions and question sets. [Main release verification](#main-release-verification-2026-10-25) records the deployed source commit and bounded public/browser regression checks. Scores measure their stated cohort, not universal answer accuracy.
 
 ## Static RAGAS results
 
@@ -180,7 +180,7 @@ Those historical static-RAG measurements do not establish full-application or de
 | Codebase cleanup | 271 frozen regression tests; [C1](milestones/cleanup/README.md) verifies final SSE answer/source capture, partial status, required review checks, sentence repair, native calculations and the Linux container without new Tavily calls. |
 | Agent activity UI | 278 regression tests pass on 2026-10-19. [Browser fixtures](../tests/test_agent_activity.py) check repeated calls, timing, shared selection, source inspection, interrupted requests, keyboard focus, and phone layout. [API checks](../tests/test_supervisor_api.py) verify lifecycle timestamps; [review checks](../tests/test_request_plan.py) retain failed review status. A native AMD filings-only browser run completes through Data, Quant and Reviewer with source inspection and Stop verified. The Linux container serves the activity asset and completes a capability request in Chromium. These checks use zero Tavily calls. |
 
-The PM questions and original exploratory responses are in [research](research/pm-exploration/README.md). Their labels reflect reviewed outcomes on that set, not accuracy on unseen questions. Native subscription, direct-worker, fixture, browser, Docker, and future deployed-provider results are distinct.
+The PM questions and original exploratory responses are in [research](research/pm-exploration/README.md). Their labels reflect reviewed outcomes on that set, not accuracy on unseen questions. Native subscription, direct-worker, fixture, browser, Docker, and deployed-provider results are distinct.
 
 The final usefulness review uses four independently written questions withheld until one-shot captures complete on a frozen runtime. A separate reviewer checks requested-output coverage, useful synthesis, provenance and honest limits against returned source text. The release gate requires at least 85% useful answers and zero critical failures; this four-case result is a bounded engineering check, not a general accuracy estimate or formal RAGAS score. Median total latency is 91.256 seconds and median answer-token time to first token is 75.828 seconds, including application queue time and concurrent development requests. These are local subscription/Tavily measurements, with no Cloud Run cold-start or generation-provider comparison claim. One minor editorial defect remains in the captured answers.
 
@@ -239,3 +239,21 @@ All 10 live-source inspection links and 14 final Quant/source/artifact links ret
 | Highest observed memory sample | 1082.7 MiB under 2 GiB; sampling can miss short peaks |
 
 The primary improvement is earlier page display while preparation continues. Full engine readiness remains about 17 seconds from instance start in this sample. Warm answer differences do not isolate startup changes from variable tool rounds and provider latency. All eight bounded public regressions complete, all 78 source/artifact links return 200, and the four simultaneous requests complete in 89.832 s. Chrome verifies timeline, provider/model cards, routing, citations, Stop and SSE order. The suite passes 408 tests. Exact retrieval results match the earlier image across all 12 published RAGAS questions; no new generation/judge score is claimed. Provider spend is in [USAGE](milestones/deployment/evidence/USAGE.md). Original filing citations survive replacement; temporary Quant/live artifacts remain instance-local.
+
+### Main release verification (2026-10-25)
+
+Source `86633da` integrates the hardening, deployment, and UI-first branches into remote `main`. The standard Dockerfile builds the image deployed as revision `csci599-a2-00006-gzj`, with matching platform digest and 100% traffic at verification. Application source is unchanged from `b4640e2`. [Release record](milestones/deployment/evidence/MAIN_RELEASE_2026-10-25.json) summarizes existing checks; this documentation update makes no new runtime or provider calls.
+
+| Check | Result |
+| --- | --- |
+| Current regression suite | 408 passed in 124.52 seconds; explicit `tests/` discovery |
+| Offline retrieval equivalence | All 12 published questions match the earlier deployment exactly; 11,764 chunks and the same corpus fingerprint |
+| First post-deployment browser visit | DOM content loaded 0.4158 s; engine ready 11.3105 s |
+| Warm browser reload | DOM content loaded 0.3333 s; engine ready 0.5045 s |
+| Public application requests | Eight HTTP 200 responses: seven completed, one partial; no SSE error events |
+| Four simultaneous requests | 74.3342 s batch; three completed and one partial Qualcomm business summary |
+| Source and artifact inspection | All 87 links return HTTP 200 |
+| Chrome/SSE | Routing before usage; token before answer before completion; citations, timeline, model cards, and Stop verified; no page errors |
+| Public eight-request generation estimate | $0.07365192; excludes separate browser checks and unreported canceled usage |
+
+The Qualcomm response retains useful filing findings but lacks a strategy passage and removes unsupported claims; it remains partial. The first post-deployment visit is not a natural-idle cold-start measurement. These checks do not replace the earlier formal RAGAS cohorts or establish general answer accuracy. The current application keeps the earlier documented product limitations; documentation changes do not imply fixes.

@@ -26,6 +26,8 @@ Local development uses Python 3.13 and uv. The default Codex profile supplies su
 
 With `RISK_LIVE_CHECK=on`, Risk Summary also uses Tavily for every registered risk finding, with separate dated context after that finding's newer filing; web evidence never changes the filed classification. The default is off: Filings Research's official-update check and Current Developments are the two shared Tavily callers (M15 caller decision). [M12](milestones/risk-live-check/README.md) owns the comparison.
 
-The final assignment needs the runnable service, provider routing, live/shared MCP, formal RAGAS reporting, deployed checks, and Rylan Wade's own 200–300-word [process log](../PROCESS_LOG.md). [Evaluation](evaluation.md) records what has actually been measured.
+The runnable service, provider routing, shared MCP, formal RAGAS report, and deployed checks are present. [Submission](submission.md) tracks the remaining personal reflection, final archive after committed edits, and Brightspace upload. [Evaluation](evaluation.md) records the measured results and their limits.
 
 Static Filings Research has a fixed, source-reviewed RAGAS suite with separate development, held-out and hosted results in [evaluation](evaluation.md). Explicit filing forms and fiscal quarters narrow retrieval before semantic ranking; mixed source requests retain their broader scope.
+
+The deployed source release is `86633da`, integrating the hardening, deployment, and UI-first startup branches. Its application code is unchanged from `b4640e2`; the later source commit includes verification and documentation. [M14](milestones/deployment/README.md) records release identity and separates the latest regression checks from earlier cold/warm and formal RAGAS measurements. New documentation does not change the running application.

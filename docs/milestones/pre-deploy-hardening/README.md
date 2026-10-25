@@ -1,10 +1,10 @@
 # M15 — Pre-deploy hardening
 
-Owner: Rylan Wade. The [milestone index](../README.md) owns order and status. This is a bounded local increment that precedes [M14](../deployment/README.md). It makes the local application and its documents ready for a strict grader. The agent prompt is [IMPLEMENTATION_PROMPT.md](IMPLEMENTATION_PROMPT.md).
+Owner: Rylan Wade. The [milestone index](../README.md) owns order and status. This records local hardening before [M14](../deployment/README.md). The [original implementation brief](IMPLEMENTATION_PROMPT.md) preserves the authorized plan; measured outcomes below take precedence over its acceptance targets.
 
 ## Outcome
 
-- Ordinary and unexpected prompts get useful, planner-written answers; none returns a bare coverage error.
+- The planner writes scope-aware greeting, capability, off-domain, and clarification replies. Covered research runs workers; unsupported scope and missing evidence remain explicit.
 - Companies outside the four indexed issuers get a labeled web-only update through the shared Tavily MCP.
 - Nebius and NVIDIA serve normal turns and Gemini reviews small inputs; every provider and the routing reason are visible per agent card and in the trace.
 - The local image is self-contained: index, corpus, embedding model and all browser assets, with no mounts.
@@ -27,9 +27,9 @@ Owner: Rylan Wade. The [milestone index](../README.md) owns order and status. Th
 - No new agents, no durable-state store, no health-signal routing, no iterative improvement loops.
 - `PROCESS_LOG.md` is Rylan Wade's own reflection.
 
-## Acceptance
+## Recorded verification
 
-1. The frozen probe set passes locally on the built container, with the baseline-versus-final table recorded.
+1. The [probe summary](evidence/SUMMARY.md) retains baseline, final, and finish-up cohorts. The final bare finish-up counts are 22 Pass, 6 Partial, and 0 Fail out of 28; this is a bounded local result, not universal answer accuracy.
 2. Nebius, NVIDIA and Gemini appear in traces of ordinary turns with their routing reasons; Gemini and NVIDIA failover is tested with injected failures.
 3. Two specialists call the same `tavily_search` tool in traced turns.
 4. RAGAS reports four metrics for the final routing, with earlier numbers retained.

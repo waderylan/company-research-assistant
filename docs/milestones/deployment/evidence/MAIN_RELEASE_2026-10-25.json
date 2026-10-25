@@ -1,0 +1,221 @@
+{
+  "basis": "Summary of the completed main release verification; extracted from artifacts/main-release/release-report.json. No new runtime or provider checks are performed by the documentation sweep.",
+  "checked_at": "2026-10-25T06:56:56.579062+00:00",
+  "source_git_revision": "86633da57d2ac1d72a42f2f8f9e36311f82c412b",
+  "application_code_base": "b4640e2",
+  "runtime_source_files_match_checkout": {
+    "git_revision": "86633da57d2ac1d72a42f2f8f9e36311f82c412b",
+    "files_checked": 55,
+    "image_files_match_checkout": true
+  },
+  "image_platform_digest": "sha256:f8106752b9cbe7954a3c40bc3b6dc7dfd0895c4b0ccab116a9250f0369881fc0",
+  "cloud_run_revision": "csci599-a2-00006-gzj",
+  "traffic_percent": 100,
+  "test_command": "uv run --locked pytest -q tests --junitxml=artifacts/main-release/pytest.xml",
+  "test_result": "408 passed in 124.52s",
+  "retrieval": {
+    "exact_match": true,
+    "cases": 12,
+    "chunks": 11764,
+    "fingerprint": "ff72787c66808cdb032fefaa66667777a53e20364340f0016068b95094064c3b"
+  },
+  "startup_samples": [
+    {
+      "sample": 1,
+      "started_at": "2026-10-25T06:52:43.644072+00:00",
+      "http_status": 200,
+      "domcontentloaded_seconds": 0.4158,
+      "engine_ready_seconds": 11.3105,
+      "early_status": "Preparing research engine\u2026",
+      "startup": {
+        "status": "ready",
+        "attempts": 1,
+        "elapsed_ms": 10833
+      },
+      "timing_ms": {
+        "navigation": [
+          {
+            "responseStart": 239.5,
+            "domContentLoaded": 389.5
+          }
+        ],
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 592
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 592
+          }
+        ],
+        "marks": [
+          {
+            "name": "research-warmup-start",
+            "startTime": 392.2000000476837
+          },
+          {
+            "name": "research-ready",
+            "startTime": 11281.800000071526
+          }
+        ]
+      },
+      "selected_profile": "Hosted (NVIDIA + Nebius + Gemini review)",
+      "page_errors": []
+    },
+    {
+      "sample": 2,
+      "started_at": "2026-10-25T06:52:55.272282+00:00",
+      "http_status": 200,
+      "domcontentloaded_seconds": 0.3333,
+      "engine_ready_seconds": 0.5045,
+      "early_status": "Preparing research engine\u2026",
+      "startup": {
+        "status": "ready",
+        "attempts": 1,
+        "elapsed_ms": 10833
+      },
+      "timing_ms": {
+        "navigation": [
+          {
+            "responseStart": 133.20000004768372,
+            "domContentLoaded": 316.5
+          }
+        ],
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 288
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 288
+          }
+        ],
+        "marks": [
+          {
+            "name": "research-warmup-start",
+            "startTime": 321.7999999523163
+          },
+          {
+            "name": "research-ready",
+            "startTime": 473.5
+          }
+        ]
+      },
+      "selected_profile": "Hosted (NVIDIA + Nebius + Gemini review)",
+      "page_errors": []
+    }
+  ],
+  "startup_basis": "Post-deployment first engine preparation and warm reload; not a natural idle cold-start measurement.",
+  "public_acceptance": {
+    "cases": [
+      {
+        "id": "filing",
+        "http_status": 200,
+        "completion_status": "completed",
+        "errors": [],
+        "seconds": 21.5327,
+        "estimated_provider_usd": "0.00948799"
+      },
+      {
+        "id": "greeting",
+        "http_status": 200,
+        "completion_status": "completed",
+        "errors": [],
+        "seconds": 1.9362,
+        "estimated_provider_usd": "0.00048342"
+      },
+      {
+        "id": "quant",
+        "http_status": 200,
+        "completion_status": "completed",
+        "errors": [],
+        "seconds": 17.5614,
+        "estimated_provider_usd": "0.00627944"
+      },
+      {
+        "id": "live",
+        "http_status": 200,
+        "completion_status": "completed",
+        "errors": [],
+        "seconds": 22.5257,
+        "estimated_provider_usd": "0.01131069"
+      },
+      {
+        "id": "concurrent_AMD",
+        "http_status": 200,
+        "completion_status": "completed",
+        "errors": [],
+        "seconds": 50.5882,
+        "estimated_provider_usd": "0.02033111"
+      },
+      {
+        "id": "concurrent_NVDA",
+        "http_status": 200,
+        "completion_status": "completed",
+        "errors": [],
+        "seconds": 24.6204,
+        "estimated_provider_usd": "0.00392870"
+      },
+      {
+        "id": "concurrent_INTC",
+        "http_status": 200,
+        "completion_status": "completed",
+        "errors": [],
+        "seconds": 74.3082,
+        "estimated_provider_usd": "0.01075380"
+      },
+      {
+        "id": "concurrent_QCOM",
+        "http_status": 200,
+        "completion_status": "partial",
+        "errors": [],
+        "seconds": 45.9747,
+        "estimated_provider_usd": "0.01107677"
+      }
+    ],
+    "links_checked": 87,
+    "all_links_http_200": true,
+    "estimated_provider_usd": "0.07365192",
+    "measurement_endpoint_status": 404,
+    "concurrent_batch_seconds": 74.3342
+  },
+  "browser": {
+    "browser": "installed Google Chrome",
+    "root_status": 200,
+    "cards": [
+      "Supervisor3.3sCompletenebius \u00b7 deepseek-ai/DeepSeek-V4-Flash-0731",
+      "Filings Research10.6sCompletenebius \u00b7 deepseek-ai/DeepSeek-V4-Flash-0731",
+      "Answer Reviewer1.8sCompletegemini \u00b7 gemini-3.8-flash"
+    ],
+    "models": [
+      "nebius \u00b7 deepseek-ai/DeepSeek-V4-Flash-0731",
+      "nebius \u00b7 deepseek-ai/DeepSeek-V4-Flash-0731",
+      "gemini \u00b7 gemini-3.8-flash"
+    ],
+    "routing_summary": "Planner Nebius (capability) \u00b7 Research Nebius (capability) \u00b7 Review Gemini (independent check, small input)",
+    "timeline": true,
+    "citation_inspection": true,
+    "stop": true,
+    "sse_events": 122,
+    "sse_order": "route before usage; token before answer before complete",
+    "trace_nodes": [
+      "answer_coverage",
+      "handoff",
+      "provider_route",
+      "provider_usage",
+      "request_understanding",
+      "task_selection",
+      "termination",
+      "worker_outcome"
+    ],
+    "page_errors": []
+  },
+  "cost_scope": "Public eight-request token estimates only; separate browser requests and unknown canceled usage are excluded.",
+  "limits": [
+    "Qualcomm business-summary request is partial after claim removal and a strategy evidence gap.",
+    "No new RAGAS generation or judging; older formal scores retain their original release identity.",
+    "Instance-local Quant/live links are not durable."
+  ]
+}

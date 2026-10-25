@@ -1,6 +1,6 @@
 # Milestones
 
-This is the authoritative order and status. Completed records describe verified behavior and link evidence. Future records are engineering briefs: required behavior and acceptance checks are targets until verified.
+This is the authoritative implementation order and status. Completed records link measured evidence and retain its original release identity. M15–M17 were completed before M14; their numeric labels do not imply execution order. [Submission](../submission.md) tracks the remaining personal reflection, final archive, and upload.
 
 | Milestone | Record | Status |
 | --- | --- | --- |
@@ -14,10 +14,10 @@ This is the authoritative order and status. Completed records describe verified 
 | M8 | [Buy-Side Analyst (removed)](buy-side-analyst/README.md) | Removed; evidence retained |
 | M9 | [Supervisor cooperation](supervisor/README.md) | Verified locally; two independent reviews completed |
 | M10 | [Current Developments](current-developments/README.md) | Verified locally; usefulness review passed |
-| M11 | [Provider routing](provider-routing/README.md) | Policy m11-v3 implemented locally (Nebius, NVIDIA and a capped Gemini reviewer); earlier m11-v2 acceptance retained |
+| M11 | [Provider routing](provider-routing/README.md) | Policy m11-v3 deployed: Nebius, NVIDIA, optional capped Gemini review; earlier m11-v2 acceptance retained |
 | M12 | [Risk Summary live check: implement and compare](risk-live-check/README.md) | Verified locally; matched comparison complete; caller decision made in M15 (Risk Summary search off by default) |
-| M13 | [Experience and evaluation](experience-evaluation/README.md) | Static RAGAS implemented and measured; broader experience/agent checks remain |
-| M14 | [Deployment and submission](deployment/README.md) | Deployment and UI-first startup verified with documented query limits; Rylan Wade's process log, final archive and submission remain |
+| M13 | [Experience and evaluation](experience-evaluation/README.md) | Static RAGAS measured locally and through Cloud Run; broader workflow evidence and scoring limits documented |
+| M14 | [Deployment and submission](deployment/README.md) | Main release 86633da deployed and verified; personal process log, final packaging after reflection, and submission remain |
 | M15 | [Pre-deploy hardening](pre-deploy-hardening/README.md) | Verified locally; probes, image, routing, RAGAS rerun and documents in [FINAL_REPORT](pre-deploy-hardening/evidence/FINAL_REPORT.md) |
 | M16 | [Deploy-safety cleanup](deploy-safety/README.md) | Verified locally: read-only container starts and answers; precedes M14 |
 | M17 | [Submission documentation audit](documentation-audit/README.md) | Verified locally: two independent audits and fixes; precedes M14 |

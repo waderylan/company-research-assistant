@@ -79,11 +79,11 @@ Before each generation request, `provider_route` records request/activity/invoca
 
 ## Account limits and usage
 
-No code blocks provider or Tavily spend. Credit limits are operating instructions in [AGENTS.md](../../../AGENTS.md); the hosted profile runs wherever its keys are present; Cloud Run verification is M14's.
+No code blocks provider or Tavily spend. Credit limits are operating instructions in [AGENTS.md](../../../AGENTS.md). The API profile uses runtime keys; [M14](../deployment/README.md) records its public Cloud Run verification.
 
 - **Nebius:** $100 promotional credit, received by Rylan Wade at a Nebius networking event during LA Tech Week. The application does not disable card billing; keep total use well below the credit and check the [dashboard](https://tokenfactory.nebius.com/) before large runs.
 - **NVIDIA:** 40 requests per minute, shared across models, workers and local processes. A SQLite sliding window paces calls with at most two active NVIDIA requests. Reaching the window reroutes the call to DeepSeek instead of queueing.
-- **Gemini:** optional reviewer on Rylan Wade's Google AI Studio key, billed per token at the prices above. Reviews are capped by input size, so a review costs at most about $0.01 at the 15,000-token cap; monitor the [usage page](https://aistudio.google.com/usage) and Google Cloud billing, and set a budget alert.
+- **Gemini:** optional reviewer on Rylan Wade's Google AI Studio key, billed per token at the prices above. The cap bounds review input, not total cost: 15,000 input tokens alone cost $0.01125 at the recorded rate, before output/thinking tokens, a possible second review, and fallback. Monitor the [usage page](https://aistudio.google.com/usage) and Google Cloud billing, and set a budget alert.
 - **Tavily:** Rylan Wade allows 2,000 credits for this project. Uncached calls are recorded at an estimated two credits each.
 - **Usage record:** `scripts/providers.py` reports recorded calls and token-estimated cost per provider; `UsageLedger` records Tavily calls. Missing provider usage is recorded as unknown cost. Records are per instance, advisory and not durable; the provider and Tavily dashboards are the record of spend.
 
@@ -103,7 +103,7 @@ No code blocks provider or Tavily spend. Credit limits are operating instruction
 
 ## Verification and handoff
 
-[DeepSeek acceptance](evidence/DEEPSEEK_2026-10-20.json) records the earlier policy `m11-v2` on the native application with `LIVE_MODE=frozen`. Both full five-agent workflows complete Data, Quant, Risk Summary and Filings Research on DeepSeek with no provider fallback (131.6 s AMD, 140.2 s Qualcomm, $0.10–0.13 token cost each). Current Developments is partial because frozen replay has no snapshots for model-written queries, so both requests are **partial**. Route cases: reported figures, filing explanation and Data → Quant → Research complete; amendment and risk comparison are partial on reviewer content judgments; missing scope and price requests return coverage gaps without generation. One run per case does not establish intermittent reliability; formal RAGAS and Cloud Run results are pending. Each evidence file records the configuration it tested.
+[DeepSeek acceptance](evidence/DEEPSEEK_2026-10-20.json) records the earlier policy `m11-v2` on the native application with `LIVE_MODE=frozen`. Both full five-agent workflows complete Data, Quant, Risk Summary and Filings Research on DeepSeek with no provider fallback (131.6 s AMD, 140.2 s Qualcomm, $0.10–0.13 token cost each). Current Developments is partial because frozen replay has no snapshots for model-written queries, so both requests are **partial**. Route cases: reported figures, filing explanation and Data → Quant → Research complete; amendment and risk comparison are partial on reviewer content judgments; missing scope and price requests return coverage gaps without generation. One run per case does not establish intermittent reliability. Later formal RAGAS and Cloud Run results are recorded separately in [evaluation](../../evaluation.md). Each evidence file records the configuration it tested.
 
 Provider-boundary behavior covered by regression tests:
 
