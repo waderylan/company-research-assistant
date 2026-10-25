@@ -52,6 +52,8 @@ Status: **Met**, **Partial** or **Missing**. "Pending M14" marks items that need
 
 Before the audit: 29 Met, 4 Partial, 3 Missing (36 rows; the three Missing rows and two of the four Partial rows are deployment-dependent or Rylan Wade's own).
 
+After the audit fixes: 30 Met, 3 Partial, 3 Missing. The M15 finish-up round (probe reruns and three fixes) changes no row: no row depends on a probe verdict.
+
 After the M14 deployment follow-up: **35 Met, 1 Partial, 0 Missing**. The remaining Partial is Rylan Wade's personal process log. These counts concern checklist evidence; they do not mean every public probe passes.
 
 UI-first startup follow-up, 2026-10-25 UTC (`b4640e2`): deployment-dependent rows 5.1, 5.4b and the Deployment cold-start row remain Met. [New report](../../deployment/evidence/STARTUP_REPORT.md) records a natural idle shutdown, a different instance serving the next page, a successful question during initialization, three warm questions and all eight completed public regressions. [Measurements](../../deployment/evidence/STARTUP_MEASUREMENTS.json) retain the timings and spend basis. README uses commit-specific image tags and the verified deployment helper. The counts and personal process-log requirement are unchanged.

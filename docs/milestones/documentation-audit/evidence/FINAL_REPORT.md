@@ -43,8 +43,8 @@ The year-inference and Financial Data validation items below were subsequently a
 ### Historical findings
 
 - `main.py` `provider_coordination` reports "local rate pacing and usage record" in `/api/runtime`; accurate but it does not say per instance.
-- Bare questions infer only the latest common fiscal year, so year-over-year requests lack the prior year (M15 probes B01, B03, B11).
-- Financial Data returns "Financial evidence validation failed" for some multi-company FY2025 requests (B05, B14 bare).
+- Bare questions infer the latest common fiscal year, and two years when the planner flags a comparison (fixed in the M15 finish-up round; probes B01, B03, B11 and B15 now pass). One year still applies across companies with different year labels (B14).
+- Financial Data kept failing on some multi-company FY2025 requests (B05, B14 bare); the M15 finish-up round keeps the store's rows instead. B05 still cannot compute R&D percentages because R&D is not a structured metric.
 - Recorded evidence says "43 requests" for the final run (USAGE.md, the M15 report); 43 were planned and 41 sent, and `evaluation.md` states 41.
 
 ## Pending
