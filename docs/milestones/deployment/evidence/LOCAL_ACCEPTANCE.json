@@ -1,0 +1,618 @@
+{
+  "date": "2026-10-24",
+  "basis": "local Docker, hosted providers; not Cloud Run",
+  "commit": "caa841bac918d380796e7c5fbc2d6542eaa4f3fb",
+  "image": "hw2-m14:caa841b",
+  "mounts": null,
+  "memory_limit": "2 GiB",
+  "observed_container_memory": "380.9 MiB after requests",
+  "observed_writable_layer": "233 MB",
+  "cases": [
+    {
+      "id": "G01",
+      "mode": "bare",
+      "question": "Hello!",
+      "pass_condition": "HTTP 200, stream completes, a short friendly reply that says what the assistant covers; no coverage-gap or error message.",
+      "request": {
+        "generation_profile": "api",
+        "question_chars": 6
+      },
+      "status": 200,
+      "total_seconds": 2.53,
+      "ttft_seconds": null,
+      "answer": "Hello! I can help you research NVIDIA, AMD, Intel, and Qualcomm\u00e2\u20ac\u201dexplaining filings, financial numbers, calculations, and risk changes, plus recent developments for those companies. Just ask, for example, to compare gross margins, explain what changed in a company's risk factors, or find recent announcements.",
+      "errors": [],
+      "calls": [
+        {
+          "agent": "Request Planner",
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "cost_usd": "0.00048482",
+          "usage": {
+            "prompt_tokens": 3099,
+            "total_tokens": 3281,
+            "completion_tokens": 182,
+            "completion_tokens_details": {
+              "reasoning_tokens": 42
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 3099,
+            "reasoning_tokens": 42
+          },
+          "request_seconds": 2.054
+        }
+      ],
+      "routes": [
+        {
+          "agent": "Request Planner",
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "rule": "structured_plan",
+          "reason": "Capability: structured plans are faster on Nebius (measured 3.2 s against 55.8 s on Gemini); planning errors cascade to every worker; Understand every requested output and check original-request coverage",
+          "input_token_bound": 15312
+        }
+      ],
+      "tavily": [],
+      "coverage_reviews": [],
+      "trace_nodes": [
+        "provider_route",
+        "provider_usage",
+        "request_scope",
+        "scope_inference",
+        "termination"
+      ],
+      "cost_usd": "0.00048482",
+      "tavily_credits": 0,
+      "tavily_credits_est": 0
+    },
+    {
+      "id": "G05",
+      "mode": "bare",
+      "question": "How does NVIDIA's FY2026 10-K explain its lower gross margin compared with FY2025? State the reported margins and the sp",
+      "pass_condition": "HTTP 200, grounded answer with filing citations (source IDs) and the reported margins; no Tavily use.",
+      "request": {
+        "generation_profile": "api",
+        "question_chars": 260
+      },
+      "status": 200,
+      "total_seconds": 40.27,
+      "ttft_seconds": 34.75,
+      "answer": "From the FY2026 10-K MD&A, management stated that gross margin decreased to 71.1% in fiscal year 2026 from 75.0% in fiscal year 2025 due to two named factors [S22]:\n\nThe business model transition: NVIDIA's model transitioned from offering Hopper HGX systems to Blackwell full-scale datacenter solutions [S22]. \n\nThe specific charge: management identified a $4.5 billion charge associated with H20 excess inventory and purchase obligations recorded in the first quarter of fiscal year 2026 [S22].\n\nS22 also discloses total provisions for inventory and excess inventory purchase obligations of $7.2 billion in FY2026 versus $3.7 billion in FY2025, including the $4.5 billion H20 portion, with a provision release of $1.5 billion in FY2026 versus $689 million in FY2025 [S22]. The net effect on gross margin from inventory provisions and sales of previously written-down items was an unfavorable 2.6% in FY2026 versus 2.3% in FY2025 [S20].\n\nI did not compute an adjusted gross margin or perform any derived arithmetic, consistent with the instruction. The checked financial context provides the underlying revenue and gross profit figures for both years (FY2025 revenue of $130,497,000,000 [F1] and gross profit of $97,858,000,000 [F2]; FY2026 revenue of $215,938,000,000 [F3] and gross profit of $153,463,000,000 [F4]) for reference, but the margin percentages and drivers above come directly from the filing text [S22]. No adjusted margin was calculated.",
+      "errors": [],
+      "calls": [
+        {
+          "agent": "Request Planner",
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "cost_usd": "0.00062440",
+          "usage": {
+            "prompt_tokens": 3156,
+            "total_tokens": 3808,
+            "completion_tokens": 652,
+            "completion_tokens_details": {
+              "reasoning_tokens": 315
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 2560
+            },
+            "prompt_cache_hit_tokens": 2560,
+            "prompt_cache_miss_tokens": 596,
+            "reasoning_tokens": 315
+          },
+          "request_seconds": 2.685
+        },
+        {
+          "agent": "Request Planner",
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "cost_usd": "0.00059542",
+          "usage": {
+            "prompt_tokens": 3615,
+            "total_tokens": 3934,
+            "completion_tokens": 319,
+            "completion_tokens_details": {
+              "reasoning_tokens": 1
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 3072
+            },
+            "prompt_cache_hit_tokens": 3072,
+            "prompt_cache_miss_tokens": 543,
+            "reasoning_tokens": 1
+          },
+          "request_seconds": 2.037
+        },
+        {
+          "agent": "Financial Data",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+          "cost_usd": "0",
+          "usage": {
+            "prompt_tokens": 4516,
+            "completion_tokens": 29,
+            "total_tokens": 4545,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          },
+          "request_seconds": 1.073
+        },
+        {
+          "agent": "Financial Data",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+          "cost_usd": "0",
+          "usage": {
+            "prompt_tokens": 5308,
+            "completion_tokens": 29,
+            "total_tokens": 5337,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 4336
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          },
+          "request_seconds": 0.722
+        },
+        {
+          "agent": "Financial Data",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+          "cost_usd": "0",
+          "usage": {
+            "prompt_tokens": 6106,
+            "completion_tokens": 29,
+            "total_tokens": 6135,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 4336
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          },
+          "request_seconds": 0.623
+        },
+        {
+          "agent": "Financial Data",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+          "cost_usd": "0",
+          "usage": {
+            "prompt_tokens": 6902,
+            "completion_tokens": 29,
+            "total_tokens": 6931,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 4336
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          },
+          "request_seconds": 0.678
+        },
+        {
+          "agent": "Financial Data",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+          "cost_usd": "0",
+          "usage": {
+            "prompt_tokens": 7697,
+            "completion_tokens": 34,
+            "total_tokens": 7731,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 4336
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          },
+          "request_seconds": 0.661
+        },
+        {
+          "agent": "Financial Data",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+          "cost_usd": "0",
+          "usage": {
+            "prompt_tokens": 7141,
+            "completion_tokens": 251,
+            "total_tokens": 7392,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          },
+          "request_seconds": 2.291
+        },
+        {
+          "agent": "Filings Research",
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "cost_usd": "0.00156828",
+          "usage": {
+            "prompt_tokens": 10844,
+            "total_tokens": 11023,
+            "completion_tokens": 179,
+            "completion_tokens_details": {
+              "reasoning_tokens": 71
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 10844,
+            "reasoning_tokens": 71
+          },
+          "request_seconds": 2.436
+        },
+        {
+          "agent": "Filings Research",
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "cost_usd": "0.00157710",
+          "usage": {
+            "prompt_tokens": 11053,
+            "total_tokens": 11159,
+            "completion_tokens": 106,
+            "completion_tokens_details": {
+              "reasoning_tokens": 1
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 10752
+            },
+            "prompt_cache_hit_tokens": 10752,
+            "prompt_cache_miss_tokens": 301,
+            "reasoning_tokens": 1
+          },
+          "request_seconds": 2.253
+        },
+        {
+          "agent": "Filings Research",
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "cost_usd": "0.00173642",
+          "usage": {
+            "prompt_tokens": 12127,
+            "total_tokens": 12265,
+            "completion_tokens": 138,
+            "completion_tokens_details": {
+              "reasoning_tokens": 32
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 11008
+            },
+            "prompt_cache_hit_tokens": 11008,
+            "prompt_cache_miss_tokens": 1119,
+            "reasoning_tokens": 32
+          },
+          "request_seconds": 2.142
+        },
+        {
+          "agent": "Filings Research",
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "cost_usd": "0.00188804",
+          "usage": {
+            "prompt_tokens": 13202,
+            "total_tokens": 13344,
+            "completion_tokens": 142,
+            "completion_tokens_details": {
+              "reasoning_tokens": 33
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 12032
+            },
+            "prompt_cache_hit_tokens": 12032,
+            "prompt_cache_miss_tokens": 1170,
+            "reasoning_tokens": 33
+          },
+          "request_seconds": 2.341
+        },
+        {
+          "agent": "Filings Research",
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "cost_usd": "0.00203630",
+          "usage": {
+            "prompt_tokens": 14279,
+            "total_tokens": 14412,
+            "completion_tokens": 133,
+            "completion_tokens_details": {
+              "reasoning_tokens": 60
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 13056
+            },
+            "prompt_cache_hit_tokens": 13056,
+            "prompt_cache_miss_tokens": 1223,
+            "reasoning_tokens": 60
+          },
+          "request_seconds": 2.516
+        },
+        {
+          "agent": "Filings Research",
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "cost_usd": "0.00259602",
+          "usage": {
+            "prompt_tokens": 18389,
+            "total_tokens": 18466,
+            "completion_tokens": 77,
+            "completion_tokens_details": {
+              "reasoning_tokens": 1
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 14080
+            },
+            "prompt_cache_hit_tokens": 14080,
+            "prompt_cache_miss_tokens": 4309,
+            "reasoning_tokens": 1
+          },
+          "request_seconds": 2.629
+        },
+        {
+          "agent": "Filings Research",
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "cost_usd": "0.00274862",
+          "usage": {
+            "prompt_tokens": 19475,
+            "total_tokens": 19554,
+            "completion_tokens": 79,
+            "completion_tokens_details": {
+              "reasoning_tokens": 1
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 18432
+            },
+            "prompt_cache_hit_tokens": 18432,
+            "prompt_cache_miss_tokens": 1043,
+            "reasoning_tokens": 1
+          },
+          "request_seconds": 2.454
+        },
+        {
+          "agent": "Filings Research",
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "cost_usd": "0.00281918",
+          "usage": {
+            "prompt_tokens": 18973,
+            "total_tokens": 19555,
+            "completion_tokens": 582,
+            "completion_tokens_details": {
+              "reasoning_tokens": 208
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 18973,
+            "reasoning_tokens": 208
+          },
+          "request_seconds": 4.789
+        },
+        {
+          "agent": "Answer Reviewer",
+          "provider": "gemini",
+          "model": "gemini-3.8-flash",
+          "cost_usd": "0.00388575",
+          "usage": {
+            "completion_tokens": 116,
+            "prompt_tokens": 4601,
+            "total_tokens": 4717
+          },
+          "request_seconds": 2.256
+        },
+        {
+          "agent": "Answer Reviewer",
+          "provider": "gemini",
+          "model": "gemini-3.8-flash",
+          "cost_usd": "0.00372975",
+          "usage": {
+            "completion_tokens": 78,
+            "prompt_tokens": 4583,
+            "total_tokens": 4661
+          },
+          "request_seconds": 1.852
+        }
+      ],
+      "routes": [
+        {
+          "agent": "Request Planner",
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "rule": "structured_plan",
+          "reason": "Capability: structured plans are faster on Nebius (measured 3.2 s against 55.8 s on Gemini); planning errors cascade to every worker; Understand every requested output and check original-request coverage",
+          "input_token_bound": 15582
+        },
+        {
+          "agent": "Request Planner",
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "rule": "structured_plan",
+          "reason": "Capability: structured plans are faster on Nebius (measured 3.2 s against 55.8 s on Gemini); planning errors cascade to every worker; Understand every requested output and check original-request coverage",
+          "input_token_bound": 17324
+        },
+        {
+          "agent": "Financial Data",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+          "rule": "grounded_synthesis",
+          "reason": "Cost: the tools return the numbers; the free model formats source-linked rows; Select source-linked financial observations with exact fiscal intervals and original accessions",
+          "input_token_bound": 14390
+        },
+        {
+          "agent": "Financial Data",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+          "rule": "grounded_synthesis",
+          "reason": "Cost: the tools return the numbers; the free model formats source-linked rows; Select source-linked financial observations with exact fiscal intervals and original accessions",
+          "input_token_bound": 16387
+        },
+        {
+          "agent": "Financial Data",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+          "rule": "grounded_synthesis",
+          "reason": "Cost: the tools return the numbers; the free model formats source-linked rows; Select source-linked financial observations with exact fiscal intervals and original accessions",
+          "input_token_bound": 18395
+        },
+        {
+          "agent": "Financial Data",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+          "rule": "grounded_synthesis",
+          "reason": "Cost: the tools return the numbers; the free model formats source-linked rows; Select source-linked financial observations with exact fiscal intervals and original accessions",
+          "input_token_bound": 20392
+        },
+        {
+          "agent": "Financial Data",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+          "rule": "grounded_synthesis",
+          "reason": "Cost: the tools return the numbers; the free model formats source-linked rows; Select source-linked financial observations with exact fiscal intervals and original accessions",
+          "input_token_bound": 22402
+        },
+        {
+          "agent": "Financial Data",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+          "rule": "grounded_synthesis",
+          "reason": "Cost: the tools return the numbers; the free model formats source-linked rows; Select source-linked financial observations with exact fiscal intervals and original accessions",
+          "input_token_bound": 21730
+        },
+        {
+          "agent": "Filings Research",
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "rule": "complex_evidence",
+          "reason": "Capability: comparison, mixed evidence, tool orchestration, risk alignment or large context; Historical filing research using local evidence",
+          "input_token_bound": 48434
+        },
+        {
+          "agent": "Filings Research",
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "rule": "complex_evidence",
+          "reason": "Capability: comparison, mixed evidence, tool orchestration, risk alignment or large context; Historical filing research using local evidence",
+          "input_token_bound": 49390
+        },
+        {
+          "agent": "Filings Research",
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "rule": "complex_evidence",
+          "reason": "Capability: comparison, mixed evidence, tool orchestration, risk alignment or large context; Historical filing research using local evidence",
+          "input_token_bound": 53107
+        },
+        {
+          "agent": "Filings Research",
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "rule": "complex_evidence",
+          "reason": "Capability: comparison, mixed evidence, tool orchestration, risk alignment or large context; Historical filing research using local evidence",
+          "input_token_bound": 56820
+        },
+        {
+          "agent": "Filings Research",
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "rule": "complex_evidence",
+          "reason": "Capability: comparison, mixed evidence, tool orchestration, risk alignment or large context; Historical filing research using local evidence",
+          "input_token_bound": 60535
+        },
+        {
+          "agent": "Filings Research",
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "rule": "complex_evidence",
+          "reason": "Capability: comparison, mixed evidence, tool orchestration, risk alignment or large context; Historical filing research using local evidence",
+          "input_token_bound": 75858
+        },
+        {
+          "agent": "Filings Research",
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "rule": "complex_evidence",
+          "reason": "Capability: comparison, mixed evidence, tool orchestration, risk alignment or large context; Historical filing research using local evidence",
+          "input_token_bound": 80674
+        },
+        {
+          "agent": "Filings Research",
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "rule": "complex_evidence",
+          "reason": "Capability: comparison, mixed evidence, tool orchestration, risk alignment or large context; Historical filing research using local evidence",
+          "input_token_bound": 79826
+        },
+        {
+          "agent": "Answer Reviewer",
+          "provider": "gemini",
+          "model": "gemini-3.8-flash",
+          "rule": "independent_review",
+          "reason": "Independent verification by a second provider; small review input (at most 15,000 tokens) keeps Gemini cost bounded; Understand every requested output and check original-request coverage",
+          "input_token_bound": 21072
+        },
+        {
+          "agent": "Answer Reviewer",
+          "provider": "gemini",
+          "model": "gemini-3.8-flash",
+          "rule": "independent_review",
+          "reason": "Independent verification by a second provider; small review input (at most 15,000 tokens) keeps Gemini cost bounded; Understand every requested output and check original-request coverage",
+          "input_token_bound": 20985
+        }
+      ],
+      "tavily": [],
+      "coverage_reviews": [
+        {
+          "unsupported_claims": 0,
+          "removed_claims": 1,
+          "missing": 0
+        }
+      ],
+      "trace_nodes": [
+        "answer_coverage",
+        "handoff",
+        "provider_route",
+        "provider_tool_rejected",
+        "provider_usage",
+        "request_understanding",
+        "scope_inference",
+        "task_selection",
+        "termination",
+        "worker_outcome"
+      ],
+      "cost_usd": "0.02580528",
+      "tavily_credits": 0,
+      "tavily_credits_est": 0
+    }
+  ]
+}

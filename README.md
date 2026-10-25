@@ -133,6 +133,8 @@ Each chat turn prints two JSON lines to stdout (`chat_request`, then `chat_respo
 
 ## Container image and Cloud Run (draft; M14 verifies)
 
+The [2026-10-24 M14 attempt](docs/milestones/deployment/evidence/FINAL_REPORT.md) verifies the clean image and two local requests, confirms linked billing, enables the required APIs, and creates the `hw2` Artifact Registry repository and runtime service account in `csci-599-hw2`. Budget-alert setup stops after two CLI failures. No service is deployed; the commands below remain an unverified draft. The approved target is `us-west1` / `csci599-a2`, with maximum one instance, all four secrets, and Gemini reviews capped at 15,000 input tokens. Do not run the older generic project, registry or scaling values below unchanged.
+
 The image holds everything the app reads at run time (index, filings, SEC snapshots, embedding model, all `web/` assets) and needs only environment variables; it defaults to `GENERATION_PROFILE=api`. Generated data is not in git, so run the setup commands in [Run locally](#run-locally) (`collect_sources.py collect`, `research.py ingest`, `financials.py collect`) before building. [P4 evidence](docs/milestones/pre-deploy-hardening/evidence/P4_IMAGE.md) records the 1.76 GB size, about 440 MB resident memory after a RAG query and a 214 MB writable index copy; use 2 GiB of memory.
 
 ```bash
