@@ -51,3 +51,5 @@ Status: **Met**, **Partial** or **Missing**. "Pending M14" marks items that need
 ## Counts
 
 Before the audit: 29 Met, 4 Partial, 3 Missing (36 rows; the three Missing rows and two of the four Partial rows are deployment-dependent or Rylan Wade's own).
+
+After the audit fixes: 30 Met, 3 Partial, 3 Missing. The M15 finish-up round (probe reruns and three fixes) changes no row: no row depends on a probe verdict.

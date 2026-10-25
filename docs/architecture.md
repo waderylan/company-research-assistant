@@ -77,7 +77,7 @@ Specialization is distinct tools and a distinct prompt per agent; none is a rela
 
 ## Request scope handling
 
-`POST /api/chat` needs only `question`. When `companies` is omitted the question's named issuers are used, or all four; omitted `years` default to a year every selected company covers, or the latest common year. The `scope_inference` trace records both. The browser still sends explicit values.
+`POST /api/chat` needs only `question`. When `companies` is omitted the question's named issuers are used, or all four; omitted `years` default to the latest year every selected company covers; when the Request Planner flags that the question compares fiscal years, the two latest common years are used instead. A coverage-gap reply lists each company's covered years and the nearest covered year. The `scope_inference` trace records both. The browser still sends explicit values.
 
 The Request Planner classifies every semantic request (one call, with a fact sheet built from the agent registry and index coverage) before any coverage message:
 
