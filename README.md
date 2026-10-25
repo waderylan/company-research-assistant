@@ -12,6 +12,7 @@ Rylan Wade's CSCI 599 Assignment 2. The [documentation map](docs/README.md) link
 
 | Question | What the application returns |
 | --- | --- |
+| Full company review (UI preset) | Selects AMD and FY2024–FY2025, then loads the tested question combining reported figures, checked growth/margins, filed drivers, a risk comparison, and a dated development. Select Research to run it. |
 | What changed in Qualcomm's customer-concentration risks between FY2024 and FY2025? | A comparison of complete filing risk sections, with passages supporting the classifications and explicit comparison limits. |
 | Show AMD's FY2024 and FY2025 revenue and calculate growth. Use filings only. | Reported observations, a checked calculation, and an inspectable analysis bundle. |
 | Explain Qualcomm's revenue change, then research how outside commentators reacted. | Separate filing findings and outside reactions, with fiscal dates and the research window retained. |

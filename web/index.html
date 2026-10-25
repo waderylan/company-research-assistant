@@ -312,6 +312,7 @@
 What has happened at the selected companies since their latest filings? Cite dated sources.</textarea
         >
         <div id="examples" aria-label="Research examples">
+          <button type="button" disabled data-company="AMD" data-years="2024,2025" data-question="For AMD FY2024 and FY2025, show reported revenue and gross profit, calculate revenue growth and gross margin, explain the filed business drivers, compare one material change in annual risk disclosures, and research one dated development from the last 90 days. Keep filing evidence separate from current web evidence and cite every part." title="AMD FY2024–FY2025 financials, calculations, filing drivers, risks and recent developments">Full company review</button>
           <button type="button" data-question="What has happened at the selected companies since their latest filings? Cite dated sources.">Current developments</button>
           <button type="button" data-question="Is the export-control risk in the latest annual filing still current? Check for an official update.">Check an official update</button>
           <button type="button" data-question="Compare the material risk changes across the selected fiscal years. Include focused post-filing context for each finding.">Compare risk changes</button>
@@ -496,6 +497,7 @@ What has happened at the selected companies since their latest filings? Cite dat
         .then((data) => {
           coverage = data;
           years();
+          for (const button of document.querySelectorAll("#examples [data-company]")) button.disabled = false;
         })
         .catch(() => {
           $("status").textContent = "Coverage unavailable";
@@ -529,6 +531,10 @@ What has happened at the selected companies since their latest filings? Cite dat
       for (const button of document.querySelectorAll("[data-question]")) {
         button.addEventListener("click", () => {
           if (controller) return;
+          if (button.dataset.company) {
+            for (const option of $("company").options) option.selected = option.value === button.dataset.company;
+            years((button.dataset.years || "").split(","));
+          }
           $("question").value = button.dataset.question;
           $("question").focus();
         });
