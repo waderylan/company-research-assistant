@@ -1,0 +1,21 @@
+{
+  "checked_revision": "40c0d977228e725747343e34cdc6619cc9bc00f1",
+  "file_count": 374,
+  "size_bytes": 3377862,
+  "required_files_present": [
+    "README.md",
+    "PROCESS_LOG.md",
+    "requirements.txt",
+    ".env.example",
+    "uv.lock",
+    "main.py",
+    "web/index.html",
+    "docs/architecture.md",
+    "docs/evaluation.md",
+    "docs/evaluation-deployed-ragas.json"
+  ],
+  "forbidden_files": [],
+  "credential_values_found": false,
+  "process_log": "unchanged template; Rylan Wade must supply his reflection",
+  "basis": "Actual scripts/export_submission.py output from git archive HEAD; final archive must be rebuilt after the personal process log is written"
+}
