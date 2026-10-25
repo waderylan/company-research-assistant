@@ -322,6 +322,7 @@ What has happened at the selected companies since their latest filings? Cite dat
           <option value="codex">Codex</option>
           <option value="api">Hosted APIs</option>
         </select>
+        <p id="engine-status" role="status" aria-live="polite">Preparing research engine…</p>
         <div class="actions"><button id="ask" type="submit">Research</button>
         <button id="stop" type="button" disabled>Stop</button
         ><span id="status" role="status">Ready</span></div>
@@ -374,6 +375,24 @@ What has happened at the selected companies since their latest filings? Cite dat
       const $ = (id) => document.getElementById(id);
       let coverage = {},
         controller;
+      async function prepareEngine() {
+        performance.mark("research-warmup-start");
+        try {
+          // Keep a request open during initialization: request-billed Cloud Run
+          // can throttle CPU as soon as the static page request ends.
+          const response = await fetch("/api/startup", { method: "POST" });
+          if (!response.ok) throw Error();
+          const state = await response.json();
+          if (state.status !== "ready") throw Error();
+          document.documentElement.dataset.engineReady = "true";
+          performance.mark("research-ready");
+          $("engine-status").textContent = "Research engine ready";
+        } catch {
+          $("engine-status").textContent = "Research engine could not start. Sending a question will retry.";
+        }
+      }
+      // Give the browser a paint before beginning the warmup request.
+      requestAnimationFrame(() => requestAnimationFrame(prepareEngine));
       let answerMarkdown = "", answerSources = [], renderFrame;
       const activity = new AgentActivity((source) => inspect(source));
       marked.use({ renderer: { html: () => "" } });
@@ -648,6 +667,14 @@ What has happened at the selected companies since their latest filings? Cite dat
           .map((r) => `${SHORT_AGENT[r.agent] || r.agent} ${SHORT_PROVIDER[r.provider] || r.provider} (${r.label})`).join(" · ");
       }
       function event(type, data) {
+        if (type === "startup") {
+          $("engine-status").textContent = data.status === "ready" ? "Research engine ready" : "Preparing research engine…";
+          if (data.status === "ready") {
+            document.documentElement.dataset.engineReady = "true";
+            $("status").textContent = "Researching…";
+          }
+          return;
+        }
         activity.receive(type, data);
         if (type === "trace" && (data.node === "provider_route" || data.node === "provider_fallback") && data.provider && data.agent) noteRoute(data);
         if (type === "activity") return;
@@ -751,8 +778,8 @@ What has happened at the selected companies since their latest filings? Cite dat
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
               question: $("question").value,
-              companies: selected("company"),
-              years: selected("year").map(Number),
+              ...(selected("company").length ? { companies: selected("company") } : {}),
+              ...(selected("year").length ? { years: selected("year").map(Number) } : {}),
               // Without runtime metadata, omit the field so the server default applies.
               ...($("generation-profile").dataset.ready
                 ? { generation_profile: $("generation-profile").value }

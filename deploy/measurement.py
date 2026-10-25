@@ -10,7 +10,8 @@ import time
 from contextlib import aclosing
 from pathlib import Path
 
-from main import app, Question
+from fastapi import Depends
+from main import app, Question, ready_runtime
 from src.generation import stream as generation_stream
 from src.live_mcp import UsageLedger
 from src.provider_limits import ProviderLedger
@@ -18,7 +19,7 @@ from src.research_workflow import research_turn
 from src.source_collection import ROOT
 
 
-@app.get("/_m14/runtime")
+@app.get("/_m14/runtime", dependencies=[Depends(ready_runtime)])
 def measurements():
     def number(path):
         try:
@@ -40,7 +41,7 @@ def measurements():
             "providers": ProviderLedger().status(), "tavily": UsageLedger().snapshot()}
 
 
-@app.post("/_m14/research")
+@app.post("/_m14/research", dependencies=[Depends(ready_runtime)])
 async def static_research(question: Question):
     if not question.companies or not question.years:
         from fastapi import HTTPException

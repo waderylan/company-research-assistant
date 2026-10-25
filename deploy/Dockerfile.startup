@@ -1,0 +1,7 @@
+# Reuse the measured dependency/model/data layers; replace application source only.
+ARG BASE_IMAGE=us-west1-docker.pkg.dev/csci-599-hw2/hw2/csci599-a2:ui-label-b5ffe77
+FROM ${BASE_IMAGE}
+COPY --chown=appuser:appuser main.py /app/main.py
+COPY --chown=appuser:appuser src/ /app/src/
+COPY --chown=appuser:appuser web/index.html /app/web/index.html
+RUN python -c "from src.index_metadata import prepare; from src.research_index import CONFIG; prepare('data/corpus', CONFIG)"

@@ -34,3 +34,7 @@ Public-URL probes are complete against the first Cloud Run revision. Both image 
 Known token estimates: Nebius **$0.74375364**, Gemini **$0.22131900**, NVIDIA **$0**; Tavily **90 estimated credits**. One canceled Chrome request lacks final usage and is not assumed free. Earlier approximately $1.77 Gemini usage remains outside these milestone totals. No runtime spend block is added.
 
 Cloud Run observations cover 2831.180 billable instance-seconds; baseline gross compute estimate **$0.082104** before free tier and credits. Request/network/registry/secret costs and extra startup CPU boost are excluded, so this is not an invoice. Cloud memory's highest observed sample is 1087.1 MiB. Dashboards remain authoritative; account-level usage may include other work.
+
+## UI-first startup follow-up — 2026-10-25 UTC
+
+Pre-batch estimate: Nebius **$0.30**, Gemini **$0.15**, NVIDIA **$0**, Tavily **10 credits** for bounded local/public filing, browser, comparison, concurrency and live-path checks. Cold/warm page and initialization measurements make no provider calls. Offline tests and retrieval-equivalence checks also make no provider calls. This estimate leaves the original milestone caps unchanged; measured follow-up usage is recorded separately below after capture.

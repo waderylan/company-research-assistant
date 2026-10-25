@@ -1,5 +1,7 @@
 """Local public-company research and financial analysis API with streamed answers."""
 
+from __future__ import annotations
+
 import asyncio
 import json
 import logging
@@ -19,18 +21,23 @@ from pydantic import BaseModel, Field
 from dataclasses import dataclass
 from collections.abc import Callable, AsyncIterator
 from functools import partial
+from typing import TYPE_CHECKING
 
-from src.research_index import INDEX, ResearchIndex
-from src.research_workflow import events
 from src.codex_transport import request_connections
 from src.financial_data import FinancialStore, FINANCIALS
 from src.analysis_artifacts import ArtifactStore
 from src.source_collection import DEFAULT_OUTPUT, ROOT
 from src.source_collection import digest
-from src.live_mcp import LiveGateway
-from src.generation import stream as generation_stream
 from src.generation_context import GenerationProfile, default_profile
 from src.request_routing import mentioned_companies, mentioned_years
+from src.index_metadata import read_manifest, coverage as metadata_coverage
+from src.startup import ResearchStartup, StartupError
+
+if TYPE_CHECKING:
+    from src.research_index import ResearchIndex
+    from src.live_mcp import LiveGateway
+
+INDEX = ROOT / "chroma_index"
 
 load_dotenv()
 log = logging.getLogger("uvicorn.error")
@@ -73,26 +80,78 @@ def writable_index(path):
         return copy
 
 
-@asynccontextmanager
-async def lifespan(app):
-    app.state.index = ResearchIndex(
+async def events(*args, **kwargs):
+    from src.research_workflow import events as run
+    async with aclosing(run(*args, **kwargs)) as stream:
+        async for event in stream:
+            yield event
+
+
+async def generation_stream(*args, **kwargs):
+    from src.generation import stream as run
+    async with aclosing(run(*args, **kwargs)) as stream:
+        async for event in stream:
+            yield event
+
+
+def build_services():
+    from src.research_index import ResearchIndex
+    from src.live_mcp import LiveGateway
+    # Prime the same workflow/provider imports that previously blocked app startup.
+    from src import research_workflow, generation
+
+    index = ResearchIndex(
         (ROOT / os.getenv("SOURCE_CORPUS", str(DEFAULT_OUTPUT))).resolve(),
         writable_index((ROOT / os.getenv("RESEARCH_INDEX_DIR", str(INDEX))).resolve()),
     )
+    index.collection()  # Check the active fingerprint before announcing readiness.
+    gateway = LiveGateway()
+    log.info("research services: generation profile %s, Tavily mode %s, Tavily key %s", default_profile(), gateway.mode,
+             "present" if os.getenv("TAVILY_API_KEY") else "missing")
+    return {"index": index, "gateway": gateway}
+
+
+@asynccontextmanager
+async def lifespan(app):
+    app.state.index = None
+    app.state.gateway = None
+    app.state.startup = ResearchStartup(app, build_services)
     app.state.turns = asyncio.Semaphore(2)
     app.state.financials = FinancialStore(
         (ROOT / os.getenv("FINANCIAL_DATA_DIR", str(FINANCIALS))).resolve()
     )
     app.state.artifacts = ArtifactStore()
-    app.state.gateway = LiveGateway()
-    # Log the Tavily mode once, never the key, so a missing key is visible in the first lines.
-    log.info("startup: generation profile %s, Tavily mode %s, Tavily key %s", default_profile(), app.state.gateway.mode,
-             "present" if os.getenv("TAVILY_API_KEY") else "missing")
-    yield
+    try:
+        yield
+    finally:
+        task = app.state.startup.task
+        if task is not None and not task.done():
+            with suppress(StartupError):
+                await asyncio.shield(task)
+        app.state.startup = None
+
+
+async def ready_runtime():
+    startup = getattr(app.state, "startup", None)
+    if startup is not None:
+        try:
+            await startup.ensure()
+        except StartupError as error:
+            raise HTTPException(503, str(error), headers={"Retry-After": "2"}) from None
 
 
 app = FastAPI(title="Public-Company Research Assistant", lifespan=lifespan)
 app.mount("/static", StaticFiles(directory=ROOT / "web"), name="static")
+
+
+@app.get("/api/startup")
+def startup_status():
+    return app.state.startup.status()
+
+
+@app.post("/api/startup", dependencies=[Depends(ready_runtime)])
+def prepare_research():
+    return app.state.startup.status()
 
 
 @app.get("/api/runtime")
@@ -153,10 +212,14 @@ def home():
 
 @app.get("/api/coverage")
 def coverage():
-    return app.state.index.coverage()
+    index = getattr(app.state, "index", None)
+    if index is not None:
+        return index.coverage()
+    documents, _ = read_manifest((ROOT / os.getenv("SOURCE_CORPUS", str(DEFAULT_OUTPUT))).resolve())
+    return metadata_coverage(documents)
 
 
-@app.get("/api/sources/{chunk_id}")
+@app.get("/api/sources/{chunk_id}", dependencies=[Depends(ready_runtime)])
 def source(chunk_id: str):
     try:
         return app.state.index.inspect(chunk_id)
@@ -164,7 +227,7 @@ def source(chunk_id: str):
         raise HTTPException(404, str(error)) from error
 
 
-@app.get("/api/originals/{document_id}")
+@app.get("/api/originals/{document_id}", dependencies=[Depends(ready_runtime)])
 def original(document_id: str):
     document = app.state.index.documents.get(document_id)
     if not document:
@@ -183,7 +246,7 @@ def original(document_id: str):
     )
 
 
-@app.get("/api/risks/{document_id}")
+@app.get("/api/risks/{document_id}", dependencies=[Depends(ready_runtime)])
 def risk_source(document_id: str, start: int, end: int):
     from src.risk_summary import inspect_span
 
@@ -193,7 +256,7 @@ def risk_source(document_id: str, start: int, end: int):
         raise HTTPException(404, str(error)) from error
 
 
-@app.get("/api/live/{snapshot_id}")
+@app.get("/api/live/{snapshot_id}", dependencies=[Depends(ready_runtime)])
 def live_source(snapshot_id: str):
     try:
         return {"kind": "live_source", **app.state.gateway.inspect(snapshot_id)}
@@ -201,7 +264,7 @@ def live_source(snapshot_id: str):
         raise HTTPException(404, "Live snapshot unavailable") from None
 
 
-@app.get("/api/financial/observations/{observation_id}")
+@app.get("/api/financial/observations/{observation_id}", dependencies=[Depends(ready_runtime)])
 def financial_observation(observation_id: str):
     try:
         row = app.state.financials.inspect(observation_id)
@@ -216,7 +279,7 @@ def financial_observation(observation_id: str):
         raise HTTPException(404, str(error)) from error
 
 
-@app.get("/api/financial/snapshots/{sha256}")
+@app.get("/api/financial/snapshots/{sha256}", dependencies=[Depends(ready_runtime)])
 def financial_snapshot(sha256: str):
     try:
         return FileResponse(
@@ -228,7 +291,7 @@ def financial_snapshot(sha256: str):
         raise HTTPException(404, str(error)) from error
 
 
-@app.get("/api/analysis/{identity}/calculations/{source_id}")
+@app.get("/api/analysis/{identity}/calculations/{source_id}", dependencies=[Depends(ready_runtime)])
 def calculation(identity: str, source_id: str):
     try:
         return app.state.artifacts.calculation(identity, source_id)
@@ -236,7 +299,7 @@ def calculation(identity: str, source_id: str):
         raise HTTPException(404, str(error)) from error
 
 
-@app.get("/api/analysis/{identity}/files/{name}")
+@app.get("/api/analysis/{identity}/files/{name}", dependencies=[Depends(ready_runtime)])
 def analysis_file(identity: str, name: str):
     try:
         path = app.state.artifacts.file(identity, name)
@@ -253,7 +316,7 @@ def analysis_file(identity: str, name: str):
     )
 
 
-@app.get("/api/analysis/{identity}/observations/{source_id}")
+@app.get("/api/analysis/{identity}/observations/{source_id}", dependencies=[Depends(ready_runtime)])
 def analysis_observation(identity: str, source_id: str):
     try:
         bundle = app.state.artifacts.load(identity)
@@ -264,7 +327,7 @@ def analysis_observation(identity: str, source_id: str):
         raise HTTPException(404, str(error)) from error
 
 
-@app.get("/api/analysis/{identity}/snapshots/{sha256}")
+@app.get("/api/analysis/{identity}/snapshots/{sha256}", dependencies=[Depends(ready_runtime)])
 def analysis_snapshot(identity: str, sha256: str):
     try:
         bundle = app.state.artifacts.load(identity)
@@ -293,10 +356,7 @@ async def chat(
     if selected_profile == "codex" and os.getenv("K_SERVICE"):
         raise HTTPException(400, "Codex subscription generation is local only")
     model_stream = services.model_stream or partial(generation_stream, profile=selected_profile)
-    index = services.index or app.state.index
-    companies, years, inferred = infer_scope(question.question, question.companies, question.years, index.coverage())
     turn_id = os.urandom(4).hex()
-    log_turn("chat_request", turn=turn_id, question=question.question, companies=companies, years=years, profile=selected_profile)
 
     async def response():
         queue = asyncio.Queue(maxsize=128)
@@ -304,9 +364,23 @@ async def chat(
 
         async def produce():
             with request_connections(closers):
-                await produce_owned()
+                try:
+                    await produce_owned()
+                except StartupError as error:
+                    await queue.put({"type": "error", "data": str(error)})
+                    await queue.put({"type": "complete", "data": {"status": "failed", "verified_citations": False}})
+                    await queue.put(None)
 
         async def produce_owned():
+            startup = getattr(app.state, "startup", None)
+            if services.index is None and startup is not None:
+                if startup.status()["status"] != "ready":
+                    await queue.put({"type": "startup", "data": {"status": "loading", "message": "Preparing research engine…"}})
+                await startup.ensure()
+                await queue.put({"type": "startup", "data": {"status": "ready"}})
+            index = services.index or app.state.index
+            companies, years, inferred = infer_scope(question.question, question.companies, question.years, index.coverage())
+            log_turn("chat_request", turn=turn_id, question=question.question, companies=companies, years=years, profile=selected_profile)
             async with app.state.turns:
                 started = time.monotonic()
                 final, tokens, failures = None, [], []
@@ -319,7 +393,7 @@ async def chat(
                         question.question.strip(),
                         list(dict.fromkeys(companies)),
                         list(dict.fromkeys(years)),
-                        gateway=services.gateway,
+                        gateway=services.gateway or getattr(app.state, "gateway", None),
                         worker_overrides=services.worker_overrides,
                         model_stream=model_stream,
                         scope_inferred="companies" in inferred,

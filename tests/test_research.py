@@ -367,7 +367,7 @@ async def test_http_disconnect_closes_running_graph_worker(small_index, monkeypa
         finally:
             closed.set()
 
-    monkeypatch.setattr(main, "ResearchIndex", lambda *args: small_index)
+    monkeypatch.setattr(main, "build_services", lambda: {"index": small_index, "gateway": None})
     monkeypatch.setattr(
         main,
         "events",
