@@ -21,6 +21,8 @@ The browser Models selector and optional HTTP `generation_profile` field select 
 
 ## Models and routing
 
+The [2026-10-25 reliability follow-up](../deployment/evidence/RELIABILITY_2026-10-25.md) adds a 20-second NVIDIA tool-call/first-answer-token deadline before Nebius recovery, and one alternate-provider attempt after repeated invalid tool arguments. Visible answer streams are not restarted. Tool feedback includes nested schema paths and valid fields at each failing location; successful calls reset the consecutive-error count. Evidence validators and invocation budgets remain in force.
+
 Policy `m11-v3` identifies the serving organization separately from the publisher. The first matching row wins and each row names the dimension that decides it. Normal supported requests exercise Nebius and NVIDIA; the answer review adds Gemini when its input is small.
 
 | # | Condition, in precedence order | Serving provider / model | Dimension |

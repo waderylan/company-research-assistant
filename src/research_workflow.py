@@ -252,6 +252,10 @@ async def research_turn(index, state, writer, *, model_stream=codex_stream, gate
     class ResearchHandler:
         max_tool_calls = sources.max_tool_calls
 
+        @property
+        def citation_sources(self):
+            return {**sources.sources, **analysis_sources, **(live.sources if live else {})}
+
         # Hosted role instructions include all outputs owned by this invocation.
         assigned_outputs = ("filing_explanation", "official_update") if live else ("filing_explanation",)
 

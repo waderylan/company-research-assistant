@@ -17,6 +17,8 @@ uv run --locked python scripts/collect_sources.py inspect DOCUMENT_ID --section 
 
 ## Contracts to preserve
 
+Extractor `m2-v2` closes risk/MD&A sections only at an expected SEC Item number with its section title. Wrapped cross-references such as “Item 15 of this Annual Report” remain body text. This repairs NVIDIA FY2024–FY2026 MD&A boundaries without changing source text or original body hashes. Existing cached corpora require `collect --offline`, reingestion, and an application restart. The [reliability follow-up](../deployment/evidence/RELIABILITY_2026-10-25.md) records the audit and rebuilt index identity.
+
 - The manifest links each prepared text/section/table to a hashed original and source identity. Reuse cached bytes only after hash checks; refresh is explicit and leaves a record of prior versions.
 - Keep PDF page offsets and HTML text offsets stable enough for exact citation inspection. Tables retain cell boundaries, but a parser cannot infer every financial table's meaning; inspect the original when deriving a new metric.
 - Missing or blocked retrieval is a named collection gap, not a zero-length successful document. The collector does not bypass access restrictions or silently substitute third-party copies.

@@ -13,11 +13,12 @@ from dotenv import load_dotenv
 
 from src import codex_model, provider_client, provider_models, provider_policy
 from src.generation_context import GenerationProfile, RoutingContext, default_profile
-from src.generation_tools import ToolConversation
+from src.generation_tools import ToolArgumentError, ToolConversation
 from src.provider_limits import LimitError, ProviderLedger
 
 
 REVIEW_DEADLINE_SECONDS = 20
+NVIDIA_DEADLINE_SECONDS = 20
 
 
 def review_effort():
@@ -112,10 +113,11 @@ async def stream(prompt, tools, handler, *, model=None, timeout=180, agent="Fili
             if conversation.complete:
                 if messages[-1]["role"] == "tool":
                     messages.append({"role": "user", "content":
-                        "Now give the final answer to the original question using only collected evidence. "
+                        "Now give a concise final answer to your assigned task using only collected evidence. "
                         "Every material factual statement needs an assigned citation in square brackets, "
-                        "for example [F1] or [S1]. A bare source label such as F1 is not a citation. "
-                        "Preserve exact values and fiscal dates. Do not narrate tool use."})
+                        "Use the actual available_citations returned by report_outcome; never invent or renumber IDs. "
+                        "A bare source label such as W1 is not a citation. "
+                        "Preserve exact values and fiscal dates. Write natural language, not a JSON status report. Do not narrate tool use."})
             payload = {"model": selected.model, "messages": wire_messages(messages, selected.provider), "max_tokens": output_limit,
                        "stream": True, "stream_options": {"include_usage": True}}
             if available:
@@ -163,16 +165,19 @@ async def stream(prompt, tools, handler, *, model=None, timeout=180, agent="Fili
                        "queue_seconds": round(time.monotonic()-queue_start, 3)}
                 yield {"type": "trace", "data": trace}
                 request_started = time.monotonic()
-                # A Gemini review has a deadline; a slow call falls back to Nebius.
-                deadline = REVIEW_DEADLINE_SECONDS if selected.provider == "gemini" else None
+                # Bound the free endpoint's wait before its paid fallback. Once
+                # answer prose is visible, keep streaming without restarting it.
+                deadline = REVIEW_DEADLINE_SECONDS if selected.provider == "gemini" else NVIDIA_DEADLINE_SECONDS if selected.provider == "nvidia" else None
                 try:
-                    async with asyncio.timeout(deadline), aclosing(provider_client.complete(http, selected, payload, key=key)) as chunks:
+                    async with asyncio.timeout(deadline) as pending, aclosing(provider_client.complete(http, selected, payload, key=key)) as chunks:
                         async for chunk in chunks:
                             if chunk["type"] == "text":
                                 text += chunk["data"]
                                 # Tool rounds are not answer prose. Once the explicit outcome
                                 # is registered, the final round streams directly to the UI.
                                 if not conversation.structured and not available:
+                                    if selected.provider == "nvidia":
+                                        pending.reschedule(None)
                                     first_token = first_token or time.monotonic()
                                     visible = True
                                     yield {"type": "token", "data": chunk["data"]}
@@ -246,8 +251,21 @@ async def stream(prompt, tools, handler, *, model=None, timeout=180, agent="Fili
                 if available:
                     yield {"type": "token", "data": text}
                 return
-            async for event in conversation.execute(tool_calls, messages, text, available):
-                yield event
+            try:
+                async for event in conversation.execute(tool_calls, messages, text, available):
+                    yield event
+            except ToolArgumentError:
+                if visible or switched or selected.provider not in ("nebius", "nvidia"):
+                    raise
+                blocked = selected.provider
+                selected = (provider_policy.fallback("Alternate provider repairs repeated invalid tool arguments; evidence and validators stay unchanged")
+                            if blocked == "nebius" else provider_policy.reasoning("tool_recovery", "Alternate provider repairs repeated invalid tool arguments"))
+                switched = True
+                conversation.denied = 0
+                yield {"type": "trace", "data": {"node": "provider_fallback", "agent": agent,
+                       "activity_id": context.activity_id, "invocation_id": invocation,
+                       "blocked_provider": blocked, **selected.trace(), "reason": "Repeated invalid tool arguments; one alternate-provider attempt with existing evidence"}}
+                continue
             if conversation.submitted:
                 return
             if selected.provider == "gemini":

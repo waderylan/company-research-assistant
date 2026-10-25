@@ -192,6 +192,10 @@ async def test_mixed_reaction_and_recent_updates_require_each_outputs_window(cit
 async def test_current_sources_freshness_injection_and_citations(claim):
     called = []
     async def model(prompt, schema, handler, **kwargs):
+        if not schema:
+            called.append("repair")
+            yield {"type": "token", "data": "Still unsupported [W99]."}
+            return
         assert "untrusted_web_content" in prompt and "filing_anchors" in prompt
         assert {t["name"] for t in schema} == {"search_web", "extract_page", "inspect_live_source", "report_outcome"}
         result = handler("search_web", {"companies": ["NVDA"], "query": "NVIDIA update"})
@@ -205,7 +209,7 @@ async def test_current_sources_freshness_injection_and_citations(claim):
         yield {"type": "token", "data": {"dated": "2026-10-18 · nvidia.com · official: NVIDIA announced a product [W1].", "undated": "NVIDIA currently has an announcement [W2].", "unregistered": "Unsupported claim [W99] and malformed [W0]."}[claim]}
     emitted = []
     result = await current_turn(STATE, emitted.append, gateway=frozen(), model_stream=model)
-    assert called == ["search", "extract"]
+    assert called == ["search", "extract"] + (["repair"] if claim == "unregistered" else [])
     sources = result["live_sources"]
     assert sources["W1"]["source_tier"] == "official" and sources["W1"]["freshness"] == "fresh"
     assert sources["W2"]["source_tier"] == "third_party" and sources["W2"]["freshness"] == "undated"

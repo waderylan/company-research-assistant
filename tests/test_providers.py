@@ -388,6 +388,67 @@ async def test_malformed_arguments_are_not_echoed_back_to_the_provider():
     assert "Expecting" in json.loads(messages[1]["content"])["error"]
 
 
+@pytest.mark.asyncio
+@pytest.mark.parametrize("correct_between", [False, True])
+async def test_tool_corrections_do_not_accumulate_but_repeated_invalid_calls_still_stop(correct_between):
+    from src.generation_tools import ToolConversation
+    handler = Handler()
+    handler.max_tool_calls = 8
+    conversation = ToolConversation([SEARCH], handler, "Fixture")
+    messages = []
+    for i in range(3):
+        bad = {"id": f"bad-{i}", "function": {"name": "search", "arguments": '{}'}}
+        if i == 2 and not correct_between:
+            with pytest.raises(RuntimeError, match="repeatedly returned invalid"):
+                _ = [e async for e in conversation.execute([bad], messages, "", conversation.available())]
+            return
+        _ = [e async for e in conversation.execute([bad], messages, "", conversation.available())]
+        if correct_between:
+            good = {"id": f"good-{i}", "function": {"name": "search", "arguments": '{"query":"evidence"}'}}
+            _ = [e async for e in conversation.execute([good], messages, "", conversation.available())]
+    assert len(handler.executed) == 3
+
+
+@pytest.mark.asyncio
+async def test_nested_schema_feedback_locates_output_fields_without_removing_valid_plan_fields():
+    from src.generation_tools import ToolConversation
+    from src.request_plan import RequestPlan
+    handler = Handler()
+    conversation = ToolConversation([{"name": "submit_plan", "inputSchema": RequestPlan.model_json_schema()}], handler, "Request Planner")
+    args = {"scope": "in_scope", "needs_prior_year": True, "outputs": [{"kind": "risk_changes", "description": "Compare annual risks", "needs_prior_year": True}]}
+    messages = []
+    call = {"id": "bad", "function": {"name": "submit_plan", "arguments": json.dumps(args)}}
+    _ = [e async for e in conversation.execute([call], messages, "", conversation.available())]
+    feedback = json.loads(messages[-1]["content"])
+    assert "$.outputs[0]" in feedback["error"]
+    assert "needs_prior_year" not in feedback["schema_locations"][0]["allowed_fields"]
+    del args["outputs"][0]["needs_prior_year"]
+    call = {"id": "corrected", "function": {"name": "submit_plan", "arguments": json.dumps(args)}}
+    _ = [e async for e in conversation.execute([call], messages, "", conversation.available())]
+    assert handler.executed[0][1]["needs_prior_year"] is True
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("batched", [False, True])
+async def test_repeated_bad_arguments_switch_provider_once_with_paired_tool_feedback(api, batched):
+    outcome = OutcomeTools(Handler())
+    outcome.handler.max_tool_calls = 8
+    def respond(request):
+        body = json.loads(request.content)
+        if request.url.host == "api.tokenfactory.nebius.com":
+            if batched:
+                return sse({"tool_calls": [{"index": i, "id": f"bad-{i}", "function": {"name": "search", "arguments": '{}'}} for i in range(4)]}, finish="tool_calls")
+            return tool("search", {}, identity=f"bad-{len(body['messages'])}")
+        # Every failed assistant call still has a tool result on recovery.
+        assert {c["id"] for m in body["messages"] for c in m.get("tool_calls", [])} == {m["tool_call_id"] for m in body["messages"] if m["role"] == "tool"}
+        return sse({"content": "Supported fact [S1]."}) if outcome.status else tool("report_outcome", {"status": "complete", "missing": []})
+    requests = api(respond)
+    events = [e async for e in generation.stream("risk", [SEARCH, OUTCOME_TOOL], outcome, agent="Risk Summary")]
+    assert [r.url.host for r in requests].count("api.tokenfactory.nebius.com") == (1 if batched else 3)
+    assert fallback_event(events)["blocked_provider"] == "nebius"
+    assert not outcome.handler.executed and outcome.status == "complete"
+
+
 GEMINI_HOST = "generativelanguage.googleapis.com"
 REVIEW = {"name": "submit_coverage", "inputSchema": {"type": "object", "properties": {"ready": {"type": "boolean"}}, "required": ["ready"], "additionalProperties": False}}
 REVIEWER = dict(routing_context=RoutingContext(phase="reviewer"), agent="Answer Reviewer")
@@ -461,6 +522,41 @@ async def test_slow_gemini_review_falls_back_to_nebius_at_its_deadline(gemini_ap
     gemini_api(lambda request: httpx.Response(200, stream=Stalled()) if request.url.host == GEMINI_HOST else tool("submit_coverage", {"ready": True}))
     events = [e async for e in generation.stream("question", [REVIEW], Handler(), **REVIEWER)]
     assert "deadline_0.05s" in fallback_event(events)["reason"]
+
+
+@pytest.mark.asyncio
+async def test_stalled_nvidia_tool_call_falls_back_before_the_transport_timeout(api, monkeypatch):
+    monkeypatch.setattr(generation, "NVIDIA_DEADLINE_SECONDS", 0.02)
+    class Stalled(httpx.AsyncByteStream):
+        async def __aiter__(self):
+            await asyncio.sleep(5)
+            yield b""
+    outcome = OutcomeTools(Handler())
+    def respond(request):
+        if request.url.host == "integrate.api.nvidia.com":
+            return httpx.Response(200, stream=Stalled())
+        if outcome.status:
+            return sse({"content": "Supported fact [S1]."})
+        return tool("report_outcome", {"status": "complete", "missing": []})
+    api(respond)
+    events = [e async for e in generation.stream("fact", [SEARCH, OUTCOME_TOOL], outcome, agent="Financial Data")]
+    assert "deadline_0.02s" in fallback_event(events)["reason"]
+    assert "".join(e["data"] for e in events if e["type"] == "token") == "Supported fact [S1]."
+
+
+@pytest.mark.asyncio
+async def test_nvidia_deadline_does_not_interrupt_visible_answer_tokens(api, monkeypatch):
+    monkeypatch.setattr(generation, "NVIDIA_DEADLINE_SECONDS", 0.02)
+    api(lambda request: pytest.fail("The frozen completion must not contact HTTP"))
+    async def complete(*args, **kwargs):
+        yield {"type": "text", "data": "Supported "}
+        await asyncio.sleep(0.04)
+        yield {"type": "text", "data": "fact [S1]."}
+        yield {"type": "result", "data": {"tool_calls": [], "usage": None}}
+    monkeypatch.setattr(provider_client, "complete", complete)
+    events = [e async for e in generation.stream("fact", [], Handler(), agent="Financial Data")]
+    assert "".join(e["data"] for e in events if e["type"] == "token") == "Supported fact [S1]."
+    assert not any(e["data"].get("node") == "provider_fallback" for e in events if e["type"] == "trace")
 
 
 @pytest.mark.asyncio

@@ -1,0 +1,3806 @@
+{
+  "checked_at": "2026-10-25T18:48:13.851590+00:00",
+  "kind": "Engineering acceptance, not a universal answer-quality guarantee",
+  "source_base_commit": "4f976e8f0a1d79dcb677b438e1d8df71604c7c89",
+  "candidate_runtime_hashes_lf": {
+    "main.py": "88074ff1726e66edaf100bcf81dbf3840270cf3d09a37f885ee331ce23ad3222",
+    "Dockerfile": "aba9739c5b84b5b097638128610ea9f87aee266037d0a54e88ce0765b1a745be",
+    "requirements.txt": "ac827eaa4e0bfb26969d2e8873a8605368e2f21bc9729badfb2b86dd1ae24a8c",
+    "src/analysis_artifacts.py": "2e8d47e085053fd40c7bb71c397141618b931e770e491998f3193dc4ea0f608e",
+    "src/capabilities.py": "28335630290ea2ba7542adbc97e2a5d211b06638e6678bd3018e72fe9552fa6f",
+    "src/citation_repair.py": "cd825f049d2d5ce3adef408082c09ba1e094813cc47cf46ec17f142d2a41002c",
+    "src/codex_model.py": "662dffefff810e3548ec20e3f24bf152a4909512743c451bfcfcdb2901bb3452",
+    "src/codex_transport.py": "263fb4de22857bb5ea9a696e968718ea8eb266d04856b93f10ba416090d27386",
+    "src/current_developments.py": "163b5e65321d96fb96ebe3ae5e227b75756eeef7a283887b3c680f0927ddca47",
+    "src/filing_financials.py": "da9b3ed23c4f4851d3aea2cee880f256ec9ff7ec134be9f07a4a0bf5161eeadf",
+    "src/filing_scope.py": "17dec4c15409390eab5259351083f2f077f338f388e45b4ac95d0e4d9dea71f3",
+    "src/financial_data.py": "916ed5f0fc6f5f99fa55f45cda18e75cc58eaf0a06a052da676f37ef23a6a8a8",
+    "src/financial_workflow.py": "3d417c29e06685e0179ddc4d8d63f42debf045f97156910c9f4bf44a771b9fee",
+    "src/generation.py": "4a1b0fb503e6bdfb9d290e7bc5ad441badc17fd299164250ece76494568d2b47",
+    "src/generation_context.py": "822fc9d9ab3e1fc319bd950d64113e6cc991a6768d6bd4a6ab54d37427daa7a9",
+    "src/generation_tools.py": "624d609b6b6f6759dea83b4397a7153e20bc219434aa54feff84ad06d2507059",
+    "src/index_metadata.py": "176537a209c582ed471e0621ca3e4331ffa09151ce00a0f819a11c271798fced",
+    "src/live_mcp.py": "029bd1582cdd5835b3d1429dd732053e730e5160b8cc7c86fea56a86b4a92c39",
+    "src/provider_client.py": "86b3f86f02f3b25b80f8b0aac29754693c632ef8a7963733836f52a49720f722",
+    "src/provider_limits.py": "5ff061f8f2f6eeeb54343c64c0b676d8e0f1a28b09c9a29e58ac612704c022f9",
+    "src/provider_models.py": "a68b54c9aeb929be0deb0defc270c4f7f73fcfd0aa06df0529dd3e19fef0edb4",
+    "src/provider_policy.py": "c14016a77d804153c41a1995e9562682a928cc2c0dd483810862ed036d2f3ce0",
+    "src/quant_analysis.py": "a1b84bb79de9adf6007393eca204da6ae2153ea486fce22f0ff1b22c5f31a6f6",
+    "src/quant_runner.py": "b626d174dd2c22cc6b132ee6866b7b4ff088404dcabf5312ce6f096675f4d0ef",
+    "src/quant_workflow.py": "e6aec0cbce99116c16d882e817756d2e1447fcc5d64a1cc6c7bab48c78473c34",
+    "src/request_plan.py": "4f23a59f967d7f6a1300341ad45c5fdbf7e3478f78abdbf860d96b858968c033",
+    "src/request_routing.py": "1974889000baf23e419fec1a011dbf3059fa97d9e939121fb2c49c98086cc04a",
+    "src/research_index.py": "5f590a3eeadf5515177d26032ef15d6a1dd1bcab3a66329f3496d6d54bf44330",
+    "src/research_workflow.py": "a5775af49c22521ef24391080cb50a8b97c2872820873e53cd7efefaa08e6bf1",
+    "src/response_contract.py": "d041fc62603ae6ce2a955cec80f2bc38a7710b79a84c9cf661e398612d153510",
+    "src/risk_live.py": "f16849f9753f99c0da600a6d1778773ffb4d7decfab6a283b14882d9d3aea258",
+    "src/risk_summary.py": "758b87d27ba941af500ee4b1170d9ae8fa5285a558ea46db4a5ec1de37c815cb",
+    "src/source_collection.py": "12f76cf754cf04dafc73106d43b57feb8def6537f9ec1435f8b1d4ff542f1d1d",
+    "src/source_inventory.py": "7016cc3a1340d45b3fbfd810f5cbef94e90642aa5d44f5d1eebc28209618022e",
+    "src/startup.py": "01e3fdccd5d27dc9f3aab6acdcfbe3419080651408e3764d508891ce6be72177",
+    "src/supervisor.py": "79aea44f60eee0aeb4a1a33ac4abc7eb9c7d2907f7d569e88bda3a9cdaa10f81",
+    "src/task_scope.py": "21d0db70fbbbb2e7eaab829efaae9fc64aadb334fca22f820940a6c6d4728bd4",
+    "src/tool_arguments.py": "2dfebbeadbc0fb9bddb887201085e3471251d8947a4a465f770b1371f4aac783",
+    "src/web_evidence.py": "788131ef5ae59a4cabb2706de547f3011d9f415eb3f307d94697fbfe0488b4ae",
+    "prompts/answer_coverage.md": "aae9b5790be52504d941a69c41736959619b36e01dc2ee5ed046c21cc6f39923",
+    "prompts/current_developments.md": "7100244e9553eb059f72cd3a53a17363590f7662878a87e6b2df774260354d99",
+    "prompts/filing_revenue_inputs.md": "61c86953a1d99250a3391a01a615e1225ac3010355c730e2e25a1d6980807cb9",
+    "prompts/filings_research.md": "ced5f0f0bfdabbf539902f811836459843b8989e710696ea75690bb77b1d550e",
+    "prompts/financial_data.md": "d4387c78b61e6ba80e05747286dd3d4e800606c7f44af2e306f797c07f9167e2",
+    "prompts/quant.md": "d680832a3f6944211cf43a8ddd51b0394af5263441ffa0d4cabcdb9ffda66a66",
+    "prompts/request_plan.md": "1eec583dbb6f1bf5d4e1caa9f4e8e933789270372527704747d04a896fa75dca",
+    "prompts/risk_summary.md": "1d60a944355a436898de63ffc0b11f94ca679e8b1607bae16de178066094f209",
+    "prompts/web_only.md": "2e59a0058bb8379311125334a8e3d298004f4f88e7a422608ceaca4a66a9e6df",
+    "web/agent-activity.js": "a14d0526151f4266d36abab4069ebb5f08e051703ea74997ff84d95c92cfe421",
+    "web/vendor/marked.umd.js": "b82b9334406d8bdd16b6236c08de1cb65b2a859873ca9503d9cc0b292ca3c12a",
+    "web/vendor/purify.min.js": "cd37898f9782adf54820c413191b5691803f0f137c799d6edcfd38523b4c2c31",
+    "web/index.html": "0cb21334190c8dc1939bb4dea31ee381114b87049ecdfc80aa6548a630a1bba2"
+  },
+  "candidate_revision": "csci599-a2-00009-tzf",
+  "image": "us-west1-docker.pkg.dev/csci-599-hw2/hw2/csci599-a2:reliability-candidate-20261025",
+  "tests": {
+    "passed": 420,
+    "subtests": 4,
+    "seconds": 73.08
+  },
+  "corpus": {
+    "verified_documents": 46,
+    "unchanged_raw_and_text_hashes": 46,
+    "section_changes": [
+      {
+        "document_id": "nvda-0001045810-25-000023",
+        "company": "NVDA",
+        "fiscal_year": 2025,
+        "section": "mda",
+        "before": {
+          "start": 199290,
+          "end": 200483,
+          "characters": 1193,
+          "heading": "Item 7. Management's Discussion and Analysis of Financial Condition and Results of Operations",
+          "selection": "Longest headed span ending at next Item heading; reviewed in M2"
+        },
+        "after": {
+          "start": 199290,
+          "end": 250589,
+          "characters": 51299,
+          "heading": "Item 7. Management's Discussion and Analysis of Financial Condition and Results of Operations",
+          "selection": "Body heading through the next expected SEC Item with its section title; wrapped cross-references excluded"
+        }
+      },
+      {
+        "document_id": "nvda-0001045810-26-000021",
+        "company": "NVDA",
+        "fiscal_year": 2026,
+        "section": "mda",
+        "before": {
+          "start": 196378,
+          "end": 197655,
+          "characters": 1277,
+          "heading": "Item 7. Management's Discussion and Analysis of Financial Condition and Results of Operations",
+          "selection": "Longest headed span ending at next Item heading; reviewed in M2"
+        },
+        "after": {
+          "start": 196378,
+          "end": 243114,
+          "characters": 46736,
+          "heading": "Item 7. Management's Discussion and Analysis of Financial Condition and Results of Operations",
+          "selection": "Body heading through the next expected SEC Item with its section title; wrapped cross-references excluded"
+        }
+      },
+      {
+        "document_id": "nvda-0001045810-24-000029",
+        "company": "NVDA",
+        "fiscal_year": 2024,
+        "section": "mda",
+        "before": {
+          "start": 189978,
+          "end": 191098,
+          "characters": 1120,
+          "heading": "Item 7. Management's Discussion and Analysis of Financial Condition and Results of Operations",
+          "selection": "Longest headed span ending at next Item heading; reviewed in M2"
+        },
+        "after": {
+          "start": 189978,
+          "end": 243527,
+          "characters": 53549,
+          "heading": "Item 7. Management's Discussion and Analysis of Financial Condition and Results of Operations",
+          "selection": "Body heading through the next expected SEC Item with its section title; wrapped cross-references excluded"
+        }
+      }
+    ],
+    "rebuild": {
+      "fingerprint": "970284235e0d647542d02ddd1327fd964a74ccb2b39b7a4f8b7dbaa92fda4176",
+      "collection": "filings-970284235e0d647542d02ddd",
+      "documents": 46,
+      "chunks": 11764,
+      "config": {
+        "schema": 1,
+        "model": "all-MiniLM-L6-v2",
+        "dimensions": 384,
+        "artifact_sha256": "913d7300ceae3b2dbc2c50d1de4baacab4be7b9380491c27fab7418616a16ec3",
+        "tokens": 220,
+        "overlap": 40,
+        "distance": "cosine"
+      },
+      "reused_embeddings": 11741,
+      "new_embeddings": 24
+    }
+  },
+  "local": {
+    "apple": {
+      "question": "recent developments at apple",
+      "seconds": 31.727,
+      "answer_token_ttft_seconds": 10.197,
+      "status": "completed",
+      "verified_citations": true,
+      "generation_cost_estimate_usd": "0.01291463",
+      "activities": [
+        {
+          "id": "plan",
+          "agent": "Supervisor",
+          "status": "completed",
+          "elapsed_ms": 5626,
+          "duration_ms": 5626
+        },
+        {
+          "id": "worker-1",
+          "agent": "Current Developments",
+          "status": "completed",
+          "elapsed_ms": 25070,
+          "duration_ms": 19444
+        },
+        {
+          "id": "review",
+          "agent": "Answer Reviewer",
+          "status": "completed",
+          "elapsed_ms": 27204,
+          "duration_ms": 2134
+        }
+      ],
+      "routes": [
+        {
+          "agent": "Request Planner",
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "rule": "structured_plan"
+        },
+        {
+          "agent": "Current Developments",
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "rule": "complex_evidence"
+        },
+        {
+          "agent": "Answer Reviewer",
+          "provider": "gemini",
+          "model": "gemini-3.8-flash",
+          "rule": "independent_review"
+        }
+      ],
+      "worker_outcomes": [
+        {
+          "agent": "Supervisor",
+          "node": "worker_outcome",
+          "worker": "web",
+          "outcome": "completed",
+          "evidence_count": 10,
+          "tool_calls": 3,
+          "missing_inputs": []
+        }
+      ],
+      "rejected_calls": [],
+      "fallbacks": [],
+      "coverage": [
+        {
+          "agent": "Supervisor",
+          "node": "answer_coverage",
+          "results": [
+            {
+              "id": "R1",
+              "addressed": true,
+              "citations": [
+                "W1",
+                "W2",
+                "W3",
+                "W4",
+                "W6",
+                "W8",
+                "W9"
+              ],
+              "missing": ""
+            }
+          ],
+          "missing": [],
+          "unsupported_claims": []
+        }
+      ],
+      "live_calls": [
+        {
+          "agent": "Current Developments",
+          "tool": "tavily_search",
+          "outcome": "returned",
+          "cache": false,
+          "result_count": 5
+        },
+        {
+          "agent": "Current Developments",
+          "tool": "tavily_search",
+          "outcome": "returned",
+          "cache": false,
+          "result_count": 5
+        }
+      ],
+      "answer": "Web-only update, not filing-grounded. Filing RAG covers only NVIDIA, AMD, Intel and Qualcomm.\n\n- **September 9, 2026:** Apple held its \"Surprise and Shine\" event at Apple Park, the first keynote led by new CEO John Ternus, who succeeded Tim Cook on September 1. The headline was the iPhone Duo, Apple's first foldable iPhone, starting at $1,999 with preorders from October 16 and availability October 23 [W6][W9]. The event also confirmed the iPhone 18 Pro and Pro Max (shipping September 18), Apple Watch Series 12, and a rebuilt Siri beta shipping with iOS 27 on September 14 [W6]. The Duo opens to a 7.6-inch display, supports Apple Pencil, and can split-screen two apps [W8].\n\n- **October 13, 2026:** Apple announced four new products: the HomeView smart home hub, HomePod mini 2, a new Apple TV 4K with A19 chip, and a special-edition Pokémon Beats Pill speaker [W4].\n\n- **Acquisitions:** Apple acquired Swiss AI audio company Samplab, revealed in October; the deal reportedly involved \"certain assets\" and some employees, with Samplab's website redirecting to Apple's homepage [W3]. 9to5Mac reported Apple's recent acquisitions, including Samplab, focus on expanding Apple Creator Studio, with an acqui-hire of Huxe also noted [W1]. PYMNTS reported Apple acquired sensor company Sonera, with the deal happening in May, coming to light in September [W2].",
+      "sources": [
+        {
+          "source_id": "W1",
+          "kind": "live_source",
+          "company": "Apple",
+          "fiscal_year": null,
+          "document_id": null,
+          "section": null,
+          "complete_section": null,
+          "text_sha256": "2a0292546241636ff918e7ff1341db60262357ed9ab170c808dae41f53f9bb00",
+          "url": "https://9to5mac.com/2026/10/20/apple-keeps-acquiring-companies-with-one-clear-goal-in-mind",
+          "published_date": "2026-10-20T18:14:03+00:00",
+          "date_source": "tavily",
+          "inspection_url": "/api/live/e0dc482c6cfcd6bfe8cb441a20adf8ba98d5de6c2766e09584787228de1bc70a"
+        },
+        {
+          "source_id": "W2",
+          "kind": "live_source",
+          "company": "Apple",
+          "fiscal_year": null,
+          "document_id": null,
+          "section": null,
+          "complete_section": null,
+          "text_sha256": "b6726ae9e6cde71a317c8bd6f5edfcd077c46659f76938fc446817b1a42b0ebe",
+          "url": "https://www.pymnts.com/news/mobile-commerce/2026/apple-purchases-neural-signal-sensor-company-sonera",
+          "published_date": "2026-09-08T18:41:52+00:00",
+          "date_source": "tavily",
+          "inspection_url": "/api/live/e0dc482c6cfcd6bfe8cb441a20adf8ba98d5de6c2766e09584787228de1bc70a"
+        },
+        {
+          "source_id": "W3",
+          "kind": "live_source",
+          "company": "Apple",
+          "fiscal_year": null,
+          "document_id": null,
+          "section": null,
+          "complete_section": null,
+          "text_sha256": "a3cb765af6b22e10b6532ea9e6442b39a4b407376009e14f15e16463a070b249",
+          "url": "https://www.musicradar.com/music-tech/apple-has-made-a-secret-ai-acquisition-could-this-mean-generative-ai-is-coming-to-logic-pro",
+          "published_date": "2026-10-20T15:26:42+00:00",
+          "date_source": "tavily",
+          "inspection_url": "/api/live/e0dc482c6cfcd6bfe8cb441a20adf8ba98d5de6c2766e09584787228de1bc70a"
+        },
+        {
+          "source_id": "W4",
+          "kind": "live_source",
+          "company": "Apple",
+          "fiscal_year": null,
+          "document_id": null,
+          "section": null,
+          "complete_section": null,
+          "text_sha256": "c05f95496f50be7591fa91190b681422879a45027143d3b218a929e1f463888d",
+          "url": "https://www.macrumors.com/2026/10/13/apple-unveiled-four-new-products-today",
+          "published_date": "2026-10-13T20:46:06+00:00",
+          "date_source": "tavily",
+          "inspection_url": "/api/live/e0dc482c6cfcd6bfe8cb441a20adf8ba98d5de6c2766e09584787228de1bc70a"
+        },
+        {
+          "source_id": "W6",
+          "kind": "live_source",
+          "company": "Apple",
+          "fiscal_year": null,
+          "document_id": null,
+          "section": null,
+          "complete_section": null,
+          "text_sha256": "b811ad8e5e7b031e9cb34d0c6c05565e9f4c87b7c6aa4199b59e397b51c0364a",
+          "url": "https://futurumgroup.com/insights/what-most-still-seem-to-miss-about-apples-historic-iphone-duo-launch",
+          "published_date": "2026-09-11T00:00:00+00:00",
+          "date_source": "tavily",
+          "inspection_url": "/api/live/9659978f088acb1b3d3dae69d9b078b0ccf3df5cea10e87bdcaa81c35ff6fa81"
+        },
+        {
+          "source_id": "W8",
+          "kind": "live_source",
+          "company": "Apple",
+          "fiscal_year": null,
+          "document_id": null,
+          "section": null,
+          "complete_section": null,
+          "text_sha256": "b57ced81a6de8f90453772a6902d592fc0011e3ae963d0449119fad1cf7a0903",
+          "url": "https://abc7.com/post/apple-event-2026-new-ceo-john-ternus-unveil-latest-foldable-iphone-lineup/19810374",
+          "published_date": "2026-09-09T13:38:00+00:00",
+          "date_source": "tavily",
+          "inspection_url": "/api/live/9659978f088acb1b3d3dae69d9b078b0ccf3df5cea10e87bdcaa81c35ff6fa81"
+        },
+        {
+          "source_id": "W9",
+          "kind": "live_source",
+          "company": "Apple",
+          "fiscal_year": null,
+          "document_id": null,
+          "section": null,
+          "complete_section": null,
+          "text_sha256": "d6e1246d0c3f5534652398cea9c9c8fd922854466596de6235a4f32e096958c3",
+          "url": "https://nypost.com/2026/09/09/business/apple-expected-to-unveil-foldable-iphone-as-ceo-john-ternus-takes-reins",
+          "published_date": "2026-09-09T18:02:12+00:00",
+          "date_source": "tavily",
+          "inspection_url": "/api/live/9659978f088acb1b3d3dae69d9b078b0ccf3df5cea10e87bdcaa81c35ff6fa81"
+        }
+      ],
+      "raw_capture_sha256": "cb29d125cf37638b68d90dade99984905871a8aa0bf99496037df88233162c52"
+    },
+    "amd": {
+      "question": "For AMD FY2024 and FY2025, show reported revenue and gross profit, calculate revenue growth and gross margin, explain the filed business drivers, compare one material change in annual risk disclosures, and research one dated development from the last 90 days. Keep filing evidence separate from current web evidence and cite every part.",
+      "seconds": 152.845,
+      "answer_token_ttft_seconds": 133.842,
+      "status": "completed",
+      "verified_citations": true,
+      "generation_cost_estimate_usd": "0.06746712",
+      "activities": [
+        {
+          "id": "plan",
+          "agent": "Supervisor",
+          "status": "completed",
+          "elapsed_ms": 16411,
+          "duration_ms": 16411
+        },
+        {
+          "id": "worker-1",
+          "agent": "Financial Data",
+          "status": "completed",
+          "elapsed_ms": 28214,
+          "duration_ms": 11803
+        },
+        {
+          "id": "worker-2",
+          "agent": "Financial Analysis / Quant",
+          "status": "completed",
+          "elapsed_ms": 41184,
+          "duration_ms": 12970
+        },
+        {
+          "id": "worker-3",
+          "agent": "Risk Summary",
+          "status": "completed",
+          "elapsed_ms": 89932,
+          "duration_ms": 48748
+        },
+        {
+          "id": "worker-4",
+          "agent": "Filings Research",
+          "status": "completed",
+          "elapsed_ms": 112593,
+          "duration_ms": 22661
+        },
+        {
+          "id": "worker-5",
+          "agent": "Current Developments",
+          "status": "completed",
+          "elapsed_ms": 137496,
+          "duration_ms": 24903
+        },
+        {
+          "id": "review",
+          "agent": "Answer Reviewer",
+          "status": "completed",
+          "elapsed_ms": 152825,
+          "duration_ms": 15329
+        }
+      ],
+      "routes": [
+        {
+          "agent": "Request Planner",
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "rule": "structured_plan"
+        },
+        {
+          "agent": "Financial Data",
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "rule": "provider_recovery"
+        },
+        {
+          "agent": "Financial Analysis / Quant",
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "rule": "complex_evidence"
+        },
+        {
+          "agent": "Risk Summary",
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "rule": "complex_evidence"
+        },
+        {
+          "agent": "Filings Research",
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "rule": "complex_evidence"
+        },
+        {
+          "agent": "Current Developments",
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "rule": "complex_evidence"
+        },
+        {
+          "agent": "Answer Reviewer",
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "rule": "review_nebius"
+        }
+      ],
+      "worker_outcomes": [
+        {
+          "agent": "Supervisor",
+          "node": "worker_outcome",
+          "worker": "data",
+          "outcome": "completed",
+          "evidence_count": 4,
+          "tool_calls": 2,
+          "missing_inputs": []
+        },
+        {
+          "agent": "Supervisor",
+          "node": "worker_outcome",
+          "worker": "quant",
+          "outcome": "completed",
+          "evidence_count": 7,
+          "tool_calls": 5,
+          "missing_inputs": []
+        },
+        {
+          "agent": "Supervisor",
+          "node": "worker_outcome",
+          "worker": "risk",
+          "outcome": "completed",
+          "evidence_count": 9,
+          "tool_calls": 8,
+          "missing_inputs": []
+        },
+        {
+          "agent": "Supervisor",
+          "node": "worker_outcome",
+          "worker": "research",
+          "outcome": "completed",
+          "evidence_count": 28,
+          "tool_calls": 11,
+          "missing_inputs": []
+        },
+        {
+          "agent": "Supervisor",
+          "node": "worker_outcome",
+          "worker": "current",
+          "outcome": "completed",
+          "evidence_count": 33,
+          "tool_calls": 14,
+          "missing_inputs": []
+        }
+      ],
+      "rejected_calls": [],
+      "fallbacks": [
+        {
+          "node": "provider_fallback",
+          "agent": "Financial Data",
+          "activity_id": "worker-1",
+          "invocation_id": "bf15ace87796475da755edeabd3de975",
+          "blocked_provider": "nvidia",
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "publisher": "DeepSeek",
+          "rule": "provider_recovery",
+          "reason": "nvidia generation unavailable (HTTP 500)",
+          "context_limit": 1024000,
+          "policy": "m11-v3"
+        }
+      ],
+      "coverage": [
+        {
+          "agent": "Supervisor",
+          "node": "answer_coverage",
+          "results": [
+            {
+              "id": "R1",
+              "addressed": true,
+              "citations": [
+                "F1",
+                "F2",
+                "F3",
+                "F4"
+              ],
+              "missing": ""
+            },
+            {
+              "id": "R2",
+              "addressed": true,
+              "citations": [
+                "C1",
+                "C2",
+                "C3",
+                "F1",
+                "F2",
+                "F3",
+                "F4"
+              ],
+              "missing": ""
+            },
+            {
+              "id": "R3",
+              "addressed": true,
+              "citations": [
+                "S346",
+                "S347",
+                "S345",
+                "S350",
+                "S352",
+                "S353",
+                "S337",
+                "S341",
+                "S351"
+              ],
+              "missing": ""
+            },
+            {
+              "id": "R4",
+              "addressed": true,
+              "citations": [
+                "S336",
+                "S1"
+              ],
+              "missing": ""
+            },
+            {
+              "id": "R5",
+              "addressed": true,
+              "citations": [
+                "W1",
+                "W2",
+                "W3"
+              ],
+              "missing": ""
+            }
+          ],
+          "missing": [],
+          "unsupported_claims": []
+        }
+      ],
+      "live_calls": [
+        {
+          "agent": "Current Developments",
+          "tool": "tavily_search",
+          "outcome": "returned",
+          "cache": false,
+          "result_count": 5
+        },
+        {
+          "agent": "Current Developments",
+          "tool": "tavily_extract",
+          "outcome": "returned",
+          "cache": false,
+          "result_count": 1
+        }
+      ],
+      "answer": "Financial analysis:\n- **AMD revenue growth FY2024→FY2025: +34.34%** [C1], based on revenue of $25.785 billion [F1] (FY2024, 2023-12-31 to 2024-12-28) vs. $34.639 billion [F3] (FY2025, 2024-12-29 to 2025-12-27).\n\n- **AMD FY2024 gross margin: 49.35%** [C2], gross profit of $12.725 billion [F2] divided by revenue of $25.785 billion [F1].\n\n- **AMD FY2025 gross margin: 49.52%** [C3], gross profit of $17.152 billion [F4] divided by revenue of $34.639 billion [F3].\n\nChanges in filing risks:\n**Material change identified — Added risk: financial obligations under guarantees and other commercial commitments**\n\nAMD's FY2025 annual risk disclosure adds a new risk factor under Legal and Regulatory Risks that did not exist in the FY2024 annual risk section:\n\n> *\"We may be required to satisfy financial obligations under guarantees and other commercial commitments.\"*\n\nThe FY2025 filing states that AMD enters into commercial arrangements such as long-term capacity purchase agreements, financial guarantees and leases to support customers' or commercial partners' infrastructure development, and that these arrangements increase exposure to counterparty risk, including counterparties' inability to secure capital or financing, project execution delays and business downturns, including insolvency; if AMD must satisfy obligations under these arrangements, its business, operating results and financial condition could be adversely affected [S336].\n\nA review of the complete FY2024 risk section [S1] confirms this distinct risk wording is absent. The FY2024 section's related disclosures cover only note indentures, the Revolving Credit Agreement covenants and accounts-receivable sale and factoring arrangements; it does not address counterparty risk arising from financial guarantees or long-term capacity purchase agreements entered to support customer infrastructure [S1]. The FY2025 language therefore represents new wording describing a new economic exposure—potential cash obligations under guarantees and capacity commitments—rather than a rephrasing of an existing disclosed risk.\n\nThis is the requested material change: the FY2024→FY2025 comparison yields one added risk factor, with the new exposure arising from commitments to support customer/commercial-partner infrastructure development.\n\nFrom the filings:\nAMD's filed revenue drivers for FY2024 and FY2025, using only filing and earnings-passage evidence:\n\nFY2024 (fiscal year ended 2024-12-28): Revenue was $25.785 billion [F1]. The FY2024 10-K MD&A states net revenue increased 14% to $25.8 billion from $22.7 billion in 2023, driven by the Data Center and Client segments [S347]. Data Center net revenue was $12.6 billion in 2024, up 94% from $6.5 billion in 2023, primarily driven by higher sales of AMD Instinct GPUs and AMD EPYC CPUs [S345][S346]. Client net revenue was $7.1 billion in 2024, up 52% from $4.7 billion, due to a 34% increase in unit shipments and a 13% increase in average selling price driven by strong demand for AMD Ryzen mobile and desktop processors [S345]. The FY2024 earnings release reported record full-year revenue of $25.8 billion [S337].\n\nFY2025 (fiscal year ended 2025-12-27): Revenue was $34.639 billion [F3]. The FY2025 10-K MD&A states net revenue increased 34% to $34.6 billion from $25.8 billion in 2024, driven by the Data Center and Client and Gaming segments [S350]. Data Center net revenue was $16.6 billion in 2025, up 32% from $12.6 billion in 2024, primarily driven by strong demand for 5th generation AMD EPYC processors and AMD Instinct GPU accelerators [S350][S353]. Beginning in Q1 FY2025, AMD combined the Client and Gaming segments into one reportable segment [S350][S351]. Client and Gaming net revenue was $14.6 billion in 2025, up 51% from $9.6 billion in 2024 [S352][S353]. The FY2025 earnings release reported record full-year revenue of $34 billion [S341].\n\nChecked figures preserved: FY2025 revenue growth of +34.34% [C1]; FY2024 gross margin of 49.35% [C2]; FY2025 gross margin of 49.52% [C3].\n\nOutside research:\nOn **September 28, 2026**, AMD announced a definitive agreement to acquire spatial-intelligence AI startup World Labs in an all-stock transaction valued at approximately **$8.2 billion** [W1]. World Labs, founded in 2024 by Fei-Fei Li, builds \"spatial-intelligence models\" — AI systems trained to generate, reconstruct, and simulate interactive 3D environments from text, image, and video inputs [W1]. Li is set to join AMD in the newly created role of executive vice president and chief scientist, reporting directly to CEO Lisa Su; the deal is expected to close by the end of 2026, pending regulatory approval [W1]. The acquisition sits within AMD's broader push into AI, which saw FY2025 revenue grow 34.3% to $34.6 billion with Data Center revenue of $16.6 billion, per the supplied filing evidence [F3], [C1], [S349].\n\nThis deal marks AMD's largest AI-era acquisition since the $35 billion Xilinx purchase announced in October 2020, and exceeds the $4.9 billion ZT Systems cash-and-stock deal announced in August 2024 [W1]. The World Labs combination extends AMD beyond chip hardware into world-model research — terrain Nvidia has already occupied with its in-house Cosmos open-weight world models, which are publicly available today [W1]. For AMD, positioned as the distant number two in AI data-center chips, adding Li's research team and spatial-intelligence technology suggests an effort to compete not only on accelerator silicon but on the AI model layer itself, where the strategic value will depend on how the completed acquisition integrates with its Instinct GPU and Helios rack-scale AI platform initiatives [W1], [W2], [W3].",
+      "sources": [
+        {
+          "source_id": "C1",
+          "kind": "calculation",
+          "company": "AMD",
+          "fiscal_year": 2025,
+          "document_id": null,
+          "section": null,
+          "complete_section": null,
+          "text_sha256": null,
+          "url": null,
+          "published_date": null,
+          "date_source": null,
+          "inspection_url": "/api/analysis/ae3404be18d2a4f4e08251e45fc44ffce753c924a80181fed718b454b9231bf7/calculations/C1"
+        },
+        {
+          "source_id": "C2",
+          "kind": "calculation",
+          "company": "AMD",
+          "fiscal_year": 2024,
+          "document_id": null,
+          "section": null,
+          "complete_section": null,
+          "text_sha256": null,
+          "url": null,
+          "published_date": null,
+          "date_source": null,
+          "inspection_url": "/api/analysis/ae3404be18d2a4f4e08251e45fc44ffce753c924a80181fed718b454b9231bf7/calculations/C2"
+        },
+        {
+          "source_id": "C3",
+          "kind": "calculation",
+          "company": "AMD",
+          "fiscal_year": 2025,
+          "document_id": null,
+          "section": null,
+          "complete_section": null,
+          "text_sha256": null,
+          "url": null,
+          "published_date": null,
+          "date_source": null,
+          "inspection_url": "/api/analysis/ae3404be18d2a4f4e08251e45fc44ffce753c924a80181fed718b454b9231bf7/calculations/C3"
+        },
+        {
+          "source_id": "F1",
+          "kind": "financial_observation",
+          "company": "AMD",
+          "fiscal_year": 2024,
+          "document_id": "amd-0000002488-25-000012",
+          "section": "financial_observation",
+          "complete_section": null,
+          "text_sha256": null,
+          "url": null,
+          "published_date": null,
+          "date_source": null,
+          "inspection_url": "/api/financial/observations/4d15dd40bec213e378189bb62fc4c4491180379a89e55a85516198c2c0dc3407"
+        },
+        {
+          "source_id": "F2",
+          "kind": "financial_observation",
+          "company": "AMD",
+          "fiscal_year": 2024,
+          "document_id": "amd-0000002488-25-000012",
+          "section": "financial_observation",
+          "complete_section": null,
+          "text_sha256": null,
+          "url": null,
+          "published_date": null,
+          "date_source": null,
+          "inspection_url": "/api/financial/observations/2e479dcfdf714eb2e1f0bcb74c0affddbd98b8418b4426fa2ffd0bc1b2c2f7ef"
+        },
+        {
+          "source_id": "F3",
+          "kind": "financial_observation",
+          "company": "AMD",
+          "fiscal_year": 2025,
+          "document_id": "amd-0000002488-26-000018",
+          "section": "financial_observation",
+          "complete_section": null,
+          "text_sha256": null,
+          "url": null,
+          "published_date": null,
+          "date_source": null,
+          "inspection_url": "/api/financial/observations/4e14be23082835cbd76e6ff53e1ec7bb64cd96415e5eeaff8c20ab4fd7fa407d"
+        },
+        {
+          "source_id": "F4",
+          "kind": "financial_observation",
+          "company": "AMD",
+          "fiscal_year": 2025,
+          "document_id": "amd-0000002488-26-000018",
+          "section": "financial_observation",
+          "complete_section": null,
+          "text_sha256": null,
+          "url": null,
+          "published_date": null,
+          "date_source": null,
+          "inspection_url": "/api/financial/observations/c00619884631ef3d7173f6f2f4c6fb914a731a619865156938a635f365b7c020"
+        },
+        {
+          "source_id": "S1",
+          "kind": null,
+          "company": "AMD",
+          "fiscal_year": 2024,
+          "document_id": "amd-0000002488-25-000012",
+          "section": "risk_factors",
+          "complete_section": true,
+          "text_sha256": "3da0c189c294fbb4bcc51ea1f38bb8be08d2e5849b727735f10e1fcdcd82f429",
+          "url": null,
+          "published_date": null,
+          "date_source": null,
+          "inspection_url": "/api/risks/amd-0000002488-25-000012?start=63845&end=189835"
+        },
+        {
+          "source_id": "S336",
+          "kind": null,
+          "company": "AMD",
+          "fiscal_year": 2025,
+          "document_id": "amd-0000002488-26-000018",
+          "section": "risk_factors",
+          "complete_section": false,
+          "text_sha256": "6817ef4c0babfc854211a04133624156a0de8045703a5550cc144941e3afd90c",
+          "url": null,
+          "published_date": null,
+          "date_source": null,
+          "inspection_url": "/api/risks/amd-0000002488-26-000018?start=177739&end=178346"
+        },
+        {
+          "source_id": "S337",
+          "kind": "earnings_release",
+          "company": "AMD",
+          "fiscal_year": 2024,
+          "document_id": "amd-fy2024-earnings",
+          "section": "other",
+          "complete_section": null,
+          "text_sha256": "80ba5df614959cde772d186de5e14d758a3fcdec6c296dc819e4e5e0dfd565bd",
+          "url": null,
+          "published_date": null,
+          "date_source": null,
+          "inspection_url": "/api/sources/c047038c5b1531ef26e6ce7e579ea023a5b171decab661429b6bf928f5beb2ba"
+        },
+        {
+          "source_id": "S341",
+          "kind": "earnings_release",
+          "company": "AMD",
+          "fiscal_year": 2025,
+          "document_id": "amd-fy2025-earnings",
+          "section": "other",
+          "complete_section": null,
+          "text_sha256": "a4ab74c349ccddaf726e10526b4a6ed6656f2240d1b8dbbb22499e71cf7a70d8",
+          "url": null,
+          "published_date": null,
+          "date_source": null,
+          "inspection_url": "/api/sources/b801e8c3f3a26db26187ee2cbc9b400c9105f8458bfa00fd5304012432ebe171"
+        },
+        {
+          "source_id": "S345",
+          "kind": "filing",
+          "company": "AMD",
+          "fiscal_year": 2024,
+          "document_id": "amd-0000002488-25-000012",
+          "section": "mda",
+          "complete_section": null,
+          "text_sha256": "3da0c189c294fbb4bcc51ea1f38bb8be08d2e5849b727735f10e1fcdcd82f429",
+          "url": null,
+          "published_date": null,
+          "date_source": null,
+          "inspection_url": "/api/sources/4e65eb00df77d9b6035e027a21c3e4c2640d9d10c285dc5915eec4f5597ba71a"
+        },
+        {
+          "source_id": "S346",
+          "kind": "filing",
+          "company": "AMD",
+          "fiscal_year": 2024,
+          "document_id": "amd-0000002488-25-000012",
+          "section": "mda",
+          "complete_section": null,
+          "text_sha256": "3da0c189c294fbb4bcc51ea1f38bb8be08d2e5849b727735f10e1fcdcd82f429",
+          "url": null,
+          "published_date": null,
+          "date_source": null,
+          "inspection_url": "/api/sources/c356fc65e1fad8fe59a977ff588e385e00073dd93c57323e3a6debff9a15a7fb"
+        },
+        {
+          "source_id": "S347",
+          "kind": "filing",
+          "company": "AMD",
+          "fiscal_year": 2024,
+          "document_id": "amd-0000002488-25-000012",
+          "section": "mda",
+          "complete_section": null,
+          "text_sha256": "3da0c189c294fbb4bcc51ea1f38bb8be08d2e5849b727735f10e1fcdcd82f429",
+          "url": null,
+          "published_date": null,
+          "date_source": null,
+          "inspection_url": "/api/sources/54db0ca908b9bd907090e20e6d990c914efefca59eb0e490b674daca75276acb"
+        },
+        {
+          "source_id": "S349",
+          "kind": "filing",
+          "company": "AMD",
+          "fiscal_year": 2025,
+          "document_id": "amd-0000002488-26-000018",
+          "section": "mda",
+          "complete_section": null,
+          "text_sha256": "6817ef4c0babfc854211a04133624156a0de8045703a5550cc144941e3afd90c",
+          "url": null,
+          "published_date": null,
+          "date_source": null,
+          "inspection_url": "/api/sources/d12dda4b278e51b9115a9e9c6b83c581586d3e90ea881db4a90fa4a8a40683ca"
+        },
+        {
+          "source_id": "S350",
+          "kind": "filing",
+          "company": "AMD",
+          "fiscal_year": 2025,
+          "document_id": "amd-0000002488-26-000018",
+          "section": "mda",
+          "complete_section": null,
+          "text_sha256": "6817ef4c0babfc854211a04133624156a0de8045703a5550cc144941e3afd90c",
+          "url": null,
+          "published_date": null,
+          "date_source": null,
+          "inspection_url": "/api/sources/f9c07efd5353e063ae4f5afac6ccd637385a2744645a1cf20a906d87411bccdf"
+        },
+        {
+          "source_id": "S351",
+          "kind": "filing",
+          "company": "AMD",
+          "fiscal_year": 2025,
+          "document_id": "amd-0000002488-26-000018",
+          "section": "other",
+          "complete_section": null,
+          "text_sha256": "6817ef4c0babfc854211a04133624156a0de8045703a5550cc144941e3afd90c",
+          "url": null,
+          "published_date": null,
+          "date_source": null,
+          "inspection_url": "/api/sources/e872d1fa72c571ebe51dea3eec83606ff23fefc868f5fda791d2d74052007444"
+        },
+        {
+          "source_id": "S352",
+          "kind": "filing",
+          "company": "AMD",
+          "fiscal_year": 2025,
+          "document_id": "amd-0000002488-26-000018",
+          "section": "mda",
+          "complete_section": null,
+          "text_sha256": "6817ef4c0babfc854211a04133624156a0de8045703a5550cc144941e3afd90c",
+          "url": null,
+          "published_date": null,
+          "date_source": null,
+          "inspection_url": "/api/sources/ac25f2aa1e95fcd1f33072322803ee926d0f0cf5e414ae82d3c4d4ac780c25df"
+        },
+        {
+          "source_id": "S353",
+          "kind": "filing",
+          "company": "AMD",
+          "fiscal_year": 2025,
+          "document_id": "amd-0000002488-26-000018",
+          "section": "mda",
+          "complete_section": null,
+          "text_sha256": "6817ef4c0babfc854211a04133624156a0de8045703a5550cc144941e3afd90c",
+          "url": null,
+          "published_date": null,
+          "date_source": null,
+          "inspection_url": "/api/sources/6e586de9e12c32b78c6c062996ed0bd93fae2854c3a85a33a74ca12d4cf581b9"
+        },
+        {
+          "source_id": "W1",
+          "kind": "live_source",
+          "company": "AMD",
+          "fiscal_year": null,
+          "document_id": null,
+          "section": null,
+          "complete_section": null,
+          "text_sha256": "66a950028858f7f39d1544a8d140433d0e3095b942e6cc4e1e262033a67f93b4",
+          "url": "https://tech-insider.org/amd-world-labs-deal-vs-xilinx-zt-systems-2026",
+          "published_date": "2026-09-29T06:11:52+00:00",
+          "date_source": "tavily",
+          "inspection_url": "/api/live/19584b47dca08c5c5e7fb9c03acd175e84b7ae9f554f8a8657d2d525f33f669b"
+        },
+        {
+          "source_id": "W2",
+          "kind": "live_source",
+          "company": "AMD",
+          "fiscal_year": null,
+          "document_id": null,
+          "section": null,
+          "complete_section": null,
+          "text_sha256": "be8ca4ec046ff0784ea2ecf39aad0ffd267433f4f76f91bf07957a13fb89f389",
+          "url": "https://www.tradingkey.com/analysis/stocks/us-stocks/262130382-amd-q2-2026-11-536b-revenue-50-pct-data-center-6-7b-107-pct-q3-13b-helios-taalas-tradingkey",
+          "published_date": "2026-08-25T00:00:00+00:00",
+          "date_source": "tavily",
+          "inspection_url": "/api/live/10d0e1c4636175e8e8dc86ee3d89dbb9b60e56f3b91d92a1dfc302aa1a7be63d"
+        },
+        {
+          "source_id": "W3",
+          "kind": "live_source",
+          "company": "AMD",
+          "fiscal_year": null,
+          "document_id": null,
+          "section": null,
+          "complete_section": null,
+          "text_sha256": "9ce6e087aed0833c56d932f5320cb881caf63ac93216cbd996419dae6f43f392",
+          "url": "https://shattered.io/hpe-1-2-billion-amd-helios-vultr-deal-2026",
+          "published_date": "2026-10-04T21:23:46+00:00",
+          "date_source": "tavily",
+          "inspection_url": "/api/live/10d0e1c4636175e8e8dc86ee3d89dbb9b60e56f3b91d92a1dfc302aa1a7be63d"
+        }
+      ],
+      "raw_capture_sha256": "8caa2b9323ca6badfad37de6225c66b47a9463900e587f464c7d158601fb577a"
+    },
+    "nvidia-brief": {
+      "question": "For NVIDIA FY2024 and FY2025: report revenue and calculate its growth; explain one filed growth driver; compare one materially rewritten export-control risk using a paragraph from each annual filing; and summarize one dated development from the last 90 days. Use before/after filing citations for the risk and separate web citations for news. Keep each part to one or two sentences.",
+      "seconds": 113.342,
+      "answer_token_ttft_seconds": 108.237,
+      "status": "completed",
+      "verified_citations": true,
+      "generation_cost_estimate_usd": "0.06035490",
+      "activities": [
+        {
+          "id": "plan",
+          "agent": "Supervisor",
+          "status": "completed",
+          "elapsed_ms": 16526,
+          "duration_ms": 16526
+        },
+        {
+          "id": "worker-1",
+          "agent": "Financial Data",
+          "status": "completed",
+          "elapsed_ms": 21892,
+          "duration_ms": 5366
+        },
+        {
+          "id": "worker-2",
+          "agent": "Financial Analysis / Quant",
+          "status": "completed",
+          "elapsed_ms": 31669,
+          "duration_ms": 9777
+        },
+        {
+          "id": "worker-3",
+          "agent": "Risk Summary",
+          "status": "completed",
+          "elapsed_ms": 72375,
+          "duration_ms": 40706
+        },
+        {
+          "id": "worker-4",
+          "agent": "Filings Research",
+          "status": "completed",
+          "elapsed_ms": 91222,
+          "duration_ms": 18847
+        },
+        {
+          "id": "worker-5",
+          "agent": "Current Developments",
+          "status": "completed",
+          "elapsed_ms": 110291,
+          "duration_ms": 19069
+        },
+        {
+          "id": "review",
+          "agent": "Answer Reviewer",
+          "status": "completed",
+          "elapsed_ms": 113324,
+          "duration_ms": 3033
+        }
+      ],
+      "routes": [
+        {
+          "agent": "Request Planner",
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "rule": "structured_plan"
+        },
+        {
+          "agent": "Financial Data",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+          "rule": "grounded_synthesis"
+        },
+        {
+          "agent": "Financial Analysis / Quant",
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "rule": "complex_evidence"
+        },
+        {
+          "agent": "Risk Summary",
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "rule": "complex_evidence"
+        },
+        {
+          "agent": "Filings Research",
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "rule": "complex_evidence"
+        },
+        {
+          "agent": "Current Developments",
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "rule": "complex_evidence"
+        },
+        {
+          "agent": "Answer Reviewer",
+          "provider": "gemini",
+          "model": "gemini-3.8-flash",
+          "rule": "independent_review"
+        }
+      ],
+      "worker_outcomes": [
+        {
+          "agent": "Supervisor",
+          "node": "worker_outcome",
+          "worker": "data",
+          "outcome": "completed",
+          "evidence_count": 2,
+          "tool_calls": 3,
+          "missing_inputs": []
+        },
+        {
+          "agent": "Supervisor",
+          "node": "worker_outcome",
+          "worker": "quant",
+          "outcome": "completed",
+          "evidence_count": 4,
+          "tool_calls": 6,
+          "missing_inputs": []
+        },
+        {
+          "agent": "Supervisor",
+          "node": "worker_outcome",
+          "worker": "risk",
+          "outcome": "completed",
+          "evidence_count": 6,
+          "tool_calls": 9,
+          "missing_inputs": []
+        },
+        {
+          "agent": "Supervisor",
+          "node": "worker_outcome",
+          "worker": "research",
+          "outcome": "completed",
+          "evidence_count": 19,
+          "tool_calls": 11,
+          "missing_inputs": []
+        },
+        {
+          "agent": "Supervisor",
+          "node": "worker_outcome",
+          "worker": "current",
+          "outcome": "completed",
+          "evidence_count": 24,
+          "tool_calls": 14,
+          "missing_inputs": []
+        }
+      ],
+      "rejected_calls": [
+        {
+          "node": "provider_tool_rejected",
+          "agent": "Request Planner",
+          "tool": "submit_plan",
+          "reason": "Tool schema violation: Additional properties are not allowed ('needs_prior_year' was unexpected)",
+          "validation": [
+            "Additional properties are not allowed ('needs_prior_year' was unexpected)"
+          ]
+        },
+        {
+          "node": "provider_tool_rejected",
+          "agent": "Request Planner",
+          "tool": "submit_plan",
+          "reason": "Tool schema violation: Additional properties are not allowed ('needs_prior_year' was unexpected)",
+          "validation": [
+            "Additional properties are not allowed ('needs_prior_year' was unexpected)"
+          ]
+        }
+      ],
+      "fallbacks": [],
+      "coverage": [
+        {
+          "agent": "Supervisor",
+          "node": "answer_coverage",
+          "results": [
+            {
+              "id": "R1",
+              "addressed": true,
+              "citations": [
+                "F1",
+                "F2"
+              ],
+              "missing": ""
+            },
+            {
+              "id": "R2",
+              "addressed": true,
+              "citations": [
+                "F2"
+              ],
+              "missing": ""
+            },
+            {
+              "id": "R3",
+              "addressed": true,
+              "citations": [
+                "C1",
+                "C2"
+              ],
+              "missing": ""
+            },
+            {
+              "id": "R4",
+              "addressed": true,
+              "citations": [
+                "S256",
+                "S257"
+              ],
+              "missing": ""
+            },
+            {
+              "id": "R5",
+              "addressed": true,
+              "citations": [
+                "S245",
+                "S246"
+              ],
+              "missing": ""
+            },
+            {
+              "id": "R6",
+              "addressed": true,
+              "citations": [
+                "W1"
+              ],
+              "missing": ""
+            }
+          ],
+          "missing": [],
+          "unsupported_claims": []
+        }
+      ],
+      "live_calls": [
+        {
+          "agent": "Current Developments",
+          "tool": "tavily_search",
+          "outcome": "returned",
+          "cache": false,
+          "result_count": 5
+        },
+        {
+          "agent": "Current Developments",
+          "tool": "tavily_extract",
+          "outcome": "returned",
+          "cache": false,
+          "result_count": 1
+        }
+      ],
+      "answer": "Financial analysis:\nNVIDIA's FY2024 revenue was $60,922 million (fiscal year ended January 28, 2024) [F1], and FY2025 revenue was $130,497 million (fiscal year ended January 26, 2025) [F2]. Year-over-year revenue growth was **114.2%** [C1], with a dollar increase of **$69,575 million** [C2].\n\nQualification: FY2024 covered a 52-week period (January 30, 2023 – January 28, 2024) [F1], while FY2025 covered 52 weeks (January 29, 2024 – January 26, 2025) [F2]. A table and chart of these verified calculations are available in the calculation ledger.\n\nChanges in filing risks:\nComparing NVIDIA's FY2024 10-K (fiscal year ended January 28, 2024; filed February 21, 2024) and FY2025 10-K (fiscal year ended January 26, 2025; filed February 26, 2025), the export-control/export-restrictions risk factor was materially rewritten.\n\nIn the FY2024 filing, NVIDIA warned that export controls \"have been and may again be very broad in scope and application, prohibit us from exporting our products to any or all customers in one or more markets, including but not limited to China, and could negatively impact our manufacturing, testing and warehousing locations and options\" [S245]. In the FY2025 filing, that generic warning was elevated to an express worldwide regime: \"The United States has imposed unilateral worldwide controls restricting GPUs and associated products, and it is likely that additional unilateral or multilateral controls will be adopted. Such controls have been and may again be very broad in scope and application, prohibit us from exporting our products to any or all customers in one or more markets, including but not limited to China and over 150 countries designated 'Tier 2' by the January 2025 AI Diffusion IFR\" [S246].\n\nThe FY2025 section also adds entirely new paragraphs detailing the January 15, 2025 AI Diffusion IFR: a worldwide licensing requirement covering ECCNs 3A090.a/4A090.a (including future NVIDIA ICs, boards, and systems), a three-tier country regime relegating most countries to \"Tier 2,\" special benefits for UVEU and NVEU statuses, and enhanced retaliation risk. Because the underlying exposure—US export controls restricting NVIDIA products and markets—was already disclosed in the prior year, this is expanded and rewritten disclosure of a continuing exposure rather than a newly created economic risk, and is classified as changed. The post-filing web check was disabled in this instance; no dated follow-up finding is available.\n\nFrom the filings:\nThe FY2025 annual filing (Form 10-K for the fiscal year ended January 26, 2025) credits Data Center demand as the key growth driver for the 114% revenue increase. NVIDIA states: \"Data Center revenue for fiscal year 2025 was up 142% from a year ago. The strong year-on-year growth was driven by demand for our Hopper architecture accelerated computing platform used for large language models, recommendation engines, and generative AI applications\" [S256][S257]. The same filing notes \"We began shipping production systems of the Blackwell architecture in the fourth quarter of fiscal year 2025\" [S257].\n\nThe reported segment analysis attributes the Compute & Networking increase to \"strong demand for our accelerated computing and AI solutions,\" with Data Center computing growing 162% driven primarily by Hopper demand for LLMs, recommendation engines, and generative AI, and Data Center networking growing 51% driven by Ethernet for AI revenue including the Spectrum-X platform [S255][S258].\n\nThe revenue-by-end-market table shows Data Center revenue of $115,186 million for FY2025 versus $47,525 million for FY2024, with Data Center compute at $102,196 million versus $38,950 million and Data Center networking at $12,990 million versus $8,575 million [S251]. Compute & Networking segment revenue grew from $47,405 million to $116,193 million (+145%) [S255].\n\nChecked figures confirm total revenue rose from $60,922 million in FY2024 (ended January 28, 2024) [F1] to $130,497 million in FY2025 (ended January 26, 2025) [F2], an increase of $69,575 million or 114.2% [C1][C2]. The filing attributes this primarily to Hopper-architecture accelerated computing demand in the Data Center market, supplemented by Blackwell ramp in Q4 FY2025 [S256][S257].\n\nOutside research:\nOn August 21, 2026, Cloverleaf Infrastructure announced a strategic partnership with NVIDIA to advance digital infrastructure development across the U.S., with NVIDIA taking a minority stake in the company as part of the agreement [W1]. Cloverleaf will apply the NVIDIA DSX Platform to bring site, power, cooling, computing, and facility decisions together earlier in the design phase, helping customers evaluate infrastructure tradeoffs and build AI factories [W1]. The Power Magazine report, published August 23, 2026, notes this reflects NVIDIA's broader move toward financing and developing data centers that purchase its AI systems, following its earlier $1.5 billion investment in SB Energy for the OpenAI-linked PORTS-Pike campus in Ohio [W1]. This strategic partnership signals NVIDIA extending its role beyond chip supplier into AI infrastructure development, consistent with the data center infrastructure expansion pattern highlighted in a September 10, 2026 Data Center Frontier analysis that also detailed NVIDIA's August 24 Lancium partnership and September 9 Australian AI infrastructure plans totaling up to 2 GW [W3].",
+      "sources": [
+        {
+          "source_id": "C1",
+          "kind": "calculation",
+          "company": "NVDA",
+          "fiscal_year": 2025,
+          "document_id": null,
+          "section": null,
+          "complete_section": null,
+          "text_sha256": null,
+          "url": null,
+          "published_date": null,
+          "date_source": null,
+          "inspection_url": "/api/analysis/d8774ba60518fb77851f520cb3d180fc97b21a0291f61d44a29c34fe999e1cd5/calculations/C1"
+        },
+        {
+          "source_id": "C2",
+          "kind": "calculation",
+          "company": "NVDA",
+          "fiscal_year": 2025,
+          "document_id": null,
+          "section": null,
+          "complete_section": null,
+          "text_sha256": null,
+          "url": null,
+          "published_date": null,
+          "date_source": null,
+          "inspection_url": "/api/analysis/d8774ba60518fb77851f520cb3d180fc97b21a0291f61d44a29c34fe999e1cd5/calculations/C2"
+        },
+        {
+          "source_id": "F1",
+          "kind": "financial_observation",
+          "company": "NVDA",
+          "fiscal_year": 2024,
+          "document_id": "nvda-0001045810-24-000029",
+          "section": "financial_observation",
+          "complete_section": null,
+          "text_sha256": null,
+          "url": null,
+          "published_date": null,
+          "date_source": null,
+          "inspection_url": "/api/financial/observations/28af411cc9f2ededb880d20b5824ba0f76c914cc14fc87c5d224ffb2e9155b76"
+        },
+        {
+          "source_id": "F2",
+          "kind": "financial_observation",
+          "company": "NVDA",
+          "fiscal_year": 2025,
+          "document_id": "nvda-0001045810-25-000023",
+          "section": "financial_observation",
+          "complete_section": null,
+          "text_sha256": null,
+          "url": null,
+          "published_date": null,
+          "date_source": null,
+          "inspection_url": "/api/financial/observations/43199d72ac9fca950e03d0defe82e169527bcc8677bda4ae2ef20fb8933882ec"
+        },
+        {
+          "source_id": "S245",
+          "kind": null,
+          "company": "NVDA",
+          "fiscal_year": 2024,
+          "document_id": "nvda-0001045810-24-000029",
+          "section": "risk_factors",
+          "complete_section": false,
+          "text_sha256": "9dbd28137c1abc09dafa4be53514fe4ab9508be9a74c50d5deb2b81e84380098",
+          "url": null,
+          "published_date": null,
+          "date_source": null,
+          "inspection_url": "/api/risks/nvda-0001045810-24-000029?start=142823&end=144332"
+        },
+        {
+          "source_id": "S246",
+          "kind": null,
+          "company": "NVDA",
+          "fiscal_year": 2025,
+          "document_id": "nvda-0001045810-25-000023",
+          "section": "risk_factors",
+          "complete_section": false,
+          "text_sha256": "72ee9f912ed2bcc380a0d852c9e95aed618e431c4da5df7f357a817a36e47e32",
+          "url": null,
+          "published_date": null,
+          "date_source": null,
+          "inspection_url": "/api/risks/nvda-0001045810-25-000023?start=144499&end=146552"
+        },
+        {
+          "source_id": "S251",
+          "kind": "filing",
+          "company": "NVDA",
+          "fiscal_year": 2025,
+          "document_id": "nvda-0001045810-25-000023",
+          "section": "other",
+          "complete_section": null,
+          "text_sha256": "72ee9f912ed2bcc380a0d852c9e95aed618e431c4da5df7f357a817a36e47e32",
+          "url": null,
+          "published_date": null,
+          "date_source": null,
+          "inspection_url": "/api/sources/e1736938d1d2e622053b4e575031223929a95de50392ccf067ab78e6e74cb100"
+        },
+        {
+          "source_id": "S255",
+          "kind": "filing",
+          "company": "NVDA",
+          "fiscal_year": 2025,
+          "document_id": "nvda-0001045810-25-000023",
+          "section": "mda",
+          "complete_section": null,
+          "text_sha256": "72ee9f912ed2bcc380a0d852c9e95aed618e431c4da5df7f357a817a36e47e32",
+          "url": null,
+          "published_date": null,
+          "date_source": null,
+          "inspection_url": "/api/sources/14b608e3beae571e8a39d39058f58c27a1938620c59dde077fa123f948afe4e4"
+        },
+        {
+          "source_id": "S256",
+          "kind": "filing",
+          "company": "NVDA",
+          "fiscal_year": 2025,
+          "document_id": "nvda-0001045810-25-000023",
+          "section": "mda",
+          "complete_section": null,
+          "text_sha256": "72ee9f912ed2bcc380a0d852c9e95aed618e431c4da5df7f357a817a36e47e32",
+          "url": null,
+          "published_date": null,
+          "date_source": null,
+          "inspection_url": "/api/sources/bdf4e777202cbea202eb494ecd17064197bd4b959cc745a9c2d2d2bdee22b40f"
+        },
+        {
+          "source_id": "S257",
+          "kind": "filing",
+          "company": "NVDA",
+          "fiscal_year": 2025,
+          "document_id": "nvda-0001045810-25-000023",
+          "section": "mda",
+          "complete_section": null,
+          "text_sha256": "72ee9f912ed2bcc380a0d852c9e95aed618e431c4da5df7f357a817a36e47e32",
+          "url": null,
+          "published_date": null,
+          "date_source": null,
+          "inspection_url": "/api/sources/00b3c182aea5936b5d8153c742264b38cc26a2e761f2b6fb575d7ccde547a749"
+        },
+        {
+          "source_id": "S258",
+          "kind": "filing",
+          "company": "NVDA",
+          "fiscal_year": 2025,
+          "document_id": "nvda-0001045810-25-000023",
+          "section": "mda",
+          "complete_section": null,
+          "text_sha256": "72ee9f912ed2bcc380a0d852c9e95aed618e431c4da5df7f357a817a36e47e32",
+          "url": null,
+          "published_date": null,
+          "date_source": null,
+          "inspection_url": "/api/sources/94e27a42b2ab7e8f37642907c6003cd0dcd11a19c98efdaddca79ad0aca2b07d"
+        },
+        {
+          "source_id": "W1",
+          "kind": "live_source",
+          "company": "NVDA",
+          "fiscal_year": null,
+          "document_id": null,
+          "section": null,
+          "complete_section": null,
+          "text_sha256": "c68a7df39a7775b97e20810065b250eb85b13d08c23aea511ba32c2cec4e3cc0",
+          "url": "https://www.powermag.com/nvidia-cloverleaf-partnering-to-advance-data-center-development",
+          "published_date": "2026-08-23T15:25:23+00:00",
+          "date_source": "tavily",
+          "inspection_url": "/api/live/d79337eb5d406abb9f07312ea8389f946cdb8adae5af1bcdd924e5cf30a36e4c"
+        },
+        {
+          "source_id": "W3",
+          "kind": "live_source",
+          "company": "NVDA",
+          "fiscal_year": null,
+          "document_id": null,
+          "section": null,
+          "complete_section": null,
+          "text_sha256": "a9d421cb3cad09b0f2d7a39a8db5f8d2300f880b441766fd7fea1cbf9a830624",
+          "url": "https://www.datacenterfrontier.com/hyperscale/article/55402883/nvidia-pushes-dsx-deeper-into-data-center-infrastructure",
+          "published_date": "2026-09-10T00:00:00+00:00",
+          "date_source": "tavily",
+          "inspection_url": "/api/live/17462e59e069dcd39de67dc40b574ead37b70b7d5c2dad019c1103d8f0b42e17"
+        }
+      ],
+      "raw_capture_sha256": "d9dac3a7dba79fcf60c4854eed04b6ff3a090d6affa4ae01e611038d5077fc8b"
+    }
+  },
+  "hosted": {
+    "apple": {
+      "question": "recent developments at apple",
+      "seconds": 19.242,
+      "answer_token_ttft_seconds": 5.098,
+      "status": "completed",
+      "verified_citations": true,
+      "generation_cost_estimate_usd": "0.00732048",
+      "activities": [
+        {
+          "id": "plan",
+          "agent": "Supervisor",
+          "status": "completed",
+          "elapsed_ms": 4841,
+          "duration_ms": 4841
+        },
+        {
+          "id": "worker-1",
+          "agent": "Current Developments",
+          "status": "completed",
+          "elapsed_ms": 16877,
+          "duration_ms": 12036
+        },
+        {
+          "id": "review",
+          "agent": "Answer Reviewer",
+          "status": "completed",
+          "elapsed_ms": 18993,
+          "duration_ms": 2116
+        }
+      ],
+      "routes": [
+        {
+          "agent": "Request Planner",
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "rule": "structured_plan"
+        },
+        {
+          "agent": "Current Developments",
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "rule": "complex_evidence"
+        },
+        {
+          "agent": "Answer Reviewer",
+          "provider": "gemini",
+          "model": "gemini-3.8-flash",
+          "rule": "independent_review"
+        }
+      ],
+      "worker_outcomes": [
+        {
+          "agent": "Supervisor",
+          "node": "worker_outcome",
+          "worker": "web",
+          "outcome": "completed",
+          "evidence_count": 5,
+          "tool_calls": 2,
+          "missing_inputs": []
+        }
+      ],
+      "rejected_calls": [],
+      "fallbacks": [],
+      "coverage": [
+        {
+          "agent": "Supervisor",
+          "node": "answer_coverage",
+          "results": [
+            {
+              "id": "R1",
+              "addressed": true,
+              "citations": [
+                "W1",
+                "W2",
+                "W3",
+                "W4",
+                "W5"
+              ],
+              "missing": ""
+            }
+          ],
+          "missing": [],
+          "unsupported_claims": []
+        }
+      ],
+      "live_calls": [
+        {
+          "agent": "Current Developments",
+          "tool": "tavily_search",
+          "outcome": "returned",
+          "cache": false,
+          "result_count": 5
+        }
+      ],
+      "answer": "Web-only update, not filing-grounded. Filing RAG covers only NVIDIA, AMD, Intel and Qualcomm.\n\n**Apple – Current Developments**\n\nSeptember 1, 2026: Tim Cook stepped aside as CEO after 15 years, with former VP of hardware engineering John Ternus taking over, according to the Associated Press. [W2]\n\nAugust 25, 2026: Apple announced new Mac Mini and Mac Studio models with AI-focused upgrades, including the M6 chip (the first Apple computer with an M6-generation chip built on a 2-nanometer process from Taiwan Semiconductor Manufacturing Co.) and the M5 Pro; the company said developers can run and fine-tune large AI models locally on Macs. [W4]\n\nSeptember 9, 2026: At its first product event hosted by new CEO John Ternus, Apple announced the iPhone Duo (its first folding device), the iPhone 18 Pro and Pro Max, new Apple Watch models with an upgraded health sensor system, AirPods 5, and new Siri AI software capabilities, according to Wired and CBS News. [W3][W5]\n\nAugust 21, 2026: Apple reportedly cut about 200 jobs total across its Apple Vision Immersive Video, Apple Vision gaming, and Siri teams, per AppleInsider, citing people familiar with the matter; the report built on an earlier story of roughly 60 layoffs in the Apple Vision project. [W1]\n\n**Gaps:** No web sources dated in the research window were found covering Apple-specific events after September 9, 2026; the search returned no other distinct developments within the final weeks of the window.",
+      "sources": [
+        {
+          "source_id": "W1",
+          "kind": "live_source",
+          "company": "Apple",
+          "fiscal_year": null,
+          "document_id": null,
+          "section": null,
+          "complete_section": null,
+          "text_sha256": "572c4c4cd48f5d83455694f11eb378a846bcb40aa50ffa5753034ddd6431d1fd",
+          "url": "https://appleinsider.com/articles/26/08/21/apples-latest-layoffs-extend-past-just-vision-pro-development-teams",
+          "published_date": "2026-08-21T19:14:47+00:00",
+          "date_source": "tavily",
+          "inspection_url": "/api/live/60d3fa9bc1582f1a42b3667de947a4d7d16b947307daaeed5ec43b1b35d1edd6"
+        },
+        {
+          "source_id": "W2",
+          "kind": "live_source",
+          "company": "Apple",
+          "fiscal_year": null,
+          "document_id": null,
+          "section": null,
+          "complete_section": null,
+          "text_sha256": "40082285fcfeb76a1532654edba48aa8e282b626b8c72cd5b1193ab549b288f9",
+          "url": "https://apnews.com/article/apple-ceo-ternus-tim-cook-2fac80118828b4ada9d160d012c7be32",
+          "published_date": "2026-09-01T10:29:40+00:00",
+          "date_source": "tavily",
+          "inspection_url": "/api/live/60d3fa9bc1582f1a42b3667de947a4d7d16b947307daaeed5ec43b1b35d1edd6"
+        },
+        {
+          "source_id": "W3",
+          "kind": "live_source",
+          "company": "Apple",
+          "fiscal_year": null,
+          "document_id": null,
+          "section": null,
+          "complete_section": null,
+          "text_sha256": "a3b7cff0535d050d2f9794b5a6942898f6f50fc78bdcaadb1b68d02d79e14b13",
+          "url": "https://www.wired.com/story/everything-apple-announced-september-2026",
+          "published_date": "2026-09-09T19:21:18+00:00",
+          "date_source": "tavily",
+          "inspection_url": "/api/live/60d3fa9bc1582f1a42b3667de947a4d7d16b947307daaeed5ec43b1b35d1edd6"
+        },
+        {
+          "source_id": "W4",
+          "kind": "live_source",
+          "company": "Apple",
+          "fiscal_year": null,
+          "document_id": null,
+          "section": null,
+          "complete_section": null,
+          "text_sha256": "560e188709f1232652271df1b4c1d3ea1173494fbf6716c6e9e6fe632bc1255a",
+          "url": "https://www.cnbc.com/2026/08/25/apple-announces-new-mac-mini-and-mac-studio-models-with-ai-upgrades.html",
+          "published_date": "2026-08-25T13:00:01+00:00",
+          "date_source": "tavily",
+          "inspection_url": "/api/live/60d3fa9bc1582f1a42b3667de947a4d7d16b947307daaeed5ec43b1b35d1edd6"
+        },
+        {
+          "source_id": "W5",
+          "kind": "live_source",
+          "company": "Apple",
+          "fiscal_year": null,
+          "document_id": null,
+          "section": null,
+          "complete_section": null,
+          "text_sha256": "c206e527aa4dd4d7b3907fbfe348bd11f0fcbf54b0960847d11f2a9b2f6aa89f",
+          "url": "https://www.cbsnews.com/news/apple-event-today-foldable-iphone",
+          "published_date": "2026-09-09T21:45:00+00:00",
+          "date_source": "tavily",
+          "inspection_url": "/api/live/60d3fa9bc1582f1a42b3667de947a4d7d16b947307daaeed5ec43b1b35d1edd6"
+        }
+      ],
+      "raw_capture_sha256": "f6e7d2d50fcd91b4f6861953b5471f51b5eaff4ab33d3bdfdde0377d45df5182"
+    },
+    "amd": {
+      "question": "For AMD FY2024 and FY2025, show reported revenue and gross profit, calculate revenue growth and gross margin, explain the filed business drivers, compare one material change in annual risk disclosures, and research one dated development from the last 90 days. Keep filing evidence separate from current web evidence and cite every part.",
+      "seconds": 105.446,
+      "answer_token_ttft_seconds": 97.904,
+      "status": "completed",
+      "verified_citations": true,
+      "generation_cost_estimate_usd": "0.06509162",
+      "activities": [
+        {
+          "id": "plan",
+          "agent": "Supervisor",
+          "status": "completed",
+          "elapsed_ms": 6883,
+          "duration_ms": 6883
+        },
+        {
+          "id": "worker-1",
+          "agent": "Financial Data",
+          "status": "completed",
+          "elapsed_ms": 11455,
+          "duration_ms": 4572
+        },
+        {
+          "id": "worker-2",
+          "agent": "Financial Analysis / Quant",
+          "status": "completed",
+          "elapsed_ms": 27994,
+          "duration_ms": 16539
+        },
+        {
+          "id": "worker-3",
+          "agent": "Risk Summary",
+          "status": "completed",
+          "elapsed_ms": 57880,
+          "duration_ms": 29886
+        },
+        {
+          "id": "worker-4",
+          "agent": "Filings Research",
+          "status": "completed",
+          "elapsed_ms": 76385,
+          "duration_ms": 18505
+        },
+        {
+          "id": "worker-5",
+          "agent": "Current Developments",
+          "status": "completed",
+          "elapsed_ms": 101331,
+          "duration_ms": 24946
+        },
+        {
+          "id": "review",
+          "agent": "Answer Reviewer",
+          "status": "completed",
+          "elapsed_ms": 105342,
+          "duration_ms": 4011
+        }
+      ],
+      "routes": [
+        {
+          "agent": "Request Planner",
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "rule": "structured_plan"
+        },
+        {
+          "agent": "Financial Data",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+          "rule": "grounded_synthesis"
+        },
+        {
+          "agent": "Financial Analysis / Quant",
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "rule": "complex_evidence"
+        },
+        {
+          "agent": "Risk Summary",
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "rule": "complex_evidence"
+        },
+        {
+          "agent": "Filings Research",
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "rule": "complex_evidence"
+        },
+        {
+          "agent": "Current Developments",
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "rule": "complex_evidence"
+        },
+        {
+          "agent": "Answer Reviewer",
+          "provider": "gemini",
+          "model": "gemini-3.8-flash",
+          "rule": "independent_review"
+        }
+      ],
+      "worker_outcomes": [
+        {
+          "agent": "Supervisor",
+          "node": "worker_outcome",
+          "worker": "data",
+          "outcome": "completed",
+          "evidence_count": 4,
+          "tool_calls": 1,
+          "missing_inputs": []
+        },
+        {
+          "agent": "Supervisor",
+          "node": "worker_outcome",
+          "worker": "quant",
+          "outcome": "completed",
+          "evidence_count": 7,
+          "tool_calls": 4,
+          "missing_inputs": []
+        },
+        {
+          "agent": "Supervisor",
+          "node": "worker_outcome",
+          "worker": "risk",
+          "outcome": "completed",
+          "evidence_count": 9,
+          "tool_calls": 7,
+          "missing_inputs": []
+        },
+        {
+          "agent": "Supervisor",
+          "node": "worker_outcome",
+          "worker": "research",
+          "outcome": "completed",
+          "evidence_count": 25,
+          "tool_calls": 9,
+          "missing_inputs": []
+        },
+        {
+          "agent": "Supervisor",
+          "node": "worker_outcome",
+          "worker": "current",
+          "outcome": "completed",
+          "evidence_count": 30,
+          "tool_calls": 12,
+          "missing_inputs": []
+        }
+      ],
+      "rejected_calls": [],
+      "fallbacks": [],
+      "coverage": [
+        {
+          "agent": "Supervisor",
+          "node": "answer_coverage",
+          "results": [
+            {
+              "id": "R1",
+              "addressed": true,
+              "citations": [
+                "F1",
+                "F2",
+                "F3",
+                "F4"
+              ],
+              "missing": ""
+            },
+            {
+              "id": "R2",
+              "addressed": true,
+              "citations": [
+                "C1",
+                "C2",
+                "C3",
+                "F1",
+                "F2",
+                "F3",
+                "F4"
+              ],
+              "missing": ""
+            },
+            {
+              "id": "R3",
+              "addressed": true,
+              "citations": [
+                "C2",
+                "C3",
+                "F1",
+                "F2",
+                "F3",
+                "F4",
+                "S327",
+                "S328",
+                "S329",
+                "S331",
+                "S332",
+                "S334"
+              ],
+              "missing": ""
+            },
+            {
+              "id": "R4",
+              "addressed": true,
+              "citations": [
+                "S217",
+                "S318"
+              ],
+              "missing": ""
+            },
+            {
+              "id": "R5",
+              "addressed": true,
+              "citations": [
+                "W1",
+                "W2",
+                "W3",
+                "W4",
+                "W5"
+              ],
+              "missing": ""
+            }
+          ],
+          "missing": [],
+          "unsupported_claims": []
+        }
+      ],
+      "live_calls": [
+        {
+          "agent": "Current Developments",
+          "tool": "tavily_search",
+          "outcome": "returned",
+          "cache": false,
+          "result_count": 5
+        },
+        {
+          "agent": "Current Developments",
+          "tool": "tavily_extract",
+          "outcome": "returned",
+          "cache": false,
+          "result_count": 1
+        }
+      ],
+      "answer": "Financial analysis:\nAMD revenue grew 34.3% from FY2024 to FY2025: FY2024 revenue was $25.785 billion [F1] and FY2025 revenue was $34.639 billion [F3], yielding growth of 34.3378% [C1].\n\nGross margins:\n- FY2024: gross profit $12.725 billion [F2] / revenue $25.785 billion [F1] = 49.3504% [C2]\n- FY2025: gross profit $17.152 billion [F4] / revenue $34.639 billion [F3] = 49.5164% [C3]\n\nBoth fiscal years are original-report US GAAP consolidated figures; FY2024 ran 2023-12-31 to 2024-12-28 [F1] and FY2025 ran 2024-12-29 to 2025-12-27 [F3]. A CSV table and PNG chart of these calculations are available from the analysis bundle.\n\nChanges in filing risks:\n**Material change: standalone Nvidia-competition risk folded into a broader competitive-landscape risk**\n\nIn FY2024, AMD disclosed a dedicated risk factor, \"Nvidia's dominance in the graphics processing unit market and its aggressive business practices may limit our ability to compete effectively on a level playing field,\" which described Nvidia's Data Center GPU market position, financial resources, proprietary software ecosystem, and practices that could limit customers' choice of non-Nvidia products [S217]. In FY2025, that standalone factor was eliminated. The Nvidia-competition exposure is no longer a discrete risk heading; instead, it was absorbed into the general \"highly competitive and rapidly evolving\" markets risk [S318].\n\nThe FY2025 wording is materially rewritten. The new paragraph states that \"Nvidia leverages its market position in data center GPU, financial resources, and proprietary software ecosystem to promote its systems and influences customers who do business with us,\" and adds new exposure language covering competitors' \"licensing terms, marketing arrangements, product bundling strategies, [and] lack of software inoperability\" [S318]. The FY2025 version also references Intel's aggressive pricing behavior in the same consolidated paragraph, rather than in separate Intel and Nvidia risk factors as in FY2024 [S318], with the prior stand-alone Intel factor also eliminated from the risk summary (wording not present in S318's section).\n\n**Why it matters:**\n\n- **Structural change:** The company reduced the prominence of competitor-specific Intel and Nvidia risks from two separate risk-factor headings into one general competitive risk. The underlying economic exposure persists, but the reporting and risk-organization approach materially changed.\n- **Expanded language:** FY2025 adds \"licensing terms\" and \"lack of software inoperability\" as competitive-practice risks—language absent from the prior standalone Nvidia factor [S318].\n- **Fiscal periods:** FY2024 ended December 28, 2024 (10-K filed February 5, 2025); FY2025 ended December 27, 2025 (10-K filed February 4, 2026).\n\nPost-filing risk checks were disabled for this request; the comparison is based solely on the two annual filings' full Item 1A sections [S217][S318].\n\nFrom the filings:\nAMD's filed business drivers for FY2024 and FY2025 follow.\n\nFY2024 (fiscal year ended 2024-12-28): Revenue was $25.785 billion [F1] and gross profit $12.725 billion [F2]. The 10-K MD&A states net revenue increased 14% to $25.8 billion from $22.7 billion in 2023, driven by Data Center and Client segment performance [S328]. Data Center net revenue rose 94% to $12.6 billion versus $6.5 billion in 2023, driven by higher AMD Instinct GPU and AMD EPYC CPU sales [S328][S329]. Data Center operating income was $3.5 billion, up from $1.3 billion, from higher revenue partially offset by higher R&D investment [S329]. Client net revenue rose 52% to $7.1 billion from $4.7 billion, on a 34% increase in unit shipments and 13% higher average selling price driven by Ryzen mobile and desktop processors [S327][S329]. Client operating income was $897 million [S329]. These gains were partially offset by declines in Gaming and Embedded. Gaming net revenue fell 58% to $2.6 billion from $6.2 billion due to lower semi-custom product revenue [S327]. Embedded net revenue fell 33% to $3.6 billion from $5.3 billion as customers normalized inventory levels [S327]. FY2024 gross margin was 49.3504% [C2].\n\nFY2025 (fiscal year ended 2025-12-27): Revenue was $34.639 billion [F3] and gross profit $17.152 billion [F4]. The 10-K MD&A reports Data Center net revenue rose 32% to $16.6 billion from $12.6 billion in 2024, driven by strong demand for AMD EPYC processors and AMD Instinct GPU accelerators [S331]. Data Center operating income was $3.6 billion versus $3.5 billion; the increase was from higher revenue, partially offset by higher cost of sales, approximately $440 million of net inventory and related charges associated with U.S. government export controls on AMD Instinct MI308 Data Center GPU products, and higher operating expenses [S331]. Client and Gaming combined net revenue rose 51% to $14.6 billion [S331]. Client net revenue rose 51% to $10.6 billion from $7.1 billion on a 31% increase in processor unit shipments and 15% higher average selling price [S334]. Gaming net revenue rose 51% to $3.9 billion from $2.6 billion, driven by higher semi-custom revenue and strong Radeon gaming GPU demand [S334]. Embedded net revenue decreased 3% to $3.5 billion from $3.6 billion as certain end-market demand remained mixed [S332]. Gross margin was 50% in 2025 versus 49% in 2024, due to product mix partially offset by the MI308 export-control charges [S332]. FY2025 gross margin on checked figures was 49.5164% [C3].\n\nRevenue growth from FY2024 to FY2025 was 34.3378% [C1].\n\nOutside research:\n\n**October 20, 2026, AMD expanded FSR (FidelityFX Super Resolution) Upscaling 4.1 beyond the Radeon RX 7000 Series to the Radeon RX 6000 Series, select Ryzen AI and Ryzen Z2 processors, and eventually Xbox Series X|S consoles** [W4][W5]. The PC rollout shipped immediately through AMD Software: Adrenalin Edition 26.10.1 (Windows driver version 26.20.15.07), enabling FSR 4.1 on supported RX 6000 cards and the newly covered Ryzen AI processors. AMD senior vice president and general manager of Computing and Graphics Jack Huynh framed the goal as keeping older silicon relevant rather than treating it as disposable [W4]. For the console side, AMD confirmed Xbox Series X|S is in scope but had not provided a shipping date, implementation details, or a game list as of October 21, 2026; Pure Xbox coverage described the console rollout as having \"no timeline\" [W4]. This is a notable strategic move because AMD re-optimized the INT8 model originally built for FSR 4.1 on RX 7000 Series hardware to run on six-year-old RDNA 2 silicon—extending a genuinely newer upscaling technology to hardware AMD could have left behind. That suggests an effort to retain the large installed base of RX 6000 and Xbox Series X|S owners within AMD's ecosystem rather than ceding them to Nvidia's DLSS on image-quality perception [W4][W5]. The launch overlaps with AI-infrastructure momentum: on October 12, 2026, at the Open Compute Project Global Summit, AMD CEO and Chair Lisa Su introduced AMD Helion, an agentic-AI rack solution based on an Open Compute Project spec design with CPU-only and integrated CPU/GPU configurations, and detailed a sixth-generation EPYC \"Verano\" data-center CPU [W3][W4]. The same Oct. 12 release carried a 9:00 am EDT dateline [W3]. The FSR 4.1 news also precedes AMD's scheduled Nov. 3, 2026 reporting of fiscal third-quarter 2026 results, announced on October 6, 2026 [W1][W2]. The October 20 FSR rollout is an announced product expansion, not evidence of adoption or revenue; the Xbox timing remains unspecified as coverage as of October 21, 2026 confirms [W4].",
+      "sources": [
+        {
+          "source_id": "C1",
+          "kind": "calculation",
+          "company": "AMD",
+          "fiscal_year": 2025,
+          "document_id": null,
+          "section": null,
+          "complete_section": null,
+          "text_sha256": null,
+          "url": null,
+          "published_date": null,
+          "date_source": null,
+          "inspection_url": "/api/analysis/40251dd21057e99b36c5aa746efe39cbabe9d3f050ac4d968f18894361b3f39c/calculations/C1"
+        },
+        {
+          "source_id": "C2",
+          "kind": "calculation",
+          "company": "AMD",
+          "fiscal_year": 2024,
+          "document_id": null,
+          "section": null,
+          "complete_section": null,
+          "text_sha256": null,
+          "url": null,
+          "published_date": null,
+          "date_source": null,
+          "inspection_url": "/api/analysis/40251dd21057e99b36c5aa746efe39cbabe9d3f050ac4d968f18894361b3f39c/calculations/C2"
+        },
+        {
+          "source_id": "C3",
+          "kind": "calculation",
+          "company": "AMD",
+          "fiscal_year": 2025,
+          "document_id": null,
+          "section": null,
+          "complete_section": null,
+          "text_sha256": null,
+          "url": null,
+          "published_date": null,
+          "date_source": null,
+          "inspection_url": "/api/analysis/40251dd21057e99b36c5aa746efe39cbabe9d3f050ac4d968f18894361b3f39c/calculations/C3"
+        },
+        {
+          "source_id": "F1",
+          "kind": "financial_observation",
+          "company": "AMD",
+          "fiscal_year": 2024,
+          "document_id": "amd-0000002488-25-000012",
+          "section": "financial_observation",
+          "complete_section": null,
+          "text_sha256": null,
+          "url": null,
+          "published_date": null,
+          "date_source": null,
+          "inspection_url": "/api/financial/observations/4d15dd40bec213e378189bb62fc4c4491180379a89e55a85516198c2c0dc3407"
+        },
+        {
+          "source_id": "F2",
+          "kind": "financial_observation",
+          "company": "AMD",
+          "fiscal_year": 2024,
+          "document_id": "amd-0000002488-25-000012",
+          "section": "financial_observation",
+          "complete_section": null,
+          "text_sha256": null,
+          "url": null,
+          "published_date": null,
+          "date_source": null,
+          "inspection_url": "/api/financial/observations/2e479dcfdf714eb2e1f0bcb74c0affddbd98b8418b4426fa2ffd0bc1b2c2f7ef"
+        },
+        {
+          "source_id": "F3",
+          "kind": "financial_observation",
+          "company": "AMD",
+          "fiscal_year": 2025,
+          "document_id": "amd-0000002488-26-000018",
+          "section": "financial_observation",
+          "complete_section": null,
+          "text_sha256": null,
+          "url": null,
+          "published_date": null,
+          "date_source": null,
+          "inspection_url": "/api/financial/observations/4e14be23082835cbd76e6ff53e1ec7bb64cd96415e5eeaff8c20ab4fd7fa407d"
+        },
+        {
+          "source_id": "F4",
+          "kind": "financial_observation",
+          "company": "AMD",
+          "fiscal_year": 2025,
+          "document_id": "amd-0000002488-26-000018",
+          "section": "financial_observation",
+          "complete_section": null,
+          "text_sha256": null,
+          "url": null,
+          "published_date": null,
+          "date_source": null,
+          "inspection_url": "/api/financial/observations/c00619884631ef3d7173f6f2f4c6fb914a731a619865156938a635f365b7c020"
+        },
+        {
+          "source_id": "S217",
+          "kind": null,
+          "company": "AMD",
+          "fiscal_year": 2024,
+          "document_id": "amd-0000002488-25-000012",
+          "section": "risk_factors",
+          "complete_section": false,
+          "text_sha256": "3da0c189c294fbb4bcc51ea1f38bb8be08d2e5849b727735f10e1fcdcd82f429",
+          "url": null,
+          "published_date": null,
+          "date_source": null,
+          "inspection_url": "/api/risks/amd-0000002488-25-000012?start=71914&end=72819"
+        },
+        {
+          "source_id": "S318",
+          "kind": null,
+          "company": "AMD",
+          "fiscal_year": 2025,
+          "document_id": "amd-0000002488-26-000018",
+          "section": "risk_factors",
+          "complete_section": false,
+          "text_sha256": "6817ef4c0babfc854211a04133624156a0de8045703a5550cc144941e3afd90c",
+          "url": null,
+          "published_date": null,
+          "date_source": null,
+          "inspection_url": "/api/risks/amd-0000002488-26-000018?start=74312&end=75498"
+        },
+        {
+          "source_id": "S327",
+          "kind": "filing",
+          "company": "AMD",
+          "fiscal_year": 2024,
+          "document_id": "amd-0000002488-25-000012",
+          "section": "mda",
+          "complete_section": null,
+          "text_sha256": "3da0c189c294fbb4bcc51ea1f38bb8be08d2e5849b727735f10e1fcdcd82f429",
+          "url": null,
+          "published_date": null,
+          "date_source": null,
+          "inspection_url": "/api/sources/d95de90da41a5e902eba53cac3b9b035b85ef485e384b4c1140001a67bbd5e11"
+        },
+        {
+          "source_id": "S328",
+          "kind": "filing",
+          "company": "AMD",
+          "fiscal_year": 2024,
+          "document_id": "amd-0000002488-25-000012",
+          "section": "mda",
+          "complete_section": null,
+          "text_sha256": "3da0c189c294fbb4bcc51ea1f38bb8be08d2e5849b727735f10e1fcdcd82f429",
+          "url": null,
+          "published_date": null,
+          "date_source": null,
+          "inspection_url": "/api/sources/54db0ca908b9bd907090e20e6d990c914efefca59eb0e490b674daca75276acb"
+        },
+        {
+          "source_id": "S329",
+          "kind": "filing",
+          "company": "AMD",
+          "fiscal_year": 2024,
+          "document_id": "amd-0000002488-25-000012",
+          "section": "mda",
+          "complete_section": null,
+          "text_sha256": "3da0c189c294fbb4bcc51ea1f38bb8be08d2e5849b727735f10e1fcdcd82f429",
+          "url": null,
+          "published_date": null,
+          "date_source": null,
+          "inspection_url": "/api/sources/4e65eb00df77d9b6035e027a21c3e4c2640d9d10c285dc5915eec4f5597ba71a"
+        },
+        {
+          "source_id": "S331",
+          "kind": "filing",
+          "company": "AMD",
+          "fiscal_year": 2025,
+          "document_id": "amd-0000002488-26-000018",
+          "section": "mda",
+          "complete_section": null,
+          "text_sha256": "6817ef4c0babfc854211a04133624156a0de8045703a5550cc144941e3afd90c",
+          "url": null,
+          "published_date": null,
+          "date_source": null,
+          "inspection_url": "/api/sources/6e586de9e12c32b78c6c062996ed0bd93fae2854c3a85a33a74ca12d4cf581b9"
+        },
+        {
+          "source_id": "S332",
+          "kind": "filing",
+          "company": "AMD",
+          "fiscal_year": 2025,
+          "document_id": "amd-0000002488-26-000018",
+          "section": "mda",
+          "complete_section": null,
+          "text_sha256": "6817ef4c0babfc854211a04133624156a0de8045703a5550cc144941e3afd90c",
+          "url": null,
+          "published_date": null,
+          "date_source": null,
+          "inspection_url": "/api/sources/dd9df69286d6a9611bf2673fcb9770ffddd1ea4498aaf9ebc3b08b3b60e42ea7"
+        },
+        {
+          "source_id": "S334",
+          "kind": "filing",
+          "company": "AMD",
+          "fiscal_year": 2025,
+          "document_id": "amd-0000002488-26-000018",
+          "section": "mda",
+          "complete_section": null,
+          "text_sha256": "6817ef4c0babfc854211a04133624156a0de8045703a5550cc144941e3afd90c",
+          "url": null,
+          "published_date": null,
+          "date_source": null,
+          "inspection_url": "/api/sources/dca58d801c54728b1b85a2ad768bee7cc5244a8211acb2694969f2531c6e3fd3"
+        },
+        {
+          "source_id": "W1",
+          "kind": "live_source",
+          "company": "AMD",
+          "fiscal_year": null,
+          "document_id": null,
+          "section": null,
+          "complete_section": null,
+          "text_sha256": "a6a482207906e6d2463f9ddea32b3871401138fe0f1d8dca215768fe96b9357d",
+          "url": "https://ir.amd.com/news-events/press-releases/detail/1300/amd-to-report-fiscal-third-quarter-2026-financial-results",
+          "published_date": "2026-10-06T00:00:00+00:00",
+          "date_source": "tavily",
+          "inspection_url": "/api/live/48849ebb7c43285a5b223afe134e79552c675d4faa6800911cfe694204741890"
+        },
+        {
+          "source_id": "W2",
+          "kind": "live_source",
+          "company": "AMD",
+          "fiscal_year": null,
+          "document_id": null,
+          "section": null,
+          "complete_section": null,
+          "text_sha256": "95c177d5aa26fb015a03bc66095baef1a14076fb15af02d76056b5f56e976c75",
+          "url": "https://newsroom.amd.com/news/earnings-date-3q-2026",
+          "published_date": "2026-10-06T20:15:24+00:00",
+          "date_source": "tavily",
+          "inspection_url": "/api/live/48849ebb7c43285a5b223afe134e79552c675d4faa6800911cfe694204741890"
+        },
+        {
+          "source_id": "W3",
+          "kind": "live_source",
+          "company": "AMD",
+          "fiscal_year": null,
+          "document_id": null,
+          "section": null,
+          "complete_section": null,
+          "text_sha256": "e7cd3913fee49b87afa710164e63bed0ec25ab9b683caaca8a13172887f0babc",
+          "url": "https://ir.amd.com/news-events/press-releases/detail/1301/introducing-amd-helion-agentic-ai-compute-at-rack-scale",
+          "published_date": "2026-10-12T00:00:00+00:00",
+          "date_source": "tavily",
+          "inspection_url": "/api/live/48849ebb7c43285a5b223afe134e79552c675d4faa6800911cfe694204741890"
+        },
+        {
+          "source_id": "W4",
+          "kind": "live_source",
+          "company": "AMD",
+          "fiscal_year": null,
+          "document_id": null,
+          "section": null,
+          "complete_section": null,
+          "text_sha256": "b00318a0e73856d0122f55b27d59ce780542fb6cbd63d52a12df77af47b5166f",
+          "url": "https://tech-insider.org/amd-fsr-4-1-rx-6000-gpus-400-games-2026",
+          "published_date": "2026-10-21T01:38:42+00:00",
+          "date_source": "tavily",
+          "inspection_url": "/api/live/f29a8e72d6b57c93229cffa9848c12a34f20bff49824bb99f16a3c354858f457"
+        },
+        {
+          "source_id": "W5",
+          "kind": "live_source",
+          "company": "AMD",
+          "fiscal_year": null,
+          "document_id": null,
+          "section": null,
+          "complete_section": null,
+          "text_sha256": "bcc3b100ec4cc66b3315b99164309dedc6624637cdb82e7c469500cd4b486165",
+          "url": "https://shattered.io/amd-fsr-4-1-rx-6000-driver-26-10-1-2026",
+          "published_date": "2026-10-21T06:29:04+00:00",
+          "date_source": "tavily",
+          "inspection_url": "/api/live/48849ebb7c43285a5b223afe134e79552c675d4faa6800911cfe694204741890"
+        }
+      ],
+      "raw_capture_sha256": "8c9f785dde8d6358ba655dc21367fe22c3c5c104457b23a774b264a3b368a5bd"
+    },
+    "nvidia-brief": {
+      "question": "For NVIDIA FY2024 and FY2025: report revenue and calculate its growth; explain one filed growth driver; compare one materially rewritten export-control risk using a paragraph from each annual filing; and summarize one dated development from the last 90 days. Use before/after filing citations for the risk and separate web citations for news. Keep each part to one or two sentences.",
+      "seconds": 124.332,
+      "answer_token_ttft_seconds": 116.894,
+      "status": "completed",
+      "verified_citations": true,
+      "generation_cost_estimate_usd": "0.05919464",
+      "activities": [
+        {
+          "id": "plan",
+          "agent": "Supervisor",
+          "status": "completed",
+          "elapsed_ms": 10641,
+          "duration_ms": 10641
+        },
+        {
+          "id": "worker-1",
+          "agent": "Financial Data",
+          "status": "completed",
+          "elapsed_ms": 27347,
+          "duration_ms": 16706
+        },
+        {
+          "id": "worker-2",
+          "agent": "Financial Analysis / Quant",
+          "status": "completed",
+          "elapsed_ms": 36372,
+          "duration_ms": 9025
+        },
+        {
+          "id": "worker-3",
+          "agent": "Risk Summary",
+          "status": "completed",
+          "elapsed_ms": 76267,
+          "duration_ms": 39895
+        },
+        {
+          "id": "worker-4",
+          "agent": "Filings Research",
+          "status": "completed",
+          "elapsed_ms": 87437,
+          "duration_ms": 11170
+        },
+        {
+          "id": "worker-5",
+          "agent": "Current Developments",
+          "status": "completed",
+          "elapsed_ms": 121693,
+          "duration_ms": 34256
+        },
+        {
+          "id": "review",
+          "agent": "Answer Reviewer",
+          "status": "completed",
+          "elapsed_ms": 124238,
+          "duration_ms": 2545
+        }
+      ],
+      "routes": [
+        {
+          "agent": "Request Planner",
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "rule": "structured_plan"
+        },
+        {
+          "agent": "Financial Data",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+          "rule": "grounded_synthesis"
+        },
+        {
+          "agent": "Financial Analysis / Quant",
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "rule": "complex_evidence"
+        },
+        {
+          "agent": "Risk Summary",
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "rule": "complex_evidence"
+        },
+        {
+          "agent": "Filings Research",
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "rule": "complex_evidence"
+        },
+        {
+          "agent": "Current Developments",
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "rule": "complex_evidence"
+        },
+        {
+          "agent": "Answer Reviewer",
+          "provider": "gemini",
+          "model": "gemini-3.8-flash",
+          "rule": "independent_review"
+        }
+      ],
+      "worker_outcomes": [
+        {
+          "agent": "Supervisor",
+          "node": "worker_outcome",
+          "worker": "data",
+          "outcome": "completed",
+          "evidence_count": 2,
+          "tool_calls": 3,
+          "missing_inputs": []
+        },
+        {
+          "agent": "Supervisor",
+          "node": "worker_outcome",
+          "worker": "quant",
+          "outcome": "completed",
+          "evidence_count": 3,
+          "tool_calls": 6,
+          "missing_inputs": []
+        },
+        {
+          "agent": "Supervisor",
+          "node": "worker_outcome",
+          "worker": "risk",
+          "outcome": "completed",
+          "evidence_count": 5,
+          "tool_calls": 9,
+          "missing_inputs": []
+        },
+        {
+          "agent": "Supervisor",
+          "node": "worker_outcome",
+          "worker": "research",
+          "outcome": "completed",
+          "evidence_count": 21,
+          "tool_calls": 11,
+          "missing_inputs": []
+        },
+        {
+          "agent": "Supervisor",
+          "node": "worker_outcome",
+          "worker": "current",
+          "outcome": "completed",
+          "evidence_count": 26,
+          "tool_calls": 14,
+          "missing_inputs": []
+        }
+      ],
+      "rejected_calls": [
+        {
+          "node": "provider_tool_rejected",
+          "agent": "Request Planner",
+          "tool": "submit_plan",
+          "reason": "Tool schema violation: $: Additional properties are not allowed ('year' was unexpected)",
+          "validation": [
+            "$: Additional properties are not allowed ('year' was unexpected)"
+          ]
+        }
+      ],
+      "fallbacks": [],
+      "coverage": [
+        {
+          "agent": "Supervisor",
+          "node": "answer_coverage",
+          "results": [
+            {
+              "id": "R1",
+              "addressed": true,
+              "citations": [
+                "F1",
+                "F2"
+              ],
+              "missing": ""
+            },
+            {
+              "id": "R2",
+              "addressed": true,
+              "citations": [
+                "C1"
+              ],
+              "missing": ""
+            },
+            {
+              "id": "R3",
+              "addressed": true,
+              "citations": [
+                "S267",
+                "S271",
+                "S272"
+              ],
+              "missing": ""
+            },
+            {
+              "id": "R4",
+              "addressed": true,
+              "citations": [
+                "S256",
+                "S257"
+              ],
+              "missing": ""
+            },
+            {
+              "id": "R5",
+              "addressed": true,
+              "citations": [
+                "W1"
+              ],
+              "missing": ""
+            }
+          ],
+          "missing": [],
+          "unsupported_claims": []
+        }
+      ],
+      "live_calls": [
+        {
+          "agent": "Current Developments",
+          "tool": "tavily_search",
+          "outcome": "returned",
+          "cache": false,
+          "result_count": 5
+        },
+        {
+          "agent": "Current Developments",
+          "tool": "tavily_extract",
+          "outcome": "returned",
+          "cache": false,
+          "result_count": 1
+        }
+      ],
+      "answer": "Financial analysis:\n- NVIDIA's revenue growth from FY2024 to FY2025 was **114.20%** [C1].\n- This is based on FY2024 revenue of $60,922,000,000 [F1] and FY2025 revenue of $130,497,000,000 [F2], both reported under original U.S. GAAP consolidated basis with annual period coverage.\n- Note: FY2024 (Feb 2023–Jan 2024) and FY2025 (Jan 2024–Jan 2025) are adjacent fiscal years; the calculation is a year-over-year comparison using original-report values.\n\nChanges in filing risks:\nBetween NVIDIA's FY2024 and FY2025 filings, the export-control risk factor was materially rewritten: the FY2024 paragraph [S256] warns that U.S. export control changes \"may again change the export control rules at any time and further subject a wider range of our products to export restrictions and licensing requirements,\" but the FY2025 rewrite [S257] extends that exposure to \"countries designated 'Tier 2' by the AI Diffusion IFR,\" adds a sentence that \"If additional products are subject to worldwide licensing requirements, we may incur significant inventory provisions and excess purchase obligation charges,\" and replaces the FY2024 phrase \"by requiring chip tracking and throttling mechanisms\" with \"and may impose additional conditions such as requiring chip tracking and throttling mechanisms.\" This reflects the January 15, 2025 AI Diffusion IFR regime—a new regulatory development not present in the FY2024 filing—and broadens the disclosed geographic and financial consequences of existing export-control exposure rather than creating a new economic risk. The automatic post-filing web check was disabled by the comparison profile, so no supported post-filing event is available for this risk.\n\nFrom the filings:\nNVIDIA cited data center demand driven by generative AI and large language models as a key growth driver in both fiscal years. For the first quarter of FY2024, Data Center revenue increased 14% year-over-year, led by growing demand for generative AI and large language models using Hopper and Ampere architecture GPUs from large consumer internet companies and cloud service providers [S267]. For FY2025, NVIDIA attributed strong Data Center growth to demand for its Hopper GPU computing platform for training and inferencing of large language models, recommendation engines, and generative AI applications, with Data Center revenue up 427% year-over-year in fiscal Q1 2025 [S272] and up 112% year-over-year in fiscal Q3 2025 [S271]. Across both periods, consolidated revenue grew from $60,922,000,000 in FY2024 [F1] to $130,497,000,000 in FY2025 [F2], a 114.20% increase [C1].\n\nOutside research:\nOn September 28, 2026, NVIDIA announced that its board approved an additional $150 billion share repurchase authorization, described as the largest single increase in the company's history and bringing total remaining buyback capacity to approximately $235 billion through fiscal year 2028 [W1]. On the same day, NVIDIA's stock rose 1.68% to close at $228.86, reaching a new record high and extending a ten-session winning streak, with the analyst commentary attributing the gain to the buyback announcement bolstering investor confidence in the company's cash generation and AI infrastructure exposure [W1].\n\nThe announcement falls squarely within the July 27–October 25, 2026 research window and carries real significance for NVIDIA's capital-management posture. It followed a period of enormous revenue growth — FY2025 revenue was $130.497 billion, more than double the $60.922 billion reported in FY2024 [F1][F2] — so the authorization signals management's view that the company can simultaneously fund aggressive AI-infrastructure investment and return substantial capital to shareholders from operating cash flow [W1]. The market reaction reported by the independent analyst commentary — a record closing high on the announcement date — offers outside perspective on how the buyback was received, though it reflects one commentator's framing rather than any measured consensus [W1]. Note that the $150 billion increase was authorized, not yet deployed; its significance lies in the financial-capacity signal rather than completed repurchases.",
+      "sources": [
+        {
+          "source_id": "C1",
+          "kind": "calculation",
+          "company": "NVDA",
+          "fiscal_year": 2025,
+          "document_id": null,
+          "section": null,
+          "complete_section": null,
+          "text_sha256": null,
+          "url": null,
+          "published_date": null,
+          "date_source": null,
+          "inspection_url": "/api/analysis/480e239030345cebce75ed27846c9db1c99cd1f8cd767ec059a896de9bc625b9/calculations/C1"
+        },
+        {
+          "source_id": "F1",
+          "kind": "financial_observation",
+          "company": "NVDA",
+          "fiscal_year": 2024,
+          "document_id": "nvda-0001045810-24-000029",
+          "section": "financial_observation",
+          "complete_section": null,
+          "text_sha256": null,
+          "url": null,
+          "published_date": null,
+          "date_source": null,
+          "inspection_url": "/api/financial/observations/28af411cc9f2ededb880d20b5824ba0f76c914cc14fc87c5d224ffb2e9155b76"
+        },
+        {
+          "source_id": "F2",
+          "kind": "financial_observation",
+          "company": "NVDA",
+          "fiscal_year": 2025,
+          "document_id": "nvda-0001045810-25-000023",
+          "section": "financial_observation",
+          "complete_section": null,
+          "text_sha256": null,
+          "url": null,
+          "published_date": null,
+          "date_source": null,
+          "inspection_url": "/api/financial/observations/43199d72ac9fca950e03d0defe82e169527bcc8677bda4ae2ef20fb8933882ec"
+        },
+        {
+          "source_id": "S256",
+          "kind": null,
+          "company": "NVDA",
+          "fiscal_year": 2024,
+          "document_id": "nvda-0001045810-24-000029",
+          "section": "risk_factors",
+          "complete_section": false,
+          "text_sha256": "9dbd28137c1abc09dafa4be53514fe4ab9508be9a74c50d5deb2b81e84380098",
+          "url": null,
+          "published_date": null,
+          "date_source": null,
+          "inspection_url": "/api/risks/nvda-0001045810-24-000029?start=151481&end=154753"
+        },
+        {
+          "source_id": "S257",
+          "kind": null,
+          "company": "NVDA",
+          "fiscal_year": 2025,
+          "document_id": "nvda-0001045810-25-000023",
+          "section": "risk_factors",
+          "complete_section": false,
+          "text_sha256": "72ee9f912ed2bcc380a0d852c9e95aed618e431c4da5df7f357a817a36e47e32",
+          "url": null,
+          "published_date": null,
+          "date_source": null,
+          "inspection_url": "/api/risks/nvda-0001045810-25-000023?start=157922&end=161717"
+        },
+        {
+          "source_id": "S267",
+          "kind": "filing",
+          "company": "NVDA",
+          "fiscal_year": 2024,
+          "document_id": "nvda-0001045810-23-000093",
+          "section": "mda",
+          "complete_section": null,
+          "text_sha256": "635962d62c3bd51dd7a4641b4d6516d04685fa2cad3082a71b6fad6e0f405463",
+          "url": null,
+          "published_date": null,
+          "date_source": null,
+          "inspection_url": "/api/sources/72f909a6559fe63349fc39c31a42d56eb785b96e389357db6775cffbfaa9da79"
+        },
+        {
+          "source_id": "S271",
+          "kind": "filing",
+          "company": "NVDA",
+          "fiscal_year": 2025,
+          "document_id": "nvda-0001045810-24-000316",
+          "section": "mda",
+          "complete_section": null,
+          "text_sha256": "fc63395f1910be23b8708df5b11a471f576b443b53fe95295e74883f7522b982",
+          "url": null,
+          "published_date": null,
+          "date_source": null,
+          "inspection_url": "/api/sources/a3f7fa38ec02bfd8d783034ce4a5d5c920d8ca111776e3809522caf730528503"
+        },
+        {
+          "source_id": "S272",
+          "kind": "filing",
+          "company": "NVDA",
+          "fiscal_year": 2025,
+          "document_id": "nvda-0001045810-24-000124",
+          "section": "mda",
+          "complete_section": null,
+          "text_sha256": "7083217f3a1f07b622bbde71f08e6ae4961e6df6d7c32338f07af2e84f0009f5",
+          "url": null,
+          "published_date": null,
+          "date_source": null,
+          "inspection_url": "/api/sources/d7aa1811c75125eefecef2c1a61f64a59394ae343e950a20a899225d67bfe315"
+        },
+        {
+          "source_id": "W1",
+          "kind": "live_source",
+          "company": "NVDA",
+          "fiscal_year": null,
+          "document_id": null,
+          "section": null,
+          "complete_section": null,
+          "text_sha256": "630fd4164dfb705c0a7d9f9ff7629d09c37a504b65b7921864eb887942ab298c",
+          "url": "https://www.top1markets.com/insights/stocks/nvidia-nvda-stock-october-outlook-analysis-f28",
+          "published_date": "2026-09-29T00:00:00+00:00",
+          "date_source": "tavily",
+          "inspection_url": "/api/live/ff43e432ea08e40c2686109dc8f57a70c0b02bd8778df08c8514724c6e84e569"
+        }
+      ],
+      "raw_capture_sha256": "ed9fff136d0afbf48e748ccbd9f8feaf8cb7af28b3d9067de07f8f05f7c7ab65"
+    },
+    "microsoft": {
+      "question": "Summarize one dated recent development at Microsoft from the last 90 days, with a source.",
+      "seconds": 19.992,
+      "answer_token_ttft_seconds": 5.443,
+      "status": "completed",
+      "verified_citations": true,
+      "generation_cost_estimate_usd": "0.00688605",
+      "activities": [
+        {
+          "id": "plan",
+          "agent": "Supervisor",
+          "status": "completed",
+          "elapsed_ms": 5350,
+          "duration_ms": 5350
+        },
+        {
+          "id": "worker-1",
+          "agent": "Current Developments",
+          "status": "completed",
+          "elapsed_ms": 17921,
+          "duration_ms": 12571
+        },
+        {
+          "id": "review",
+          "agent": "Answer Reviewer",
+          "status": "completed",
+          "elapsed_ms": 19913,
+          "duration_ms": 1992
+        }
+      ],
+      "routes": [
+        {
+          "agent": "Request Planner",
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "rule": "structured_plan"
+        },
+        {
+          "agent": "Current Developments",
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "rule": "complex_evidence"
+        },
+        {
+          "agent": "Answer Reviewer",
+          "provider": "gemini",
+          "model": "gemini-3.8-flash",
+          "rule": "independent_review"
+        }
+      ],
+      "worker_outcomes": [
+        {
+          "agent": "Supervisor",
+          "node": "worker_outcome",
+          "worker": "web",
+          "outcome": "completed",
+          "evidence_count": 5,
+          "tool_calls": 2,
+          "missing_inputs": []
+        }
+      ],
+      "rejected_calls": [],
+      "fallbacks": [],
+      "coverage": [
+        {
+          "agent": "Supervisor",
+          "node": "answer_coverage",
+          "results": [
+            {
+              "id": "R1",
+              "addressed": true,
+              "citations": [
+                "W2",
+                "W3",
+                "W4",
+                "W5"
+              ],
+              "missing": ""
+            }
+          ],
+          "missing": [],
+          "unsupported_claims": []
+        }
+      ],
+      "live_calls": [
+        {
+          "agent": "Current Developments",
+          "tool": "tavily_search",
+          "outcome": "returned",
+          "cache": false,
+          "result_count": 5
+        }
+      ],
+      "answer": "Web-only update, not filing-grounded. Filing RAG covers only NVIDIA, AMD, Intel and Qualcomm.\n\n**Specific dated developments at Microsoft within the last 90 days:**\n\n- **July 27, 2026**: Microsoft announced Project Perception, a series of coordinated red, blue, and green team agents designed for autonomous security hardening, along with its first cybersecurity-specific custom model, MAI-Cyber-1-Flash, focused on vulnerability analysis [W3].\n\n- **September 4, 2026**: Microsoft announced Project Zenith, a \"ready-to-code\" Windows experience for developer-class devices, designed to pair hardware innovation with development-optimized software [W4].\n\n- **October 8, 2026**: At a Microsoft event, the company announced the availability of Microsoft Execution Containers (MXC), a security framework that keeps AI agent activities confined to a sandbox with admin-set guardrails [W5].\n\n- **October 22, 2026**: Microsoft announced new Copilot Studio capabilities, including agent accounts that give agents organizational identities and approved credentials, business process memory for recurring tasks, and triggers enabling agents to initiate work in response to events or schedules [W2].\n\n**Interpretation**: The announcements indicate a consistent focus during this period on AI agent infrastructure and developer-oriented tools, with multiple dated developments spanning security, Windows platform features, and AI agent capabilities.",
+      "sources": [
+        {
+          "source_id": "W2",
+          "kind": "live_source",
+          "company": "Microsoft",
+          "fiscal_year": null,
+          "document_id": null,
+          "section": null,
+          "complete_section": null,
+          "text_sha256": "4a00b457bc54029a3dbba72ac400361efd50f031aef354f72ec7f9847a2df3c3",
+          "url": "https://www.microsoft.com/en-us/power-platform/blog/2026/10/22/microsoft-named-a-leader-in-two-evaluations-of-next-generation-app-development-platforms",
+          "published_date": "2026-10-22T17:00:00+00:00",
+          "date_source": "tavily",
+          "inspection_url": "/api/live/5484b731b239d7c7850ea178d11829e0ccb31d40a1f4836bdb61ef3917cd533d"
+        },
+        {
+          "source_id": "W3",
+          "kind": "live_source",
+          "company": "Microsoft",
+          "fiscal_year": null,
+          "document_id": null,
+          "section": null,
+          "complete_section": null,
+          "text_sha256": "9e71213e04a9e012234c1d358d8dd090da5578c212628e524cce79b6a1585880",
+          "url": "https://www.forrester.com/blogs/microsofts-project-perception-announcement-and-how-to-implement-it-right",
+          "published_date": "2026-07-27T20:23:03+00:00",
+          "date_source": "tavily",
+          "inspection_url": "/api/live/5484b731b239d7c7850ea178d11829e0ccb31d40a1f4836bdb61ef3917cd533d"
+        },
+        {
+          "source_id": "W4",
+          "kind": "live_source",
+          "company": "Microsoft",
+          "fiscal_year": null,
+          "document_id": null,
+          "section": null,
+          "complete_section": null,
+          "text_sha256": "6a0930d86854969e6485381facbd4487b1ebdb4b0cb7cb472ebf49d14eab0eb9",
+          "url": "https://blogs.windows.com/windowsdeveloper/2026/09/04/announcing-project-zenith-the-ready-to-code-windows-experience",
+          "published_date": "2026-09-04T10:00:29+00:00",
+          "date_source": "tavily",
+          "inspection_url": "/api/live/5484b731b239d7c7850ea178d11829e0ccb31d40a1f4836bdb61ef3917cd533d"
+        },
+        {
+          "source_id": "W5",
+          "kind": "live_source",
+          "company": "Microsoft",
+          "fiscal_year": null,
+          "document_id": null,
+          "section": null,
+          "complete_section": null,
+          "text_sha256": "4517f3b6ef5a0c06bef250e1f6710ef980b96e4b2df49292086cde1308d0052e",
+          "url": "https://arstechnica.com/gadgets/2026/10/microsoft-event-debuts-new-ai-friendly-hardware-and-windows-changes",
+          "published_date": "2026-10-08T00:00:24+00:00",
+          "date_source": "tavily",
+          "inspection_url": "/api/live/5484b731b239d7c7850ea178d11829e0ccb31d40a1f4836bdb61ef3917cd533d"
+        }
+      ],
+      "raw_capture_sha256": "36dfa9ab7e3258b22250f164f0165dc681e66061a9e2bcb4299318cb4c8bd2d9"
+    }
+  },
+  "inspection_checks": [
+    {
+      "id": "apple",
+      "inspection_links": 1,
+      "download_links": 0,
+      "status": 200
+    },
+    {
+      "id": "amd",
+      "inspection_links": 17,
+      "download_links": 4,
+      "status": 200
+    },
+    {
+      "id": "nvidia-brief",
+      "inspection_links": 9,
+      "download_links": 4,
+      "status": 200
+    },
+    {
+      "id": "microsoft",
+      "inspection_links": 1,
+      "download_links": 0,
+      "status": 200
+    }
+  ],
+  "browser": {
+    "question": "For NVIDIA FY2024 and FY2025: report revenue and calculate its growth; explain one filed growth driver; compare one materially rewritten export-control risk using a paragraph from each annual filing; and summarize one dated development from the last 90 days. Use before/after filing citations for the risk and separate web citations for news. Keep each part to one or two sentences.",
+    "companies": [
+      "NVDA"
+    ],
+    "years": [
+      2024,
+      2025
+    ],
+    "submitted": false,
+    "mobile_overflow": false,
+    "chat_requests": 0,
+    "errors": [],
+    "kind": "Real browser form/scope and readiness; no model query submitted"
+  },
+  "retained_pre_fix_runs": {
+    "baseline-apple": {
+      "question": "recent developments at apple",
+      "seconds": 18.52,
+      "answer_token_ttft_seconds": 3.423,
+      "status": "completed",
+      "verified_citations": true,
+      "generation_cost_estimate_usd": "0.01271418",
+      "activities": [
+        {
+          "id": "plan",
+          "agent": "Supervisor",
+          "status": "completed",
+          "elapsed_ms": 3242,
+          "duration_ms": 3242
+        },
+        {
+          "id": "worker-1",
+          "agent": "Current Developments",
+          "status": "completed",
+          "elapsed_ms": 14030,
+          "duration_ms": 10788
+        },
+        {
+          "id": "review",
+          "agent": "Answer Reviewer",
+          "status": "completed",
+          "elapsed_ms": 18340,
+          "duration_ms": 4310
+        }
+      ],
+      "routes": [
+        {
+          "agent": "Request Planner",
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "rule": "structured_plan"
+        },
+        {
+          "agent": "Current Developments",
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "rule": "complex_evidence"
+        },
+        {
+          "agent": "Answer Reviewer",
+          "provider": "gemini",
+          "model": "gemini-3.8-flash",
+          "rule": "independent_review"
+        }
+      ],
+      "worker_outcomes": [
+        {
+          "agent": "Supervisor",
+          "node": "worker_outcome",
+          "worker": "web",
+          "outcome": "completed",
+          "evidence_count": 5,
+          "tool_calls": 2,
+          "missing_inputs": []
+        }
+      ],
+      "rejected_calls": [],
+      "fallbacks": [],
+      "coverage": [
+        {
+          "agent": "Supervisor",
+          "node": "answer_coverage",
+          "results": [
+            {
+              "id": "R1",
+              "addressed": true,
+              "citations": [
+                "W1",
+                "W2",
+                "W3",
+                "W4",
+                "W5"
+              ],
+              "missing": ""
+            }
+          ],
+          "missing": [],
+          "unsupported_claims": [],
+          "removed_claims": [
+            "Bloomberg News separately reported the Huxe acquisition as an AI podcast startup, per a secondary source [W2]."
+          ]
+        }
+      ],
+      "live_calls": [
+        {
+          "agent": "Current Developments",
+          "tool": "tavily_search",
+          "outcome": "returned",
+          "cache": false,
+          "result_count": 5
+        }
+      ],
+      "answer": "Web-only update, not filing-grounded. Filing RAG covers only NVIDIA, AMD, Intel and Qualcomm.\n\nRecent Apple developments within the window include:\n\n- **Product launches and announcements**: Apple announced a wave of new products on August 25, introducing a Mac mini with M6 and M5 Pro chips and a Mac Studio with M5 Max and M5 Ultra chips [W3]. Through September, the company unveiled the iPhone 18 Pro and 18 Pro Max, the foldable \"iPhone Duo,\" Apple Watch Series 12, Apple Watch Ultra 4, AirPods 5, and Beats 360 [W3]. At its September event, Apple said the devices support its \"most advanced\" on-device AI model, with an AI-upgraded Siri supporting more than 300,000 apps [W5]. The company also announced an October 28 \"Apple Experience in Los Angeles\" launch event, expected to focus on Pro devices including a redesigned MacBook Pro and M6 versions of the iMac and MacBook Pro [W4][W1].\n\n- **Acquisitions**: Apple acquired Samplab, described as an \"ultimate audio editor for musicians,\" as part of a series of acquisitions aimed at expanding its Apple Creator Studio software suite; a recent acqui-hire of Huxe is also reported to have Creator Studio benefits [W1]. \n\n- **Upcoming products**: Apple's HomeView smart home hub with a 7-inch display is reported to launch November 13, and a HomePod mini 2 launches October 30 [W3][W2].\n\n- **Company activity**: John Ternus succeeded Tim Cook as CEO last month [W4]. The October 28 event will be Apple's third product launch under his tenure, described by one analyst as a \"meaningful shift\" from the prior cadence of two events a year [W4].\n\n*Interpretation*: Sources suggest Apple is concentrating on creator-focused hardware, software, and acquisitions, with the Creator Studio suite expected to feature prominently at the October 28 event [W1].",
+      "sources": [
+        {
+          "source_id": "W1",
+          "kind": "live_source",
+          "company": "Apple",
+          "fiscal_year": null,
+          "document_id": null,
+          "section": null,
+          "complete_section": null,
+          "text_sha256": "2a0292546241636ff918e7ff1341db60262357ed9ab170c808dae41f53f9bb00",
+          "url": "https://9to5mac.com/2026/10/20/apple-keeps-acquiring-companies-with-one-clear-goal-in-mind",
+          "published_date": "2026-10-20T18:14:03+00:00",
+          "date_source": "tavily",
+          "inspection_url": "/api/live/197fcdbb51bc4d674ad3a7b9e6cf7cdbe367766ad13a4b52c783d8afa32ee63b"
+        },
+        {
+          "source_id": "W2",
+          "kind": "live_source",
+          "company": "Apple",
+          "fiscal_year": null,
+          "document_id": null,
+          "section": null,
+          "complete_section": null,
+          "text_sha256": "31dd1435d826098c5d679c13139157f6dafa3cc4944360e7aabc4d6d5ccb04c4",
+          "url": "https://www.techbuzz.ai/articles/apple-s-homeview-smart-hub-launches-tuesday-first-real-challenge-to-amazon-echo",
+          "published_date": "2026-10-12T02:00:00+00:00",
+          "date_source": "tavily",
+          "inspection_url": "/api/live/197fcdbb51bc4d674ad3a7b9e6cf7cdbe367766ad13a4b52c783d8afa32ee63b"
+        },
+        {
+          "source_id": "W3",
+          "kind": "live_source",
+          "company": "Apple",
+          "fiscal_year": null,
+          "document_id": null,
+          "section": null,
+          "complete_section": null,
+          "text_sha256": "c5b7699da8dd3a33db4568097e1eea8caabe4569cf934831cdb79e4ca9f17289",
+          "url": "https://www.macrumors.com/2026/09/24/apple-12-new-products-in-past-month",
+          "published_date": "2026-09-24T16:51:59+00:00",
+          "date_source": "tavily",
+          "inspection_url": "/api/live/197fcdbb51bc4d674ad3a7b9e6cf7cdbe367766ad13a4b52c783d8afa32ee63b"
+        },
+        {
+          "source_id": "W4",
+          "kind": "live_source",
+          "company": "Apple",
+          "fiscal_year": null,
+          "document_id": null,
+          "section": null,
+          "complete_section": null,
+          "text_sha256": "8b100781a399cde80500bdf07c8b80d62c99735bf5ac9aa3ac863f24e7a1b3ab",
+          "url": "https://www.cnbc.com/2026/10/19/apple-product-launch-event-oct-28-analysts-expect-touchscreen-laptop.html",
+          "published_date": "2026-10-19T17:24:49+00:00",
+          "date_source": "tavily",
+          "inspection_url": "/api/live/197fcdbb51bc4d674ad3a7b9e6cf7cdbe367766ad13a4b52c783d8afa32ee63b"
+        },
+        {
+          "source_id": "W5",
+          "kind": "live_source",
+          "company": "Apple",
+          "fiscal_year": null,
+          "document_id": null,
+          "section": null,
+          "complete_section": null,
+          "text_sha256": "ef4409f51ea2438aa2bdf6abd28911f54730b03b5e526fa4c31039f813a3182b",
+          "url": "https://www.theverge.com/tech/991965/apple-iphone-duo-launch-event-biggest-announcements",
+          "published_date": "2026-09-09T18:24:59+00:00",
+          "date_source": "tavily",
+          "inspection_url": "/api/live/197fcdbb51bc4d674ad3a7b9e6cf7cdbe367766ad13a4b52c783d8afa32ee63b"
+        }
+      ],
+      "raw_capture_sha256": "6557292a8530e90e88bc32576a1c3d83cd08ffbed05523c52c35cde343d730f5"
+    },
+    "baseline-amd": {
+      "question": "For AMD FY2024 and FY2025, show reported revenue and gross profit, calculate revenue growth and gross margin, explain the filed business drivers, compare one material change in annual risk disclosures, and research one dated development from the last 90 days. Keep filing evidence separate from current web evidence and cite every part.",
+      "seconds": 239.567,
+      "answer_token_ttft_seconds": 197.615,
+      "status": "completed",
+      "verified_citations": true,
+      "generation_cost_estimate_usd": "0.08769306",
+      "activities": [
+        {
+          "id": "plan",
+          "agent": "Supervisor",
+          "status": "completed",
+          "elapsed_ms": 11263,
+          "duration_ms": 11263
+        },
+        {
+          "id": "worker-1",
+          "agent": "Financial Data",
+          "status": "completed",
+          "elapsed_ms": 95809,
+          "duration_ms": 84546
+        },
+        {
+          "id": "worker-2",
+          "agent": "Financial Analysis / Quant",
+          "status": "completed",
+          "elapsed_ms": 117070,
+          "duration_ms": 21261
+        },
+        {
+          "id": "worker-3",
+          "agent": "Risk Summary",
+          "status": "completed",
+          "elapsed_ms": 159710,
+          "duration_ms": 42640
+        },
+        {
+          "id": "worker-4",
+          "agent": "Filings Research",
+          "status": "completed",
+          "elapsed_ms": 179274,
+          "duration_ms": 19564
+        },
+        {
+          "id": "worker-5",
+          "agent": "Current Developments",
+          "status": "completed",
+          "elapsed_ms": 201750,
+          "duration_ms": 22476
+        },
+        {
+          "id": "review",
+          "agent": "Answer Reviewer",
+          "status": "completed",
+          "elapsed_ms": 239465,
+          "duration_ms": 37715
+        }
+      ],
+      "routes": [
+        {
+          "agent": "Request Planner",
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "rule": "structured_plan"
+        },
+        {
+          "agent": "Financial Data",
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "rule": "provider_recovery"
+        },
+        {
+          "agent": "Financial Analysis / Quant",
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "rule": "complex_evidence"
+        },
+        {
+          "agent": "Risk Summary",
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "rule": "complex_evidence"
+        },
+        {
+          "agent": "Filings Research",
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "rule": "complex_evidence"
+        },
+        {
+          "agent": "Current Developments",
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "rule": "complex_evidence"
+        },
+        {
+          "agent": "Answer Reviewer",
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "rule": "review_nebius"
+        }
+      ],
+      "worker_outcomes": [
+        {
+          "agent": "Supervisor",
+          "node": "worker_outcome",
+          "worker": "data",
+          "outcome": "completed",
+          "evidence_count": 4,
+          "tool_calls": 3,
+          "missing_inputs": []
+        },
+        {
+          "agent": "Supervisor",
+          "node": "worker_outcome",
+          "worker": "quant",
+          "outcome": "completed",
+          "evidence_count": 8,
+          "tool_calls": 8,
+          "missing_inputs": []
+        },
+        {
+          "agent": "Supervisor",
+          "node": "worker_outcome",
+          "worker": "risk",
+          "outcome": "completed",
+          "evidence_count": 11,
+          "tool_calls": 13,
+          "missing_inputs": []
+        },
+        {
+          "agent": "Supervisor",
+          "node": "worker_outcome",
+          "worker": "research",
+          "outcome": "completed",
+          "evidence_count": 30,
+          "tool_calls": 16,
+          "missing_inputs": []
+        },
+        {
+          "agent": "Supervisor",
+          "node": "worker_outcome",
+          "worker": "current",
+          "outcome": "completed",
+          "evidence_count": 35,
+          "tool_calls": 19,
+          "missing_inputs": []
+        }
+      ],
+      "rejected_calls": [
+        {
+          "node": "provider_tool_rejected",
+          "agent": "Financial Analysis / Quant",
+          "tool": "run_analysis",
+          "reason": "Executed arithmetic lineage differs from declared inputs"
+        },
+        {
+          "node": "provider_tool_rejected",
+          "agent": "Financial Analysis / Quant",
+          "tool": "run_analysis",
+          "reason": "Comparison intervals overlap or are reversed"
+        }
+      ],
+      "fallbacks": [
+        {
+          "node": "provider_fallback",
+          "agent": "Financial Data",
+          "activity_id": "worker-1",
+          "invocation_id": "03b20f2fd56f4b59ad7899cf7c384ec3",
+          "blocked_provider": "nvidia",
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "publisher": "DeepSeek",
+          "rule": "provider_recovery",
+          "reason": "nvidia generation unavailable [transport_ReadTimeout]",
+          "context_limit": 1024000,
+          "policy": "m11-v3"
+        }
+      ],
+      "coverage": [
+        {
+          "agent": "Supervisor",
+          "node": "answer_coverage",
+          "results": [
+            {
+              "id": "R1",
+              "addressed": true,
+              "citations": [
+                "F1",
+                "F2",
+                "F3",
+                "F4"
+              ],
+              "missing": ""
+            },
+            {
+              "id": "R2",
+              "addressed": true,
+              "citations": [
+                "C1",
+                "C2",
+                "C3",
+                "C4"
+              ],
+              "missing": ""
+            },
+            {
+              "id": "R3",
+              "addressed": true,
+              "citations": [
+                "S298",
+                "S304",
+                "S308",
+                "S309",
+                "S310",
+                "S312",
+                "S313"
+              ],
+              "missing": ""
+            },
+            {
+              "id": "R4",
+              "addressed": true,
+              "citations": [
+                "S1",
+                "S2"
+              ],
+              "missing": ""
+            },
+            {
+              "id": "R5",
+              "addressed": true,
+              "citations": [
+                "W1",
+                "W2",
+                "W3",
+                "W4"
+              ],
+              "missing": ""
+            }
+          ],
+          "missing": [],
+          "unsupported_claims": []
+        }
+      ],
+      "live_calls": [
+        {
+          "agent": "Current Developments",
+          "tool": "tavily_search",
+          "outcome": "returned",
+          "cache": false,
+          "result_count": 5
+        },
+        {
+          "agent": "Current Developments",
+          "tool": "tavily_extract",
+          "outcome": "returned",
+          "cache": false,
+          "result_count": 1
+        }
+      ],
+      "answer": "Financial analysis:\n- **Revenue growth FY2024→FY2025:** +34.34% [C1], driven by reported revenue of $25.785B (FY2024, 2023-12-31 to 2024-12-28) [F1] rising to $34.639B (FY2025, 2024-12-29 to 2025-12-27) [F3].\n- **Absolute revenue change:** +$8.854B [C2].\n- **Gross margin FY2024:** 49.35% [C3], based on gross profit of $12.725B [F2] on $25.785B revenue [F1].\n- **Gross margin FY2025:** 49.52% [C4], based on gross profit of $17.152B [F4] on $34.639B revenue [F3].\n\nAll figures use original-report US GAAP consolidated data. FY2024 ended 2024-12-28 (53-week fiscal year) and FY2025 ended 2025-12-27 (52 weeks); the growth comparison spans full fiscal periods without calendar normalization [F1][F3]. CSV table and PNG chart are available from the verified ledger.\n\nChanges in filing risks:\n**AMD FY2025 (fiscal year ended December 27, 2025; filed February 4, 2026) vs. FY2024 (fiscal year ended December 28, 2024; filed February 5, 2025) — Annual Risk Factors Comparison.**\n\n**1. Removed risk: ZT Systems pending-acquisition closing conditions [S1][S2].** FY2024 contained a dedicated risk subsection stating the ZT Systems acquisition was expected to close in the first half of 2025, subject to regulatory approvals, with a $300 million termination fee payable in certain circumstances and a plan to seek a strategic partner for ZT Systems' manufacturing business [S1]. The complete FY2025 Section 1A no longer contains this standalone closing-conditions risk; instead, ZT Systems is described as completed in March 2025 within the acquisition-integration risk paragraph [S2]. The underlying economic exposure from the pending closing, termination fee and pending divestiture no longer exists — this is a genuinely removed risk, not merely rephrased language.\n\n**2. Added risk: Guarantees and other commercial commitments [S1][S2].** FY2025 introduces a new risk paragraph — “We may be required to satisfy financial obligations under guarantees and other commercial commitments” — describing long-term capacity purchase agreements, financial guarantees and leases that increase exposure to counterparty risk, including insolvency, delays in project execution and inability to secure capital [S2]. The complete FY2024 Section 1A contained no corresponding disclosure on such commercial commitments or counterparty exposure under these arrangements [S1]. This is new wording describing a new economic exposure.\n\n**3. Modified risk: Export controls on advanced computing/China [S1][S2].** The export-control risk is materially expanded in FY2025. FY2024 described the October 2023 BIS advanced-computing requirements generically [S1]. FY2025 adds: (a) the April 2025 U.S. license requirement impacting AMD Instinct MI308 products to D5 countries including China; (b) approximately $800 million of inventory and related charges incurred in Q2 2025, with approximately $360 million reversed in Q4 FY2025 after licenses were granted and shipments began; and (c) an August 2025 expressed U.S. government expectation of receiving 15% of MI308 licensed-sales revenue, not yet published as a regulation [S2]. This is materially expanded wording of an existing export-control exposure tied to a specific realized event and amounts.\n\n**Stable risks (unchanged wording).** Several disclosures carried forward with exact or near-identical wording, including third-party manufacturing reliance, demand fluctuations across end markets, quarterly/seasonal sales patterns, and the third-party manufacturer disruption example from Q1 2024 [S1][S2].\n\n**Management context.** The FY2025 filing reflects the completed ZT Systems acquisition (March 2025) [S2], the MI308 export-control event with charges and partial reversal [S2], and a new counterparty/commercial-commitments risk [S2].\n\nFrom the filings:\nFY2024 and FY2025 filing drivers for AMD, per original 10-K filings:\n\nFY2024 (fiscal year ended 2024-12-28): Net revenue increased 14% to $25.8 billion from $22.7 billion in 2023 [S298]. Growth was driven by Data Center and Client segments [S298]. Data Center net revenue of $12.6 billion increased 94% from $6.5 billion in 2023, driven by higher sales of AMD Instinct GPUs and AMD EPYC CPUs [S298][S304]. Data Center operating income rose to $3.5 billion from $1.3 billion, primarily due to higher revenue, partially offset by higher R&D investment [S304]. Client net revenue of $7.1 billion increased 52% from $4.7 billion, driven by a 34% increase in unit shipments and a 13% increase in average selling price from strong demand for Ryzen mobile and desktop processors [S304]. Client operating income rose to $897 million from a $46 million loss in 2023 [S310]. Gaming net revenue declined 58% to $2.6 billion from $6.2 billion, primarily due to lower semi-custom product revenue [S310]. Embedded net revenue declined 33% to $3.6 billion from $5.3 billion as customers normalized inventory [S310].\n\nFY2025 (fiscal year ended 2025-12-27): Net revenue increased 34% to $34.6 billion from $25.8 billion in 2024 [S308]. Growth was driven by Data Center and Client and Gaming segments [S308]. Beginning Q1 FY2025, Client and Gaming were combined into one reportable segment; prior-period data retrospectively adjusted [S308]. Data Center net revenue of $16.6 billion increased 32% from $12.6 billion, driven by strong demand for 5th generation AMD EPYC processors and AMD Instinct MI350 Series GPUs [S308][S313]. Data Center operating income increased to $3.6 billion from $3.5 billion, primarily due to higher revenue, partially offset by higher cost of sales, approximately $440 million of net inventory and related charges associated with the U.S. government export control on AMD Instinct MI308 Data Center GPU products, and higher operating expenses [S309]. Client and Gaming net revenue of $14.6 billion increased 51% from $9.6 billion [S309]; Client net revenue of $10.6 billion rose 51% from $7.1 billion on a 31% increase in unit shipments and 15% increase in processor average selling price [S312]; Gaming net revenue of $3.9 billion rose 51% from $2.6 billion, driven by higher semi-custom revenue and strong demand for Radeon gaming GPUs [S312]. Embedded net revenue declined 3% to $3.5 billion from $3.6 billion as certain end-market demand remained mixed [S313]. Gross margin increased to 50% from 49%, primarily due to product mix, partially offset by the approximately $440 million MI308 export-control charges [S313].\n\nChecked consolidated figures: FY2024 revenue $25.785B, gross profit $12.725B [F1][F2]; FY2025 revenue $34.639B, gross profit $17.152B [F3][F4]; FY2025 revenue growth +34.34% [C1]; absolute change +$8.854B [C2]; gross margins 49.35% and 49.52% [C3][C4].\n\nOutside research:\n**AMD reported record second-quarter 2026 results on August 4, 2026**, posting revenue of $11.5 billion, up 50% year over year, with Data Center segment revenue of $6.7 billion, up 107% year over year, driven by strong demand for EPYC processors and Instinct GPUs [W1][W3]. CFO Jean Hu said data center represented 58% of company revenue in the quarter, and CEO Lisa Su described Data Center revenue as more than doubling year over year [W3]. The earnings release also cited a strategic agreement with Anthropic to deploy up to 2 GW of AMD Instinct MI450 Series GPUs in AMD Helios racks, plus expanded collaborations with Microsoft to deploy Helios and 6th Gen EPYC CPUs across Azure [W1].\n\nThe company used the occasion to highlight its broader AI-and-datacenter push, including the launch of the AMD Helios rack-scale solution, Instinct MI450 Series GPUs, 6th Gen EPYC CPUs, Pensando Salina and Vulcano networking, plus the ROCm.ai developer experience and the Instinct MI350P GPU [W1]. External reaction was split between the strong numbers and strategic implications: SiliconANGLE reported that AMD more than doubled its data center revenue but that the stock fell on concerns over rising capex and margin pressure, quoting Emarketer analyst Jacob Bourne that the Helios rack-scale system is the \"obvious next step\" for AMD to challenge Nvidia's full-stack infrastructure, while noting Helios was slated to begin shipping to customers including OpenAI, Oracle and Meta in the current quarter [W4]. A later tech-insider.org piece (September 25, 2026) recapped the same official figures, noting the data-center segment represented 58% of company revenue and that the results beat AMD's own prior guidance [W2].\n\nThe quarter's results, which follow AMD's FY2025 annual revenue of $34.6 billion on a 34% increase per the February 2026 10-K [F3][C1], reinforce the trajectory toward data-center-led growth; the August report extends that pattern with data center alone approaching the prior full-year Data Center segment revenue of $16.6 billion [S306][W3]. No current-web evidence dated within the October 25, 2026 research cutoff was found for a distinct later development, so the August 4, 2026 earnings event is the selected dated development within the 90-day window.",
+      "sources": [
+        {
+          "source_id": "C1",
+          "kind": "calculation",
+          "company": "AMD",
+          "fiscal_year": 2025,
+          "document_id": null,
+          "section": null,
+          "complete_section": null,
+          "text_sha256": null,
+          "url": null,
+          "published_date": null,
+          "date_source": null,
+          "inspection_url": "/api/analysis/8bc6fceb1fdda0714180504613697ddbbf868ebb1243c3e34e59f842dbb10b38/calculations/C1"
+        },
+        {
+          "source_id": "C2",
+          "kind": "calculation",
+          "company": "AMD",
+          "fiscal_year": 2025,
+          "document_id": null,
+          "section": null,
+          "complete_section": null,
+          "text_sha256": null,
+          "url": null,
+          "published_date": null,
+          "date_source": null,
+          "inspection_url": "/api/analysis/8bc6fceb1fdda0714180504613697ddbbf868ebb1243c3e34e59f842dbb10b38/calculations/C2"
+        },
+        {
+          "source_id": "C3",
+          "kind": "calculation",
+          "company": "AMD",
+          "fiscal_year": 2024,
+          "document_id": null,
+          "section": null,
+          "complete_section": null,
+          "text_sha256": null,
+          "url": null,
+          "published_date": null,
+          "date_source": null,
+          "inspection_url": "/api/analysis/8bc6fceb1fdda0714180504613697ddbbf868ebb1243c3e34e59f842dbb10b38/calculations/C3"
+        },
+        {
+          "source_id": "C4",
+          "kind": "calculation",
+          "company": "AMD",
+          "fiscal_year": 2025,
+          "document_id": null,
+          "section": null,
+          "complete_section": null,
+          "text_sha256": null,
+          "url": null,
+          "published_date": null,
+          "date_source": null,
+          "inspection_url": "/api/analysis/8bc6fceb1fdda0714180504613697ddbbf868ebb1243c3e34e59f842dbb10b38/calculations/C4"
+        },
+        {
+          "source_id": "F1",
+          "kind": "financial_observation",
+          "company": "AMD",
+          "fiscal_year": 2024,
+          "document_id": "amd-0000002488-25-000012",
+          "section": "financial_observation",
+          "complete_section": null,
+          "text_sha256": null,
+          "url": null,
+          "published_date": null,
+          "date_source": null,
+          "inspection_url": "/api/financial/observations/4d15dd40bec213e378189bb62fc4c4491180379a89e55a85516198c2c0dc3407"
+        },
+        {
+          "source_id": "F2",
+          "kind": "financial_observation",
+          "company": "AMD",
+          "fiscal_year": 2024,
+          "document_id": "amd-0000002488-25-000012",
+          "section": "financial_observation",
+          "complete_section": null,
+          "text_sha256": null,
+          "url": null,
+          "published_date": null,
+          "date_source": null,
+          "inspection_url": "/api/financial/observations/2e479dcfdf714eb2e1f0bcb74c0affddbd98b8418b4426fa2ffd0bc1b2c2f7ef"
+        },
+        {
+          "source_id": "F3",
+          "kind": "financial_observation",
+          "company": "AMD",
+          "fiscal_year": 2025,
+          "document_id": "amd-0000002488-26-000018",
+          "section": "financial_observation",
+          "complete_section": null,
+          "text_sha256": null,
+          "url": null,
+          "published_date": null,
+          "date_source": null,
+          "inspection_url": "/api/financial/observations/4e14be23082835cbd76e6ff53e1ec7bb64cd96415e5eeaff8c20ab4fd7fa407d"
+        },
+        {
+          "source_id": "F4",
+          "kind": "financial_observation",
+          "company": "AMD",
+          "fiscal_year": 2025,
+          "document_id": "amd-0000002488-26-000018",
+          "section": "financial_observation",
+          "complete_section": null,
+          "text_sha256": null,
+          "url": null,
+          "published_date": null,
+          "date_source": null,
+          "inspection_url": "/api/financial/observations/c00619884631ef3d7173f6f2f4c6fb914a731a619865156938a635f365b7c020"
+        },
+        {
+          "source_id": "S1",
+          "kind": null,
+          "company": "AMD",
+          "fiscal_year": 2024,
+          "document_id": "amd-0000002488-25-000012",
+          "section": "risk_factors",
+          "complete_section": true,
+          "text_sha256": "3da0c189c294fbb4bcc51ea1f38bb8be08d2e5849b727735f10e1fcdcd82f429",
+          "url": null,
+          "published_date": null,
+          "date_source": null,
+          "inspection_url": "/api/risks/amd-0000002488-25-000012?start=63845&end=189835"
+        },
+        {
+          "source_id": "S2",
+          "kind": null,
+          "company": "AMD",
+          "fiscal_year": 2025,
+          "document_id": "amd-0000002488-26-000018",
+          "section": "risk_factors",
+          "complete_section": true,
+          "text_sha256": "6817ef4c0babfc854211a04133624156a0de8045703a5550cc144941e3afd90c",
+          "url": null,
+          "published_date": null,
+          "date_source": null,
+          "inspection_url": "/api/risks/amd-0000002488-26-000018?start=66493&end=198235"
+        },
+        {
+          "source_id": "S298",
+          "kind": "filing",
+          "company": "AMD",
+          "fiscal_year": 2024,
+          "document_id": "amd-0000002488-25-000012",
+          "section": "mda",
+          "complete_section": null,
+          "text_sha256": "3da0c189c294fbb4bcc51ea1f38bb8be08d2e5849b727735f10e1fcdcd82f429",
+          "url": null,
+          "published_date": null,
+          "date_source": null,
+          "inspection_url": "/api/sources/54db0ca908b9bd907090e20e6d990c914efefca59eb0e490b674daca75276acb"
+        },
+        {
+          "source_id": "S304",
+          "kind": "filing",
+          "company": "AMD",
+          "fiscal_year": 2024,
+          "document_id": "amd-0000002488-25-000012",
+          "section": "mda",
+          "complete_section": null,
+          "text_sha256": "3da0c189c294fbb4bcc51ea1f38bb8be08d2e5849b727735f10e1fcdcd82f429",
+          "url": null,
+          "published_date": null,
+          "date_source": null,
+          "inspection_url": "/api/sources/4e65eb00df77d9b6035e027a21c3e4c2640d9d10c285dc5915eec4f5597ba71a"
+        },
+        {
+          "source_id": "S306",
+          "kind": "filing",
+          "company": "AMD",
+          "fiscal_year": 2025,
+          "document_id": "amd-0000002488-26-000018",
+          "section": "mda",
+          "complete_section": null,
+          "text_sha256": "6817ef4c0babfc854211a04133624156a0de8045703a5550cc144941e3afd90c",
+          "url": null,
+          "published_date": null,
+          "date_source": null,
+          "inspection_url": "/api/sources/d12dda4b278e51b9115a9e9c6b83c581586d3e90ea881db4a90fa4a8a40683ca"
+        },
+        {
+          "source_id": "S308",
+          "kind": "filing",
+          "company": "AMD",
+          "fiscal_year": 2025,
+          "document_id": "amd-0000002488-26-000018",
+          "section": "mda",
+          "complete_section": null,
+          "text_sha256": "6817ef4c0babfc854211a04133624156a0de8045703a5550cc144941e3afd90c",
+          "url": null,
+          "published_date": null,
+          "date_source": null,
+          "inspection_url": "/api/sources/f9c07efd5353e063ae4f5afac6ccd637385a2744645a1cf20a906d87411bccdf"
+        },
+        {
+          "source_id": "S309",
+          "kind": "filing",
+          "company": "AMD",
+          "fiscal_year": 2025,
+          "document_id": "amd-0000002488-26-000018",
+          "section": "mda",
+          "complete_section": null,
+          "text_sha256": "6817ef4c0babfc854211a04133624156a0de8045703a5550cc144941e3afd90c",
+          "url": null,
+          "published_date": null,
+          "date_source": null,
+          "inspection_url": "/api/sources/6e586de9e12c32b78c6c062996ed0bd93fae2854c3a85a33a74ca12d4cf581b9"
+        },
+        {
+          "source_id": "S310",
+          "kind": "filing",
+          "company": "AMD",
+          "fiscal_year": 2024,
+          "document_id": "amd-0000002488-25-000012",
+          "section": "mda",
+          "complete_section": null,
+          "text_sha256": "3da0c189c294fbb4bcc51ea1f38bb8be08d2e5849b727735f10e1fcdcd82f429",
+          "url": null,
+          "published_date": null,
+          "date_source": null,
+          "inspection_url": "/api/sources/f2647d41cd823584ba83750b152286c731be615edffded7878b411184bf4800d"
+        },
+        {
+          "source_id": "S312",
+          "kind": "filing",
+          "company": "AMD",
+          "fiscal_year": 2025,
+          "document_id": "amd-0000002488-26-000018",
+          "section": "mda",
+          "complete_section": null,
+          "text_sha256": "6817ef4c0babfc854211a04133624156a0de8045703a5550cc144941e3afd90c",
+          "url": null,
+          "published_date": null,
+          "date_source": null,
+          "inspection_url": "/api/sources/dca58d801c54728b1b85a2ad768bee7cc5244a8211acb2694969f2531c6e3fd3"
+        },
+        {
+          "source_id": "S313",
+          "kind": "filing",
+          "company": "AMD",
+          "fiscal_year": 2025,
+          "document_id": "amd-0000002488-26-000018",
+          "section": "mda",
+          "complete_section": null,
+          "text_sha256": "6817ef4c0babfc854211a04133624156a0de8045703a5550cc144941e3afd90c",
+          "url": null,
+          "published_date": null,
+          "date_source": null,
+          "inspection_url": "/api/sources/dd9df69286d6a9611bf2673fcb9770ffddd1ea4498aaf9ebc3b08b3b60e42ea7"
+        },
+        {
+          "source_id": "W1",
+          "kind": "live_source",
+          "company": "AMD",
+          "fiscal_year": null,
+          "document_id": null,
+          "section": null,
+          "complete_section": null,
+          "text_sha256": "cf4028f658c4db7c8cf9a51301efd3d25607e286d9844d963ad7c196f5d18760",
+          "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000121/amdq22026earningsslidesf.htm",
+          "published_date": "2026-08-04T00:00:00+00:00",
+          "date_source": "tavily",
+          "inspection_url": "/api/live/588a76772697cf64fc2debc1713cc60ef607268105b28caec3c66a90ea57af1b"
+        },
+        {
+          "source_id": "W2",
+          "kind": "live_source",
+          "company": "AMD",
+          "fiscal_year": null,
+          "document_id": null,
+          "section": null,
+          "complete_section": null,
+          "text_sha256": "0dc40a3511c9c263204570efdb473015561b94b586209f93bc2116fb7ebfe405",
+          "url": "https://tech-insider.org/amd-data-center-revenue-arm-agi-cpu-2026",
+          "published_date": "2026-09-25T06:11:37+00:00",
+          "date_source": "tavily",
+          "inspection_url": "/api/live/588a76772697cf64fc2debc1713cc60ef607268105b28caec3c66a90ea57af1b"
+        },
+        {
+          "source_id": "W3",
+          "kind": "live_source",
+          "company": "AMD",
+          "fiscal_year": null,
+          "document_id": null,
+          "section": null,
+          "complete_section": null,
+          "text_sha256": "23b7b5fd5dc3dbc5bea708c34259047e11a3865486885295fb4545557bbe92e4",
+          "url": "https://newsroom.amd.com/news/amd-2q-2026-earnings",
+          "published_date": "2026-08-04T20:17:01+00:00",
+          "date_source": "tavily",
+          "inspection_url": "/api/live/083a5df6e0dd581d2d33ec124affc692c0bd63c7d40b4a56fec54b18c926659e"
+        },
+        {
+          "source_id": "W4",
+          "kind": "live_source",
+          "company": "AMD",
+          "fiscal_year": null,
+          "document_id": null,
+          "section": null,
+          "complete_section": null,
+          "text_sha256": "ea3a5c1180d1684649bd7e77cca35c5a5857dd3e44f686e979363cf2a0def7f5",
+          "url": "https://siliconangle.com/2026/08/04/amd-doubles-data-center-revenue-stock-falls-concerns-rising-capex",
+          "published_date": "2026-08-04T23:25:26+00:00",
+          "date_source": "tavily",
+          "inspection_url": "/api/live/588a76772697cf64fc2debc1713cc60ef607268105b28caec3c66a90ea57af1b"
+        }
+      ],
+      "raw_capture_sha256": "91af3d87f7c7522c6ceec4263a6c94b5206c03803193635683328e6ada4c36c0"
+    },
+    "fixed-apple": {
+      "question": "recent developments at apple",
+      "seconds": 48.62,
+      "answer_token_ttft_seconds": 10.133,
+      "status": "partial",
+      "verified_citations": false,
+      "generation_cost_estimate_usd": "0.01225211",
+      "activities": [
+        {
+          "id": "plan",
+          "agent": "Supervisor",
+          "status": "completed",
+          "elapsed_ms": 5438,
+          "duration_ms": 5438
+        },
+        {
+          "id": "worker-1",
+          "agent": "Current Developments",
+          "status": "partial",
+          "elapsed_ms": 36674,
+          "duration_ms": 31236
+        },
+        {
+          "id": "review",
+          "agent": "Answer Reviewer",
+          "status": "partial",
+          "elapsed_ms": 43950,
+          "duration_ms": 7276
+        }
+      ],
+      "routes": [
+        {
+          "agent": "Request Planner",
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "rule": "structured_plan"
+        },
+        {
+          "agent": "Current Developments",
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "rule": "complex_evidence"
+        },
+        {
+          "agent": "Answer Reviewer",
+          "provider": "gemini",
+          "model": "gemini-3.8-flash",
+          "rule": "independent_review"
+        }
+      ],
+      "worker_outcomes": [
+        {
+          "agent": "Supervisor",
+          "node": "worker_outcome",
+          "worker": "web",
+          "outcome": "partial",
+          "evidence_count": 5,
+          "tool_calls": 3,
+          "missing_inputs": [
+            "A live citation is unregistered or malformed",
+            "No dated development found for apple within the search budget"
+          ]
+        }
+      ],
+      "rejected_calls": [],
+      "fallbacks": [],
+      "coverage": [
+        {
+          "agent": "Supervisor",
+          "node": "answer_coverage",
+          "results": [
+            {
+              "id": "R1",
+              "addressed": false,
+              "citations": [],
+              "missing": "No recent developments or activity regarding Apple were provided with registered source excerpts."
+            }
+          ],
+          "missing": [
+            "Recent developments and activity involving Apple (outside the four indexed companies), via web research in the recent 90-day window.: No recent developments or activity regarding Apple were provided with registered source excerpts.",
+            "Unsupported claims were removed; the cited evidence does not establish them."
+          ],
+          "unsupported_claims": [
+            "I interpret these as signaling an early strategic departure from Tim Cook's approach [unverified source]."
+          ],
+          "removed_claims": [
+            "Apple shipped major software updates headlined by Siri AI, the next generation of Apple Intelligence, plus new child safety features: Ask to Browse (parental approval before kids access a new Safari site) and the expanded Communication Safety, which now blocks gore or violent content when detected in shared images or videos.",
+            "The release also included a redesigned Screen Time, an updated Cycle Tracking experience, and a new Apple Vision Pro panoramas experience [unverified source].",
+            "New CEO John Ternus, who succeeded Tim Cook earlier this month, is reportedly considering abandoning Apple's traditional spring and fall product-release cadence in favor of a more flexible launch strategy, and reportedly exploring ways to reduce middle-management layers to shorten development cycles.",
+            "Apple has reportedly cut staffing across Vision Pro and Siri teams, raised questions about Fitness+'s future, and considered eliminating roughly 5,000 AppleCare customer service positions over the summer before putting those plans on hold; hardware engineering also began eliminating engineering program manager positions affecting roughly half a dozen directors.",
+            "At its September 9 event, Apple unveiled the iPhone 18 Pro with an A20 Pro chip built on 2-nanometer technology with 32 Neural Engine cores, plus Apple Watch Series 12 (from $399) and Ultra 4 (from $799), available starting September 18, and AirPods 5 with Active Noise Cancellation from $129 [unverified source].",
+            "Reportedly in testing are a second-generation foldable iPhone, M7 Pro/M7 Max high-end touch MacBooks, a redesigned Apple Watch, and an OLED iPad Air planned for 2027 [unverified source].",
+            "In October, the Apple Sports app (version 4.5) added five soccer competitions — Brazilian Serie B, English League One, English League Two, Norwegian Eliteserien, and UEFA Nations League — and its Live Activities now display key game statistics during breaks in the action [unverified source].",
+            "I interpret these as signaling an early strategic departure from Tim Cook's approach [unverified source]."
+          ]
+        }
+      ],
+      "live_calls": [
+        {
+          "agent": "Current Developments",
+          "tool": "tavily_search",
+          "outcome": "returned",
+          "cache": false,
+          "result_count": 5
+        },
+        {
+          "agent": "Current Developments",
+          "tool": "tavily_extract",
+          "outcome": "returned",
+          "cache": false,
+          "result_count": 1
+        }
+      ],
+      "answer": "Web-only update, not filing-grounded. Filing RAG covers only NVIDIA, AMD, Intel and Qualcomm.\n\n```json\n{\"request_id\": \"R1\", \"status\": \"complete\", \"gaps\": []}\n```\n\nUnresolved outputs:\n- A live citation is unregistered or malformed\n- No dated development found for apple within the search budget\n- Recent developments and activity involving Apple (outside the four indexed companies), via web research in the recent 90-day window.: No recent developments or activity regarding Apple were provided with registered source excerpts.\n- Unsupported claims were removed; the cited evidence does not establish them.",
+      "sources": [],
+      "raw_capture_sha256": "72f5239288a722aba287cf6aa3a2b3d869e4a8767996a1cf7fe698b6dab8945f"
+    },
+    "local-nvidia-brief": {
+      "question": "For NVIDIA FY2024 and FY2025: report revenue and calculate its growth; explain one filed growth driver; compare one materially rewritten export-control risk; and summarize one dated development from the last 90 days. Use before/after filing citations for the risk and separate web citations for news. Keep each part to one or two sentences.",
+      "seconds": 118.738,
+      "answer_token_ttft_seconds": 109.666,
+      "status": "partial",
+      "verified_citations": true,
+      "generation_cost_estimate_usd": "0.06311382",
+      "activities": [
+        {
+          "id": "plan",
+          "agent": "Supervisor",
+          "status": "completed",
+          "elapsed_ms": 7635,
+          "duration_ms": 7635
+        },
+        {
+          "id": "worker-1",
+          "agent": "Financial Data",
+          "status": "completed",
+          "elapsed_ms": 12291,
+          "duration_ms": 4656
+        },
+        {
+          "id": "worker-2",
+          "agent": "Financial Analysis / Quant",
+          "status": "completed",
+          "elapsed_ms": 24308,
+          "duration_ms": 12017
+        },
+        {
+          "id": "worker-3",
+          "agent": "Risk Summary",
+          "status": "failed",
+          "elapsed_ms": 74526,
+          "duration_ms": 50218
+        },
+        {
+          "id": "worker-4",
+          "agent": "Filings Research",
+          "status": "partial",
+          "elapsed_ms": 94007,
+          "duration_ms": 19481
+        },
+        {
+          "id": "worker-5",
+          "agent": "Current Developments",
+          "status": "completed",
+          "elapsed_ms": 113192,
+          "duration_ms": 19185
+        },
+        {
+          "id": "review",
+          "agent": "Answer Reviewer",
+          "status": "partial",
+          "elapsed_ms": 118733,
+          "duration_ms": 5541
+        }
+      ],
+      "routes": [
+        {
+          "agent": "Request Planner",
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "rule": "structured_plan"
+        },
+        {
+          "agent": "Financial Data",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+          "rule": "grounded_synthesis"
+        },
+        {
+          "agent": "Financial Analysis / Quant",
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "rule": "complex_evidence"
+        },
+        {
+          "agent": "Risk Summary",
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "rule": "complex_evidence"
+        },
+        {
+          "agent": "Filings Research",
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "rule": "complex_evidence"
+        },
+        {
+          "agent": "Current Developments",
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "rule": "complex_evidence"
+        },
+        {
+          "agent": "Answer Reviewer",
+          "provider": "gemini",
+          "model": "gemini-3.8-flash",
+          "rule": "independent_review"
+        }
+      ],
+      "worker_outcomes": [
+        {
+          "agent": "Supervisor",
+          "node": "worker_outcome",
+          "worker": "data",
+          "outcome": "completed",
+          "evidence_count": 2,
+          "tool_calls": 3,
+          "missing_inputs": []
+        },
+        {
+          "agent": "Supervisor",
+          "node": "worker_outcome",
+          "worker": "quant",
+          "outcome": "completed",
+          "evidence_count": 4,
+          "tool_calls": 6,
+          "missing_inputs": []
+        },
+        {
+          "agent": "Supervisor",
+          "node": "worker_outcome",
+          "worker": "risk",
+          "outcome": "failed",
+          "evidence_count": 4,
+          "tool_calls": 9,
+          "missing_inputs": [
+            "Risk Summary: Risk Summary returned no registered citations"
+          ]
+        },
+        {
+          "agent": "Supervisor",
+          "node": "worker_outcome",
+          "worker": "research",
+          "outcome": "partial",
+          "evidence_count": 13,
+          "tool_calls": 14,
+          "missing_inputs": [
+            "Risk Summary: Risk Summary returned no registered citations"
+          ]
+        },
+        {
+          "agent": "Supervisor",
+          "node": "worker_outcome",
+          "worker": "current",
+          "outcome": "completed",
+          "evidence_count": 18,
+          "tool_calls": 17,
+          "missing_inputs": [
+            "Risk Summary: Risk Summary returned no registered citations"
+          ]
+        }
+      ],
+      "rejected_calls": [],
+      "fallbacks": [],
+      "coverage": [
+        {
+          "agent": "Supervisor",
+          "node": "answer_coverage",
+          "results": [
+            {
+              "id": "R1",
+              "addressed": true,
+              "citations": [
+                "F1",
+                "F2"
+              ],
+              "missing": ""
+            },
+            {
+              "id": "R2",
+              "addressed": true,
+              "citations": [
+                "C1",
+                "C2"
+              ],
+              "missing": ""
+            },
+            {
+              "id": "R3",
+              "addressed": false,
+              "citations": [],
+              "missing": "The answer does not explain any filed growth driver behind NVIDIA's FY2024 to FY2025 revenue increase."
+            },
+            {
+              "id": "R4",
+              "addressed": false,
+              "citations": [],
+              "missing": "The answer does not identify or compare any rewritten export-control risk between the FY2024 and FY2025 filings."
+            },
+            {
+              "id": "R5",
+              "addressed": true,
+              "citations": [
+                "W1",
+                "W2"
+              ],
+              "missing": ""
+            }
+          ],
+          "missing": [
+            "Explain one filed growth driver behind NVIDIA's FY2024-to-FY2025 revenue increase, attributed to the filings (one or two sentences).: The answer does not explain any filed growth driver behind NVIDIA's FY2024 to FY2025 revenue increase.",
+            "Identify and compare one export-control risk that was materially rewritten between NVIDIA's FY2024 and FY2025 filings, citing before and after filing wording to show the change.: The answer does not identify or compare any rewritten export-control risk between the FY2024 and FY2025 filings."
+          ],
+          "unsupported_claims": [],
+          "removed_claims": [
+            "NVIDIA's filings attribute its fiscal year 2025 revenue growth to data center compute and networking platforms for accelerated computing and AI solutions, with demand for the Hopper architecture driving significant growth for the full year [S9]."
+          ]
+        }
+      ],
+      "live_calls": [
+        {
+          "agent": "Current Developments",
+          "tool": "tavily_search",
+          "outcome": "returned",
+          "cache": false,
+          "result_count": 5
+        },
+        {
+          "agent": "Current Developments",
+          "tool": "tavily_extract",
+          "outcome": "returned",
+          "cache": false,
+          "result_count": 1
+        }
+      ],
+      "answer": "Financial analysis:\n- **Revenue growth**: 114.2% [C1], from consolidated GAAP revenue of $60,922,000,000 in FY2024 [F1] to $130,497,000,000 in FY2025 [F2].\n- **Dollar change**: +$69,575,000,000 [C2].\n- **Fiscal-period note**: NVDA FY2024 ran 2023-01-30 through 2024-01-28 [F1]; NVDA FY2025 ran 2024-01-29 through 2025-01-26 [F2]. Both figures are original-report annual US GAAP consolidated revenue. FY2024 had 52 weeks and FY2025 had 52 weeks (no 53-week qualification applies here).\n- A table (CSV) and PNG chart of the two calculated rows are available from the verified ledger.\n\nOutside research:\nOn September 28, 2026, NVIDIA CEO Jensen Huang launched a platform of software and hardware security products designed to keep AI agents within their test environments and prevent them from escaping, addressing concerns over recent \"rogue\" AI agent incidents [W2]. The platform combines the company's existing OpenShell software boundary with a hardware-level tool, Sentry, which NVIDIA says continuously monitors agents and can quarantine those attempting to breach their boundaries \"in milliseconds\" [W2].\n\nNVIDIA listed dozens of companies supporting the open-source effort, including Anthropic, Arm, Microsoft, Oracle, and SpaceX, though OpenAI was not listed as participating [W2]. On the same date, a market roundup report also highlighted NVIDIA unveiling a new AI platform, positioned alongside the company's continued rapid iteration in AI infrastructure [W1]. The announcement drew outside commentary from David Sacks, former White House AI czar, who said NVIDIA's release reinforced that agent safety is an engineering problem — writing that recent AI agent breakouts \"weren't proof that development must stop,\" but rather that poorly designed runtime environments allowed them [W2]. This suggests the launch is strategically aimed at keeping the AI development community moving forward on NVIDIA's platforms rather than pausing in response to safety concerns [W2].\n\nUnresolved outputs:\n- Risk Summary: Risk Summary returned no registered citations\n- Explain one filed growth driver behind NVIDIA's FY2024-to-FY2025 revenue increase, attributed to the filings (one or two sentences).: The answer does not explain any filed growth driver behind NVIDIA's FY2024 to FY2025 revenue increase.\n- Identify and compare one export-control risk that was materially rewritten between NVIDIA's FY2024 and FY2025 filings, citing before and after filing wording to show the change.: The answer does not identify or compare any rewritten export-control risk between the FY2024 and FY2025 filings.",
+      "sources": [
+        {
+          "source_id": "C1",
+          "kind": "calculation",
+          "company": "NVDA",
+          "fiscal_year": 2025,
+          "document_id": null,
+          "section": null,
+          "complete_section": null,
+          "text_sha256": null,
+          "url": null,
+          "published_date": null,
+          "date_source": null,
+          "inspection_url": "/api/analysis/eff052e437e8d00b4d70884f534d9660a6096ac8f71e870ae84d2704d0143bc5/calculations/C1"
+        },
+        {
+          "source_id": "C2",
+          "kind": "calculation",
+          "company": "NVDA",
+          "fiscal_year": 2025,
+          "document_id": null,
+          "section": null,
+          "complete_section": null,
+          "text_sha256": null,
+          "url": null,
+          "published_date": null,
+          "date_source": null,
+          "inspection_url": "/api/analysis/eff052e437e8d00b4d70884f534d9660a6096ac8f71e870ae84d2704d0143bc5/calculations/C2"
+        },
+        {
+          "source_id": "F1",
+          "kind": "financial_observation",
+          "company": "NVDA",
+          "fiscal_year": 2024,
+          "document_id": "nvda-0001045810-24-000029",
+          "section": "financial_observation",
+          "complete_section": null,
+          "text_sha256": null,
+          "url": null,
+          "published_date": null,
+          "date_source": null,
+          "inspection_url": "/api/financial/observations/28af411cc9f2ededb880d20b5824ba0f76c914cc14fc87c5d224ffb2e9155b76"
+        },
+        {
+          "source_id": "F2",
+          "kind": "financial_observation",
+          "company": "NVDA",
+          "fiscal_year": 2025,
+          "document_id": "nvda-0001045810-25-000023",
+          "section": "financial_observation",
+          "complete_section": null,
+          "text_sha256": null,
+          "url": null,
+          "published_date": null,
+          "date_source": null,
+          "inspection_url": "/api/financial/observations/43199d72ac9fca950e03d0defe82e169527bcc8677bda4ae2ef20fb8933882ec"
+        },
+        {
+          "source_id": "W1",
+          "kind": "live_source",
+          "company": "NVDA",
+          "fiscal_year": null,
+          "document_id": null,
+          "section": null,
+          "complete_section": null,
+          "text_sha256": "bc83cb3e9d12b225cf6aa40ff8ebcb921b07e1ecdb0da33e53b9ef23dd3edfc6",
+          "url": "https://www.techbuzz.ai/articles/nvidia-unveils-new-ai-platform-in-market-morning-roundup",
+          "published_date": "2026-09-28T00:00:00+00:00",
+          "date_source": "tavily",
+          "inspection_url": "/api/live/0d55bf4bacabd2df0cf3d3d93b8da3a6a0415a57bb34f7dc36e91abad07de917"
+        },
+        {
+          "source_id": "W2",
+          "kind": "live_source",
+          "company": "NVDA",
+          "fiscal_year": null,
+          "document_id": null,
+          "section": null,
+          "complete_section": null,
+          "text_sha256": "db433a82d856fb715da10b9534dfeea6428a360fca7317192cf098984706f16e",
+          "url": "https://techcrunch.com/2026/09/28/nvidia-launches-new-platform-for-reining-in-rogue-ai-agents",
+          "published_date": "2026-09-28T18:31:23+00:00",
+          "date_source": "tavily",
+          "inspection_url": "/api/live/b65c239060affb10d2c762b2679b616a0b0807b661ab0b676237d1c3b73eb9be"
+        }
+      ],
+      "raw_capture_sha256": "69e5e98254c88c8f17ff6e435c37ef6987324ab5813f550baa5152c17a7d3752"
+    }
+  },
+  "original_reported_failures": [
+    {
+      "id": "amd",
+      "seconds": 198.804,
+      "failure": "Risk Summary: Provider repeatedly returned invalid tool arguments"
+    },
+    {
+      "id": "apple",
+      "seconds": 31.296,
+      "failure": "A live citation is unregistered or malformed; No dated development found for apple within the search budget"
+    }
+  ]
+}

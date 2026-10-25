@@ -14,7 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_INVENTORY = ROOT / "data/source_inventory.json"
 DEFAULT_OUTPUT = ROOT / "data/corpus"
-EXTRACTOR_VERSION = "m2-v1"
+EXTRACTOR_VERSION = "m2-v2"
 USER_AGENT = "Rylan Wade CSCI599-HW2 academic source collection"
 COMPANIES = {
     "NVDA": ("0001045810", "NVIDIA Corporation"),
@@ -257,19 +257,32 @@ def extract_sections(text: str, form: str | None, company: str | None = None) ->
         ("risk_factors", "1A", r"Risk\s+Factors", 80),
         ("mda", "7" if form.startswith("10-K") else "2", r"Management.{0,12}Discussion", 500),
     ]:
+        if name == "risk_factors":
+            closing = {"1B": r"Unresolved", "1C": r"Cybersecurity", "2": r"Properties"} if form.startswith("10-K") else {"2": r"Unregistered|Changes in Securities"}
+        else:
+            closing = {"7A": r"Quantitative|Market Risk", "8": r"Financial"} if form.startswith("10-K") else {"3": r"Quantitative|Market Risk", "4": r"Controls"}
+            if form == "10-K/A":
+                closing["15"] = r"Exhibits"
         candidates = []
         for i, match in enumerate(matches):
             if match[1].upper() != number or not re.search(title, match[2], re.I):
                 continue
             # A TOC row often ends in a page number; its next item follows immediately.
-            end = matches[i + 1].start() if i + 1 < len(matches) else len(text)
+            # Wrapped prose can begin "Item 15 of this Annual Report ...".
+            # Only a subsequent section number WITH its title closes the span.
+            end = next((later.start() for later in matches[i + 1:]
+                        if later[1].upper() in closing and
+                        re.match(closing[later[1].upper()], later[2].lstrip(" \t|:."), re.I)), len(text))
+            if any(later.start() < end and later[1].upper() == number and re.search(title, later[2], re.I)
+                   for later in matches[i + 1:]):
+                continue  # A repeated body heading supersedes the TOC entry.
             if end - match.start() >= minimum:
                 candidates.append((end - match.start(), match.start(), end))
         if candidates:
             _, start, end = max(candidates)
             sections[name] = {"start": start, "end": end, "characters": end-start,
                               "heading": text[start:text.find("\n", start)].strip(),
-                              "selection": "Longest headed span ending at next Item heading; reviewed in M2"}
+                              "selection": "Body heading through the next expected SEC Item with its section title; wrapped cross-references excluded"}
         else:
             sections[name] = {"status": "not_present" if form.endswith("/A") else "missing"}
     return sections

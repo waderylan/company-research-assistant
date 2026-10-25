@@ -1,10 +1,16 @@
 # Evaluation
 
-This report separates static Filings Research RAGAS, hosted provider comparisons, full-application checks, and public Cloud Run measurements. The latest formal metric cohorts are the [deployed static RAGAS results](#deployed-static-ragas); the earlier 2026-10-22 runs and 2026-10-24 hosted rerun retain their original versions and question sets. [Main release verification](#main-release-verification-2026-10-25) records the deployed source commit and bounded public/browser regression checks. Scores measure their stated cohort, not universal answer accuracy.
+This report separates static Filings Research RAGAS, hosted provider comparisons, full-application checks, and public Cloud Run measurements. The newest static cohort is the [2026-10-25 reliability follow-up](#reliability-follow-up-2026-10-25), captured locally with hosted generation after repairing section metadata. Earlier local and deployed runs retain their original runtime/index versions and question sets. Scores measure their stated cohort, not universal answer accuracy.
+
+## Reliability follow-up (2026-10-25)
+
+The [release report](milestones/deployment/evidence/RELIABILITY_2026-10-25.md) records the tool/citation recovery changes, restored NVIDIA MD&A boundaries, rebuilt index, and bounded application checks. Its held-out static RAGAS cohort uses the same four questions and source-reviewed references with hosted generation and a local subscription judge. All 16 metric values reproduce from saved judgments; no failed value is replaced with zero. The scores below are a new candidate cohort, separate from the earlier deployed evaluation. The report retains the Intel recall/faithfulness gaps, terminology-case retrieval noise, exact runtime hashes, and version limits.
+
+Full application checks use the five-specialist supervisor and live web tools. Direct static Research timings and RAGAS scores do not measure those complete workflows or cold-start behavior.
 
 ## Static RAGAS results
 
-The four required metrics use the actual `ragas.metrics.collections` implementations in **RAGAS 0.4.3**. Values below are unweighted means of per-question scores. All 96 metric values across 24 captured question-runs are available; none is replaced with zero for failure. There are **12 unique answerable questions**, with the eight development questions generated twice and the four held-out questions generated once per profile.
+The four required metrics use the actual `ragas.metrics.collections` implementations in **RAGAS 0.4.3**. Values below are unweighted means of per-question scores; unavailable scores are never replaced with zero. The fixed sets contain **12 unique answerable questions**: eight development and four held-out. Each repeated cohort retains its own captured answers, source contexts, judgments, and runtime identity.
 
 | Cohort | n per metric | Faithfulness | Answer relevance | Context precision | Context recall |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -12,7 +18,8 @@ The four required metrics use the actual `ragas.metrics.collections` implementat
 | Development refined | 8 | 0.9821 | 0.7969 | 0.7430 | 1.0000 |
 | Native held-out | 4 | 1.0000 | 0.8060 | 0.8169 | 0.9375 |
 | Hosted held-out, earlier run (2026-10-22) | 4 | 1.0000 | 0.8353 | 0.8025 | 1.0000 |
-| **Hosted held-out, m11-v3 rerun (2026-10-24)** | 4 | 0.9038 | 0.7508 | 0.8439 | 0.9500 |
+| Hosted held-out, m11-v3 rerun (2026-10-24) | 4 | 0.9038 | 0.7508 | 0.8439 | 0.9500 |
+| **Hosted held-out, reliability follow-up (2026-10-25)** | 4 | 0.9396 | 0.8007 | 0.8069 | 0.8750 |
 
 The [full report](milestones/experience-evaluation/evidence/RAGAS_2026-10-22.json) records unrounded values, each answer, source identities, every structured judgment, model versions, runtime hashes, valid/missing counts, dispersion and timings. The [CSV](milestones/experience-evaluation/evidence/SCORES_2026-10-22.csv) gives all 24 rows at full numeric precision. Values printed as 1.0000 can be slightly below one because context precision uses RAGAS' denominator epsilon.
 

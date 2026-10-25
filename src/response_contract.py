@@ -60,7 +60,9 @@ class OutcomeTools:
                 "Incomplete outcomes require explicit missing outputs; complete outcomes cannot contain gaps"
             )
         self.status, self.missing = status, missing
-        return {"status": status, "missing_outputs": missing}
+        sources = getattr(self.handler, "citation_sources", getattr(self.handler, "sources", {}))
+        return {"status": status, "missing_outputs": missing,
+                "available_citations": [f"[{sid}]" for sid in sources]}
 
 
 def normalize_citations(answer, registered):
@@ -107,6 +109,16 @@ def normalize_citations(answer, registered):
     # Provider/model Markdown labels resolve through the trusted registry. Discard
     # generated URL targets; the browser owns inspection links for each source ID.
     answer = re.sub(r"\[([SFCW]\d+)(?::\s*[^\]\n]+)?\]\([^\)\n]*\)", r"[\1]", answer)
+    answer = re.sub(r"\[([SFCW]\d+):\s*[^\]\n]+\]",
+                    lambda m: f"[{m[1]}]" if m[1] in registered else m[0], answer)
+    # A model may append publication metadata inside a W citation. Accept only
+    # an existing ID with its actual registered date; retain the date as prose.
+    def dated(match):
+        sid, published = match.groups()
+        actual = registered.get(sid, {}).get("published_date") or ""
+        return f"[{sid}] (published {published})" if actual[:10] == published else match[0]
+
+    answer = re.sub(r"\[(W\d+),\s*published(?:\s+on)?\s+(\d{4}-\d{2}-\d{2})\]", dated, answer, flags=re.I)
     answer = re.sub(r"\[([SFCW]\d+[^\[\]\n]*)\]", group, answer)
 
     def refuted(match):

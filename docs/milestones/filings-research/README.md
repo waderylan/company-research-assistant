@@ -8,6 +8,8 @@ Comparison retrieval covers each selected company/year. Research gets `min(24, m
 
 ## Worker and application contract
 
+The `m2-v2` corpus repairs the NVIDIA annual MD&A section tags; the active index still contains 11,764 chunks. Earlier evaluations retain their original index identity. [Current release evidence](../deployment/evidence/RELIABILITY_2026-10-25.md) separates the new retrieval checks and held-out evaluation from those historical results.
+
 - `prompts/filings_research.md` and scoped `search_sources`/`inspect_source` tools define the role. A direct `research.py agent` run exercises the worker without the supervisor or browser. The graph and browser use the same evidence IDs.
 - Initial retrieval contributes passages from every selected company/year pair. Follow-up search cannot broaden scope. Inspecting a registered ID returns its exact text and nearby context, with original filing/version links.
 - A completed answer needs registered citations; unknown IDs, missing cited text, stale index state, and model failure surface as explicit outcomes. This validates provenance, not claim-level support. The browser shows token streaming, route/tool trace, and clickable source passages.

@@ -19,6 +19,7 @@ from typing import TypedDict, Literal
 from src.generation import stream as codex_stream
 from src.task_scope import assigned_question
 from src.response_contract import OUTCOME_TOOL, OutcomeTools, checked_answer, tool
+from src.citation_repair import repair_citations
 from src.source_collection import ROOT, digest
 
 # Leave the supervisor's 210-second worker limit time to publish prior issuers.
@@ -188,6 +189,8 @@ class RiskTools:
                 return {"source_id": s["source_id"], **self.index.inspect(s["chunk_id"]), "use": "Amendment scope context only; not an original annual risk section"}
             return {"source_id": s["source_id"], **inspect_span(self.index, s["document_id"], s["start"], s["end"])}
         if name == "risk_pairs":
+            if args["comparison"] not in self.comparisons:
+                raise ValueError("Use an exact comparison ID: " + ", ".join(self.comparisons))
             pairs = self.comparisons[args["comparison"]]["pairs"]
             if query := args.get("query"):
                 if not isinstance(query, str) or not 1 <= len(query) <= 160:
@@ -237,6 +240,25 @@ TOOLS = [
 
 LIVE_TOOLS = copy.deepcopy(TOOLS)
 LIVE_TOOLS[-1]["inputSchema"]["properties"]["live_query"] = {"type": "string", "minLength": 1, "maxLength": 130, "description": "Focused risk subject and event query. The application supplies company and post-filing dates."}
+
+
+def scoped_tools(risks):
+    """Give the model actual comparison and citation choices, not just string types."""
+    tools = copy.deepcopy(LIVE_TOOLS)
+    for spec in tools:
+        fields = spec["inputSchema"]["properties"]
+        if spec["name"] == "risk_pairs" and risks.comparisons:
+            fields["comparison"]["enum"] = list(risks.comparisons)
+        if spec["name"] == "inspect_risk":
+            fields["source_id"]["enum"] = list(risks.sources)
+        if spec["name"] == "record_risk_change" and risks.comparisons:
+            for key in ("before", "after"):
+                fields[key]["enum"] = [sid for sid, source in risks.sources.items()
+                    if source["section"] == "risk_factors" and any(
+                        source["company"] == comparison["company"] and
+                        source["fiscal_year"] == risks.sources[comparison[key + "_section"]]["fiscal_year"]
+                        for comparison in risks.comparisons.values())]
+    return tools
 
 
 async def risk_turn(index, state, writer, *, model_stream=codex_stream, emit_answer=True, gateway=None):
@@ -334,6 +356,11 @@ async def risk_turn(index, state, writer, *, model_stream=codex_stream, emit_ans
     class RiskHandler:
         max_tool_calls = tools.max_tool_calls
 
+        @property
+        def citation_sources(self):
+            endpoints = {change[key] for change in tools.changes for key in ("before", "after")}
+            return {**{sid: row for sid, row in tools.sources.items() if not endpoints or sid in endpoints}, **live.web.sources}
+
         def __getattr__(self, name):
             return getattr(tools, name)
 
@@ -352,8 +379,13 @@ async def risk_turn(index, state, writer, *, model_stream=codex_stream, emit_ans
     role_task = "This supervisor task requests risk_changes plus automatic post-filing risk context. Other workers own financial figures, calculations, filing drivers and broad news. Do not list other workers' outputs as missing." if state.get("worker_output") == "risk_changes" else "Direct Risk Summary task"
     prompt = (ROOT / "prompts/risk_summary.md").read_text(encoding="utf-8") + "\nAssigned task: " + role_task + "\n" + json.dumps({"question": assigned_question(state, "risk_changes"), "assigned_companies_only": state["companies"], "complete_sections": overview, "comparisons": comparisons, "missing": gaps, "quarterly": quarterly, "original_section_texts": full_texts, "amendment_scope_context_only": [s for s in tools.sources.values() if s["section"] == "amendment_scope"]}, ensure_ascii=False)
     prompt += "\nAutomatic post-filing risk checks: " + ("disabled by the request or comparison profile; use filing evidence only." if not live.enabled or live.prohibited else "enabled for EVERY registered finding, including unchanged, relocated and removed wording. record_risk_change automatically searches Tavily once per distinct finding and returns separate W context. Supply a concise live_query naming the risk subject and concrete event to investigate, without dates or site filters. Read its returned sources before report_outcome and the answer.")
+    prompt += ("\nAssigned request (answer this scope only): " + assigned_question(state, "risk_changes") +
+               "\nRespect the requested number of findings. If one material change is requested, register and explain ONE supported change, then report_outcome. "
+               "Prefer a materially rewritten risk with focused before/after paragraph IDs from risk_pairs. "
+               "Do not add extra classifications or cite entire sections for a focused wording change. "
+               "For added/removed language, the absent side still requires its complete section; inspect the whole section before asserting absence.")
     outcome, answer = OutcomeTools(RiskHandler()), ""
-    async with aclosing(model_stream(prompt, [*LIVE_TOOLS, OUTCOME_TOOL], outcome, agent="Risk Summary", reason="Compare original filing risks and check each registered finding through shared Tavily MCP")) as stream:
+    async with aclosing(model_stream(prompt, [*scoped_tools(tools), OUTCOME_TOOL], outcome, agent="Risk Summary", reason="Compare original filing risks and check each registered finding through shared Tavily MCP")) as stream:
         async for event in stream:
             if event["type"] == "token":
                 answer += event["data"]
@@ -361,6 +393,12 @@ async def risk_turn(index, state, writer, *, model_stream=codex_stream, emit_ans
                 writer(event)
     live.flush(writer)
     registered = {**tools.sources, **live.web.sources}
+    if tools.changes or not tools.comparisons:
+        repair_prompt = (ROOT / "prompts/risk_summary.md").read_text(encoding="utf-8") + "\nAssigned request: " + assigned_question(state, "risk_changes")
+        repaired = await repair_citations(answer, outcome.citation_sources, repair_prompt, model_stream, writer, agent="Risk Summary")
+        if repaired != answer and emit_answer:
+            writer({"type": "answer", "data": repaired})
+        answer = repaired
     answer, cited = checked_answer(answer, registered, writer if emit_answer else lambda e: None)
     if not cited & tools.sources.keys():
         raise ValueError("Risk Summary returned no registered citations")

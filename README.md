@@ -12,7 +12,8 @@ Rylan Wade's CSCI 599 Assignment 2. The [documentation map](docs/README.md) link
 
 | Question | What the application returns |
 | --- | --- |
-| Full company review (UI preset) | Selects AMD and FY2024–FY2025, then loads the tested question combining reported figures, checked growth/margins, filed drivers, a risk comparison, and a dated development. Select Research to run it. |
+| Company research brief (UI preset) | Selects NVIDIA and FY2024–FY2025 for revenue, checked growth, one filed driver, one risk-wording comparison, and one recent development. It exercises all five specialists. Select Research to run it. |
+| Full company review (UI preset) | Loads the longer AMD FY2024–FY2025 comparison, including gross profit and gross margins. |
 | What changed in Qualcomm's customer-concentration risks between FY2024 and FY2025? | A comparison of complete filing risk sections, with passages supporting the classifications and explicit comparison limits. |
 | Show AMD's FY2024 and FY2025 revenue and calculate growth. Use filings only. | Reported observations, a checked calculation, and an inspectable analysis bundle. |
 | Explain Qualcomm's revenue change, then research how outside commentators reacted. | Separate filing findings and outside reactions, with fiscal dates and the research window retained. |
@@ -73,6 +74,8 @@ uv run --locked uvicorn main:app --host 127.0.0.1 --port 8080
 
 Open `http://127.0.0.1:8080`. The page loads while the research engine initializes. Timeline and agent cards show invocations; citations open the source inspector; Stop cancels the active request. Collection and ingestion generate ignored `data/corpus/`, `data/financials/`, and `chroma_index/` directories. The source ZIP excludes those generated directories; setup rebuilds them from the tracked inventory.
 
+Existing cached installations need `uv run --locked python scripts/collect_sources.py collect --offline`, then `uv run --locked python scripts/research.py ingest` and an application restart after the `m2-v2` section-boundary correction. Fresh collection uses the corrected extractor. The [reliability report](docs/milestones/deployment/evidence/RELIABILITY_2026-10-25.md) records current answer checks and timings; full five-specialist reports take longer than a single news lookup.
+
 The API also accepts a bare question; company/year controls are optional:
 
 ```powershell
@@ -97,7 +100,7 @@ uv run --locked pytest -q tests
 uv run --locked python scripts/collect_sources.py verify
 ```
 
-Targeting `tests/` avoids collecting historical checkout copies under ignored `artifacts/`. Tests block default provider HTTP and Tavily acquisition. Source verification checks prepared originals and hashes. Recorded release checks include 408 passing tests, exact retrieval equivalence on 12 questions, browser streaming/routing/citation/Stop checks, and public filing, web, Quant, and concurrent requests. [Evaluation](docs/evaluation.md) separates fixtures, local subscription, Docker, hosted workers, and Cloud Run. Successful transport does not establish complete or correct answers to every query.
+Targeting `tests/` avoids collecting historical checkout copies under ignored `artifacts/`. Tests block default provider HTTP and Tavily acquisition. Source verification checks prepared originals and hashes. The reliability regression suite passes 420 tests and four subtests. Its source repair, live answer checks, browser verification, and held-out RAGAS rerun are recorded in the linked reliability report. Earlier release records retain their 408-test, retrieval-equivalence, streaming, cancellation, and concurrent-request baselines. [Evaluation](docs/evaluation.md) separates fixtures, local subscription, Docker, hosted workers, and Cloud Run. Successful transport does not establish complete or correct answers to every query.
 
 ### Static filing RAGAS
 

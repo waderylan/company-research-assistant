@@ -1,0 +1,282 @@
+{
+  "checked_at": "2026-10-25T18:40:26.504094+00:00",
+  "method": "Recorded structured judgments and pinned local embeddings; no model/API calls",
+  "verified_metric_values": 16,
+  "tolerance": 1e-06,
+  "checks": [
+    {
+      "cohort": "reliability_hosted_heldout",
+      "id": "ragas_holdout_01",
+      "metric": "context_recall",
+      "recorded": 1.0,
+      "recomputed": 1.0,
+      "attributed_reference_statements": 4,
+      "reference_statements": 4
+    },
+    {
+      "cohort": "reliability_hosted_heldout",
+      "id": "ragas_holdout_01",
+      "metric": "answer_relevancy",
+      "recorded": 0.882124369944636,
+      "recomputed": 0.8821244239807129,
+      "generated_questions": [
+        "What does AMD's FY2025 Q1 Form 10-Q disclose about the timing and terms of its ZT Systems acquisition and the status of the planned manufacturing-business sale?",
+        "What does AMD's FY2025 Q1 Form 10-Q disclose about the ZT Systems acquisition terms, its closing date relative to quarter-end, and the status of the manufacturing-business sale?",
+        "What does AMD's FY2025 Q1 Form 10-Q disclose about the timing and terms of its ZT Systems acquisition and the status of the manufacturing-business sale?"
+      ],
+      "cosine_similarities": [
+        0.8756553530693054,
+        0.8953078985214233,
+        0.8754099607467651
+      ],
+      "noncommittal": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "cohort": "reliability_hosted_heldout",
+      "id": "ragas_holdout_01",
+      "metric": "faithfulness",
+      "recorded": 1.0,
+      "recomputed": 1.0,
+      "supported_statements": 22,
+      "total_statements": 22,
+      "rejected_statements": []
+    },
+    {
+      "cohort": "reliability_hosted_heldout",
+      "id": "ragas_holdout_01",
+      "metric": "context_precision",
+      "recorded": 0.9999999999875,
+      "recomputed": 0.9999999999875,
+      "relevant_contexts": 8,
+      "retrieved_contexts": 9,
+      "verdicts": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "cohort": "reliability_hosted_heldout",
+      "id": "ragas_holdout_02",
+      "metric": "context_recall",
+      "recorded": 0.5,
+      "recomputed": 0.5,
+      "attributed_reference_statements": 2,
+      "reference_statements": 4
+    },
+    {
+      "cohort": "reliability_hosted_heldout",
+      "id": "ragas_holdout_02",
+      "metric": "answer_relevancy",
+      "recorded": 0.7448908747142856,
+      "recomputed": 0.7448908686637878,
+      "generated_questions": [
+        "What condition could cause Intel to pause or discontinue Intel 14A development, and what manufacturing and financial consequences could follow?",
+        "What condition could cause Intel to pause or discontinue Intel 14A development, and what manufacturing and financial consequences could follow?",
+        "Under what condition might Intel pause or discontinue Intel 14A development, and what manufacturing and financial consequences could follow?"
+      ],
+      "cosine_similarities": [
+        0.7402675747871399,
+        0.7402675747871399,
+        0.754137396812439
+      ],
+      "noncommittal": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "cohort": "reliability_hosted_heldout",
+      "id": "ragas_holdout_02",
+      "metric": "faithfulness",
+      "recorded": 0.8666666666666667,
+      "recomputed": 0.8666666666666667,
+      "supported_statements": 13,
+      "total_statements": 15,
+      "rejected_statements": [
+        {
+          "statement": "If Intel pauses or discontinues Intel 14A development, Intel may slow construction of new leading-edge fabrication facilities in Ohio.",
+          "reason": "The context says Intel has already further slowed Ohio construction while continuing Intel 14A development; it does not state this as a consequence conditional on a future pause or discontinuation.",
+          "verdict": 0
+        },
+        {
+          "statement": "If Intel pauses or discontinues Intel 14A development, Intel may reduce overall investment.",
+          "reason": "The context says Intel has already taken steps to reduce overall investment while remaining focused on development; it does not establish this proposed conditional consequence.",
+          "verdict": 0
+        }
+      ]
+    },
+    {
+      "cohort": "reliability_hosted_heldout",
+      "id": "ragas_holdout_02",
+      "metric": "context_precision",
+      "recorded": 0.7051587301469775,
+      "recomputed": 0.7051587301469775,
+      "relevant_contexts": 6,
+      "retrieved_contexts": 8,
+      "verdicts": [
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "cohort": "reliability_hosted_heldout",
+      "id": "ragas_holdout_03",
+      "metric": "context_recall",
+      "recorded": 1.0,
+      "recomputed": 1.0,
+      "attributed_reference_statements": 4,
+      "reference_statements": 4
+    },
+    {
+      "cohort": "reliability_hosted_heldout",
+      "id": "ragas_holdout_03",
+      "metric": "answer_relevancy",
+      "recorded": 0.8890112995073336,
+      "recomputed": 0.8890113830566406,
+      "generated_questions": [
+        "How does NVIDIA's definition of an indirect customer differ from Qualcomm's QTL licensee relationship in their FY2025 Form 10-K filings?",
+        "How does NVIDIA's definition of an indirect customer differ from Qualcomm's QTL licensee relationship in their FY2025 Form 10-K disclosures?",
+        "How does NVIDIA's definition of an indirect customer differ from Qualcomm's definition of a QTL licensee in their FY2025 Form 10-K filings?"
+      ],
+      "cosine_similarities": [
+        0.886139452457428,
+        0.8842715620994568,
+        0.8966230154037476
+      ],
+      "noncommittal": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "cohort": "reliability_hosted_heldout",
+      "id": "ragas_holdout_03",
+      "metric": "faithfulness",
+      "recorded": 0.9393939393939394,
+      "recomputed": 0.9393939393939394,
+      "supported_statements": 31,
+      "total_statements": 33,
+      "rejected_statements": [
+        {
+          "statement": "An NVIDIA indirect customer is an end-buyer acquiring NVIDIA products through a direct customer intermediary rather than directly from NVIDIA.",
+          "reason": "S4 supports purchasing through an intermediary but does not establish that every indirect customer is an end-buyer rather than another intermediary.",
+          "verdict": 0
+        },
+        {
+          "statement": "The NVIDIA indirect customer transaction is a sale of hardware or software products.",
+          "reason": "S4 states that indirect customers purchase products but does not identify those products as hardware or software; S2 does not connect software licensing to indirect customers.",
+          "verdict": 0
+        }
+      ]
+    },
+    {
+      "cohort": "reliability_hosted_heldout",
+      "id": "ragas_holdout_03",
+      "metric": "context_precision",
+      "recorded": 0.5225018037452726,
+      "recomputed": 0.5225018037452726,
+      "relevant_contexts": 8,
+      "retrieved_contexts": 12,
+      "verdicts": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "cohort": "reliability_hosted_heldout",
+      "id": "ragas_holdout_04",
+      "metric": "context_recall",
+      "recorded": 1.0,
+      "recomputed": 1.0,
+      "attributed_reference_statements": 5,
+      "reference_statements": 5
+    },
+    {
+      "cohort": "reliability_hosted_heldout",
+      "id": "ragas_holdout_04",
+      "metric": "answer_relevancy",
+      "recorded": 0.6868482642382467,
+      "recomputed": 0.6868483424186707,
+      "generated_questions": [
+        "What were NVIDIA’s fiscal 2024 reportable segment revenues, their year-over-year growth drivers, and the segment classification of Data Center?",
+        "What were NVIDIA’s fiscal 2024 reportable segment revenues, how did they change year over year, and what drove their growth?",
+        "What were NVIDIA’s fiscal 2024 reportable segment revenues and year-over-year growth drivers, and how was Data Center classified within its segments?"
+      ],
+      "cosine_similarities": [
+        0.7129952311515808,
+        0.6189920902252197,
+        0.7285574674606323
+      ],
+      "noncommittal": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "cohort": "reliability_hosted_heldout",
+      "id": "ragas_holdout_04",
+      "metric": "faithfulness",
+      "recorded": 0.9523809523809523,
+      "recomputed": 0.9523809523809523,
+      "supported_statements": 20,
+      "total_statements": 21,
+      "rejected_statements": [
+        {
+          "statement": "Data Center compute revenue grew 266 percent due to Hopper GPU shipments for large language model training and inference and generative AI applications.",
+          "reason": "The context reports Compute growth of 266 percent but separately reports Data Center compute revenue growth of 244 percent. It does not support assigning 266 percent specifically to Data Center compute revenue.",
+          "verdict": 0
+        }
+      ]
+    },
+    {
+      "cohort": "reliability_hosted_heldout",
+      "id": "ragas_holdout_04",
+      "metric": "context_precision",
+      "recorded": 0.99999999998,
+      "recomputed": 0.99999999998,
+      "relevant_contexts": 5,
+      "retrieved_contexts": 9,
+      "verdicts": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}

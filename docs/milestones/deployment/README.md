@@ -2,7 +2,11 @@
 
 Owner: Rylan Wade. The [milestone index](../README.md) owns status and order. The [README](../../../README.md#container-image-and-cloud-run) owns portable deployment commands; [evaluation](../../evaluation.md#cloud-run-deployment-2026-10-24) owns measured results. Recorded evidence below retains its original source and runtime identity.
 
-## Full company review preset follow-up
+## Agent and retrieval reliability follow-up (2026-10-25)
+
+The [reliability report](evidence/RELIABILITY_2026-10-25.md) records the AMD risk/tool failure, malformed Apple citations, three truncated NVIDIA MD&A sections, the corrected runtime/index identity, and bounded live-provider checks. Company research brief is the first UI example: a shorter NVIDIA request that still invokes all five specialists. The original AMD Full company review remains available. New measurements are separate from the earlier formal evaluation and startup baselines.
+
+## Original Full company review preset follow-up
 
 Source `1fb53df` is deployed as revision `csci599-a2-00007-9hp`, verified ready with 100% traffic. The Full company review example loads the existing AMD five-specialist question and selects AMD with FY2024–FY2025. It fills the form; the user selects Research to submit. Other presets preserve their existing scope behavior.
 

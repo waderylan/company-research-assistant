@@ -157,6 +157,10 @@ def ratio_coverage(sources: dict[str, dict], companies: list[str], years: list[i
 
 
 class QuantTools:
+    @property
+    def citation_sources(self):
+        return {**self.sources, **self.calculations}
+
     def __init__(self, sources, artifacts=None, *, request=None):
         self.sources = sources
         self.artifacts = artifacts or ArtifactStore()

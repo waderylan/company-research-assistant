@@ -1,0 +1,3448 @@
+{
+  "checked_at": "2026-10-25T18:39:33.027937+00:00",
+  "aggregation": "Unweighted per-question arithmetic means; valid n and unavailable counts reported. No failed metric becomes zero. p95 uses nearest rank. No population confidence claim.",
+  "cohorts": [
+    {
+      "name": "reliability_hosted_heldout",
+      "capture_sha256": "130ad9e1a9aa4c9ff1bf3c09e1b845477c86134ac11d08a0e1f7d7eaea47e946",
+      "scores_sha256": "291042ff945f5d526e3eff6cbab987b47deadb1b5e7296588191ddc6981cae94",
+      "dataset_sha256": "6475894df8b95f1253700196438e626c8bc13f8322751563c8601ec5cd99efd6",
+      "capture_runtime_hashes": {
+        "src/analysis_artifacts.py": "2e8d47e085053fd40c7bb71c397141618b931e770e491998f3193dc4ea0f608e",
+        "src/capabilities.py": "6e97c726937346becae98dd51b6fa43eaf4404c4a5c4f28c7be6f9bfe0ed4de3",
+        "src/citation_repair.py": "cd825f049d2d5ce3adef408082c09ba1e094813cc47cf46ec17f142d2a41002c",
+        "src/codex_model.py": "55e05a23ba90687242b3c4f99052b221253aecd18197b554d5c5965df70d3c89",
+        "src/codex_transport.py": "263fb4de22857bb5ea9a696e968718ea8eb266d04856b93f10ba416090d27386",
+        "src/current_developments.py": "2a8ae2e94b5723750dd429a3d2f4723ba791384bf4ac66112d2941868081ed2f",
+        "src/filing_financials.py": "da9b3ed23c4f4851d3aea2cee880f256ec9ff7ec134be9f07a4a0bf5161eeadf",
+        "src/filing_scope.py": "9db2340c535ab429ef2ae5bdf95d7530264e64daba48d36df0bbd32c07e62fe5",
+        "src/financial_data.py": "916ed5f0fc6f5f99fa55f45cda18e75cc58eaf0a06a052da676f37ef23a6a8a8",
+        "src/financial_workflow.py": "f43a388242d773078fdf513961721e64f5ea137036f9b45dc769f67c6a94998c",
+        "src/generation.py": "15b2d045aa3e1338c732ab39ac35fb5fc15cff0e7b08be60459ffa62d971c46e",
+        "src/generation_context.py": "cf45692a4018ed1bbcf1f7f6865e3d2960dcf2f1259743cec23649527623e33c",
+        "src/generation_tools.py": "73d0b71b1a612392773052ae01988534dd18764ea94699901696ac9c4a36ac3d",
+        "src/index_metadata.py": "2539efaa75f432548545d7740fc9fc805c46fc2aa8bf57962f1d5a0e78fafb48",
+        "src/live_mcp.py": "3def9116ac8be1c7887788a35809ffded9e6b824d7cbe2c306307d5604d73a07",
+        "src/provider_client.py": "87e60bf9ff0befeb4c0af34fbfb7f16b3c9720ea63abbedb30624c154b8aa7e1",
+        "src/provider_limits.py": "e1244f9316d6a5ad8168173d37459c7e78c80e420576f047426b146730bcae3e",
+        "src/provider_models.py": "307498a5320503e8201108113902d142313cc6c551dbd1f68160031b6d97397d",
+        "src/provider_policy.py": "08880351ee562607d14f74b9177e6d118629a862482972fd94ec6f707f7fce25",
+        "src/quant_analysis.py": "941ccbd3f4f95778d1919d4551fad72e8c996c9b3e3033b49e4f4f34200360eb",
+        "src/quant_runner.py": "b626d174dd2c22cc6b132ee6866b7b4ff088404dcabf5312ce6f096675f4d0ef",
+        "src/quant_workflow.py": "e6aec0cbce99116c16d882e817756d2e1447fcc5d64a1cc6c7bab48c78473c34",
+        "src/request_plan.py": "04abbbb5dc172072c790b09ae305baba7b113e292cbf8b5dacec22ab0d183b70",
+        "src/request_routing.py": "1974889000baf23e419fec1a011dbf3059fa97d9e939121fb2c49c98086cc04a",
+        "src/research_index.py": "3e8c492283a9a2c4e0e6f35a5f8065ca2b3fb33d87d3da2f2166fc1c5891eb31",
+        "src/research_workflow.py": "438dd6a9952002e1c51b61db69b589d8cea5da05c4c90ada5a6fb4376fbff28f",
+        "src/response_contract.py": "635b7cb2910e4ccd4cd13d33d755a2049299605bf9de3be043ebe8232a1e281f",
+        "src/risk_live.py": "704faa4002d0c53360702dc28643cb5bbc53ff04c57269b5613c390dedbb863b",
+        "src/risk_summary.py": "ed507afa2544115b3e30616c983d6bee64ad80c561669fd9c1329a946901ee30",
+        "src/source_collection.py": "fd21b54a3dcb1b67fe5e7f319753b82607f154efde116eb49c8dc9e69b929b98",
+        "src/source_inventory.py": "7016cc3a1340d45b3fbfd810f5cbef94e90642aa5d44f5d1eebc28209618022e",
+        "src/startup.py": "0f037cee028ebdb31dbc96c8e3c18c128bd4a8ab110cf7974530e5e642c21a40",
+        "src/supervisor.py": "9d2b9363490d7c45cff65fbc9b1bbad7bee28ea7057f9f48f9f2c74cb3769ab5",
+        "src/task_scope.py": "21d0db70fbbbb2e7eaab829efaae9fc64aadb334fca22f820940a6c6d4728bd4",
+        "src/tool_arguments.py": "602f0523bdc6e25b151a160ae712a456375e7c1fcbd7306e159c890d5e6a53e9",
+        "src/web_evidence.py": "788131ef5ae59a4cabb2706de547f3011d9f415eb3f307d94697fbfe0488b4ae",
+        "prompts/answer_coverage.md": "bfd38d9c33c272709714bc0f81be1ae5590535436465459e4c8e4b1c698e8bd8",
+        "prompts/current_developments.md": "ffac069f6f5365416acc6c12dfab0e99f2d281d3426529a2b50361517dcbaf13",
+        "prompts/filing_revenue_inputs.md": "61c86953a1d99250a3391a01a615e1225ac3010355c730e2e25a1d6980807cb9",
+        "prompts/filings_research.md": "119c72553b7087a2640e37dacda3c1ac573e5480618bf9980fd99095ec140eae",
+        "prompts/financial_data.md": "9fb86f2f87d5ee167644da5dedd516978251e154bff9c69c9b0ae4de3f5896ef",
+        "prompts/quant.md": "08d54c757d0133e4b88c746d81733074413fa24a6a0707b2f281a915161e936a",
+        "prompts/request_plan.md": "f42d996a345a2eab5edad847a9da5d484ff691213588e82dd455d56ec43b85d1",
+        "prompts/risk_summary.md": "1d60a944355a436898de63ffc0b11f94ca679e8b1607bae16de178066094f209",
+        "prompts/web_only.md": "491b80c16b942b4a50f8c0c12c5d5be7b34d4b71822902c86c88bd70bad5db32"
+      },
+      "runtime_unchanged": true,
+      "evaluator": {
+        "adapter": "codex-ragas-v2",
+        "versions": {
+          "ragas": "0.4.3",
+          "langchain-community": "0.4.1",
+          "langchain-core": "1.6.10",
+          "chromadb": "1.5.9",
+          "onnxruntime": "1.31.0",
+          "pydantic": "2.14.1"
+        },
+        "evaluator_hashes": {
+          "evaluate_ragas.py": "e1eb6102505a8409a2f0f67a232cc0fae4ea2ec543313207b9e650a415e4844d",
+          "ragas_support.py": "9f5ef08efc388a6327fe83bbcee364077f03bfd7a0d0756158bf5a1d96b73ec7"
+        },
+        "context_format": "metadata-v2: actual observed source metadata plus widest observed text; no reference metadata",
+        "context_policy": "All unique model-visible chunks in first-seen adaptive retrieval order; inspected context replaces its chunk text; no reference injection",
+        "judge": "Codex subscription / gpt-6.1-sol",
+        "embedding": {
+          "schema": 1,
+          "model": "all-MiniLM-L6-v2",
+          "dimensions": 384,
+          "artifact_sha256": "913d7300ceae3b2dbc2c50d1de4baacab4be7b9380491c27fab7418616a16ec3",
+          "tokens": 220,
+          "overlap": 40,
+          "distance": "cosine"
+        },
+        "reference_errata": {
+          "schema_version": 1,
+          "checked_at": "2026-10-22T17:17:12.675339+00:00",
+          "corrections": [
+            {
+              "id": "ragas_holdout_04",
+              "original_reference_sha256": "6e24325964dd3f4338abad44f1b0a1020b5cd81855223f791a069e421fff85aa",
+              "corrected_reference": "The FY2024 table reports revenue of $47,405 million for Compute & Networking and $13,517 million for Graphics. Compute & Networking includes the Data Center accelerated-computing platform, networking and other platforms/software. Graphics includes GeForce gaming/PC products and enterprise workstation/visual-computing products. NVIDIA identifies two operating segments. Its Data Center accelerated-computing platform is included in Compute & Networking; Data Center is not a third reportable segment.",
+              "corrected_reference_sha256": "e60273cdc3f8d84c19652729f37b3d90314b088061d188b4e287ec09e853a58b",
+              "source_context_ids": [
+                "ragas_holdout_04-e2",
+                "ragas_holdout_04-e3"
+              ],
+              "reason": "The original final clause could be read as putting the entire specialized-market Data Center revenue category inside one reportable segment. The verified Note17 wording places the Data Center accelerated-computing platform in Compute & Networking, and the filing separately identifies two operating segments. The correction narrows only this clause to those source-backed claims; it does not change the segment values, questions, expected facts, evidence spans, source text, model answers or original dataset.",
+              "source_evidence": [
+                {
+                  "context_id": "ragas_holdout_04-e2",
+                  "document_id": "nvda-0001045810-24-000029",
+                  "start": 429812,
+                  "end": 430614,
+                  "text_sha256": "9dbd28137c1abc09dafa4be53514fe4ab9508be9a74c50d5deb2b81e84380098",
+                  "span_sha256": "5a383622657930d5c3a646bde4201ed4b0e3ff5f218f034e048395f9133a7b50",
+                  "text": "The Compute & Networking segment includes our Data Center accelerated computing platform; networking; automotive artificial intelligence, or AI, Cockpit,\nautonomous driving development agreements, and autonomous vehicle solutions; electric vehicle computing platforms; Jetson for robotics and other embedded\nplatforms; NVIDIA AI Enterprise and other software; and DGX Cloud.\n\nThe Graphics segment includes GeForce GPUs for gaming and PCs, the GeForce NOW game streaming service and related infrastructure, and solutions for\ngaming platforms; Quadro/NVIDIA RTX GPUs for enterprise workstation graphics; virtual GPU software for cloud-based visual and virtual computing; automotive\nplatforms for infotainment systems; and Omniverse Enterprise software for building and operating 3D internet applications."
+                },
+                {
+                  "context_id": "ragas_holdout_04-e3",
+                  "document_id": "nvda-0001045810-24-000029",
+                  "start": 190945,
+                  "end": 191168,
+                  "text_sha256": "9dbd28137c1abc09dafa4be53514fe4ab9508be9a74c50d5deb2b81e84380098",
+                  "span_sha256": "0147de6641e5c900e3fc99043999c237c4be2fdb04e477ce14b1e3b6c9b4a9b6",
+                  "text": "Our two operating segments are \"Compute & Networking\" and \"Graphics.\" Refer to Note 17 of the Notes to the Consolidated Financial Statements in Part IV,\nItem 15 of this Annual Report on Form 10-K for additional information."
+                }
+              ],
+              "provenance": {
+                "dataset_path": "artifacts/ragas/heldout-sealed.json",
+                "dataset_sha256": "6475894df8b95f1253700196438e626c8bc13f8322751563c8601ec5cd99efd6",
+                "source_manifest_sha256": "a5fe98fbfe015981a61eb2bffa4c65deb4ec72e7841772da7932d003d502cffa",
+                "source_form": "10-K",
+                "source_filed": "2024-02-21",
+                "source_period_end": "2024-01-28",
+                "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm",
+                "review_stage": "Post-freeze independent reference/source audit; applies transparently to reference-based scoring for either provider, not product generation or answer-specific tuning."
+              }
+            }
+          ]
+        },
+        "reference_errata_sha256": "3c4cb5512df382698a82447f07bb2c85be04bb0fce9906b058a5c41990453f2c"
+      },
+      "summary": {
+        "requests": 4,
+        "scored_requests": 4,
+        "partial": 0,
+        "capture_errors": 0,
+        "metrics": {
+          "faithfulness": {
+            "n": 4,
+            "unavailable": 0,
+            "mean": 0.9396103896103896,
+            "median": 0.9458874458874459,
+            "min": 0.8666666666666667,
+            "max": 1.0,
+            "sample_sd": 0.055168909976763277,
+            "p95_nearest_rank": 1.0
+          },
+          "answer_relevancy": {
+            "n": 4,
+            "unavailable": 0,
+            "mean": 0.8007187021011255,
+            "median": 0.8135076223294608,
+            "min": 0.6868482642382467,
+            "max": 0.8890112995073336,
+            "sample_sd": 0.10083929201721789,
+            "p95_nearest_rank": 0.8890112995073336
+          },
+          "context_precision": {
+            "n": 4,
+            "unavailable": 0,
+            "mean": 0.8069151334649375,
+            "median": 0.8525793650634887,
+            "min": 0.5225018037452726,
+            "max": 0.9999999999875,
+            "sample_sd": 0.23509490218179938,
+            "p95_nearest_rank": 0.9999999999875
+          },
+          "context_recall": {
+            "n": 4,
+            "unavailable": 0,
+            "mean": 0.875,
+            "median": 1.0,
+            "min": 0.5,
+            "max": 1.0,
+            "sample_sd": 0.25,
+            "p95_nearest_rank": 1.0
+          }
+        },
+        "timing": {
+          "total_seconds": {
+            "n": 4,
+            "unavailable": 0,
+            "mean": 13.894,
+            "median": 13.7525,
+            "min": 10.138,
+            "max": 17.933,
+            "sample_sd": 3.532525725313264,
+            "p95_nearest_rank": 17.933
+          },
+          "retrieval_seconds": {
+            "n": 4,
+            "unavailable": 0,
+            "mean": 0.9722500000000001,
+            "median": 1.0345,
+            "min": 0.597,
+            "max": 1.223,
+            "sample_sd": 0.28145973661135504,
+            "p95_nearest_rank": 1.223
+          },
+          "model_wait_seconds_excluding_tools": {
+            "n": 4,
+            "unavailable": 0,
+            "mean": 12.9125,
+            "median": 12.831,
+            "min": 9.213,
+            "max": 16.775,
+            "sample_sd": 3.3372193514960924,
+            "p95_nearest_rank": 16.775
+          },
+          "answer_token_ttft_seconds": {
+            "n": 4,
+            "unavailable": 0,
+            "mean": 9.567499999999999,
+            "median": 10.528500000000001,
+            "min": 4.359,
+            "max": 12.854,
+            "sample_sd": 4.093092433193595,
+            "p95_nearest_rank": 12.854
+          }
+        },
+        "model_visible_contexts": 38,
+        "judge_calls": {
+          "recorded": 62,
+          "cache_hits": 0,
+          "new_calls": 62
+        },
+        "api_cost_estimate_usd": "0.00669494",
+        "api_cost_missing_rounds": 0,
+        "direct_generation_api_calls": 15,
+        "serving_models": [
+          [
+            "nebius",
+            "deepseek-ai/DeepSeek-V4-Flash-0731"
+          ],
+          [
+            "nvidia",
+            "nvidia/nemotron-3.5-super-vl-120b-a12b"
+          ]
+        ]
+      },
+      "cases": [
+        {
+          "id": "ragas_holdout_01",
+          "cohort": "reliability_hosted_heldout",
+          "question": "Explain how AMD's FY2025 Q1 filing describes the ZT Systems acquisition and its intended manufacturing-business disposition. Does this show the acquisition closed within the reported quarter, and had the manufacturing sale already been completed? Use only the local filing corpus; do not browse.",
+          "answer": "AMD's FY2025 Q1 Form 10-Q (period ended March 29, 2025) describes the ZT Systems acquisition in Note 14 - Subsequent Events and in the MD&A. The filing states that on March 31, 2025, AMD completed the acquisition of ZT Group Int'l Inc. (ZT Systems) to accelerate the end-to-end design and deployment of AMD-powered AI infrastructure for the cloud [S2]. At closing, AMD paid $3.375 billion in cash, subject to certain purchase price adjustments, and issued 8,335,849 shares of common stock [S2][S4]. The company may pay an additional $300 million in cash and issue up to 740,961 shares if certain conditions are met following closing [S2][S8]. The same disclosures appear in the MD&A liquidity section [S4][S6][S8] and in risk factor discussion confirming the March 31, 2025 completion [S7].\n\nRegarding the acquisition closing within the reported quarter: the 10-Q's fiscal quarter ended March 29, 2025, while the acquisition closed on March 31, 2025 [S2]. The filing records this in Note 14 - Subsequent Events, meaning the closing occurred after the quarter-end balance sheet date but within the subsequent-events disclosure window [S2].\n\nRegarding the manufacturing-business disposition: the filing states AMD is \"actively seeking a strategic partner to acquire ZT Systems' manufacturing business\" [S2][S4][S6][S8]. The risk factors similarly state AMD is \"seeking a strategic partner\" and acknowledges it \"may not be able to sell the business on a timely basis, on acceptable terms, or at all\" [S5]. The filing therefore shows the manufacturing sale had not been completed as of the 10-Q filing date; only the search for a buyer was underway [S5][S2].",
+          "partial": false,
+          "capture_error": null,
+          "score_status": "scored",
+          "metrics": {
+            "context_recall": {
+              "value": 1.0,
+              "status": "scored",
+              "reason": null,
+              "seconds": 25.218
+            },
+            "answer_relevancy": {
+              "value": 0.882124369944636,
+              "status": "scored",
+              "reason": null,
+              "seconds": 43.036
+            },
+            "faithfulness": {
+              "value": 1.0,
+              "status": "scored",
+              "reason": null,
+              "seconds": 52.956
+            },
+            "context_precision": {
+              "value": 0.9999999999875,
+              "status": "scored",
+              "reason": null,
+              "seconds": 91.296
+            }
+          },
+          "timing": {
+            "total_seconds": 15.62,
+            "answer_token_ttft_seconds": 12.854,
+            "retrieval_seconds": 1.223,
+            "model_stream_seconds_including_tools": 14.701,
+            "model_wait_seconds_excluding_tools": 14.379,
+            "tool_handler_seconds": 0.322
+          },
+          "provider_routes": [
+            {
+              "node": "provider_route",
+              "agent": "Filings Research",
+              "request_id": "131009be91df42149ec73c0b182a79b0",
+              "activity_id": "direct",
+              "invocation_id": "c41e2233d9eb483dbb7f776ea67cdbe9",
+              "round": 0,
+              "provider": "nvidia",
+              "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+              "publisher": "NVIDIA",
+              "rule": "grounded_synthesis",
+              "reason": "Cost: a direct single-company, single-year filing fact on the free model; Historical filing research using local evidence",
+              "context_limit": 1048576,
+              "policy": "m11-v3",
+              "task_context": {
+                "request_id": "131009be91df42149ec73c0b182a79b0",
+                "activity_id": "direct",
+                "phase": "worker",
+                "companies": 1,
+                "years": 1,
+                "output": "",
+                "evidence_kinds": [],
+                "source_conflict": false
+              },
+              "input_token_bound": 17461,
+              "max_output_tokens": 4096,
+              "maximum_cost_usd": "0",
+              "queue_seconds": 0.011
+            },
+            {
+              "node": "provider_route",
+              "agent": "Filings Research",
+              "request_id": "131009be91df42149ec73c0b182a79b0",
+              "activity_id": "direct",
+              "invocation_id": "c41e2233d9eb483dbb7f776ea67cdbe9",
+              "round": 1,
+              "provider": "nebius",
+              "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+              "publisher": "DeepSeek",
+              "rule": "provider_recovery",
+              "reason": "NVIDIA unavailable or rate limited; route to DeepSeek; Historical filing research using local evidence",
+              "context_limit": 1024000,
+              "policy": "m11-v3",
+              "task_context": {
+                "request_id": "131009be91df42149ec73c0b182a79b0",
+                "activity_id": "direct",
+                "phase": "worker",
+                "companies": 1,
+                "years": 1,
+                "output": "",
+                "evidence_kinds": [],
+                "source_conflict": false
+              },
+              "input_token_bound": 17371,
+              "max_output_tokens": 32768,
+              "maximum_cost_usd": "0.01160698",
+              "queue_seconds": 0.008
+            },
+            {
+              "node": "provider_route",
+              "agent": "Filings Research",
+              "request_id": "131009be91df42149ec73c0b182a79b0",
+              "activity_id": "direct",
+              "invocation_id": "c41e2233d9eb483dbb7f776ea67cdbe9",
+              "round": 2,
+              "provider": "nebius",
+              "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+              "publisher": "DeepSeek",
+              "rule": "provider_recovery",
+              "reason": "NVIDIA unavailable or rate limited; route to DeepSeek; Historical filing research using local evidence",
+              "context_limit": 1024000,
+              "policy": "m11-v3",
+              "task_context": {
+                "request_id": "131009be91df42149ec73c0b182a79b0",
+                "activity_id": "direct",
+                "phase": "worker",
+                "companies": 1,
+                "years": 1,
+                "output": "",
+                "evidence_kinds": [],
+                "source_conflict": false
+              },
+              "input_token_bound": 29377,
+              "max_output_tokens": 32768,
+              "maximum_cost_usd": "0.01328782",
+              "queue_seconds": 0.009
+            },
+            {
+              "node": "provider_route",
+              "agent": "Filings Research",
+              "request_id": "131009be91df42149ec73c0b182a79b0",
+              "activity_id": "direct",
+              "invocation_id": "c41e2233d9eb483dbb7f776ea67cdbe9",
+              "round": 3,
+              "provider": "nebius",
+              "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+              "publisher": "DeepSeek",
+              "rule": "provider_recovery",
+              "reason": "NVIDIA unavailable or rate limited; route to DeepSeek; Historical filing research using local evidence",
+              "context_limit": 1024000,
+              "policy": "m11-v3",
+              "task_context": {
+                "request_id": "131009be91df42149ec73c0b182a79b0",
+                "activity_id": "direct",
+                "phase": "worker",
+                "companies": 1,
+                "years": 1,
+                "output": "",
+                "evidence_kinds": [],
+                "source_conflict": false
+              },
+              "input_token_bound": 28644,
+              "max_output_tokens": 32768,
+              "maximum_cost_usd": "0.01318520",
+              "queue_seconds": 0.008
+            }
+          ],
+          "provider_usage": [
+            {
+              "node": "provider_usage",
+              "agent": "Filings Research",
+              "activity_id": "direct",
+              "invocation_id": "c41e2233d9eb483dbb7f776ea67cdbe9",
+              "provider": "nebius",
+              "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+              "round": 1,
+              "usage": {
+                "prompt_tokens": 3921,
+                "total_tokens": 4513,
+                "completion_tokens": 592,
+                "completion_tokens_details": {
+                  "reasoning_tokens": 505
+                },
+                "prompt_tokens_details": null,
+                "prompt_cache_hit_tokens": 0,
+                "prompt_cache_miss_tokens": 3921,
+                "reasoning_tokens": 505
+              },
+              "cost_usd": "0.00071470",
+              "cost_basis": "token estimate",
+              "request_seconds": 6.021,
+              "answer_ttft_seconds": null,
+              "total_seconds": 6.438
+            },
+            {
+              "node": "provider_usage",
+              "agent": "Filings Research",
+              "activity_id": "direct",
+              "invocation_id": "c41e2233d9eb483dbb7f776ea67cdbe9",
+              "provider": "nebius",
+              "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+              "round": 2,
+              "usage": {
+                "prompt_tokens": 7193,
+                "total_tokens": 7519,
+                "completion_tokens": 326,
+                "completion_tokens_details": {
+                  "reasoning_tokens": 265
+                },
+                "prompt_tokens_details": {
+                  "cached_tokens": 3840
+                },
+                "prompt_cache_hit_tokens": 3840,
+                "prompt_cache_miss_tokens": 3353,
+                "reasoning_tokens": 265
+              },
+              "cost_usd": "0.00109830",
+              "cost_basis": "token estimate",
+              "request_seconds": 3.693,
+              "answer_ttft_seconds": null,
+              "total_seconds": 10.471
+            },
+            {
+              "node": "provider_usage",
+              "agent": "Filings Research",
+              "activity_id": "direct",
+              "invocation_id": "c41e2233d9eb483dbb7f776ea67cdbe9",
+              "provider": "nebius",
+              "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+              "round": 3,
+              "usage": {
+                "prompt_tokens": 6732,
+                "total_tokens": 7130,
+                "completion_tokens": 398,
+                "completion_tokens_details": {
+                  "reasoning_tokens": 1
+                },
+                "prompt_tokens_details": null,
+                "prompt_cache_hit_tokens": 0,
+                "prompt_cache_miss_tokens": 6732,
+                "reasoning_tokens": 1
+              },
+              "cost_usd": "0.00105392",
+              "cost_basis": "token estimate",
+              "request_seconds": 4.203,
+              "answer_ttft_seconds": 11.953,
+              "total_seconds": 14.689
+            }
+          ],
+          "token_usage": "reported below",
+          "api_cost_estimate_usd": "0.00286692",
+          "api_cost_missing_rounds": 0,
+          "contexts": [
+            {
+              "chunk_id": "218ad35bad0d18df5fa19ab58ab439524052512e81c7af80ea681237de59549d",
+              "source_id": "S1",
+              "document_id": "amd-0000002488-25-000047",
+              "company": "AMD",
+              "fiscal_year": 2025,
+              "form": "10-Q",
+              "version": "original",
+              "period_end": "2025-03-29",
+              "start": 48935,
+              "end": 49924,
+              "context_start": null,
+              "first_seen_rank": 1,
+              "text_sha256": "80bdc02b7dbca846a5bc0bdd8ec4f0853a28d62d3c8ff063f6867213e01debce",
+              "model_visible_text_sha256": "5df670dde56ea3863ac3dabdfe8c599e6709c695cadc3280267905b0b781eca3"
+            },
+            {
+              "chunk_id": "3a616954bbce230e83cf6608ba643b41ffb36437d8a4f2c7648481d687926788",
+              "source_id": "S2",
+              "document_id": "amd-0000002488-25-000047",
+              "company": "AMD",
+              "fiscal_year": 2025,
+              "form": "10-Q",
+              "version": "original",
+              "period_end": "2025-03-29",
+              "start": 44110,
+              "end": 45128,
+              "context_start": null,
+              "first_seen_rank": 2,
+              "text_sha256": "80bdc02b7dbca846a5bc0bdd8ec4f0853a28d62d3c8ff063f6867213e01debce",
+              "model_visible_text_sha256": "d279c274847b47b822613af07bafa7dd7ef7184792b79f3d711736bbec86e0d0"
+            },
+            {
+              "chunk_id": "22ca54eb1d16221a386659e0aa3780e4dbfd0d9dcba272c9bd315146343b764e",
+              "source_id": "S3",
+              "document_id": "amd-0000002488-25-000047",
+              "company": "AMD",
+              "fiscal_year": 2025,
+              "form": "10-Q",
+              "version": "original",
+              "period_end": "2025-03-29",
+              "start": 47934,
+              "end": 49102,
+              "context_start": null,
+              "first_seen_rank": 3,
+              "text_sha256": "80bdc02b7dbca846a5bc0bdd8ec4f0853a28d62d3c8ff063f6867213e01debce",
+              "model_visible_text_sha256": "46c5234022fcb5c29ba37824a835a34d5a272e3978ad50af1f1f75fd76dd6ef1"
+            },
+            {
+              "chunk_id": "fb7210649f03c9c8a5f2c784fe89ee8e4e84060b758f1b4c0364dde3addb7fcf",
+              "source_id": "S4",
+              "document_id": "amd-0000002488-25-000047",
+              "company": "AMD",
+              "fiscal_year": 2025,
+              "form": "10-Q",
+              "version": "original",
+              "period_end": "2025-03-29",
+              "start": 66605,
+              "end": 67598,
+              "context_start": null,
+              "first_seen_rank": 4,
+              "text_sha256": "80bdc02b7dbca846a5bc0bdd8ec4f0853a28d62d3c8ff063f6867213e01debce",
+              "model_visible_text_sha256": "18776509cc6978d194aaab7528014fcb5b3328e4402e933591ee9bfcb3097cec"
+            },
+            {
+              "chunk_id": "d6b3c35357395215534d727b4eb16f1147e589055e95ae7755a2c237750ec818",
+              "source_id": "S5",
+              "document_id": "amd-0000002488-25-000047",
+              "company": "AMD",
+              "fiscal_year": 2025,
+              "form": "10-Q",
+              "version": "original",
+              "period_end": "2025-03-29",
+              "start": 190169,
+              "end": 191333,
+              "context_start": null,
+              "first_seen_rank": 5,
+              "text_sha256": "80bdc02b7dbca846a5bc0bdd8ec4f0853a28d62d3c8ff063f6867213e01debce",
+              "model_visible_text_sha256": "7935570b885f80bd02239e8c5a5e50c51ad13e001e17b8b8563bf27d98d2c453"
+            },
+            {
+              "chunk_id": "a5eb4c2394e296a4e3d4af5fe46367a00ea1270b67bb12d53dd701669eab5694",
+              "source_id": "S6",
+              "document_id": "amd-0000002488-25-000047",
+              "company": "AMD",
+              "fiscal_year": 2025,
+              "form": "10-Q",
+              "version": "original",
+              "period_end": "2025-03-29",
+              "start": 67414,
+              "end": 68578,
+              "context_start": null,
+              "first_seen_rank": 6,
+              "text_sha256": "80bdc02b7dbca846a5bc0bdd8ec4f0853a28d62d3c8ff063f6867213e01debce",
+              "model_visible_text_sha256": "72e1225679458f82ae6be2487f6fffc826a09afe3e8676fa3db5f73f638bd3c0"
+            },
+            {
+              "chunk_id": "b2dc5c0d23198c93ee7d13f13bfa55001b206f0ded1d0cc6ea2b347d4f080c64",
+              "source_id": "S7",
+              "document_id": "amd-0000002488-25-000047",
+              "company": "AMD",
+              "fiscal_year": 2025,
+              "form": "10-Q",
+              "version": "original",
+              "period_end": "2025-03-29",
+              "start": 184214,
+              "end": 185414,
+              "context_start": null,
+              "first_seen_rank": 7,
+              "text_sha256": "80bdc02b7dbca846a5bc0bdd8ec4f0853a28d62d3c8ff063f6867213e01debce",
+              "model_visible_text_sha256": "244cd6ee61fdd51337486efd41d310b98b8c5e5c7215df2218acfbfdbfc8ab25"
+            },
+            {
+              "chunk_id": "aee9016373668ba1d1d0ad4acc05576eba440d5f3947bc2d11249296dba2c9d7",
+              "source_id": "S8",
+              "document_id": "amd-0000002488-25-000047",
+              "company": "AMD",
+              "fiscal_year": 2025,
+              "form": "10-Q",
+              "version": "original",
+              "period_end": "2025-03-29",
+              "start": 53840,
+              "end": 54835,
+              "context_start": null,
+              "first_seen_rank": 8,
+              "text_sha256": "80bdc02b7dbca846a5bc0bdd8ec4f0853a28d62d3c8ff063f6867213e01debce",
+              "model_visible_text_sha256": "5839f5555921ff67963a3a42b6606e7edc025a71964f761a8be91be2751c22ee"
+            },
+            {
+              "chunk_id": "90f8326290da8c3c4ea510492b0de9a04fe8b6c8f9ed2d56e34d12a10023d450",
+              "source_id": "S9",
+              "document_id": "amd-0000002488-25-000047",
+              "company": "AMD",
+              "fiscal_year": 2025,
+              "form": "10-Q",
+              "version": "original",
+              "period_end": "2025-03-29",
+              "start": 185195,
+              "end": 186515,
+              "context_start": null,
+              "first_seen_rank": 9,
+              "text_sha256": "80bdc02b7dbca846a5bc0bdd8ec4f0853a28d62d3c8ff063f6867213e01debce",
+              "model_visible_text_sha256": "47fcfd46e3dfb67bf71d269f6e5f9b5d5dad3f9c71f513f2fe1e0b8104a37295"
+            }
+          ]
+        },
+        {
+          "id": "ragas_holdout_02",
+          "cohort": "reliability_hosted_heldout",
+          "question": "What does Intel's FY2025 second-quarter filing say about the condition for continuing Intel 14A development? Explain the potential manufacturing consequences without treating a conditional plan as an already completed cancellation. Use only the local filing corpus; do not browse.",
+          "answer": "Intel's FY2025 Q2 Form 10-Q says Intel 14A development may continue only if Intel secures a significant external foundry customer for Intel 14A. If Intel is unable to do so, it may pause or discontinue development of Intel 14A and subsequent next-generation leading-edge process technologies [S5]. This is a conditional risk, not a completed cancellation: Intel says it remains focused on continued development of Intel 14A and securing such a customer [S6].\n\nIf Intel pauses or discontinues Intel 14A, manufacturing consequences include: slowing construction of new leading-edge fabrication facilities in Ohio and reducing overall investment [S6]; dependence on third-party foundries over time, particularly TSMC, with no long-term TSMC contract [S6]; potential loss of eligibility for government incentives and possible repayment of amounts already received [S4]; and potential substantial additional payments under SCIP arrangements with Brookfield and Apollo if Intel cannot satisfy construction or wafer demand and purchase commitments [S4]. Intel also notes any pause or discontinuation may be effectively irreversible given decades of investment in R&D, talent, intellectual property, facilities, and technical know-how [S8]. Intel's prospects for securing a significant external foundry customer for Intel 14A are uncertain [S6].",
+          "partial": false,
+          "capture_error": null,
+          "score_status": "scored",
+          "metrics": {
+            "context_recall": {
+              "value": 0.5,
+              "status": "scored",
+              "reason": null,
+              "seconds": 25.803
+            },
+            "answer_relevancy": {
+              "value": 0.7448908747142856,
+              "status": "scored",
+              "reason": null,
+              "seconds": 35.58
+            },
+            "faithfulness": {
+              "value": 0.8666666666666667,
+              "status": "scored",
+              "reason": null,
+              "seconds": 49.241
+            },
+            "context_precision": {
+              "value": 0.7051587301469775,
+              "status": "scored",
+              "reason": null,
+              "seconds": 91.614
+            }
+          },
+          "timing": {
+            "total_seconds": 10.138,
+            "answer_token_ttft_seconds": 8.239,
+            "retrieval_seconds": 0.92,
+            "model_stream_seconds_including_tools": 9.804,
+            "model_wait_seconds_excluding_tools": 9.213,
+            "tool_handler_seconds": 0.591
+          },
+          "provider_routes": [
+            {
+              "node": "provider_route",
+              "agent": "Filings Research",
+              "request_id": "a18ff6ba79cc435bb724bc183a82ae04",
+              "activity_id": "direct",
+              "invocation_id": "c04057d8a4f04eab9a9ccb5ae598dce8",
+              "round": 0,
+              "provider": "nvidia",
+              "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+              "publisher": "NVIDIA",
+              "rule": "grounded_synthesis",
+              "reason": "Cost: a direct single-company, single-year filing fact on the free model; Historical filing research using local evidence",
+              "context_limit": 1048576,
+              "policy": "m11-v3",
+              "task_context": {
+                "request_id": "a18ff6ba79cc435bb724bc183a82ae04",
+                "activity_id": "direct",
+                "phase": "worker",
+                "companies": 1,
+                "years": 1,
+                "output": "",
+                "evidence_kinds": [],
+                "source_conflict": false
+              },
+              "input_token_bound": 17989,
+              "max_output_tokens": 4096,
+              "maximum_cost_usd": "0",
+              "queue_seconds": 0.008
+            },
+            {
+              "node": "provider_route",
+              "agent": "Filings Research",
+              "request_id": "a18ff6ba79cc435bb724bc183a82ae04",
+              "activity_id": "direct",
+              "invocation_id": "c04057d8a4f04eab9a9ccb5ae598dce8",
+              "round": 1,
+              "provider": "nvidia",
+              "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+              "publisher": "NVIDIA",
+              "rule": "grounded_synthesis",
+              "reason": "Cost: a direct single-company, single-year filing fact on the free model; Historical filing research using local evidence",
+              "context_limit": 1048576,
+              "policy": "m11-v3",
+              "task_context": {
+                "request_id": "a18ff6ba79cc435bb724bc183a82ae04",
+                "activity_id": "direct",
+                "phase": "worker",
+                "companies": 1,
+                "years": 1,
+                "output": "",
+                "evidence_kinds": [],
+                "source_conflict": false
+              },
+              "input_token_bound": 19055,
+              "max_output_tokens": 4096,
+              "maximum_cost_usd": "0",
+              "queue_seconds": 0.006
+            },
+            {
+              "node": "provider_route",
+              "agent": "Filings Research",
+              "request_id": "a18ff6ba79cc435bb724bc183a82ae04",
+              "activity_id": "direct",
+              "invocation_id": "c04057d8a4f04eab9a9ccb5ae598dce8",
+              "round": 2,
+              "provider": "nvidia",
+              "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+              "publisher": "NVIDIA",
+              "rule": "grounded_synthesis",
+              "reason": "Cost: a direct single-company, single-year filing fact on the free model; Historical filing research using local evidence",
+              "context_limit": 1048576,
+              "policy": "m11-v3",
+              "task_context": {
+                "request_id": "a18ff6ba79cc435bb724bc183a82ae04",
+                "activity_id": "direct",
+                "phase": "worker",
+                "companies": 1,
+                "years": 1,
+                "output": "",
+                "evidence_kinds": [],
+                "source_conflict": false
+              },
+              "input_token_bound": 30598,
+              "max_output_tokens": 4096,
+              "maximum_cost_usd": "0",
+              "queue_seconds": 0.009
+            },
+            {
+              "node": "provider_route",
+              "agent": "Filings Research",
+              "request_id": "a18ff6ba79cc435bb724bc183a82ae04",
+              "activity_id": "direct",
+              "invocation_id": "c04057d8a4f04eab9a9ccb5ae598dce8",
+              "round": 3,
+              "provider": "nvidia",
+              "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+              "publisher": "NVIDIA",
+              "rule": "grounded_synthesis",
+              "reason": "Cost: a direct single-company, single-year filing fact on the free model; Historical filing research using local evidence",
+              "context_limit": 1048576,
+              "policy": "m11-v3",
+              "task_context": {
+                "request_id": "a18ff6ba79cc435bb724bc183a82ae04",
+                "activity_id": "direct",
+                "phase": "worker",
+                "companies": 1,
+                "years": 1,
+                "output": "",
+                "evidence_kinds": [],
+                "source_conflict": false
+              },
+              "input_token_bound": 35503,
+              "max_output_tokens": 4096,
+              "maximum_cost_usd": "0",
+              "queue_seconds": 0.007
+            },
+            {
+              "node": "provider_route",
+              "agent": "Filings Research",
+              "request_id": "a18ff6ba79cc435bb724bc183a82ae04",
+              "activity_id": "direct",
+              "invocation_id": "c04057d8a4f04eab9a9ccb5ae598dce8",
+              "round": 4,
+              "provider": "nvidia",
+              "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+              "publisher": "NVIDIA",
+              "rule": "grounded_synthesis",
+              "reason": "Cost: a direct single-company, single-year filing fact on the free model; Historical filing research using local evidence",
+              "context_limit": 1048576,
+              "policy": "m11-v3",
+              "task_context": {
+                "request_id": "a18ff6ba79cc435bb724bc183a82ae04",
+                "activity_id": "direct",
+                "phase": "worker",
+                "companies": 1,
+                "years": 1,
+                "output": "",
+                "evidence_kinds": [],
+                "source_conflict": false
+              },
+              "input_token_bound": 40596,
+              "max_output_tokens": 4096,
+              "maximum_cost_usd": "0",
+              "queue_seconds": 0.01
+            },
+            {
+              "node": "provider_route",
+              "agent": "Filings Research",
+              "request_id": "a18ff6ba79cc435bb724bc183a82ae04",
+              "activity_id": "direct",
+              "invocation_id": "c04057d8a4f04eab9a9ccb5ae598dce8",
+              "round": 5,
+              "provider": "nvidia",
+              "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+              "publisher": "NVIDIA",
+              "rule": "grounded_synthesis",
+              "reason": "Cost: a direct single-company, single-year filing fact on the free model; Historical filing research using local evidence",
+              "context_limit": 1048576,
+              "policy": "m11-v3",
+              "task_context": {
+                "request_id": "a18ff6ba79cc435bb724bc183a82ae04",
+                "activity_id": "direct",
+                "phase": "worker",
+                "companies": 1,
+                "years": 1,
+                "output": "",
+                "evidence_kinds": [],
+                "source_conflict": false
+              },
+              "input_token_bound": 39872,
+              "max_output_tokens": 4096,
+              "maximum_cost_usd": "0",
+              "queue_seconds": 0.006
+            }
+          ],
+          "provider_usage": [
+            {
+              "node": "provider_usage",
+              "agent": "Filings Research",
+              "activity_id": "direct",
+              "invocation_id": "c04057d8a4f04eab9a9ccb5ae598dce8",
+              "provider": "nvidia",
+              "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+              "round": 0,
+              "usage": {
+                "prompt_tokens": 4519,
+                "completion_tokens": 98,
+                "total_tokens": 4617,
+                "prompt_tokens_details": {
+                  "audio_tokens": null,
+                  "cached_tokens": 0
+                },
+                "completion_tokens_details": {
+                  "accepted_prediction_tokens": null,
+                  "audio_tokens": null,
+                  "reasoning_tokens": 0,
+                  "rejected_prediction_tokens": null
+                }
+              },
+              "cost_usd": "0",
+              "cost_basis": "free developer endpoint",
+              "request_seconds": 1.213,
+              "answer_ttft_seconds": null,
+              "total_seconds": 1.234
+            },
+            {
+              "node": "provider_usage",
+              "agent": "Filings Research",
+              "activity_id": "direct",
+              "invocation_id": "c04057d8a4f04eab9a9ccb5ae598dce8",
+              "provider": "nvidia",
+              "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+              "round": 1,
+              "usage": {
+                "prompt_tokens": 4727,
+                "completion_tokens": 97,
+                "total_tokens": 4824,
+                "prompt_tokens_details": {
+                  "audio_tokens": null,
+                  "cached_tokens": 4336
+                },
+                "completion_tokens_details": {
+                  "accepted_prediction_tokens": null,
+                  "audio_tokens": null,
+                  "reasoning_tokens": 0,
+                  "rejected_prediction_tokens": null
+                }
+              },
+              "cost_usd": "0",
+              "cost_basis": "free developer endpoint",
+              "request_seconds": 1.553,
+              "answer_ttft_seconds": null,
+              "total_seconds": 2.8
+            },
+            {
+              "node": "provider_usage",
+              "agent": "Filings Research",
+              "activity_id": "direct",
+              "invocation_id": "c04057d8a4f04eab9a9ccb5ae598dce8",
+              "provider": "nvidia",
+              "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+              "round": 2,
+              "usage": {
+                "prompt_tokens": 8576,
+                "completion_tokens": 27,
+                "total_tokens": 8603,
+                "prompt_tokens_details": {
+                  "audio_tokens": null,
+                  "cached_tokens": 4336
+                },
+                "completion_tokens_details": {
+                  "accepted_prediction_tokens": null,
+                  "audio_tokens": null,
+                  "reasoning_tokens": 0,
+                  "rejected_prediction_tokens": null
+                }
+              },
+              "cost_usd": "0",
+              "cost_basis": "free developer endpoint",
+              "request_seconds": 0.937,
+              "answer_ttft_seconds": null,
+              "total_seconds": 4.332
+            },
+            {
+              "node": "provider_usage",
+              "agent": "Filings Research",
+              "activity_id": "direct",
+              "invocation_id": "c04057d8a4f04eab9a9ccb5ae598dce8",
+              "provider": "nvidia",
+              "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+              "round": 3,
+              "usage": {
+                "prompt_tokens": 9796,
+                "completion_tokens": 27,
+                "total_tokens": 9823,
+                "prompt_tokens_details": {
+                  "audio_tokens": null,
+                  "cached_tokens": 0
+                },
+                "completion_tokens_details": {
+                  "accepted_prediction_tokens": null,
+                  "audio_tokens": null,
+                  "reasoning_tokens": 0,
+                  "rejected_prediction_tokens": null
+                }
+              },
+              "cost_usd": "0",
+              "cost_basis": "free developer endpoint",
+              "request_seconds": 1.199,
+              "answer_ttft_seconds": null,
+              "total_seconds": 5.555
+            },
+            {
+              "node": "provider_usage",
+              "agent": "Filings Research",
+              "activity_id": "direct",
+              "invocation_id": "c04057d8a4f04eab9a9ccb5ae598dce8",
+              "provider": "nvidia",
+              "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+              "round": 4,
+              "usage": {
+                "prompt_tokens": 10983,
+                "completion_tokens": 34,
+                "total_tokens": 11017,
+                "prompt_tokens_details": {
+                  "audio_tokens": null,
+                  "cached_tokens": 8672
+                },
+                "completion_tokens_details": {
+                  "accepted_prediction_tokens": null,
+                  "audio_tokens": null,
+                  "reasoning_tokens": 0,
+                  "rejected_prediction_tokens": null
+                }
+              },
+              "cost_usd": "0",
+              "cost_basis": "free developer endpoint",
+              "request_seconds": 0.906,
+              "answer_ttft_seconds": null,
+              "total_seconds": 6.484
+            },
+            {
+              "node": "provider_usage",
+              "agent": "Filings Research",
+              "activity_id": "direct",
+              "invocation_id": "c04057d8a4f04eab9a9ccb5ae598dce8",
+              "provider": "nvidia",
+              "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+              "round": 5,
+              "usage": {
+                "prompt_tokens": 10399,
+                "completion_tokens": 274,
+                "total_tokens": 10673,
+                "prompt_tokens_details": {
+                  "audio_tokens": null,
+                  "cached_tokens": 0
+                },
+                "completion_tokens_details": {
+                  "accepted_prediction_tokens": null,
+                  "audio_tokens": null,
+                  "reasoning_tokens": 0,
+                  "rejected_prediction_tokens": null
+                }
+              },
+              "cost_usd": "0",
+              "cost_basis": "free developer endpoint",
+              "request_seconds": 3.294,
+              "answer_ttft_seconds": 7.918,
+              "total_seconds": 9.793
+            }
+          ],
+          "token_usage": "reported below",
+          "api_cost_estimate_usd": "0",
+          "api_cost_missing_rounds": 0,
+          "contexts": [
+            {
+              "chunk_id": "7cc0560399cb3dfe4bab8b84f7de561c660c958241cf48bd25f88d128545b36d",
+              "source_id": "S1",
+              "document_id": "intc-0000050863-25-000109",
+              "company": "INTC",
+              "fiscal_year": 2025,
+              "form": "10-Q",
+              "version": "original",
+              "period_end": "2025-06-28",
+              "start": 8220,
+              "end": 9472,
+              "context_start": null,
+              "first_seen_rank": 1,
+              "text_sha256": "03946854df7a65ebbf00e74fbedae80ead82c39400985764d5ccb1282b5ec1b0",
+              "model_visible_text_sha256": "96f7d86f94736396854629b4bf8a78568b6dbc82fccc9f88f0fc8c65835afa07"
+            },
+            {
+              "chunk_id": "66390a1d0f1de229ce9eaba103e2c136a4755ce6ea30677b7c619edfb94309ad",
+              "source_id": "S2",
+              "document_id": "intc-0000050863-25-000109",
+              "company": "INTC",
+              "fiscal_year": 2025,
+              "form": "10-Q",
+              "version": "original",
+              "period_end": "2025-06-28",
+              "start": 171660,
+              "end": 172745,
+              "context_start": null,
+              "first_seen_rank": 2,
+              "text_sha256": "03946854df7a65ebbf00e74fbedae80ead82c39400985764d5ccb1282b5ec1b0",
+              "model_visible_text_sha256": "ae70254755cf52df45ee1ce031b424b68676cade18de24daf50d47607e3c43f7"
+            },
+            {
+              "chunk_id": "3ca04f4768285b9f607b71373d050c4793d66b7e879e1f3cb74fe4b5a60a16a8",
+              "source_id": "S3",
+              "document_id": "intc-0000050863-25-000109",
+              "company": "INTC",
+              "fiscal_year": 2025,
+              "form": "10-Q",
+              "version": "original",
+              "period_end": "2025-06-28",
+              "start": 6255,
+              "end": 7462,
+              "context_start": null,
+              "first_seen_rank": 3,
+              "text_sha256": "03946854df7a65ebbf00e74fbedae80ead82c39400985764d5ccb1282b5ec1b0",
+              "model_visible_text_sha256": "9c6767dbe505786984be902e2b8ddf50fa2eebe5a19c7ffd3fa3602ae9e4f7fd"
+            },
+            {
+              "chunk_id": "5ff4bb4db1216816c55837bff6ef6d89af972bd4ad7fd5ea0c09934e9f069009",
+              "source_id": "S4",
+              "document_id": "intc-0000050863-25-000109",
+              "company": "INTC",
+              "fiscal_year": 2025,
+              "form": "10-Q",
+              "version": "original",
+              "period_end": "2025-06-28",
+              "start": 168850,
+              "end": 170018,
+              "context_start": null,
+              "first_seen_rank": 4,
+              "text_sha256": "03946854df7a65ebbf00e74fbedae80ead82c39400985764d5ccb1282b5ec1b0",
+              "model_visible_text_sha256": "295a4f32a2e1c6619e4b7c7626e2940379919d1a662e6738a54b631237977a93"
+            },
+            {
+              "chunk_id": "8d933295e53b1782f660ae4b7d7c5a573c85188ef4f36f71db44b0d17b90af88",
+              "source_id": "S5",
+              "document_id": "intc-0000050863-25-000109",
+              "company": "INTC",
+              "fiscal_year": 2025,
+              "form": "10-Q",
+              "version": "original",
+              "period_end": "2025-06-28",
+              "start": 164137,
+              "end": 165401,
+              "context_start": 163637,
+              "first_seen_rank": 5,
+              "text_sha256": "03946854df7a65ebbf00e74fbedae80ead82c39400985764d5ccb1282b5ec1b0",
+              "model_visible_text_sha256": "f225e3140ce42be19a0f3588ba507fff51f3afe2e026c47bb148676044240af7"
+            },
+            {
+              "chunk_id": "af6d0755eb738cefe6dd9bb959e30f78065523c509dab6ab35fd2cd71687e2f0",
+              "source_id": "S6",
+              "document_id": "intc-0000050863-25-000109",
+              "company": "INTC",
+              "fiscal_year": 2025,
+              "form": "10-Q",
+              "version": "original",
+              "period_end": "2025-06-28",
+              "start": 165206,
+              "end": 166373,
+              "context_start": 164706,
+              "first_seen_rank": 6,
+              "text_sha256": "03946854df7a65ebbf00e74fbedae80ead82c39400985764d5ccb1282b5ec1b0",
+              "model_visible_text_sha256": "c2a0859616845ac0e532ca0e83ce1f001b856f9733aaeaf76294c8e44bf5f464"
+            },
+            {
+              "chunk_id": "27becba1df85e6bce5cf27c4acf50d73fee5454026c55092ed7b6be056b9c446",
+              "source_id": "S7",
+              "document_id": "intc-0000050863-25-000109",
+              "company": "INTC",
+              "fiscal_year": 2025,
+              "form": "10-Q",
+              "version": "original",
+              "period_end": "2025-06-28",
+              "start": 170737,
+              "end": 171842,
+              "context_start": null,
+              "first_seen_rank": 7,
+              "text_sha256": "03946854df7a65ebbf00e74fbedae80ead82c39400985764d5ccb1282b5ec1b0",
+              "model_visible_text_sha256": "9856c7b53f9421850d2a4e1aea5bd2a84367583f0db391cd787545ac5231ad86"
+            },
+            {
+              "chunk_id": "aeca44fca21e4159f993c1195a6b7e2741a940aaa59cf2f003d5a39da6c51961",
+              "source_id": "S8",
+              "document_id": "intc-0000050863-25-000109",
+              "company": "INTC",
+              "fiscal_year": 2025,
+              "form": "10-Q",
+              "version": "original",
+              "period_end": "2025-06-28",
+              "start": 172589,
+              "end": 173062,
+              "context_start": null,
+              "first_seen_rank": 8,
+              "text_sha256": "03946854df7a65ebbf00e74fbedae80ead82c39400985764d5ccb1282b5ec1b0",
+              "model_visible_text_sha256": "8b85e030c89df109df2a7faa068e902ebfcbc51d2a92dc189dca872a32ed93a1"
+            }
+          ]
+        },
+        {
+          "id": "ragas_holdout_03",
+          "cohort": "reliability_hosted_heldout",
+          "question": "In their FY2025 annual filings, what does NVIDIA mean by an indirect customer and what relationship does Qualcomm describe with a QTL licensee? Explain why these labels should not be treated as the same kind of chip buyer. Use only the local filing corpus; do not browse.",
+          "answer": "In its FY2025 Form 10-K (year ended January 26, 2025), NVIDIA distinguishes direct from indirect customers. NVIDIA states: \"We refer to customers who purchase products directly from NVIDIA as direct customers, such as AIBs, distributors, ODMs, OEMs, and system integrators.\" It further notes: \"We also have indirect customers, who purchase products through our direct customers; indirect customers include CSPs, consumer internet companies, enterprises, and public sector entities\" [S4]. Thus, an NVIDIA indirect customer is an end-buyer that acquires NVIDIA products through a direct customer intermediary rather than purchasing directly from NVIDIA. Direct customers that accounted for 10% or more of revenue are separately identified (Direct Customers A, B, and C) for fiscal 2025 [S3].\n\nQualcomm's FY2025 Form 10-K (year ended September 28, 2025) describes its QTL (Qualcomm Technology Licensing) business as one that \"grants licenses or otherwise provides rights to use portions of our intellectual property portfolio,\" including patent rights essential to wireless products [S5]. QTL \"licensees pay quarterly royalties based on their sales of products incorporating or using our licensed intellectual property,\" with royalties generally based on a percentage of wholesale selling price [S9]. Qualcomm also notes that \"a significant portion of our revenues are concentrated with a small number of customers/licensees of our QCT and QTL segments\" and that QTL's licensing revenues \"are recognized over time and are principally from royalties generated through our licensees' sales of mobile handsets\" [S12]. In fiscal 2025, revenues from Apple, Samsung, and Xiaomi each comprised 10% or more of consolidated revenues [S8].\n\nThese labels should not be treated as the same kind of chip buyer. NVIDIA's \"indirect customer\" describes a purchasing channel position relative to NVIDIA's product sales: the indirect customer buys through a direct customer that itself buys from NVIDIA, and the transaction is a sale of hardware/software products [S4]. Qualcomm's QTL \"licensee\" is not a purchaser of chips from Qualcomm; instead, the licensee holds patent rights and pays royalties on its own sales of products incorporating those licensed patents [S9]. The QTL relationship is a licensing/royalty arrangement, not a product sale. Qualcomm's own risk language separately refers to \"customers or licensees,\" and its revenue concentration discussion covers both customers and licensees [S6]. Furthermore, Qualcomm states that QTL is operated by QUALCOMM Incorporated, which owns the vast majority of its patent portfolio, and that neither QCT's operating subsidiary QTI nor its subsidiaries has authority to grant licenses under those patents [S7]. Accordingly, NVIDIA's indirect customer is a downstream product purchaser, while Qualcomm's QTL licensee is a patent rights holder paying royalties; conflating the two would mix a product distribution model with an intellectual property licensing model.",
+          "partial": false,
+          "capture_error": null,
+          "score_status": "scored",
+          "metrics": {
+            "context_recall": {
+              "value": 1.0,
+              "status": "scored",
+              "reason": null,
+              "seconds": 28.697
+            },
+            "answer_relevancy": {
+              "value": 0.8890112995073336,
+              "status": "scored",
+              "reason": null,
+              "seconds": 50.499
+            },
+            "faithfulness": {
+              "value": 0.9393939393939394,
+              "status": "scored",
+              "reason": null,
+              "seconds": 62.275
+            },
+            "context_precision": {
+              "value": 0.5225018037452726,
+              "status": "scored",
+              "reason": null,
+              "seconds": 126.045
+            }
+          },
+          "timing": {
+            "total_seconds": 17.933,
+            "answer_token_ttft_seconds": 12.818,
+            "retrieval_seconds": 1.149,
+            "model_stream_seconds_including_tools": 17.009,
+            "model_wait_seconds_excluding_tools": 16.775,
+            "tool_handler_seconds": 0.234
+          },
+          "provider_routes": [
+            {
+              "node": "provider_route",
+              "agent": "Filings Research",
+              "request_id": "60f304e92bef4679994bf545c0f0ed32",
+              "activity_id": "direct",
+              "invocation_id": "25f546e2a6dd4a479842a491ec5de1d6",
+              "round": 0,
+              "provider": "nebius",
+              "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+              "publisher": "DeepSeek",
+              "rule": "complex_evidence",
+              "reason": "Capability: comparison, mixed evidence, tool orchestration, risk alignment or large context; Historical filing research using local evidence",
+              "context_limit": 1024000,
+              "policy": "m11-v3",
+              "task_context": {
+                "request_id": "60f304e92bef4679994bf545c0f0ed32",
+                "activity_id": "direct",
+                "phase": "worker",
+                "companies": 2,
+                "years": 1,
+                "output": "",
+                "evidence_kinds": [],
+                "source_conflict": false
+              },
+              "input_token_bound": 28705,
+              "max_output_tokens": 32768,
+              "maximum_cost_usd": "0.01319374",
+              "queue_seconds": 0.006
+            },
+            {
+              "node": "provider_route",
+              "agent": "Filings Research",
+              "request_id": "60f304e92bef4679994bf545c0f0ed32",
+              "activity_id": "direct",
+              "invocation_id": "25f546e2a6dd4a479842a491ec5de1d6",
+              "round": 1,
+              "provider": "nebius",
+              "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+              "publisher": "DeepSeek",
+              "rule": "complex_evidence",
+              "reason": "Capability: comparison, mixed evidence, tool orchestration, risk alignment or large context; Historical filing research using local evidence",
+              "context_limit": 1024000,
+              "policy": "m11-v3",
+              "task_context": {
+                "request_id": "60f304e92bef4679994bf545c0f0ed32",
+                "activity_id": "direct",
+                "phase": "worker",
+                "companies": 2,
+                "years": 1,
+                "output": "",
+                "evidence_kinds": [],
+                "source_conflict": false
+              },
+              "input_token_bound": 45624,
+              "max_output_tokens": 32768,
+              "maximum_cost_usd": "0.01556240",
+              "queue_seconds": 0.009
+            },
+            {
+              "node": "provider_route",
+              "agent": "Filings Research",
+              "request_id": "60f304e92bef4679994bf545c0f0ed32",
+              "activity_id": "direct",
+              "invocation_id": "25f546e2a6dd4a479842a491ec5de1d6",
+              "round": 2,
+              "provider": "nebius",
+              "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+              "publisher": "DeepSeek",
+              "rule": "complex_evidence",
+              "reason": "Capability: comparison, mixed evidence, tool orchestration, risk alignment or large context; Historical filing research using local evidence",
+              "context_limit": 1024000,
+              "policy": "m11-v3",
+              "task_context": {
+                "request_id": "60f304e92bef4679994bf545c0f0ed32",
+                "activity_id": "direct",
+                "phase": "worker",
+                "companies": 2,
+                "years": 1,
+                "output": "",
+                "evidence_kinds": [],
+                "source_conflict": false
+              },
+              "input_token_bound": 44922,
+              "max_output_tokens": 32768,
+              "maximum_cost_usd": "0.01546412",
+              "queue_seconds": 0.007
+            }
+          ],
+          "provider_usage": [
+            {
+              "node": "provider_usage",
+              "agent": "Filings Research",
+              "activity_id": "direct",
+              "invocation_id": "25f546e2a6dd4a479842a491ec5de1d6",
+              "provider": "nebius",
+              "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+              "round": 0,
+              "usage": {
+                "prompt_tokens": 6096,
+                "total_tokens": 6614,
+                "completion_tokens": 518,
+                "completion_tokens_details": {
+                  "reasoning_tokens": 432
+                },
+                "prompt_tokens_details": null,
+                "prompt_cache_hit_tokens": 0,
+                "prompt_cache_miss_tokens": 6096,
+                "reasoning_tokens": 432
+              },
+              "cost_usd": "0.00099848",
+              "cost_basis": "token estimate",
+              "request_seconds": 5.557,
+              "answer_ttft_seconds": null,
+              "total_seconds": 5.58
+            },
+            {
+              "node": "provider_usage",
+              "agent": "Filings Research",
+              "activity_id": "direct",
+              "invocation_id": "25f546e2a6dd4a479842a491ec5de1d6",
+              "provider": "nebius",
+              "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+              "round": 1,
+              "usage": {
+                "prompt_tokens": 9395,
+                "total_tokens": 9722,
+                "completion_tokens": 327,
+                "completion_tokens_details": {
+                  "reasoning_tokens": 266
+                },
+                "prompt_tokens_details": {
+                  "cached_tokens": 5888
+                },
+                "prompt_cache_hit_tokens": 5888,
+                "prompt_cache_miss_tokens": 3507,
+                "reasoning_tokens": 266
+              },
+              "cost_usd": "0.00140686",
+              "cost_basis": "token estimate",
+              "request_seconds": 4.152,
+              "answer_ttft_seconds": null,
+              "total_seconds": 9.984
+            },
+            {
+              "node": "provider_usage",
+              "agent": "Filings Research",
+              "activity_id": "direct",
+              "invocation_id": "25f546e2a6dd4a479842a491ec5de1d6",
+              "provider": "nebius",
+              "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+              "round": 2,
+              "usage": {
+                "prompt_tokens": 8946,
+                "total_tokens": 9554,
+                "completion_tokens": 608,
+                "completion_tokens_details": {
+                  "reasoning_tokens": 1
+                },
+                "prompt_tokens_details": null,
+                "prompt_cache_hit_tokens": 0,
+                "prompt_cache_miss_tokens": 8946,
+                "reasoning_tokens": 1
+              },
+              "cost_usd": "0.00142268",
+              "cost_basis": "token estimate",
+              "request_seconds": 6.997,
+              "answer_ttft_seconds": 11.95,
+              "total_seconds": 16.996
+            }
+          ],
+          "token_usage": "reported below",
+          "api_cost_estimate_usd": "0.00382802",
+          "api_cost_missing_rounds": 0,
+          "contexts": [
+            {
+              "chunk_id": "fadc7444d89158c3a060b1d5b58edde36742a717317292bce9bde46a8de1bb5c",
+              "source_id": "S1",
+              "document_id": "nvda-0001045810-25-000023",
+              "company": "NVDA",
+              "fiscal_year": 2025,
+              "form": "10-K",
+              "version": "original",
+              "period_end": "2025-01-26",
+              "start": 13554,
+              "end": 14417,
+              "context_start": null,
+              "first_seen_rank": 1,
+              "text_sha256": "72ee9f912ed2bcc380a0d852c9e95aed618e431c4da5df7f357a817a36e47e32",
+              "model_visible_text_sha256": "a2bdcb356091b342567e3d68ffad535d261a4dec79af9ff4c667c19f63a5ea3b"
+            },
+            {
+              "chunk_id": "7e887c09c17424602fab18deffb1687e06d1751145d1617dfddd31d0b7d98b09",
+              "source_id": "S2",
+              "document_id": "nvda-0001045810-25-000023",
+              "company": "NVDA",
+              "fiscal_year": 2025,
+              "form": "10-K",
+              "version": "original",
+              "period_end": "2025-01-26",
+              "start": 310830,
+              "end": 312358,
+              "context_start": null,
+              "first_seen_rank": 2,
+              "text_sha256": "72ee9f912ed2bcc380a0d852c9e95aed618e431c4da5df7f357a817a36e47e32",
+              "model_visible_text_sha256": "7f798ef4943efd6a7aeb075be2856f0c21b58018c6bfe8f901e7ec4758a98f76"
+            },
+            {
+              "chunk_id": "e1736938d1d2e622053b4e575031223929a95de50392ccf067ab78e6e74cb100",
+              "source_id": "S3",
+              "document_id": "nvda-0001045810-25-000023",
+              "company": "NVDA",
+              "fiscal_year": 2025,
+              "form": "10-K",
+              "version": "original",
+              "period_end": "2025-01-26",
+              "start": 440653,
+              "end": 443908,
+              "context_start": null,
+              "first_seen_rank": 3,
+              "text_sha256": "72ee9f912ed2bcc380a0d852c9e95aed618e431c4da5df7f357a817a36e47e32",
+              "model_visible_text_sha256": "5b4e37838caded3430b1d744ab4ab9e7680777c8ad76287790cefdfdb2e8b96d"
+            },
+            {
+              "chunk_id": "ad5f381dd6b677ff3076f3da2fe40bcc57c0f8cb0544b297072cc40084b075a2",
+              "source_id": "S4",
+              "document_id": "nvda-0001045810-25-000023",
+              "company": "NVDA",
+              "fiscal_year": 2025,
+              "form": "10-K",
+              "version": "original",
+              "period_end": "2025-01-26",
+              "start": 439707,
+              "end": 440652,
+              "context_start": null,
+              "first_seen_rank": 4,
+              "text_sha256": "72ee9f912ed2bcc380a0d852c9e95aed618e431c4da5df7f357a817a36e47e32",
+              "model_visible_text_sha256": "c2998aec8e5a7280fa3b1180ea4436b7502aaad6b1f079666cf0afdef4944ba0"
+            },
+            {
+              "chunk_id": "afe4a508c54c01734055cc2419047ef2e3a61221180520c6fdc9306c6d16478d",
+              "source_id": "S5",
+              "document_id": "qcom-0000804328-25-000085",
+              "company": "QCOM",
+              "fiscal_year": 2025,
+              "form": "10-K",
+              "version": "original",
+              "period_end": "2025-09-28",
+              "start": 68684,
+              "end": 70515,
+              "context_start": null,
+              "first_seen_rank": 5,
+              "text_sha256": "711f89c46cbba381d65ab94ff681ed567e40f48a11c7c8bbba6104edfa8316cc",
+              "model_visible_text_sha256": "75f8f065999eb499ed64998ef528abebfd021ec1da5289c96d94ddc68f001689"
+            },
+            {
+              "chunk_id": "dccfe9465f1c8f4364337e264d9d127fa569a4456b8a8dcee1e128bc36ab0b12",
+              "source_id": "S6",
+              "document_id": "qcom-0000804328-25-000085",
+              "company": "QCOM",
+              "fiscal_year": 2025,
+              "form": "10-K",
+              "version": "original",
+              "period_end": "2025-09-28",
+              "start": 108346,
+              "end": 109762,
+              "context_start": null,
+              "first_seen_rank": 6,
+              "text_sha256": "711f89c46cbba381d65ab94ff681ed567e40f48a11c7c8bbba6104edfa8316cc",
+              "model_visible_text_sha256": "7cdeae14b21e6e01e5464473a0648b7e1d2ab6c914650aa83fc55bee11ab399b"
+            },
+            {
+              "chunk_id": "6f5eae1541d15f0818e05a37729f25ac52f788b5499d0f01ce08ab47d12468ad",
+              "source_id": "S7",
+              "document_id": "qcom-0000804328-25-000085",
+              "company": "QCOM",
+              "fiscal_year": 2025,
+              "form": "10-K",
+              "version": "original",
+              "period_end": "2025-09-28",
+              "start": 118679,
+              "end": 119823,
+              "context_start": null,
+              "first_seen_rank": 7,
+              "text_sha256": "711f89c46cbba381d65ab94ff681ed567e40f48a11c7c8bbba6104edfa8316cc",
+              "model_visible_text_sha256": "89ee204f7393b08989673e90321787ba0a300cc539199d19fec556260fff8d3f"
+            },
+            {
+              "chunk_id": "2e01d3cc33d6c98ab019ca89c02749d9ec3598cb7f0eace49d0c337a423f4726",
+              "source_id": "S8",
+              "document_id": "qcom-0000804328-25-000085",
+              "company": "QCOM",
+              "fiscal_year": 2025,
+              "form": "10-K",
+              "version": "original",
+              "period_end": "2025-09-28",
+              "start": 119606,
+              "end": 121041,
+              "context_start": null,
+              "first_seen_rank": 8,
+              "text_sha256": "711f89c46cbba381d65ab94ff681ed567e40f48a11c7c8bbba6104edfa8316cc",
+              "model_visible_text_sha256": "e61096726ee978c73d37917fc25685b59ef467304008e913f0a54952598996a6"
+            },
+            {
+              "chunk_id": "16dd51a8f67326b6e2cbbfbeb2d52cd62626a5edb14e8db51fce6c1d23f34263",
+              "source_id": "S9",
+              "document_id": "qcom-0000804328-25-000085",
+              "company": "QCOM",
+              "fiscal_year": 2025,
+              "form": "10-K",
+              "version": "original",
+              "period_end": "2025-09-28",
+              "start": 113733,
+              "end": 115053,
+              "context_start": null,
+              "first_seen_rank": 9,
+              "text_sha256": "711f89c46cbba381d65ab94ff681ed567e40f48a11c7c8bbba6104edfa8316cc",
+              "model_visible_text_sha256": "239140930dac4d3d5e97c38a6fd706ac7f45cdea3770d60a78dd4f8d9da8f51b"
+            },
+            {
+              "chunk_id": "c40c917dd08926afb29ce588486374c92fbbe7faa57cf911a5d8e993a607360a",
+              "source_id": "S10",
+              "document_id": "qcom-0000804328-25-000085",
+              "company": "QCOM",
+              "fiscal_year": 2025,
+              "form": "10-K",
+              "version": "original",
+              "period_end": "2025-09-28",
+              "start": 352229,
+              "end": 354303,
+              "context_start": null,
+              "first_seen_rank": 10,
+              "text_sha256": "711f89c46cbba381d65ab94ff681ed567e40f48a11c7c8bbba6104edfa8316cc",
+              "model_visible_text_sha256": "5b40da7b54cc4ce4e45a546e1ad236f9907f99e0bc5af9acbabf9ee69ecfcede"
+            },
+            {
+              "chunk_id": "41017ae0d82c6c723403f6afec9560028c3a1b08ecccc5ee8bd8e44b8c4e7c23",
+              "source_id": "S11",
+              "document_id": "qcom-0000804328-25-000085",
+              "company": "QCOM",
+              "fiscal_year": 2025,
+              "form": "10-K",
+              "version": "original",
+              "period_end": "2025-09-28",
+              "start": 836201,
+              "end": 837487,
+              "context_start": null,
+              "first_seen_rank": 11,
+              "text_sha256": "711f89c46cbba381d65ab94ff681ed567e40f48a11c7c8bbba6104edfa8316cc",
+              "model_visible_text_sha256": "2b52304cbc95bd8d66b5213ba8f5d46f73379fdc20325dcb800f2ea8198378f4"
+            },
+            {
+              "chunk_id": "bdcb1fbe603ed9d7da106bcb4b4c59dbb8a313181a264576c09486a19a10d556",
+              "source_id": "S12",
+              "document_id": "qcom-0000804328-25-000085",
+              "company": "QCOM",
+              "fiscal_year": 2025,
+              "form": "10-K",
+              "version": "original",
+              "period_end": "2025-09-28",
+              "start": 828199,
+              "end": 831916,
+              "context_start": null,
+              "first_seen_rank": 12,
+              "text_sha256": "711f89c46cbba381d65ab94ff681ed567e40f48a11c7c8bbba6104edfa8316cc",
+              "model_visible_text_sha256": "f0c441d39d6dc736b69ee694bbd41ab70e9f814776515dc9738640abeab46ad3"
+            }
+          ]
+        },
+        {
+          "id": "ragas_holdout_04",
+          "cohort": "reliability_hosted_heldout",
+          "question": "Use NVIDIA's FY2024 annual segment disclosures to explain the difference between Compute & Networking and Graphics. State each segment's reported FY2024 revenue in the table's units, and explain where Data Center belongs rather than treating it as a third reportable segment. Use only the local filing corpus; do not browse.",
+          "answer": "For fiscal year 2024 ended January 28, 2024, NVIDIA reported two reportable segments in its 10-K segment table: Compute & Networking revenue of $47,405 million and Graphics revenue of $13,517 million, with total revenue of $60,922 million ($ in millions) [S5]. Compute & Networking revenue increased $32,337 million, or 215 percent, from $15,068 million in the prior year; Graphics revenue increased $1,611 million, or 14 percent, from $11,906 million [S5]. The year-on-year increase in Compute & Networking revenue was driven by higher Data Center revenue, with compute growing 266 percent due to Hopper GPU shipments for LLM training and inference and generative AI applications, and networking rising 133 percent due to InfiniBand shipments [S4]. Graphics revenue growth was led by 15 percent Gaming growth as channel inventory normalized and sell-in to partners increased [S4]. Data Center is not treated as a third reportable segment; the segment note states that Compute & Networking includes NVIDIA’s Data Center accelerated computing platform along with networking, automotive AI and autonomous vehicle solutions, EV computing platforms, Jetson, NVIDIA AI Enterprise software, and DGX Cloud [S1].",
+          "partial": false,
+          "capture_error": null,
+          "score_status": "scored",
+          "metrics": {
+            "context_recall": {
+              "value": 1.0,
+              "status": "scored",
+              "reason": null,
+              "seconds": 27.448
+            },
+            "answer_relevancy": {
+              "value": 0.6868482642382467,
+              "status": "scored",
+              "reason": null,
+              "seconds": 38.328
+            },
+            "faithfulness": {
+              "value": 0.9523809523809523,
+              "status": "scored",
+              "reason": null,
+              "seconds": 49.808
+            },
+            "context_precision": {
+              "value": 0.99999999998,
+              "status": "scored",
+              "reason": null,
+              "seconds": 103.148
+            }
+          },
+          "timing": {
+            "total_seconds": 11.885,
+            "answer_token_ttft_seconds": 4.359,
+            "retrieval_seconds": 0.597,
+            "model_stream_seconds_including_tools": 11.608,
+            "model_wait_seconds_excluding_tools": 11.283,
+            "tool_handler_seconds": 0.325
+          },
+          "provider_routes": [
+            {
+              "node": "provider_route",
+              "agent": "Filings Research",
+              "request_id": "66250eac0b2840fd9da748c6bdbfeab1",
+              "activity_id": "direct",
+              "invocation_id": "7ffc75f1864e4d6c99cb9e71eb47dd2c",
+              "round": 0,
+              "provider": "nvidia",
+              "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+              "publisher": "NVIDIA",
+              "rule": "grounded_synthesis",
+              "reason": "Cost: a direct single-company, single-year filing fact on the free model; Historical filing research using local evidence",
+              "context_limit": 1048576,
+              "policy": "m11-v3",
+              "task_context": {
+                "request_id": "66250eac0b2840fd9da748c6bdbfeab1",
+                "activity_id": "direct",
+                "phase": "worker",
+                "companies": 1,
+                "years": 1,
+                "output": "",
+                "evidence_kinds": [],
+                "source_conflict": false
+              },
+              "input_token_bound": 18717,
+              "max_output_tokens": 4096,
+              "maximum_cost_usd": "0",
+              "queue_seconds": 0.008
+            },
+            {
+              "node": "provider_route",
+              "agent": "Filings Research",
+              "request_id": "66250eac0b2840fd9da748c6bdbfeab1",
+              "activity_id": "direct",
+              "invocation_id": "7ffc75f1864e4d6c99cb9e71eb47dd2c",
+              "round": 1,
+              "provider": "nvidia",
+              "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+              "publisher": "NVIDIA",
+              "rule": "grounded_synthesis",
+              "reason": "Cost: a direct single-company, single-year filing fact on the free model; Historical filing research using local evidence",
+              "context_limit": 1048576,
+              "policy": "m11-v3",
+              "task_context": {
+                "request_id": "66250eac0b2840fd9da748c6bdbfeab1",
+                "activity_id": "direct",
+                "phase": "worker",
+                "companies": 1,
+                "years": 1,
+                "output": "",
+                "evidence_kinds": [],
+                "source_conflict": false
+              },
+              "input_token_bound": 36206,
+              "max_output_tokens": 4096,
+              "maximum_cost_usd": "0",
+              "queue_seconds": 0.018
+            },
+            {
+              "node": "provider_route",
+              "agent": "Filings Research",
+              "request_id": "66250eac0b2840fd9da748c6bdbfeab1",
+              "activity_id": "direct",
+              "invocation_id": "7ffc75f1864e4d6c99cb9e71eb47dd2c",
+              "round": 2,
+              "provider": "nvidia",
+              "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+              "publisher": "NVIDIA",
+              "rule": "grounded_synthesis",
+              "reason": "Cost: a direct single-company, single-year filing fact on the free model; Historical filing research using local evidence",
+              "context_limit": 1048576,
+              "policy": "m11-v3",
+              "task_context": {
+                "request_id": "66250eac0b2840fd9da748c6bdbfeab1",
+                "activity_id": "direct",
+                "phase": "worker",
+                "companies": 1,
+                "years": 1,
+                "output": "",
+                "evidence_kinds": [],
+                "source_conflict": false
+              },
+              "input_token_bound": 35492,
+              "max_output_tokens": 4096,
+              "maximum_cost_usd": "0",
+              "queue_seconds": 0.008
+            }
+          ],
+          "provider_usage": [
+            {
+              "node": "provider_usage",
+              "agent": "Filings Research",
+              "activity_id": "direct",
+              "invocation_id": "7ffc75f1864e4d6c99cb9e71eb47dd2c",
+              "provider": "nvidia",
+              "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+              "round": 0,
+              "usage": {
+                "prompt_tokens": 4797,
+                "completion_tokens": 91,
+                "total_tokens": 4888,
+                "prompt_tokens_details": {
+                  "audio_tokens": null,
+                  "cached_tokens": 0
+                },
+                "completion_tokens_details": {
+                  "accepted_prediction_tokens": null,
+                  "audio_tokens": null,
+                  "reasoning_tokens": 0,
+                  "rejected_prediction_tokens": null
+                }
+              },
+              "cost_usd": "0",
+              "cost_basis": "free developer endpoint",
+              "request_seconds": 1.19,
+              "answer_ttft_seconds": null,
+              "total_seconds": 1.214
+            },
+            {
+              "node": "provider_usage",
+              "agent": "Filings Research",
+              "activity_id": "direct",
+              "invocation_id": "7ffc75f1864e4d6c99cb9e71eb47dd2c",
+              "provider": "nvidia",
+              "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+              "round": 1,
+              "usage": {
+                "prompt_tokens": 9451,
+                "completion_tokens": 34,
+                "total_tokens": 9485,
+                "prompt_tokens_details": {
+                  "audio_tokens": null,
+                  "cached_tokens": 0
+                },
+                "completion_tokens_details": {
+                  "accepted_prediction_tokens": null,
+                  "audio_tokens": null,
+                  "reasoning_tokens": 0,
+                  "rejected_prediction_tokens": null
+                }
+              },
+              "cost_usd": "0",
+              "cost_basis": "free developer endpoint",
+              "request_seconds": 1.454,
+              "answer_ttft_seconds": null,
+              "total_seconds": 3.019
+            },
+            {
+              "node": "provider_usage",
+              "agent": "Filings Research",
+              "activity_id": "direct",
+              "invocation_id": "7ffc75f1864e4d6c99cb9e71eb47dd2c",
+              "provider": "nvidia",
+              "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+              "round": 2,
+              "usage": {
+                "prompt_tokens": 8871,
+                "completion_tokens": 306,
+                "total_tokens": 9177,
+                "prompt_tokens_details": {
+                  "audio_tokens": null,
+                  "cached_tokens": 0
+                },
+                "completion_tokens_details": {
+                  "accepted_prediction_tokens": null,
+                  "audio_tokens": null,
+                  "reasoning_tokens": 0,
+                  "rejected_prediction_tokens": null
+                }
+              },
+              "cost_usd": "0",
+              "cost_basis": "free developer endpoint",
+              "request_seconds": 8.557,
+              "answer_ttft_seconds": 4.096,
+              "total_seconds": 11.593
+            }
+          ],
+          "token_usage": "reported below",
+          "api_cost_estimate_usd": "0",
+          "api_cost_missing_rounds": 0,
+          "contexts": [
+            {
+              "chunk_id": "dd96333362b5439247c26cff91b0366ec00c9595bb22b2c75271793a7bc16228",
+              "source_id": "S1",
+              "document_id": "nvda-0001045810-24-000029",
+              "company": "NVDA",
+              "fiscal_year": 2024,
+              "form": "10-K",
+              "version": "original",
+              "period_end": "2024-01-28",
+              "start": 428907,
+              "end": 430358,
+              "context_start": null,
+              "first_seen_rank": 1,
+              "text_sha256": "9dbd28137c1abc09dafa4be53514fe4ab9508be9a74c50d5deb2b81e84380098",
+              "model_visible_text_sha256": "0c7b26be405853a062482285c01d62ac65480a59a1e523a2aad855fc727a5887"
+            },
+            {
+              "chunk_id": "b9c688edca073abb68950d128de76d9099a63e09f3da76e6264e626221f489bc",
+              "source_id": "S2",
+              "document_id": "nvda-0001045810-23-000175",
+              "company": "NVDA",
+              "fiscal_year": 2024,
+              "form": "10-Q",
+              "version": "original",
+              "period_end": "2023-07-30",
+              "start": 106253,
+              "end": 107652,
+              "context_start": null,
+              "first_seen_rank": 2,
+              "text_sha256": "44ad06b049fac7d1930efe5a6a3032a756b793a5a2ede06d92b4ed52802afb66",
+              "model_visible_text_sha256": "8a82545bd5d020dcf1d2f32f9d8ba1e504d2bbcfd7e06cc7c53e37b4c6ab2ce5"
+            },
+            {
+              "chunk_id": "8f91d50de855bc25e3fe9a358177a70702bc5b21edf0017de4de0e9f5c00d475",
+              "source_id": "S3",
+              "document_id": "nvda-0001045810-23-000227",
+              "company": "NVDA",
+              "fiscal_year": 2024,
+              "form": "10-Q",
+              "version": "original",
+              "period_end": "2023-10-29",
+              "start": 152258,
+              "end": 153955,
+              "context_start": null,
+              "first_seen_rank": 3,
+              "text_sha256": "d106ba7e4c9af4c4bbc1116bf3d8170e792f3f8b67d5b8bd258a717ffe08c760",
+              "model_visible_text_sha256": "b2d2301730559c815d4d697824d055c7018404be68771c4e9929040151315201"
+            },
+            {
+              "chunk_id": "80a7bbb91d1fb2992522138912d0212c3e2481a9700333c8a24da66801a08c28",
+              "source_id": "S4",
+              "document_id": "nvda-0001045810-24-000029",
+              "company": "NVDA",
+              "fiscal_year": 2024,
+              "form": "10-K",
+              "version": "original",
+              "period_end": "2024-01-28",
+              "start": 222334,
+              "end": 223188,
+              "context_start": null,
+              "first_seen_rank": 4,
+              "text_sha256": "9dbd28137c1abc09dafa4be53514fe4ab9508be9a74c50d5deb2b81e84380098",
+              "model_visible_text_sha256": "8ed28798c29cb84605d4817d5ded6a5aaa9c5ba5de2facb8c08ba00f5895b1f2"
+            },
+            {
+              "chunk_id": "5f4b9c0c9fdc0e03e659a6743785545b19c6467bdd28c939e4dc9ae54ef99921",
+              "source_id": "S5",
+              "document_id": "nvda-0001045810-24-000029",
+              "company": "NVDA",
+              "fiscal_year": 2024,
+              "form": "10-K",
+              "version": "original",
+              "period_end": "2024-01-28",
+              "start": 219740,
+              "end": 222541,
+              "context_start": null,
+              "first_seen_rank": 5,
+              "text_sha256": "9dbd28137c1abc09dafa4be53514fe4ab9508be9a74c50d5deb2b81e84380098",
+              "model_visible_text_sha256": "64dc8f0234a3e64a0f3843726c7b1cc79db58716ad7215ff08745551584a48ec"
+            },
+            {
+              "chunk_id": "a813d42037782e98ab5dc350c6dc64c2f02d7923a8dc19d5e0d72886dfbfa3e2",
+              "source_id": "S6",
+              "document_id": "nvda-0001045810-24-000029",
+              "company": "NVDA",
+              "fiscal_year": 2024,
+              "form": "10-K",
+              "version": "original",
+              "period_end": "2024-01-28",
+              "start": 200973,
+              "end": 203178,
+              "context_start": null,
+              "first_seen_rank": 6,
+              "text_sha256": "9dbd28137c1abc09dafa4be53514fe4ab9508be9a74c50d5deb2b81e84380098",
+              "model_visible_text_sha256": "c4b50c2502a7fcb84a69cec9fdebc8124d85bd7a4b581140f5889e7c3b7a5c69"
+            },
+            {
+              "chunk_id": "298cc4acb9d1cd0dcfbdb81751fc410299571eb148408fbf3e5c1c775c191dc6",
+              "source_id": "S7",
+              "document_id": "nvda-0001045810-24-000029",
+              "company": "NVDA",
+              "fiscal_year": 2024,
+              "form": "10-K",
+              "version": "original",
+              "period_end": "2024-01-28",
+              "start": 203004,
+              "end": 204150,
+              "context_start": null,
+              "first_seen_rank": 7,
+              "text_sha256": "9dbd28137c1abc09dafa4be53514fe4ab9508be9a74c50d5deb2b81e84380098",
+              "model_visible_text_sha256": "89b6516ee3349e2f1d8cb3d51ed31eb3151046993c5b8bb8daf65a7e8ca76fb6"
+            },
+            {
+              "chunk_id": "d89bbecb14d0f4435256ba7ccf88c2fecd0d4d9340eba30f693e53fea47e3e94",
+              "source_id": "S8",
+              "document_id": "nvda-0001045810-24-000029",
+              "company": "NVDA",
+              "fiscal_year": 2024,
+              "form": "10-K",
+              "version": "original",
+              "period_end": "2024-01-28",
+              "start": 224065,
+              "end": 225282,
+              "context_start": null,
+              "first_seen_rank": 8,
+              "text_sha256": "9dbd28137c1abc09dafa4be53514fe4ab9508be9a74c50d5deb2b81e84380098",
+              "model_visible_text_sha256": "a8fe9471951fbca17f5bebef23812256711d0ed154459ae65e287153ce321c37"
+            },
+            {
+              "chunk_id": "dd4b085f5a6ef49017032d0386a33fedbc4a4d54923394848ab3db162edd76eb",
+              "source_id": "S9",
+              "document_id": "nvda-0001045810-24-000029",
+              "company": "NVDA",
+              "fiscal_year": 2024,
+              "form": "10-K",
+              "version": "original",
+              "period_end": "2024-01-28",
+              "start": 216492,
+              "end": 220336,
+              "context_start": null,
+              "first_seen_rank": 9,
+              "text_sha256": "9dbd28137c1abc09dafa4be53514fe4ab9508be9a74c50d5deb2b81e84380098",
+              "model_visible_text_sha256": "6d63cc0f1423a286cf055ecf35045e4454adb6ed91597f5229458e8cd120b4fd"
+            }
+          ]
+        }
+      ],
+      "judgments": [
+        {
+          "key": "d17e3a15f7743639811151c259c40578670eab096f3a5c7e2d23ba6de3c0f3b3",
+          "context": "ragas_holdout_01:context_precision",
+          "sample_index": 0,
+          "cached": false,
+          "seconds": 10.669,
+          "metric_call_rank": 1,
+          "prompt_sha256": "aab27c8ea031900030b22aa086d67aee8b1a181cbbffe956fdd00c5715beb793",
+          "response_schema": "ContextPrecisionOutput",
+          "response": {
+            "reason": "The context identifies the quarter-end as March 29, 2025 and states that AMD was seeking a strategic partner to acquire the ZT Systems manufacturing business, supporting the answer that the disposition was not described as completed. It does not supply the March 31 acquisition closing date or the Subsequent Events details.",
+            "verdict": 1
+          }
+        },
+        {
+          "key": "d8e561d277424051afb1e64810f9819a7c6e6e02628795c949be9a89203d3f73",
+          "context": "ragas_holdout_01:answer_relevancy",
+          "sample_index": 0,
+          "cached": false,
+          "seconds": 10.775,
+          "metric_call_rank": 1,
+          "prompt_sha256": "cc3793ff8dd3357631b11b986f2ddf6137e233fab9cc2facfa90ddcef5d09359",
+          "response_schema": "AnswerRelevanceOutput",
+          "response": {
+            "question": "What does AMD's FY2025 Q1 Form 10-Q disclose about the timing and terms of its ZT Systems acquisition and the status of the planned manufacturing-business sale?",
+            "noncommittal": 0
+          }
+        },
+        {
+          "key": "ddf91d342362387a99b05c256b9c72d2d2f8f9cae4995a26d75e03a5935faafd",
+          "context": "ragas_holdout_01:context_precision",
+          "sample_index": 0,
+          "cached": false,
+          "seconds": 10.734,
+          "metric_call_rank": 2,
+          "prompt_sha256": "0673762f6a6e4500f48cd2de340a217477cf6329bef699fb18b18ba8ca048bfe",
+          "response_schema": "ContextPrecisionOutput",
+          "response": {
+            "reason": "The context gives the March 29, 2025 quarter-end, identifies the March 31 acquisition closing as a subsequent event, explains its AI-infrastructure purpose, and states AMD was actively seeking a buyer for the manufacturing business. These details directly support the answer that the acquisition closed after the reported quarter and that the filing did not report a completed manufacturing sale.",
+            "verdict": 1
+          }
+        },
+        {
+          "key": "01d7c33c289efd605968a2634d273a3476162ba52db1cd0104ecc72e79373f0b",
+          "context": "ragas_holdout_01:faithfulness",
+          "sample_index": 0,
+          "cached": false,
+          "seconds": 21.588,
+          "metric_call_rank": 1,
+          "prompt_sha256": "cc62111c0c2a5dbed1480122e14f63f7e31e0dd014e0ea5e711336f8a0d2f4b8",
+          "response_schema": "StatementGeneratorOutput",
+          "response": {
+            "statements": [
+              "AMD's FY2025 Q1 Form 10-Q covers the period ended March 29, 2025.",
+              "AMD's FY2025 Q1 Form 10-Q describes the ZT Systems acquisition in Note 14, Subsequent Events.",
+              "AMD's FY2025 Q1 Form 10-Q describes the ZT Systems acquisition in the Management's Discussion and Analysis section.",
+              "According to the filing, AMD completed the acquisition of ZT Group Int'l Inc., also known as ZT Systems, on March 31, 2025.",
+              "The stated purpose of the ZT Systems acquisition was to accelerate the end-to-end design and deployment of AMD-powered AI infrastructure for the cloud.",
+              "At the ZT Systems acquisition closing, AMD paid $3.375 billion in cash, subject to certain purchase price adjustments.",
+              "At the ZT Systems acquisition closing, AMD issued 8,335,849 shares of common stock.",
+              "AMD may pay an additional $300 million in cash if certain conditions are met following the ZT Systems acquisition closing.",
+              "AMD may issue up to 740,961 additional shares if certain conditions are met following the ZT Systems acquisition closing.",
+              "The MD&A liquidity section repeats the ZT Systems acquisition disclosures.",
+              "The risk factor discussion confirms the March 31, 2025 completion of the ZT Systems acquisition.",
+              "AMD's reported fiscal quarter ended March 29, 2025, before the March 31, 2025 closing of the ZT Systems acquisition.",
+              "The ZT Systems acquisition did not close within the reported fiscal quarter.",
+              "The filing records the ZT Systems acquisition closing in Note 14, Subsequent Events.",
+              "The ZT Systems acquisition closing occurred after the quarter-end balance sheet date and within the subsequent-events disclosure window.",
+              "The filing states AMD was actively seeking a strategic partner to acquire ZT Systems' manufacturing business.",
+              "The risk factors also state AMD was seeking a strategic partner to acquire ZT Systems' manufacturing business.",
+              "The risk factors acknowledge AMD might not be able to sell ZT Systems' manufacturing business on a timely basis.",
+              "The risk factors acknowledge AMD might not be able to sell ZT Systems' manufacturing business on acceptable terms.",
+              "The risk factors acknowledge AMD might not be able to sell ZT Systems' manufacturing business at all.",
+              "The filing indicates the sale of ZT Systems' manufacturing business had not been completed as of the Form 10-Q filing date.",
+              "The search for a buyer for ZT Systems' manufacturing business was underway as of the Form 10-Q filing date."
+            ]
+          }
+        },
+        {
+          "key": "fdeea7bc2c92fa79bd7f289058f74197897f3c9819c437590e0fca51320dbc8e",
+          "context": "ragas_holdout_01:context_recall",
+          "sample_index": 0,
+          "cached": false,
+          "seconds": 14.583,
+          "metric_call_rank": 1,
+          "prompt_sha256": "48ba2308d69e886642cb9fef99b7452676c187422f6c6a2074de7b018b8376c4",
+          "response_schema": "ContextRecallOutput",
+          "response": {
+            "classifications": [
+              {
+                "statement": "The reported quarter ended March 29, 2025.",
+                "reason": "The filing metadata identifies the reporting period end as March 29, 2025, and the excerpts refer to the three months ended March 29, 2025.",
+                "attributed": 1
+              },
+              {
+                "statement": "The Subsequent Events note says AMD completed the ZT Systems acquisition on March 31, after quarter-end, to accelerate end-to-end AI-infrastructure design and deployment.",
+                "reason": "Source S2, Note 14—Subsequent Events, explicitly states that AMD completed the acquisition on March 31, 2025, to help accelerate the end-to-end design and deployment of AMD-powered AI infrastructure at scale for the cloud. March 31 is after the reported March 29 quarter-end, supporting the timing distinction.",
+                "attributed": 1
+              },
+              {
+                "statement": "AMD was actively seeking a strategic partner to acquire ZT's manufacturing business.",
+                "reason": "Sources S2, S6, and S8 explicitly state that AMD was actively seeking a strategic partner to acquire the ZT Systems manufacturing business.",
+                "attributed": 1
+              },
+              {
+                "statement": "That is not a statement that the manufacturing-business disposition had already closed.",
+                "reason": "The filing describes an ongoing search for a strategic partner, not a completed manufacturing-business sale. Source S5 additionally warns that AMD might not sell the business on a timely basis, on acceptable terms, or at all, supporting the distinction between an intended disposition and a completed transaction.",
+                "attributed": 1
+              }
+            ]
+          }
+        },
+        {
+          "key": "a5e3eda9187528a6ffda813e3c084d4f8b0dc22ea18da1c41ff90e6e9db6e301",
+          "context": "ragas_holdout_01:answer_relevancy",
+          "sample_index": 1,
+          "cached": false,
+          "seconds": 9.172,
+          "metric_call_rank": 2,
+          "prompt_sha256": "cc3793ff8dd3357631b11b986f2ddf6137e233fab9cc2facfa90ddcef5d09359",
+          "response_schema": "AnswerRelevanceOutput",
+          "response": {
+            "question": "What does AMD's FY2025 Q1 Form 10-Q disclose about the ZT Systems acquisition terms, its closing date relative to quarter-end, and the status of the manufacturing-business sale?",
+            "noncommittal": 0
+          }
+        },
+        {
+          "key": "b694089b8b19b5dc1aa4cdf4338909641c30b1d8f42e40d2edf7be8c0f625350",
+          "context": "ragas_holdout_01:context_precision",
+          "sample_index": 0,
+          "cached": false,
+          "seconds": 11.824,
+          "metric_call_rank": 3,
+          "prompt_sha256": "f169a6cca9399d7017b12a65baeee87a10904baf98632841db64fd59fe9d9a43",
+          "response_schema": "ContextPrecisionOutput",
+          "response": {
+            "reason": "The context identifies the quarter-end date and references the expected benefits of the ZT Systems acquisition and AMD seeking a strategic partner, making it relevant to the intended manufacturing-business disposition. Although truncated and insufficient to establish the March 31 closing date, it provides useful support for part of the answer.",
+            "verdict": 1
+          }
+        },
+        {
+          "key": "5d6190e95d6bb32935fa3361283c9bb822c280ac72a1cf4e1f616daee988af1f",
+          "context": "ragas_holdout_01:answer_relevancy",
+          "sample_index": 2,
+          "cached": false,
+          "seconds": 11.101,
+          "metric_call_rank": 3,
+          "prompt_sha256": "cc3793ff8dd3357631b11b986f2ddf6137e233fab9cc2facfa90ddcef5d09359",
+          "response_schema": "AnswerRelevanceOutput",
+          "response": {
+            "question": "What does AMD's FY2025 Q1 Form 10-Q disclose about the timing and terms of its ZT Systems acquisition and the status of the manufacturing-business sale?",
+            "noncommittal": 0
+          }
+        },
+        {
+          "key": "6c25c05ad099f44c4e826d00ea2bab30c445c8c810f253bdda3392f11978263c",
+          "context": "ragas_holdout_01:context_precision",
+          "sample_index": 0,
+          "cached": false,
+          "seconds": 9.414,
+          "metric_call_rank": 4,
+          "prompt_sha256": "271eba6b24c5eeda158be538cd54933555af66418d110e8963680aa7d3a4aca0",
+          "response_schema": "ContextPrecisionOutput",
+          "response": {
+            "reason": "The context states that the quarter ended March 29, 2025 and that AMD completed the ZT Systems acquisition on March 31, supporting the answer that closing occurred after quarter-end. It does not address the intended manufacturing-business disposition, but is useful for the acquisition timing.",
+            "verdict": 1
+          }
+        },
+        {
+          "key": "01a43fa059dddcdee74c4b3e8e1b3e12fb9ae67388beec31f43b29faafd93451",
+          "context": "ragas_holdout_01:faithfulness",
+          "sample_index": 0,
+          "cached": false,
+          "seconds": 27.63,
+          "metric_call_rank": 2,
+          "prompt_sha256": "b9a15a29eddc415f753c7ff46c7b7ede50e1e54b22edc48c037f5c8dad805496",
+          "response_schema": "NLIStatementOutput",
+          "response": {
+            "statements": [
+              {
+                "statement": "AMD's FY2025 Q1 Form 10-Q covers the period ended March 29, 2025.",
+                "reason": "The source metadata identifies the 2025 Form 10-Q period end as March 29, 2025.",
+                "verdict": 1
+              },
+              {
+                "statement": "AMD's FY2025 Q1 Form 10-Q describes the ZT Systems acquisition in Note 14, Subsequent Events.",
+                "reason": "S2 explicitly presents the acquisition under Note 14, Subsequent Events.",
+                "verdict": 1
+              },
+              {
+                "statement": "AMD's FY2025 Q1 Form 10-Q describes the ZT Systems acquisition in the Management's Discussion and Analysis section.",
+                "reason": "S4 and S8 are identified as MD&A and describe the acquisition.",
+                "verdict": 1
+              },
+              {
+                "statement": "According to the filing, AMD completed the acquisition of ZT Group Int'l Inc., also known as ZT Systems, on March 31, 2025.",
+                "reason": "S2 explicitly states the company completed this acquisition on March 31, 2025.",
+                "verdict": 1
+              },
+              {
+                "statement": "The stated purpose of the ZT Systems acquisition was to accelerate the end-to-end design and deployment of AMD-powered AI infrastructure for the cloud.",
+                "reason": "S2 and S8 explicitly state this acquisition purpose.",
+                "verdict": 1
+              },
+              {
+                "statement": "At the ZT Systems acquisition closing, AMD paid $3.375 billion in cash, subject to certain purchase price adjustments.",
+                "reason": "S2 explicitly states this cash payment and its adjustment qualification.",
+                "verdict": 1
+              },
+              {
+                "statement": "At the ZT Systems acquisition closing, AMD issued 8,335,849 shares of common stock.",
+                "reason": "S2 explicitly states that AMD issued 8,335,849 common shares at closing.",
+                "verdict": 1
+              },
+              {
+                "statement": "AMD may pay an additional $300 million in cash if certain conditions are met following the ZT Systems acquisition closing.",
+                "reason": "S6 states that an additional $300 million cash payment is conditional on conditions being met following closing.",
+                "verdict": 1
+              },
+              {
+                "statement": "AMD may issue up to 740,961 additional shares if certain conditions are met following the ZT Systems acquisition closing.",
+                "reason": "S6 explicitly states this conditional additional share issuance.",
+                "verdict": 1
+              },
+              {
+                "statement": "The MD&A liquidity section repeats the ZT Systems acquisition disclosures.",
+                "reason": "S4 and S6 repeat acquisition terms alongside credit facilities, purchase commitments, and funding sufficiency disclosures.",
+                "verdict": 1
+              },
+              {
+                "statement": "The risk factor discussion confirms the March 31, 2025 completion of the ZT Systems acquisition.",
+                "reason": "S7, identified as risk factors, explicitly confirms completion on March 31, 2025.",
+                "verdict": 1
+              },
+              {
+                "statement": "AMD's reported fiscal quarter ended March 29, 2025, before the March 31, 2025 closing of the ZT Systems acquisition.",
+                "reason": "The metadata gives March 29 as period end, and S2 gives March 31 as the closing date.",
+                "verdict": 1
+              },
+              {
+                "statement": "The ZT Systems acquisition did not close within the reported fiscal quarter.",
+                "reason": "The March 31 closing occurred after the March 29 reported quarter end.",
+                "verdict": 1
+              },
+              {
+                "statement": "The filing records the ZT Systems acquisition closing in Note 14, Subsequent Events.",
+                "reason": "S2 records the completed acquisition under Note 14, Subsequent Events.",
+                "verdict": 1
+              },
+              {
+                "statement": "The ZT Systems acquisition closing occurred after the quarter-end balance sheet date and within the subsequent-events disclosure window.",
+                "reason": "S2 gives March 29 as a balance sheet date and records the March 31 closing as a subsequent event.",
+                "verdict": 1
+              },
+              {
+                "statement": "The filing states AMD was actively seeking a strategic partner to acquire ZT Systems' manufacturing business.",
+                "reason": "S2, S6, and S8 explicitly state AMD was actively seeking such a strategic partner.",
+                "verdict": 1
+              },
+              {
+                "statement": "The risk factors also state AMD was seeking a strategic partner to acquire ZT Systems' manufacturing business.",
+                "reason": "S5 explicitly states this in the risk factor discussion.",
+                "verdict": 1
+              },
+              {
+                "statement": "The risk factors acknowledge AMD might not be able to sell ZT Systems' manufacturing business on a timely basis.",
+                "reason": "S5 explicitly warns that the business might not be sold on a timely basis.",
+                "verdict": 1
+              },
+              {
+                "statement": "The risk factors acknowledge AMD might not be able to sell ZT Systems' manufacturing business on acceptable terms.",
+                "reason": "S5 explicitly warns that the business might not be sold on acceptable terms.",
+                "verdict": 1
+              },
+              {
+                "statement": "The risk factors acknowledge AMD might not be able to sell ZT Systems' manufacturing business at all.",
+                "reason": "S5 explicitly warns that AMD might not be able to sell the business at all.",
+                "verdict": 1
+              },
+              {
+                "statement": "The filing indicates the sale of ZT Systems' manufacturing business had not been completed as of the Form 10-Q filing date.",
+                "reason": "The filing describes an active search for an acquirer and a prospective sale, indicating that the sale remained incomplete.",
+                "verdict": 1
+              },
+              {
+                "statement": "The search for a buyer for ZT Systems' manufacturing business was underway as of the Form 10-Q filing date.",
+                "reason": "The filing uses present-tense statements that AMD is actively seeking a strategic partner to acquire the business.",
+                "verdict": 1
+              }
+            ]
+          }
+        },
+        {
+          "key": "5f3ac710cc9cb2faf24fb27f6d56014984844ecf4cdb54f7b430b246a9247802",
+          "context": "ragas_holdout_01:context_precision",
+          "sample_index": 0,
+          "cached": false,
+          "seconds": 13.076,
+          "metric_call_rank": 5,
+          "prompt_sha256": "be4e7c38b12afd469652325438ee1da291f2afe53afabc5f07df9e16ac0c01ea",
+          "response_schema": "ContextPrecisionOutput",
+          "response": {
+            "reason": "The context directly supports that AMD was seeking a strategic partner to acquire ZT Systems’ manufacturing business, so the disposition was not described as completed. It does not establish the acquisition closing date or its purpose, but it is useful for the manufacturing-sale portion of the answer.",
+            "verdict": 1
+          }
+        },
+        {
+          "key": "d0b7ccde0e968752f35117a5daa30942ea523b8ee88f36e74e74039a55d76586",
+          "context": "ragas_holdout_01:context_precision",
+          "sample_index": 0,
+          "cached": false,
+          "seconds": 8.71,
+          "metric_call_rank": 6,
+          "prompt_sha256": "c780e24d1e0f1315785dfc973f59cf991dc607d11c98b1fb95b3178d822ef674",
+          "response_schema": "ContextPrecisionOutput",
+          "response": {
+            "reason": "The context directly supports the answer that AMD was actively seeking a strategic partner to acquire ZT Systems' manufacturing business, rather than reporting a completed sale. Its metadata also identifies the quarter-end as March 29, 2025, although the excerpt does not establish the March 31 acquisition closing date or strategic rationale.",
+            "verdict": 1
+          }
+        },
+        {
+          "key": "8d5e98c58baa90936c5b0828685c5d5ff42db4b4f40825889200a12818dc3c27",
+          "context": "ragas_holdout_01:context_precision",
+          "sample_index": 0,
+          "cached": false,
+          "seconds": 8.833,
+          "metric_call_rank": 7,
+          "prompt_sha256": "b8cf4ff28d99656f7dc6a57089c4452e3d6dd8b765ddef628463d59d14d043c2",
+          "response_schema": "ContextPrecisionOutput",
+          "response": {
+            "reason": "The context states that AMD completed the ZT Systems acquisition on March 31, 2025, while its metadata identifies the reported quarter end as March 29, 2025. This supports the answer that the acquisition closed after quarter-end, although this excerpt does not establish the manufacturing-business disposition status or strategic purpose.",
+            "verdict": 1
+          }
+        },
+        {
+          "key": "580e52d23657cacdb82cbeb9690bd1396f24bc5c46572f989e06bbd34fc96066",
+          "context": "ragas_holdout_01:context_precision",
+          "sample_index": 0,
+          "cached": false,
+          "seconds": 9.094,
+          "metric_call_rank": 8,
+          "prompt_sha256": "3d2e7630a386a3273c4a748e60df8c302b66f51d25774c12ce92b22871be1369",
+          "response_schema": "ContextPrecisionOutput",
+          "response": {
+            "reason": "The context identifies the quarter-end as March 29, 2025, states that the ZT Systems acquisition completed on March 31, 2025, and says AMD was actively seeking a buyer for the manufacturing business. It therefore supports the answer that the acquisition closed after the reported quarter and that the filing did not report a completed manufacturing-business sale.",
+            "verdict": 1
+          }
+        },
+        {
+          "key": "800a28bd7a80ffe4b694ca8889d1fbf5489392570b6bc49fa4a52febda16677d",
+          "context": "ragas_holdout_01:context_precision",
+          "sample_index": 0,
+          "cached": false,
+          "seconds": 8.754,
+          "metric_call_rank": 9,
+          "prompt_sha256": "f5953acf4b6dd9cbe5283ce432ee78815a602b58b916d29c14654339215a16b2",
+          "response_schema": "ContextPrecisionOutput",
+          "response": {
+            "reason": "The context discusses risks of integrating ZT Systems but does not provide the acquisition closing date, identify it as a subsequent event, or describe the planned manufacturing-business disposition. The period-end metadata alone does not support the substantive conclusions in the answer.",
+            "verdict": 0
+          }
+        },
+        {
+          "key": "bebd337f23d57358ccaab7fe57afcd0a20eccb1e4ab96bf454fcd3d19ef47839",
+          "context": "ragas_holdout_02:answer_relevancy",
+          "sample_index": 0,
+          "cached": false,
+          "seconds": 9.648,
+          "metric_call_rank": 1,
+          "prompt_sha256": "e9de2396815176d2ec47cb7bbdfe07c4d881aa712c43d99bf356d9235ebfda62",
+          "response_schema": "AnswerRelevanceOutput",
+          "response": {
+            "question": "What condition could cause Intel to pause or discontinue Intel 14A development, and what manufacturing and financial consequences could follow?",
+            "noncommittal": 0
+          }
+        },
+        {
+          "key": "c28db764d047df541f00b82bba769de19d1b29922c0644c22a92273894efb874",
+          "context": "ragas_holdout_02:context_precision",
+          "sample_index": 0,
+          "cached": false,
+          "seconds": 11.703,
+          "metric_call_rank": 1,
+          "prompt_sha256": "bb8353aae2ffb4650c95b797409c342f02cbb76a65f5abe89bac41650180ad6d",
+          "response_schema": "ContextPrecisionOutput",
+          "response": {
+            "reason": "The context directly supports the key condition: Intel may pause or discontinue Intel 14A and other next-generation leading-edge process technologies if it cannot secure a significant external customer. Its conditional wording supports distinguishing a potential future decision from an already completed cancellation, although it does not substantiate the answer's additional details about milestones, expansion projects, foundry options, or manufacturing through 2030.",
+            "verdict": 1
+          }
+        },
+        {
+          "key": "b8dbe68eeb73c9a5ba21f5a40be9961aaad861fd2eacc831bf1446c185a276d5",
+          "context": "ragas_holdout_02:faithfulness",
+          "sample_index": 0,
+          "cached": false,
+          "seconds": 15.577,
+          "metric_call_rank": 1,
+          "prompt_sha256": "8ca59f19d3f668f8945ed0e4ed1711bf4a8afe68345eb0a272e8038a64584af1",
+          "response_schema": "StatementGeneratorOutput",
+          "response": {
+            "statements": [
+              "Intel's FY2025 Q2 Form 10-Q says continued development of Intel 14A is conditional on Intel securing a significant external foundry customer for Intel 14A.",
+              "If Intel cannot secure a significant external foundry customer for Intel 14A, Intel may pause or discontinue development of Intel 14A.",
+              "If Intel cannot secure a significant external foundry customer for Intel 14A, Intel may pause or discontinue development of subsequent next-generation leading-edge process technologies.",
+              "The potential pause or discontinuation of Intel 14A development is a conditional risk, not a completed cancellation.",
+              "Intel says Intel remains focused on continued development of Intel 14A.",
+              "Intel says Intel remains focused on securing a significant external foundry customer for Intel 14A.",
+              "If Intel pauses or discontinues Intel 14A development, Intel may slow construction of new leading-edge fabrication facilities in Ohio.",
+              "If Intel pauses or discontinues Intel 14A development, Intel may reduce overall investment.",
+              "If Intel pauses or discontinues Intel 14A development, Intel may become dependent on third-party foundries over time, particularly TSMC.",
+              "Intel has no long-term contract with TSMC.",
+              "If Intel pauses or discontinues Intel 14A development, Intel may lose eligibility for government incentives.",
+              "If Intel pauses or discontinues Intel 14A development, Intel may have to repay government incentives already received.",
+              "If Intel pauses or discontinues Intel 14A development and cannot satisfy construction commitments or wafer demand and purchase commitments, Intel may owe substantial additional payments under SCIP arrangements with Brookfield and Apollo.",
+              "Intel says a pause or discontinuation of Intel 14A development may be effectively irreversible because of decades of investment in research and development, talent, intellectual property, facilities, and technical know-how.",
+              "Intel's prospects for securing a significant external foundry customer for Intel 14A are uncertain."
+            ]
+          }
+        },
+        {
+          "key": "e57ff28c9b7ac158b5f144739996fda1d56c1c033914880dfc20ffcf0e817388",
+          "context": "ragas_holdout_02:context_recall",
+          "sample_index": 0,
+          "cached": false,
+          "seconds": 16.164,
+          "metric_call_rank": 1,
+          "prompt_sha256": "c384b8941853d992c87d05eeee2ba65b0e0230dcc5cf919d7525cb99596aa348",
+          "response_schema": "ContextRecallOutput",
+          "response": {
+            "classifications": [
+              {
+                "statement": "Intel says it remains focused on 14A development and securing a significant external customer.",
+                "reason": "S5 and S6 explicitly state that Intel remains focused on continued development of Intel 14A and securing a significant external customer.",
+                "attributed": 1
+              },
+              {
+                "statement": "Without that customer and important customer milestones, continuing 14A and successor nodes may not be economical; Intel may pause or discontinue them and some expansion projects.",
+                "reason": "S5 and S6 support a possible pause or discontinuation of Intel 14A and successor nodes if Intel cannot secure a significant external customer. However, the supplied context does not specify important customer milestones or state that continuation may not be economical. It reports reduced investment and further slowed Ohio construction, not a conditional pause or discontinuation of expansion projects. The complete statement therefore exceeds the evidence.",
+                "attributed": 0
+              },
+              {
+                "statement": "It keeps internal-versus-external foundry options for future products.",
+                "reason": "S6 explicitly says Intel maintains the option to design future products requiring performance beyond Intel 18A and Intel 18A-P for production internally or by an external foundry.",
+                "attributed": 1
+              },
+              {
+                "statement": "The statement that most products could remain internally manufactured through at least 2030 applies if discontinuation occurs, not as proof it already occurred.",
+                "reason": "The context consistently presents discontinuation as conditional, rather than completed. However, none of the supplied excerpts states that most products could remain internally manufactured through at least 2030, or establishes the condition attached to that specific projection. That central assertion cannot be attributed to the supplied context.",
+                "attributed": 0
+              }
+            ]
+          }
+        },
+        {
+          "key": "5ddd99430de585a0a4384e6c790248233ae88f70500e22c41cdc287cdf2e0f7c",
+          "context": "ragas_holdout_02:answer_relevancy",
+          "sample_index": 1,
+          "cached": false,
+          "seconds": 14.103,
+          "metric_call_rank": 2,
+          "prompt_sha256": "e9de2396815176d2ec47cb7bbdfe07c4d881aa712c43d99bf356d9235ebfda62",
+          "response_schema": "AnswerRelevanceOutput",
+          "response": {
+            "question": "What condition could cause Intel to pause or discontinue Intel 14A development, and what manufacturing and financial consequences could follow?",
+            "noncommittal": 0
+          }
+        },
+        {
+          "key": "7f5cd53cb14d8198a6bb1cb10f293bfeae9b587b40feaad6c5ac8f5e9f58dc00",
+          "context": "ragas_holdout_02:context_precision",
+          "sample_index": 0,
+          "cached": false,
+          "seconds": 10.359,
+          "metric_call_rank": 2,
+          "prompt_sha256": "5738616943ad21f94b9977356b21c55c0d1bec88406568b1a6c467caefb5c0d2",
+          "response_schema": "ContextPrecisionOutput",
+          "response": {
+            "reason": "The context describes ancillary risks of a potential Intel 14A discontinuation, but does not provide the external-customer condition, customer milestones, manufacturing options, expansion consequences, or conditional 2030 manufacturing statement used in the answer.",
+            "verdict": 0
+          }
+        },
+        {
+          "key": "bb2384812a1411ea06d89f24a425fe78699a97156819136f655f26a3070bff75",
+          "context": "ragas_holdout_02:answer_relevancy",
+          "sample_index": 2,
+          "cached": false,
+          "seconds": 8.924,
+          "metric_call_rank": 3,
+          "prompt_sha256": "e9de2396815176d2ec47cb7bbdfe07c4d881aa712c43d99bf356d9235ebfda62",
+          "response_schema": "AnswerRelevanceOutput",
+          "response": {
+            "question": "Under what condition might Intel pause or discontinue Intel 14A development, and what manufacturing and financial consequences could follow?",
+            "noncommittal": 0
+          }
+        },
+        {
+          "key": "1b7aefe3b6893b0e526ecd013b125756a6f957c0f2b119a9c459ecc2dff04584",
+          "context": "ragas_holdout_02:context_precision",
+          "sample_index": 0,
+          "cached": false,
+          "seconds": 11.294,
+          "metric_call_rank": 3,
+          "prompt_sha256": "da7ff417ec11aabd265858ef6442f466e1e492a7d4f5bbfc690e0bc19901da2c",
+          "response_schema": "ContextPrecisionOutput",
+          "response": {
+            "reason": "The context only lists general forward-looking statement topics, including future process nodes and manufacturing plans. It does not identify Intel 14A, the external-customer condition, potential discontinuation, or the conditional manufacturing outlook through 2030, so it does not support the given answer.",
+            "verdict": 0
+          }
+        },
+        {
+          "key": "c7c0d88b315f7f959dee2961457483cdfa9bbf241ae53acf8977263ac11a8422",
+          "context": "ragas_holdout_02:context_precision",
+          "sample_index": 0,
+          "cached": false,
+          "seconds": 11.94,
+          "metric_call_rank": 4,
+          "prompt_sha256": "14f5aaeb52e275cc4a2450f8c06811089232e2679f63d99245b7f1a3ee8cc2ca",
+          "response_schema": "ContextPrecisionOutput",
+          "response": {
+            "reason": "The context is useful because it explicitly describes a potential, not completed, pause or discontinuation of Intel 14A and a possible accelerated move to third-party foundry services. It supports the conditional manufacturing consequences in the answer, although it does not establish the external-customer condition or the 2030 timeframe.",
+            "verdict": 1
+          }
+        },
+        {
+          "key": "deaeac968967dbbbed79d918c9275d6cf31f5ac2cbd24e15b475d1f6c8a0ebad",
+          "context": "ragas_holdout_02:faithfulness",
+          "sample_index": 0,
+          "cached": false,
+          "seconds": 23.38,
+          "metric_call_rank": 2,
+          "prompt_sha256": "05213b534f52f3884640eddc2b8c7a2b9ccd1c55f8d2ca31d7f2e7b328704e1b",
+          "response_schema": "NLIStatementOutput",
+          "response": {
+            "statements": [
+              {
+                "statement": "Intel's FY2025 Q2 Form 10-Q says continued development of Intel 14A is conditional on Intel securing a significant external foundry customer for Intel 14A.",
+                "reason": "The filing identifies failure to secure a significant external customer as a condition that may lead Intel to pause or discontinue Intel 14A development.",
+                "verdict": 1
+              },
+              {
+                "statement": "If Intel cannot secure a significant external foundry customer for Intel 14A, Intel may pause or discontinue development of Intel 14A.",
+                "reason": "S5 and S6 explicitly state this conditional risk.",
+                "verdict": 1
+              },
+              {
+                "statement": "If Intel cannot secure a significant external foundry customer for Intel 14A, Intel may pause or discontinue development of subsequent next-generation leading-edge process technologies.",
+                "reason": "S5 and S6 explicitly extend the potential pause or discontinuation to subsequent next-generation leading-edge nodes.",
+                "verdict": 1
+              },
+              {
+                "statement": "The potential pause or discontinuation of Intel 14A development is a conditional risk, not a completed cancellation.",
+                "reason": "Intel describes a potential future pause or discontinuation while stating that continued development remains its focus.",
+                "verdict": 1
+              },
+              {
+                "statement": "Intel says Intel remains focused on continued development of Intel 14A.",
+                "reason": "S5 and S6 explicitly state that Intel remains focused on continued development of Intel 14A.",
+                "verdict": 1
+              },
+              {
+                "statement": "Intel says Intel remains focused on securing a significant external foundry customer for Intel 14A.",
+                "reason": "S5 and S6 explicitly state that Intel remains focused on securing such a significant external customer.",
+                "verdict": 1
+              },
+              {
+                "statement": "If Intel pauses or discontinues Intel 14A development, Intel may slow construction of new leading-edge fabrication facilities in Ohio.",
+                "reason": "The context says Intel has already further slowed Ohio construction while continuing Intel 14A development; it does not state this as a consequence conditional on a future pause or discontinuation.",
+                "verdict": 0
+              },
+              {
+                "statement": "If Intel pauses or discontinues Intel 14A development, Intel may reduce overall investment.",
+                "reason": "The context says Intel has already taken steps to reduce overall investment while remaining focused on development; it does not establish this proposed conditional consequence.",
+                "verdict": 0
+              },
+              {
+                "statement": "If Intel pauses or discontinues Intel 14A development, Intel may become dependent on third-party foundries over time, particularly TSMC.",
+                "reason": "S6 states that under this scenario the products business would become dependent on third-party foundries over time, particularly TSMC.",
+                "verdict": 1
+              },
+              {
+                "statement": "Intel has no long-term contract with TSMC.",
+                "reason": "S6 explicitly states that Intel has no long-term contract with TSMC.",
+                "verdict": 1
+              },
+              {
+                "statement": "If Intel pauses or discontinues Intel 14A development, Intel may lose eligibility for government incentives.",
+                "reason": "S4 explicitly identifies potential loss of eligibility for government incentives under this scenario.",
+                "verdict": 1
+              },
+              {
+                "statement": "If Intel pauses or discontinues Intel 14A development, Intel may have to repay government incentives already received.",
+                "reason": "S4 states that Intel may be required to repay amounts already received under government incentive arrangements.",
+                "verdict": 1
+              },
+              {
+                "statement": "If Intel pauses or discontinues Intel 14A development and cannot satisfy construction commitments or wafer demand and purchase commitments, Intel may owe substantial additional payments under SCIP arrangements with Brookfield and Apollo.",
+                "reason": "S4 identifies the Brookfield and Apollo arrangements and states that inability to satisfy their construction or wafer commitments could require substantial additional payments to SCIP partners.",
+                "verdict": 1
+              },
+              {
+                "statement": "Intel says a pause or discontinuation of Intel 14A development may be effectively irreversible because of decades of investment in research and development, talent, intellectual property, facilities, and technical know-how.",
+                "reason": "S8 explicitly links potential effective irreversibility to decades of investment and accumulated capabilities in these areas.",
+                "verdict": 1
+              },
+              {
+                "statement": "Intel's prospects for securing a significant external foundry customer for Intel 14A are uncertain.",
+                "reason": "S6 explicitly states that these prospects are uncertain.",
+                "verdict": 1
+              }
+            ]
+          }
+        },
+        {
+          "key": "67911d7ebc58e158d4543531dd76e9a79aee50c4d3380631fc76f3ef5210659f",
+          "context": "ragas_holdout_02:context_precision",
+          "sample_index": 0,
+          "cached": false,
+          "seconds": 10.239,
+          "metric_call_rank": 5,
+          "prompt_sha256": "058ac9dbb143282f72f9c80a3641a8804f74ae6ab1274fb5b952f6fa21b69fb7",
+          "response_schema": "ContextPrecisionOutput",
+          "response": {
+            "reason": "The context directly supports the answer that Intel remains focused on Intel 14A development and securing a significant external customer, and may pause or discontinue Intel 14A and successor nodes if it cannot secure that customer. It also identifies reduced investment and slower Ohio fab construction, making it useful for explaining conditional manufacturing consequences, although the excerpt does not establish the additional milestones or 2030 details.",
+            "verdict": 1
+          }
+        },
+        {
+          "key": "88d4774641e71ddb8f8b9ca8b6ada2ed0c355cdf81e694e306c94b8a13c6fc71",
+          "context": "ragas_holdout_02:context_precision",
+          "sample_index": 0,
+          "cached": false,
+          "seconds": 8.644,
+          "metric_call_rank": 6,
+          "prompt_sha256": "47d125db49017c6f5de9ced40dc57ebd0b689a2ed532b0351cc9c7748e77e10d",
+          "response_schema": "ContextPrecisionOutput",
+          "response": {
+            "reason": "The context directly supports the conditional possibility of pausing or discontinuing Intel 14A and successor nodes if a significant external customer is not secured, continued development efforts, internal-versus-external manufacturing options, and potential dependence on third-party foundries. It is useful despite not establishing the answer's additional customer milestones or through-2030 manufacturing statement.",
+            "verdict": 1
+          }
+        },
+        {
+          "key": "1483b5e11542ff3ffbcdcef0d705782efe83b0f163c73f59771f021cd3a100be",
+          "context": "ragas_holdout_02:context_precision",
+          "sample_index": 0,
+          "cached": false,
+          "seconds": 13.35,
+          "metric_call_rank": 7,
+          "prompt_sha256": "9c8354a56a737188b823bf9c25e34127d5b403e15a9f25462e952fdc20e8db11",
+          "response_schema": "ContextPrecisionOutput",
+          "response": {
+            "reason": "The context is useful because it explicitly discusses the conditional possibility of pausing or discontinuing Intel 14A and successor nodes and the resulting risks to the external foundry business. It supports treating discontinuation as conditional rather than completed, although it does not establish the customer milestones, expansion plans, or 2030 manufacturing detail in the answer.",
+            "verdict": 1
+          }
+        },
+        {
+          "key": "e06c1b8390b67d02fd86d50006c0b368ed4de2e0f4bd8bc282949a2b3018840d",
+          "context": "ragas_holdout_02:context_precision",
+          "sample_index": 0,
+          "cached": false,
+          "seconds": 10.176,
+          "metric_call_rank": 8,
+          "prompt_sha256": "4ee444c19199eb3f15ed695adea8df62aa5ef6826bb89ba2ecff2054d010b39e",
+          "response_schema": "ContextPrecisionOutput",
+          "response": {
+            "reason": "The context supports the conditional nature of a possible pause or discontinuation of Intel 14A and successor technologies and explains that such a decision may be effectively irreversible because of the extensive investment and expertise required. It is useful to the answer, although it does not establish the customer milestones, expansion plans, or manufacturing-through-2030 details.",
+            "verdict": 1
+          }
+        },
+        {
+          "key": "696f9325a93f9b65fc220db4a46187e0c8eedbb85ef0fa422e89e89d06adf74a",
+          "context": "ragas_holdout_03:context_precision",
+          "sample_index": 0,
+          "cached": false,
+          "seconds": 11.018,
+          "metric_call_rank": 1,
+          "prompt_sha256": "4869b7957b109621a7bad47ea7d327054298c631d200bf3a42bb4668f7593c7a",
+          "response_schema": "ContextPrecisionOutput",
+          "response": {
+            "reason": "The context contains only NVIDIA corporate terminology, forward-looking statement caveats, and copyright information. It does not define indirect customers or describe Qualcomm QTL licensees, so it does not support the answer or the distinction between distribution and patent licensing relationships.",
+            "verdict": 0
+          }
+        },
+        {
+          "key": "207190008d583d9c6ea598be023077047df9a5874f5fb4e72bdd55b2adb0c984",
+          "context": "ragas_holdout_03:answer_relevancy",
+          "sample_index": 0,
+          "cached": false,
+          "seconds": 11.12,
+          "metric_call_rank": 1,
+          "prompt_sha256": "12434869d1e855cff7e22385a34694c0d7cb1d94a07fbd8255265c0d44d1b0e8",
+          "response_schema": "AnswerRelevanceOutput",
+          "response": {
+            "question": "How does NVIDIA's definition of an indirect customer differ from Qualcomm's QTL licensee relationship in their FY2025 Form 10-K filings?",
+            "noncommittal": 0
+          }
+        },
+        {
+          "key": "5d3dde2f4066fa12f2686c978f781dbe107e032a535a58b97d6c135923df4155",
+          "context": "ragas_holdout_03:faithfulness",
+          "sample_index": 0,
+          "cached": false,
+          "seconds": 20.557,
+          "metric_call_rank": 1,
+          "prompt_sha256": "e3e7f27c339162bfa7f5b1a66289e3c798984ba5f9ea01cf52da8d0845280f09",
+          "response_schema": "StatementGeneratorOutput",
+          "response": {
+            "statements": [
+              "NVIDIA’s FY2025 Form 10-K covers the year ended January 26, 2025.",
+              "NVIDIA distinguishes direct customers from indirect customers.",
+              "NVIDIA defines direct customers as customers purchasing products directly from NVIDIA.",
+              "NVIDIA’s direct customers include AIBs, distributors, ODMs, OEMs, and system integrators.",
+              "NVIDIA defines indirect customers as customers purchasing NVIDIA products through NVIDIA’s direct customers.",
+              "NVIDIA’s indirect customers include CSPs, consumer internet companies, enterprises, and public sector entities.",
+              "An NVIDIA indirect customer is an end-buyer acquiring NVIDIA products through a direct customer intermediary rather than directly from NVIDIA.",
+              "NVIDIA separately identifies Direct Customers A, B, and C as accounting for at least 10% of revenue in fiscal 2025.",
+              "Qualcomm’s FY2025 Form 10-K covers the year ended September 28, 2025.",
+              "QTL stands for Qualcomm Technology Licensing.",
+              "Qualcomm’s QTL business grants licenses or otherwise provides rights to use portions of Qualcomm’s intellectual property portfolio.",
+              "Qualcomm’s QTL licensing rights include patent rights essential to wireless products.",
+              "QTL licensees pay quarterly royalties based on QTL licensees’ sales of products incorporating or using Qualcomm’s licensed intellectual property.",
+              "QTL royalties are generally based on a percentage of wholesale selling price.",
+              "A significant portion of Qualcomm’s revenues is concentrated with a small number of customers and licensees of Qualcomm’s QCT and QTL segments.",
+              "QTL licensing revenues are recognized over time.",
+              "QTL licensing revenues principally arise from royalties generated through QTL licensees’ sales of mobile handsets.",
+              "Revenues from Apple, Samsung, and Xiaomi each comprised at least 10% of Qualcomm’s consolidated revenues in fiscal 2025.",
+              "NVIDIA’s indirect customer label and Qualcomm’s QTL licensee label should not be treated as describing the same kind of chip buyer.",
+              "NVIDIA’s indirect customer label describes a purchasing channel position relative to NVIDIA’s product sales.",
+              "An NVIDIA indirect customer buys through a direct customer purchasing products from NVIDIA.",
+              "The NVIDIA indirect customer transaction is a sale of hardware or software products.",
+              "Qualcomm’s QTL licensee relationship does not describe a purchase of chips from Qualcomm.",
+              "A Qualcomm QTL licensee holds patent rights and pays royalties on the QTL licensee’s sales of products incorporating the licensed patents.",
+              "The QTL relationship is a licensing and royalty arrangement rather than a product sale.",
+              "Qualcomm’s risk language separately refers to customers or licensees.",
+              "Qualcomm’s revenue concentration discussion covers both customers and licensees.",
+              "QTL is operated by QUALCOMM Incorporated.",
+              "QUALCOMM Incorporated owns the vast majority of Qualcomm’s patent portfolio.",
+              "Neither QCT’s operating subsidiary QTI nor QTI’s subsidiaries has authority to grant licenses under QUALCOMM Incorporated’s patents.",
+              "NVIDIA’s indirect customer is a downstream product purchaser.",
+              "Qualcomm’s QTL licensee is a patent rights holder paying royalties.",
+              "Conflating NVIDIA’s indirect customer label with Qualcomm’s QTL licensee label mixes a product distribution model with an intellectual property licensing model."
+            ]
+          }
+        },
+        {
+          "key": "0628049147812243ff5fdda3573b4f0d03b015e7f4d5ed41887331104745a19d",
+          "context": "ragas_holdout_03:context_precision",
+          "sample_index": 0,
+          "cached": false,
+          "seconds": 15.614,
+          "metric_call_rank": 2,
+          "prompt_sha256": "3a4cd04493a081c9d661d96a8a432a725085fc5dcc9404ade54d8c5e5b2a21e0",
+          "response_schema": "ContextPrecisionOutput",
+          "response": {
+            "reason": "The context discusses NVIDIA revenue recognition for license, development, and software arrangements. It neither defines NVIDIA indirect customers nor describes Qualcomm QTL licensees, so it does not support the distinctions in the answer.",
+            "verdict": 0
+          }
+        },
+        {
+          "key": "6fb96df17904fc948e15423b8373914ea5997a68ace495c19d9492b12a4f18e1",
+          "context": "ragas_holdout_03:context_recall",
+          "sample_index": 0,
+          "cached": false,
+          "seconds": 17.678,
+          "metric_call_rank": 1,
+          "prompt_sha256": "f22f86218af20851c99051fbc9a29cdce53f8a0a36735bbb4036971952b3da70",
+          "response_schema": "ContextRecallOutput",
+          "response": {
+            "classifications": [
+              {
+                "statement": "NVIDIA's indirect customers generally buy through OEMs, ODMs, integrators, distributors or other channel partners rather than directly from NVIDIA.",
+                "reason": "S4 explicitly defines indirect customers as purchasing NVIDIA products through direct customers and identifies OEMs, ODMs, system integrators, distributors and AIBs as examples of direct customers. The statement accurately paraphrases this distribution relationship.",
+                "attributed": 1
+              },
+              {
+                "statement": "Qualcomm grants QTL licensees rights to cellular standard-essential patents and other patents; the licensees manufacture cellular devices.",
+                "reason": "S6 states that QTL provides rights to cellular standard-essential patents and offers other Qualcomm patent rights useful to licensed products, including rights relevant to manufacture, sale and use. S9 describes royalties on licensee sales of licensed devices, and S10 and S11 identify OEM licensing relationships. Together these support the description of device manufacturers licensing Qualcomm patent rights.",
+                "attributed": 1
+              },
+              {
+                "statement": "The first label describes a distribution route for NVIDIA products, while the second describes an intellectual-property licensing relationship.",
+                "reason": "S4 defines indirect customers by their purchasing route through direct customers. S6 defines QTL relationships by rights to use Qualcomm intellectual property, and S9 describes the associated royalties. The contrast follows directly from those definitions.",
+                "attributed": 1
+              },
+              {
+                "statement": "Neither passage makes those categories identical to direct chip purchasers.",
+                "reason": "S4 expressly distinguishes indirect customers from entities purchasing directly from NVIDIA. S5 and S6 distinguish the QCT semiconductor business from QTL patent licensing, while S9 ties licensee payments to sales of licensed products rather than chip purchases. Thus neither label establishes a direct chip-purchasing relationship.",
+                "attributed": 1
+              }
+            ]
+          }
+        },
+        {
+          "key": "5ae7f7ddbc960d5033cb13aac6779f2b9b1a0132450dceebd9977f537ebaea35",
+          "context": "ragas_holdout_03:context_precision",
+          "sample_index": 0,
+          "cached": false,
+          "seconds": 9.254,
+          "metric_call_rank": 3,
+          "prompt_sha256": "c944bae6f5caf4d8a6cd1dd8aa6f68f1ae936e825885a861437401aa3ccc8f18",
+          "response_schema": "ContextPrecisionOutput",
+          "response": {
+            "reason": "The context reports NVIDIA direct-customer revenue concentration and end-market revenue, but does not define indirect customers or describe Qualcomm QTL licensees. It therefore does not support the distinctions made in the answer.",
+            "verdict": 0
+          }
+        },
+        {
+          "key": "063f313b173d89b9f1ee97a84926d236223b3c9fe2b732b0a845659b19361ae5",
+          "context": "ragas_holdout_03:answer_relevancy",
+          "sample_index": 1,
+          "cached": false,
+          "seconds": 20.722,
+          "metric_call_rank": 2,
+          "prompt_sha256": "12434869d1e855cff7e22385a34694c0d7cb1d94a07fbd8255265c0d44d1b0e8",
+          "response_schema": "AnswerRelevanceOutput",
+          "response": {
+            "question": "How does NVIDIA's definition of an indirect customer differ from Qualcomm's QTL licensee relationship in their FY2025 Form 10-K disclosures?",
+            "noncommittal": 0
+          }
+        },
+        {
+          "key": "c190352f5de7641d9e5b326d0d38ca28c75894f2ecc9d9fa45b94ff8da933779",
+          "context": "ragas_holdout_03:context_precision",
+          "sample_index": 0,
+          "cached": false,
+          "seconds": 8.995,
+          "metric_call_rank": 4,
+          "prompt_sha256": "bd4824c3a3ecc75bf481a96481b6271a7bd32d5232c78fa6faee6adc5103eda4",
+          "response_schema": "ContextPrecisionOutput",
+          "response": {
+            "reason": "The context directly defines NVIDIA indirect customers as purchasers through direct customers and lists the relevant channels, supporting the answer's distribution-route distinction. It does not establish the Qualcomm licensing details, but is useful for the NVIDIA portion of the comparison.",
+            "verdict": 1
+          }
+        },
+        {
+          "key": "2d7e20b411d73d619da338da128ee4d7b7db37b20dc7942fdbe6899052adecaf",
+          "context": "ragas_holdout_03:answer_relevancy",
+          "sample_index": 2,
+          "cached": false,
+          "seconds": 8.72,
+          "metric_call_rank": 3,
+          "prompt_sha256": "12434869d1e855cff7e22385a34694c0d7cb1d94a07fbd8255265c0d44d1b0e8",
+          "response_schema": "AnswerRelevanceOutput",
+          "response": {
+            "question": "How does NVIDIA's definition of an indirect customer differ from Qualcomm's definition of a QTL licensee in their FY2025 Form 10-K filings?",
+            "noncommittal": 0
+          }
+        },
+        {
+          "key": "4f0862bd15a33a52848a944021dab1e93aae7d76a8fb247c53c3fe3bd9b4db79",
+          "context": "ragas_holdout_03:context_precision",
+          "sample_index": 0,
+          "cached": false,
+          "seconds": 10.365,
+          "metric_call_rank": 5,
+          "prompt_sha256": "4b2d0944ad19674b35266b71a1f875fb6b2ab9a968a3551a11eeb907a3360d0b",
+          "response_schema": "ContextPrecisionOutput",
+          "response": {
+            "reason": "The context distinguishes Qualcomm QCT semiconductor sales from QTL licensing and states that QTL grants rights to intellectual property, including essential patent rights. This supports the answer that a QTL licensee has an intellectual-property licensing relationship rather than necessarily being a chip purchaser, although the excerpt does not establish the NVIDIA definition or all licensee details.",
+            "verdict": 1
+          }
+        },
+        {
+          "key": "406051041b917039b3b6ccc010762bb03ac91d684681c5f8ad39499807dce0b9",
+          "context": "ragas_holdout_03:faithfulness",
+          "sample_index": 0,
+          "cached": false,
+          "seconds": 35.506,
+          "metric_call_rank": 2,
+          "prompt_sha256": "f1a5cc920a8d5211c5b0aae97fc1b6957038a659cceef7c80c00b135483ba9b8",
+          "response_schema": "NLIStatementOutput",
+          "response": {
+            "statements": [
+              {
+                "statement": "NVIDIA’s FY2025 Form 10-K covers the year ended January 26, 2025.",
+                "reason": "The NVIDIA filing metadata identifies fiscal year 2025 and period end January 26, 2025.",
+                "verdict": 1
+              },
+              {
+                "statement": "NVIDIA distinguishes direct customers from indirect customers.",
+                "reason": "S4 explicitly distinguishes direct and indirect customers.",
+                "verdict": 1
+              },
+              {
+                "statement": "NVIDIA defines direct customers as customers purchasing products directly from NVIDIA.",
+                "reason": "S4 explicitly defines direct customers this way.",
+                "verdict": 1
+              },
+              {
+                "statement": "NVIDIA’s direct customers include AIBs, distributors, ODMs, OEMs, and system integrators.",
+                "reason": "S4 lists these examples of direct customers.",
+                "verdict": 1
+              },
+              {
+                "statement": "NVIDIA defines indirect customers as customers purchasing NVIDIA products through NVIDIA’s direct customers.",
+                "reason": "S4 defines indirect customers as purchasing products through direct customers.",
+                "verdict": 1
+              },
+              {
+                "statement": "NVIDIA’s indirect customers include CSPs, consumer internet companies, enterprises, and public sector entities.",
+                "reason": "S4 explicitly lists these indirect customer categories.",
+                "verdict": 1
+              },
+              {
+                "statement": "An NVIDIA indirect customer is an end-buyer acquiring NVIDIA products through a direct customer intermediary rather than directly from NVIDIA.",
+                "reason": "S4 supports purchasing through an intermediary but does not establish that every indirect customer is an end-buyer rather than another intermediary.",
+                "verdict": 0
+              },
+              {
+                "statement": "NVIDIA separately identifies Direct Customers A, B, and C as accounting for at least 10% of revenue in fiscal 2025.",
+                "reason": "S3 reports fiscal 2025 revenue shares of 12%, 11%, and 11% for Direct Customers A, B, and C.",
+                "verdict": 1
+              },
+              {
+                "statement": "Qualcomm’s FY2025 Form 10-K covers the year ended September 28, 2025.",
+                "reason": "The Qualcomm filing metadata identifies fiscal year 2025 and period end September 28, 2025.",
+                "verdict": 1
+              },
+              {
+                "statement": "QTL stands for Qualcomm Technology Licensing.",
+                "reason": "S5 explicitly expands QTL as Qualcomm Technology Licensing.",
+                "verdict": 1
+              },
+              {
+                "statement": "Qualcomm’s QTL business grants licenses or otherwise provides rights to use portions of Qualcomm’s intellectual property portfolio.",
+                "reason": "S5 and S6 explicitly describe this QTL activity.",
+                "verdict": 1
+              },
+              {
+                "statement": "Qualcomm’s QTL licensing rights include patent rights essential to wireless products.",
+                "reason": "S6 states that QTL rights include patents essential to certain wireless products.",
+                "verdict": 1
+              },
+              {
+                "statement": "QTL licensees pay quarterly royalties based on QTL licensees’ sales of products incorporating or using Qualcomm’s licensed intellectual property.",
+                "reason": "S9 explicitly states this royalty payment basis and frequency.",
+                "verdict": 1
+              },
+              {
+                "statement": "QTL royalties are generally based on a percentage of wholesale selling price.",
+                "reason": "S9 states that per-unit royalties are generally a percentage of the wholesale selling price, subject to deductions and other terms.",
+                "verdict": 1
+              },
+              {
+                "statement": "A significant portion of Qualcomm’s revenues is concentrated with a small number of customers and licensees of Qualcomm’s QCT and QTL segments.",
+                "reason": "S11 explicitly states this revenue concentration.",
+                "verdict": 1
+              },
+              {
+                "statement": "QTL licensing revenues are recognized over time.",
+                "reason": "S12 states that substantially all QTL revenues are licensing revenues recognized over time.",
+                "verdict": 1
+              },
+              {
+                "statement": "QTL licensing revenues principally arise from royalties generated through QTL licensees’ sales of mobile handsets.",
+                "reason": "S12 explicitly identifies royalties on licensee mobile handset sales as the principal source.",
+                "verdict": 1
+              },
+              {
+                "statement": "Revenues from Apple, Samsung, and Xiaomi each comprised at least 10% of Qualcomm’s consolidated revenues in fiscal 2025.",
+                "reason": "S8 explicitly states that each accounted for 10% or more in fiscal 2025.",
+                "verdict": 1
+              },
+              {
+                "statement": "NVIDIA’s indirect customer label and Qualcomm’s QTL licensee label should not be treated as describing the same kind of chip buyer.",
+                "reason": "S4 defines a product purchasing channel, whereas S6 and S9 define intellectual property licensing and royalties, supporting the distinction.",
+                "verdict": 1
+              },
+              {
+                "statement": "NVIDIA’s indirect customer label describes a purchasing channel position relative to NVIDIA’s product sales.",
+                "reason": "S4 defines the label by purchasing products through NVIDIA direct customers.",
+                "verdict": 1
+              },
+              {
+                "statement": "An NVIDIA indirect customer buys through a direct customer purchasing products from NVIDIA.",
+                "reason": "S4 explicitly supplies both parts of this purchasing chain.",
+                "verdict": 1
+              },
+              {
+                "statement": "The NVIDIA indirect customer transaction is a sale of hardware or software products.",
+                "reason": "S4 states that indirect customers purchase products but does not identify those products as hardware or software; S2 does not connect software licensing to indirect customers.",
+                "verdict": 0
+              },
+              {
+                "statement": "Qualcomm’s QTL licensee relationship does not describe a purchase of chips from Qualcomm.",
+                "reason": "S5 and S6 define QTL as providing intellectual property rights, separately from the QCT semiconductor business.",
+                "verdict": 1
+              },
+              {
+                "statement": "A Qualcomm QTL licensee holds patent rights and pays royalties on the QTL licensee’s sales of products incorporating the licensed patents.",
+                "reason": "S6 establishes licensed patent usage rights and S9 establishes royalties on sales incorporating or using licensed intellectual property.",
+                "verdict": 1
+              },
+              {
+                "statement": "The QTL relationship is a licensing and royalty arrangement rather than a product sale.",
+                "reason": "S6 and S9 describe licenses and sales-based royalties, while S12 distinguishes QTL licensing revenues from QCT equipment revenues.",
+                "verdict": 1
+              },
+              {
+                "statement": "Qualcomm’s risk language separately refers to customers or licensees.",
+                "reason": "S6 includes the risk-language fragment referring to customers or licensees.",
+                "verdict": 1
+              },
+              {
+                "statement": "Qualcomm’s revenue concentration discussion covers both customers and licensees.",
+                "reason": "S8 and S11 explicitly discuss customer/licensee revenue concentrations.",
+                "verdict": 1
+              },
+              {
+                "statement": "QTL is operated by QUALCOMM Incorporated.",
+                "reason": "S7 explicitly states that QUALCOMM Incorporated operates QTL.",
+                "verdict": 1
+              },
+              {
+                "statement": "QUALCOMM Incorporated owns the vast majority of Qualcomm’s patent portfolio.",
+                "reason": "S7 explicitly states this ownership.",
+                "verdict": 1
+              },
+              {
+                "statement": "Neither QCT’s operating subsidiary QTI nor QTI’s subsidiaries has authority to grant licenses under QUALCOMM Incorporated’s patents.",
+                "reason": "S7 identifies QTI as operating QCT and explicitly denies QTI and its subsidiaries authority to license patents owned by QUALCOMM Incorporated.",
+                "verdict": 1
+              },
+              {
+                "statement": "NVIDIA’s indirect customer is a downstream product purchaser.",
+                "reason": "S4 places indirect customers downstream of direct customers in the product purchasing chain.",
+                "verdict": 1
+              },
+              {
+                "statement": "Qualcomm’s QTL licensee is a patent rights holder paying royalties.",
+                "reason": "S6 describes licensed patent rights and S9 describes the royalties licensees pay.",
+                "verdict": 1
+              },
+              {
+                "statement": "Conflating NVIDIA’s indirect customer label with Qualcomm’s QTL licensee label mixes a product distribution model with an intellectual property licensing model.",
+                "reason": "S4 defines an indirect product purchasing channel, while S6 and S9 define patent licensing and royalties.",
+                "verdict": 1
+              }
+            ]
+          }
+        },
+        {
+          "key": "09ce4c0aaa6c5adecc477f57b8986d2a6b2fcf8e702574d3883901fd66c03288",
+          "context": "ragas_holdout_03:context_precision",
+          "sample_index": 0,
+          "cached": false,
+          "seconds": 10.47,
+          "metric_call_rank": 6,
+          "prompt_sha256": "e91cbbbf84350bbe44f500f4466ee0d307693eda22edf3757f187be2e94df636",
+          "response_schema": "ContextPrecisionOutput",
+          "response": {
+            "reason": "The context explains that QTL grants rights to cellular standard-essential and other patents for wireless products, supporting the answer that a QTL licensee has an intellectual-property licensing relationship rather than necessarily being a chip buyer. It does not establish the NVIDIA indirect-customer definition, but is useful for the Qualcomm side of the comparison.",
+            "verdict": 1
+          }
+        },
+        {
+          "key": "59d28d587941bf9c60cf1e9a1970209b9d5f941e88b52982831840032ef9c06c",
+          "context": "ragas_holdout_03:context_precision",
+          "sample_index": 0,
+          "cached": false,
+          "seconds": 13.542,
+          "metric_call_rank": 7,
+          "prompt_sha256": "ecd1fcbfc10cfe7fcfd5e6b06d0d98d0b5b57324f66f601a88de46e8a949fdef",
+          "response_schema": "ContextPrecisionOutput",
+          "response": {
+            "reason": "The context supports the distinction between Qualcomm patent licensing through QTL and its separate product businesses through QTI. This is useful for explaining why a QTL licensee is not necessarily a chip buyer, although it does not establish NVIDIA indirect customer definitions or the specific licensee rights and activities.",
+            "verdict": 1
+          }
+        },
+        {
+          "key": "67b1d3c36725ea5b3bfe0cbd1ace844b51d4005f8c6d59e577ad7df7e989ba4f",
+          "context": "ragas_holdout_03:context_precision",
+          "sample_index": 0,
+          "cached": false,
+          "seconds": 9.019,
+          "metric_call_rank": 8,
+          "prompt_sha256": "99a12e6c6d237fb560edfb1f07bca45e59b8b2ac3abcb6b42eace53725e7fd0c",
+          "response_schema": "ContextPrecisionOutput",
+          "response": {
+            "reason": "The context discusses Qualcomm revenue concentrations and QTI lacking authority to license Qualcomm patents, but does not define a QTL licensee relationship or NVIDIA indirect customers. It does not support the distinctions made in the answer.",
+            "verdict": 0
+          }
+        },
+        {
+          "key": "5d4dfc9af1eb65ff488d8272b13e3c6c0513cb06dfb35eb582cf08ebac76d100",
+          "context": "ragas_holdout_03:context_precision",
+          "sample_index": 0,
+          "cached": false,
+          "seconds": 9.426,
+          "metric_call_rank": 9,
+          "prompt_sha256": "6987d6e769a03ba3634ad1835488c0654edf2f061e7264c91c9a667263cb7e36",
+          "response_schema": "ContextPrecisionOutput",
+          "response": {
+            "reason": "The context supports the QTL portion of the answer by explaining that licensees pay royalties on sales of products incorporating licensed intellectual property. This helps distinguish an intellectual-property licensing relationship from chip purchasing, although it does not establish NVIDIA's indirect-customer definition.",
+            "verdict": 1
+          }
+        },
+        {
+          "key": "8f8886fa5a33dd9bf7216c3c9bf3e207f7af88035f0f73d5c72849336211e6ee",
+          "context": "ragas_holdout_03:context_precision",
+          "sample_index": 0,
+          "cached": false,
+          "seconds": 8.718,
+          "metric_call_rank": 10,
+          "prompt_sha256": "de0b07ad9fb9a2c4c20e138ad89e3ee6225cd5c9b182dc0a79fb263a4af59d28",
+          "response_schema": "ContextPrecisionOutput",
+          "response": {
+            "reason": "The context supports the QTL licensing relationship by describing OEM license agreements and royalty revenues, helping distinguish licensees from chip purchasers. It does not establish NVIDIA indirect-customer channels or the specific patent rights granted.",
+            "verdict": 1
+          }
+        },
+        {
+          "key": "a1c58205f2d89e7449419ef38d2e8ff9704185344fa5f9c85bef3a3dfc161c37",
+          "context": "ragas_holdout_03:context_precision",
+          "sample_index": 0,
+          "cached": false,
+          "seconds": 8.66,
+          "metric_call_rank": 11,
+          "prompt_sha256": "74506a4631a6bb27aff7fc3ed3e871010b0e4a3b5e293640ffc325f419895f63",
+          "response_schema": "ContextPrecisionOutput",
+          "response": {
+            "reason": "The context provides relevant support for the Qualcomm portion by identifying QTL as Qualcomm Technology Licensing and describing patent license agreements with OEMs and sales-based royalties. This helps distinguish a licensing relationship from chip purchasing, although it does not establish the specific patent rights, device manufacturing, or NVIDIA indirect-customer definition in the answer.",
+            "verdict": 1
+          }
+        },
+        {
+          "key": "5acf28efd4ef9c34c8a61d449e619a9f0c5cffd8338449427e534c23f33fa6f0",
+          "context": "ragas_holdout_03:context_precision",
+          "sample_index": 0,
+          "cached": false,
+          "seconds": 8.823,
+          "metric_call_rank": 12,
+          "prompt_sha256": "4740a472e3fc523f1c3627de20ec701259bf33665a3d85d3893d31a9a7384c99",
+          "response_schema": "ContextPrecisionOutput",
+          "response": {
+            "reason": "The context distinguishes QCT equipment revenues from QTL licensing revenues, principally royalties from licensees selling mobile handsets. This supports the answer that a QTL licensee has a licensing relationship rather than necessarily being a chip purchaser, although it does not establish the NVIDIA definition or the specific patent rights granted.",
+            "verdict": 1
+          }
+        },
+        {
+          "key": "84a6a3e47a0fbd6e104ccca672a2b83783b052b9c1a0b3d6459fb3b85da9a403",
+          "context": "ragas_holdout_04:answer_relevancy",
+          "sample_index": 0,
+          "cached": false,
+          "seconds": 8.501,
+          "metric_call_rank": 1,
+          "prompt_sha256": "22eeff97c7010a5ed14d8cc5f2c7808347aa8c639a61d04101e012df82400e3c",
+          "response_schema": "AnswerRelevanceOutput",
+          "response": {
+            "question": "What were NVIDIA’s fiscal 2024 reportable segment revenues, their year-over-year growth drivers, and the segment classification of Data Center?",
+            "noncommittal": 0
+          }
+        },
+        {
+          "key": "7e3ab1e84811ee07fa9337c1c400ab801c2202db6644ac503bde4f481fdcdbbd",
+          "context": "ragas_holdout_04:context_precision",
+          "sample_index": 0,
+          "cached": false,
+          "seconds": 11.138,
+          "metric_call_rank": 1,
+          "prompt_sha256": "1db005e4b2c841e2cff74641bef183c04845c81d30920287f1f2b80c62b6ff4d",
+          "response_schema": "ContextPrecisionOutput",
+          "response": {
+            "reason": "The context directly defines Compute & Networking, explicitly places Data Center within it, and describes Graphics gaming and PC products. It is useful for the segment distinction and Data Center classification, although the excerpt does not contain the reported revenue figures or the full Graphics description.",
+            "verdict": 1
+          }
+        },
+        {
+          "key": "a4ee41fe9b8c1b17ad4fc064b248e37b7fa6b2c81fb3ef214055818fae7ac38b",
+          "context": "ragas_holdout_04:faithfulness",
+          "sample_index": 0,
+          "cached": false,
+          "seconds": 15.043,
+          "metric_call_rank": 1,
+          "prompt_sha256": "3d53075dfe2ebc0ec6ec0052c9cd1db001ca6a68f71f5c8525871d4828d20145",
+          "response_schema": "StatementGeneratorOutput",
+          "response": {
+            "statements": [
+              "NVIDIA fiscal year 2024 ended on January 28, 2024.",
+              "NVIDIA reported two reportable segments in the fiscal year 2024 Form 10-K segment table: Compute & Networking and Graphics.",
+              "NVIDIA reported fiscal year 2024 Compute & Networking revenue of $47,405 million.",
+              "NVIDIA reported fiscal year 2024 Graphics revenue of $13,517 million.",
+              "NVIDIA reported fiscal year 2024 total revenue of $60,922 million.",
+              "The NVIDIA fiscal year 2024 segment table presents revenue in millions of dollars.",
+              "Compute & Networking revenue increased by $32,337 million, or 215 percent, from prior-year revenue of $15,068 million.",
+              "Graphics revenue increased by $1,611 million, or 14 percent, from prior-year revenue of $11,906 million.",
+              "The year-on-year increase in Compute & Networking revenue was driven by higher Data Center revenue.",
+              "Data Center compute revenue grew 266 percent due to Hopper GPU shipments for large language model training and inference and generative AI applications.",
+              "Data Center networking revenue grew 133 percent due to InfiniBand shipments.",
+              "Graphics revenue growth was led by Gaming revenue growth of 15 percent.",
+              "Gaming revenue growth reflected normalized channel inventory and increased sell-in to partners.",
+              "Data Center is not a third NVIDIA reportable segment.",
+              "The NVIDIA segment note includes the Data Center accelerated computing platform within Compute & Networking.",
+              "The NVIDIA segment note includes networking within Compute & Networking.",
+              "The NVIDIA segment note includes automotive AI and autonomous vehicle solutions within Compute & Networking.",
+              "The NVIDIA segment note includes electric vehicle computing platforms within Compute & Networking.",
+              "The NVIDIA segment note includes Jetson within Compute & Networking.",
+              "The NVIDIA segment note includes NVIDIA AI Enterprise software within Compute & Networking.",
+              "The NVIDIA segment note includes DGX Cloud within Compute & Networking."
+            ]
+          }
+        },
+        {
+          "key": "c7bb03e2f16260eafdf5c97f9f18242685d122284b96bd0c553dd90bfd882818",
+          "context": "ragas_holdout_04:context_precision",
+          "sample_index": 0,
+          "cached": false,
+          "seconds": 9.288,
+          "metric_call_rank": 2,
+          "prompt_sha256": "9c18d950a358760047fbd49fefca2bcf551e563ef7e960160b33443597e6df85",
+          "response_schema": "ContextPrecisionOutput",
+          "response": {
+            "reason": "The context directly supports the segment distinction and places the Data Center accelerated-computing platform within Compute & Networking, rather than a separate segment. Although it is an interim FY2024 filing and does not provide the annual revenue figures, it is useful for the qualitative portion of the answer.",
+            "verdict": 1
+          }
+        },
+        {
+          "key": "d87cc1e48e7ada01cbe343eab941d3caf0ea646d07b506e1cb30d74cb2687c06",
+          "context": "ragas_holdout_04:answer_relevancy",
+          "sample_index": 1,
+          "cached": false,
+          "seconds": 15.26,
+          "metric_call_rank": 2,
+          "prompt_sha256": "22eeff97c7010a5ed14d8cc5f2c7808347aa8c639a61d04101e012df82400e3c",
+          "response_schema": "AnswerRelevanceOutput",
+          "response": {
+            "question": "What were NVIDIA’s fiscal 2024 reportable segment revenues, how did they change year over year, and what drove their growth?",
+            "noncommittal": 0
+          }
+        },
+        {
+          "key": "9ed204a0e64415d3847d7920b7ae69011b131146da9f3e3d708de3cca5a57fa8",
+          "context": "ragas_holdout_04:context_recall",
+          "sample_index": 0,
+          "cached": false,
+          "seconds": 18.964,
+          "metric_call_rank": 1,
+          "prompt_sha256": "6f764c5cfe3cae60fc2592ecf3a5cf5b715d8d01d94c021b4988c7cf69d9364c",
+          "response_schema": "ContextRecallOutput",
+          "response": {
+            "classifications": [
+              {
+                "statement": "The FY2024 table reports revenue of $47,405 million for Compute & Networking and $13,517 million for Graphics.",
+                "reason": "S5 presents Revenue by Reportable Segments for the year ended January 28, 2024, explicitly denominated in dollars in millions, with Compute & Networking revenue of 47,405 and Graphics revenue of 13,517.",
+                "attributed": 1
+              },
+              {
+                "statement": "Compute & Networking includes the Data Center accelerated-computing platform, networking and other platforms/software.",
+                "reason": "S1, the FY2024 annual segment disclosure, explicitly includes the Data Center accelerated computing platform, networking, automotive and electric vehicle computing platforms, Jetson, NVIDIA AI Enterprise and other software, and DGX Cloud within Compute & Networking.",
+                "attributed": 1
+              },
+              {
+                "statement": "Graphics includes GeForce gaming/PC products and enterprise workstation/visual-computing products.",
+                "reason": "S1 identifies GeForce GPUs for gaming and PCs as Graphics products. S2 further explicitly includes Quadro/NVIDIA RTX GPUs for enterprise workstation graphics and virtual GPU software for cloud-based visual applications within Graphics. Together these supplied excerpts support the statement, although the workstation detail comes from the quarterly disclosure.",
+                "attributed": 1
+              },
+              {
+                "statement": "NVIDIA identifies two operating segments.",
+                "reason": "The segment information in S1 and S2 describes Compute & Networking and Graphics as segments, and the annual reportable-segment revenue table in S5 lists only these two segments, which together account for total revenue. This supports the identification of two operating segments.",
+                "attributed": 1
+              },
+              {
+                "statement": "Its Data Center accelerated-computing platform is included in Compute & Networking; Data Center is not a third reportable segment.",
+                "reason": "S1 explicitly places the Data Center accelerated computing platform within Compute & Networking. S5 lists Compute & Networking and Graphics as the reportable segments, with no separate Data Center segment, while S6 describes Data Center as one of the markets addressed by NVIDIA platforms.",
+                "attributed": 1
+              }
+            ]
+          }
+        },
+        {
+          "key": "18f064e9e40dca3c8776c715092ce31e7012a6d2b38665cfe9b6367df27ea367",
+          "context": "ragas_holdout_04:answer_relevancy",
+          "sample_index": 2,
+          "cached": false,
+          "seconds": 10.257,
+          "metric_call_rank": 3,
+          "prompt_sha256": "22eeff97c7010a5ed14d8cc5f2c7808347aa8c639a61d04101e012df82400e3c",
+          "response_schema": "AnswerRelevanceOutput",
+          "response": {
+            "question": "What were NVIDIA’s fiscal 2024 reportable segment revenues and year-over-year growth drivers, and how was Data Center classified within its segments?",
+            "noncommittal": 0
+          }
+        },
+        {
+          "key": "7211e6e4e8575d9e7b44d6a9f0c2e555d6d7d62ee1dbbcd710d532d79558957a",
+          "context": "ragas_holdout_04:context_precision",
+          "sample_index": 0,
+          "cached": false,
+          "seconds": 13.332,
+          "metric_call_rank": 3,
+          "prompt_sha256": "3579d3aa3fb52ad4e7671273319c081cc2385b901721d300c472d1b56df3d13f",
+          "response_schema": "ContextPrecisionOutput",
+          "response": {
+            "reason": "The context identifies Compute & Networking and Graphics as reportable segments and links Data Center revenue to Compute & Networking, supporting the answer’s segment classification. Although it provides quarterly and nine-month figures rather than the stated full-year revenues, it is useful for part of the answer.",
+            "verdict": 1
+          }
+        },
+        {
+          "key": "7ad5093452211562a147864351f92ecf25b950e36b222cac74bfade67d5853a7",
+          "context": "ragas_holdout_04:context_precision",
+          "sample_index": 0,
+          "cached": false,
+          "seconds": 9.914,
+          "metric_call_rank": 4,
+          "prompt_sha256": "b7e0027d18c2f85aee356a890a5227b0e0bc2ca130c9449856a575f5383804a4",
+          "response_schema": "ContextPrecisionOutput",
+          "response": {
+            "reason": "The context links higher Compute & Networking revenue to Data Center and describes Graphics growth through Gaming, supporting the segment distinction and Data Center placement. Although it does not provide the stated annual revenue totals or full product definitions, it is useful for part of the answer.",
+            "verdict": 1
+          }
+        },
+        {
+          "key": "6222afdc943ecf5a935484cdd93aff160ffa2fa33262d4d2ebaf530bb9f888a7",
+          "context": "ragas_holdout_04:faithfulness",
+          "sample_index": 0,
+          "cached": false,
+          "seconds": 25.427,
+          "metric_call_rank": 2,
+          "prompt_sha256": "71cb38b18cf7f5369016f9854dc33ec880e1d1ee5de39c085cd504a3bc859be0",
+          "response_schema": "NLIStatementOutput",
+          "response": {
+            "statements": [
+              {
+                "statement": "NVIDIA fiscal year 2024 ended on January 28, 2024.",
+                "reason": "The fiscal year 2024 summary identifies January 28, 2024 as the year-end date.",
+                "verdict": 1
+              },
+              {
+                "statement": "NVIDIA reported two reportable segments in the fiscal year 2024 Form 10-K segment table: Compute & Networking and Graphics.",
+                "reason": "The revenue by reportable segments table lists Compute & Networking and Graphics.",
+                "verdict": 1
+              },
+              {
+                "statement": "NVIDIA reported fiscal year 2024 Compute & Networking revenue of $47,405 million.",
+                "reason": "The fiscal year 2024 segment revenue table reports $47,405 million for Compute & Networking.",
+                "verdict": 1
+              },
+              {
+                "statement": "NVIDIA reported fiscal year 2024 Graphics revenue of $13,517 million.",
+                "reason": "The fiscal year 2024 segment revenue table reports $13,517 million for Graphics.",
+                "verdict": 1
+              },
+              {
+                "statement": "NVIDIA reported fiscal year 2024 total revenue of $60,922 million.",
+                "reason": "The fiscal year 2024 segment revenue table reports total revenue of $60,922 million.",
+                "verdict": 1
+              },
+              {
+                "statement": "The NVIDIA fiscal year 2024 segment table presents revenue in millions of dollars.",
+                "reason": "The segment revenue table explicitly labels its units as dollars in millions.",
+                "verdict": 1
+              },
+              {
+                "statement": "Compute & Networking revenue increased by $32,337 million, or 215 percent, from prior-year revenue of $15,068 million.",
+                "reason": "The segment revenue table explicitly reports each of these figures.",
+                "verdict": 1
+              },
+              {
+                "statement": "Graphics revenue increased by $1,611 million, or 14 percent, from prior-year revenue of $11,906 million.",
+                "reason": "The segment revenue table explicitly reports each of these figures.",
+                "verdict": 1
+              },
+              {
+                "statement": "The year-on-year increase in Compute & Networking revenue was driven by higher Data Center revenue.",
+                "reason": "The revenue discussion explicitly attributes the increase to higher Data Center revenue.",
+                "verdict": 1
+              },
+              {
+                "statement": "Data Center compute revenue grew 266 percent due to Hopper GPU shipments for large language model training and inference and generative AI applications.",
+                "reason": "The context reports Compute growth of 266 percent but separately reports Data Center compute revenue growth of 244 percent. It does not support assigning 266 percent specifically to Data Center compute revenue.",
+                "verdict": 0
+              },
+              {
+                "statement": "Data Center networking revenue grew 133 percent due to InfiniBand shipments.",
+                "reason": "The Data Center discussion reports networking growth of 133 percent, and the segment discussion attributes networking growth of 133 percent to higher InfiniBand shipments.",
+                "verdict": 1
+              },
+              {
+                "statement": "Graphics revenue growth was led by Gaming revenue growth of 15 percent.",
+                "reason": "The Graphics revenue discussion explicitly states that its increase was led by Gaming growth of 15 percent.",
+                "verdict": 1
+              },
+              {
+                "statement": "Gaming revenue growth reflected normalized channel inventory and increased sell-in to partners.",
+                "reason": "The context attributes Gaming growth to higher sell-in to partners following normalization of channel inventory levels.",
+                "verdict": 1
+              },
+              {
+                "statement": "Data Center is not a third NVIDIA reportable segment.",
+                "reason": "The reportable segment revenue table lists only Compute & Networking and Graphics, and the segment note places Data Center within Compute & Networking.",
+                "verdict": 1
+              },
+              {
+                "statement": "The NVIDIA segment note includes the Data Center accelerated computing platform within Compute & Networking.",
+                "reason": "Note 17 explicitly includes the Data Center accelerated computing platform within Compute & Networking.",
+                "verdict": 1
+              },
+              {
+                "statement": "The NVIDIA segment note includes networking within Compute & Networking.",
+                "reason": "Note 17 explicitly includes networking within Compute & Networking.",
+                "verdict": 1
+              },
+              {
+                "statement": "The NVIDIA segment note includes automotive AI and autonomous vehicle solutions within Compute & Networking.",
+                "reason": "Note 17 explicitly includes automotive AI Cockpit and autonomous vehicle solutions within Compute & Networking.",
+                "verdict": 1
+              },
+              {
+                "statement": "The NVIDIA segment note includes electric vehicle computing platforms within Compute & Networking.",
+                "reason": "Note 17 explicitly includes electric vehicle computing platforms within Compute & Networking.",
+                "verdict": 1
+              },
+              {
+                "statement": "The NVIDIA segment note includes Jetson within Compute & Networking.",
+                "reason": "Note 17 explicitly includes Jetson for robotics and other embedded platforms within Compute & Networking.",
+                "verdict": 1
+              },
+              {
+                "statement": "The NVIDIA segment note includes NVIDIA AI Enterprise software within Compute & Networking.",
+                "reason": "Note 17 explicitly includes NVIDIA AI Enterprise and other software within Compute & Networking.",
+                "verdict": 1
+              },
+              {
+                "statement": "The NVIDIA segment note includes DGX Cloud within Compute & Networking.",
+                "reason": "Note 17 explicitly includes DGX Cloud within Compute & Networking.",
+                "verdict": 1
+              }
+            ]
+          }
+        },
+        {
+          "key": "4ce14fcfbba1f2c4dda9b9fa13156f0590635d3691a580537ebe87e5ebdf0edc",
+          "context": "ragas_holdout_04:context_precision",
+          "sample_index": 0,
+          "cached": false,
+          "seconds": 9.342,
+          "metric_call_rank": 5,
+          "prompt_sha256": "91f00569e57332ea070eff1e98ae7fd8153bfc7de293823357fadd474b0b05f6",
+          "response_schema": "ContextPrecisionOutput",
+          "response": {
+            "reason": "The context directly supplies FY2024 revenue of $47,405 million for Compute & Networking and $13,517 million for Graphics, identifies these as the reportable segments, and links Data Center revenue to Compute & Networking. It is useful despite not providing the full product descriptions in the answer.",
+            "verdict": 1
+          }
+        },
+        {
+          "key": "dc49cd33e62d09c73a14a22479df451aecf74145c3c395dba9d8071a164a38b0",
+          "context": "ragas_holdout_04:context_precision",
+          "sample_index": 0,
+          "cached": false,
+          "seconds": 11.785,
+          "metric_call_rank": 6,
+          "prompt_sha256": "44e708d46c1bc89e73d88a2fe1ccadab3d1019192184d3ff62fa001a80b9ccf1",
+          "response_schema": "ContextPrecisionOutput",
+          "response": {
+            "reason": "The context distinguishes Data Center as one of four markets, but provides only consolidated revenue. It does not supply the segment revenues, segment definitions, or the placement of Data Center within Compute & Networking needed to support the given answer.",
+            "verdict": 0
+          }
+        },
+        {
+          "key": "620af57adf904c53151bb9faf9c7e62c487c5ae754f11a7f79e3985bc08ee260",
+          "context": "ragas_holdout_04:context_precision",
+          "sample_index": 0,
+          "cached": false,
+          "seconds": 10.066,
+          "metric_call_rank": 7,
+          "prompt_sha256": "8db0cd31a0b1109e61541ed319bec8bf6c89b539840994e427e0dcd27a9a988a",
+          "response_schema": "ContextPrecisionOutput",
+          "response": {
+            "reason": "The context reports company-wide revenue and market-platform growth, but does not provide the segment revenue figures, segment definitions, or the placement of Data Center within Compute & Networking needed to support the answer.",
+            "verdict": 0
+          }
+        },
+        {
+          "key": "053b2d4563c963ba6bd20ac94f98393690a4ec4826e822a24d0853a0e599a2ad",
+          "context": "ragas_holdout_04:context_precision",
+          "sample_index": 0,
+          "cached": false,
+          "seconds": 10.215,
+          "metric_call_rank": 8,
+          "prompt_sha256": "870ae339a96736047322733f84e1e85ff8ad22e052ec4a9f3c4cb117e73c9790",
+          "response_schema": "ContextPrecisionOutput",
+          "response": {
+            "reason": "The context discusses customer concentration and gross profit but provides neither segment revenues nor segment definitions or the placement of Data Center within Compute & Networking. It does not support the substantive information in the answer.",
+            "verdict": 0
+          }
+        },
+        {
+          "key": "0faa015e84ca1d2e936aacc02657b427ebe25c95997499aa93a4342535bc8d56",
+          "context": "ragas_holdout_04:context_precision",
+          "sample_index": 0,
+          "cached": false,
+          "seconds": 11.982,
+          "metric_call_rank": 9,
+          "prompt_sha256": "0f27e23c42d6d6e0201da39271dd7d762416a1205741c9f172d7463b869605c6",
+          "response_schema": "ContextPrecisionOutput",
+          "response": {
+            "reason": "The context only shows the heading and column dates of the reportable-segment revenue table. It does not provide segment revenue amounts, segment descriptions, or the classification of Data Center needed to support the given answer.",
+            "verdict": 0
+          }
+        }
+      ]
+    }
+  ]
+}

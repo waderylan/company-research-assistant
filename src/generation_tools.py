@@ -8,6 +8,10 @@ from jsonschema import Draft202012Validator
 from src.tool_arguments import normalize
 
 
+class ToolArgumentError(RuntimeError):
+    """Repeated argument failures after giving the model corrective feedback."""
+
+
 def echoed(call):
     try:
         json.loads(call["function"]["arguments"])
@@ -84,16 +88,20 @@ class ToolConversation:
                 messages.append({"role": "tool", "tool_call_id": call["id"], "content": json.dumps({
                     "error": reason, "remaining": remaining, "instruction": "Call one permitted tool at a time; finish with report_outcome."})})
             return
+        exhausted = False
         for call in tool_calls:
             name = call["function"]["name"]
             issues = []
+            locations = []
             try:
                 if name == "report_outcome" and len(tool_calls) > 1:
                     raise ValueError("Submit report_outcome alone, after reading the preceding tool results")
                 arguments = json.loads(call["function"]["arguments"])
                 schema = self.schemas[name]
                 arguments = normalize(arguments, schema)
-                issues = [error.message[:300] for error in self.validators[name].iter_errors(arguments)][:3]
+                errors = list(self.validators[name].iter_errors(arguments))[:3]
+                issues = [error.json_path + ": " + error.message[:300] for error in errors]
+                locations = [{"path": error.json_path, "allowed_fields": list(error.schema.get("properties", {}))} for error in errors]
                 if not isinstance(arguments, dict) or issues:
                     raise ValueError("Tool schema violation: " + "; ".join(issues))
                 self.calls += 1
@@ -101,18 +109,21 @@ class ToolConversation:
                 value = await asyncio.to_thread(self.handler, name, arguments)
                 yield {"type": "evidence", "data": value}
                 self.submitted = self.structured
+                self.denied = 0
             except (ValueError, KeyError) as error:
                 self.denied += 1
                 yield {"type": "trace", "data": {"node": "provider_tool_rejected", "agent": self.agent,
                        "tool": name, "reason": str(error)[:600], **({"validation": issues} if issues else {})}}
-                if self.denied > 2:
-                    raise RuntimeError("Provider repeatedly returned invalid tool arguments") from None
+                exhausted = exhausted or self.denied > 2
                 value = {"error": str(error)[:600],
                          "instruction": "Correct the arguments within the remaining budget. Use only declared fields.",
-                         "allowed_fields": list(self.schemas[name].get("properties", {}))}
+                         "allowed_fields": list(self.schemas[name].get("properties", {})),
+                         **({"schema_locations": locations} if locations else {})}
             remaining = self.limit - self.calls
             value = {**(value if isinstance(value, dict) else {"result": value}),
                      "tool_budget": {"remaining": remaining, "limit": self.limit,
                      "instruction": "Finish with collected evidence and explicit gaps. Preserve bracketed citation IDs."
                      if remaining <= 2 else "Retrieve only missing evidence."}}
             messages.append({"role": "tool", "tool_call_id": call["id"], "content": json.dumps(self.context_result(value))})
+        if exhausted:
+            raise ToolArgumentError("Provider repeatedly returned invalid tool arguments") from None

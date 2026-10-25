@@ -72,6 +72,39 @@ async def test_web_only_update_is_labeled_by_code_and_never_official():
 
 
 @pytest.mark.asyncio
+async def test_outside_company_case_and_citation_error_recover_using_registered_evidence_only():
+    gateway = Responses({"results": [{"url": "https://example.org/apple-update", "title": "Apple product announcement",
+        "content": "Apple announced a new product on October 20, 2026.", "published_date": "2026-10-20"}]})
+    state = {"question": "recent developments at apple", "companies": ["AMD"], "years": [2024, 2025],
+             "request_plan": {**WEB_PLAN, "external_companies": ["apple"]}}
+    calls = []
+    async def model(prompt, tools, handler, **kwargs):
+        calls.append(bool(tools))
+        if tools:
+            handler("search_web", {"companies": ["Apple"], "query": "product news", "topic": "news"})
+            result = handler("report_outcome", {"status": "complete", "missing": []})
+            assert result["available_citations"] == ["[W1]"]
+            yield {"type": "token", "data": "Apple announced a product [W99]."}
+        else:
+            assert "registered_evidence" in prompt and "October 20, 2026" in prompt
+            yield {"type": "token", "data": "October 20, 2026: Apple announced a new product [W1]."}
+    result = await web_only_turn(state, lambda e: None, gateway=gateway, model_stream=model)
+    assert calls == [True, False] and len(gateway.calls) == 1
+    assert not result["partial"] and "[W99]" not in result["answer"]
+    assert result["live_sources"]["W1"]["company"] == "apple"
+
+
+def test_dated_web_citations_normalize_only_when_id_and_publication_date_match():
+    from src.response_contract import checked_answer
+    registered = {"W2": {"published_date": "2026-10-08T12:00:00Z"}}
+    answer, cited = checked_answer("Update [W2, published 2026-10-08].", registered, lambda e: None)
+    assert answer == "Update [W2] (published 2026-10-08)." and cited == {"W2"}
+    for citation in ("[W99, published 2026-10-08]", "[W2, published 2026-10-09]"):
+        answer, cited = checked_answer("Update " + citation, registered, lambda e: None)
+        assert "[unverified source]" in answer and not cited
+
+
+@pytest.mark.asyncio
 async def test_web_only_search_failure_is_reported_as_unavailable_not_as_no_news():
     state = {"question": "What has Apple announced recently?", "companies": ["NVDA"], "years": [2025], "request_plan": {**WEB_PLAN, "outputs": [{"id": "R1", **WEB_PLAN["outputs"][0]}]}}
 

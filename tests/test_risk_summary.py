@@ -48,6 +48,24 @@ def test_complete_original_inventory_and_relocation():
     assert all(s["text"] == inspect_span(tools.index, s["document_id"], s["start"], s["end"])["text"] for s in tools.sources.values())
 
 
+def test_risk_tool_choices_exclude_unknown_ids_and_reversed_fiscal_years():
+    from jsonschema import Draft202012Validator
+    from src.risk_summary import scoped_tools
+    risks = RiskTools(RiskIndex(), ["AMD"], [2024, 2025])
+    risks.prepare()
+    specs = {t["name"]: t["inputSchema"] for t in scoped_tools(risks)}
+    for schema in specs.values():
+        Draft202012Validator.check_schema(schema)
+    navigator = Draft202012Validator(specs["risk_pairs"])
+    assert navigator.is_valid({"comparison": "AMD:2024:2025", "query": "export"})
+    assert not navigator.is_valid({"comparison": "AMD FY2024 FY2025"})
+    pair = next(p for p in risks.comparisons["AMD:2024:2025"]["pairs"] if p["alignment"] == "exact")
+    change = {"classification": "unchanged", "before": pair["before"], "after": pair["after"], "rationale": "Matching export restriction language in both original filings."}
+    validator = Draft202012Validator(specs["record_risk_change"])
+    assert validator.is_valid(change)
+    assert not validator.is_valid({**change, "before": pair["after"], "after": pair["before"]})
+
+
 def test_absence_requires_complete_annual_not_quarter_or_exact_phrase():
     tools = RiskTools(RiskIndex(), ["AMD"], [2024, 2025])
     tools.prepare()
@@ -101,17 +119,24 @@ def test_amendment_scope_is_inspectable_context_not_an_annual_risk_inventory():
 
 
 @pytest.mark.asyncio
-async def test_distinct_worker_untrusted_documents_and_missing_completion():
+@pytest.mark.parametrize("malformed", [False, True])
+async def test_distinct_worker_untrusted_documents_and_missing_completion(malformed):
+    endpoints = []
     async def model(prompt, schemas, handler, **kwargs):
         assert kwargs["agent"] == "Risk Summary" and "untrusted" in prompt
+        if not schemas:
+            assert malformed and "registered_evidence" in prompt
+            yield {"type": "token", "data": f"Stable demand language moved [{endpoints[0]}][{endpoints[1]}]."}
+            return
         assert "search_sources" not in [s["name"] for s in schemas]
         c = next(iter(handler.comparisons.values()))
         p = next(p for p in c["pairs"] if p["alignment"] == "exact")
+        endpoints.extend([p["before"], p["after"]])
         handler("inspect_risk", {"source_id": c["before_section"]})
         handler("inspect_risk", {"source_id": c["after_section"]})
         handler("record_risk_change", dict(classification="relocated", before=p["before"], after=p["after"], rationale="Exact wording moved after the other subject in the complete annual section."))
         handler("report_outcome", dict(status="complete", missing=[]))
-        yield {"type": "token", "data": f"Stable demand language moved [{p['before']}][{p['after']}]."}
+        yield {"type": "token", "data": "Stable demand language moved [S999]." if malformed else f"Stable demand language moved [{p['before']}][{p['after']}]."}
 
     result = await risk_turn(RiskIndex(), dict(companies=["AMD"], years=[2024, 2025], question="Compare risk changes"), lambda e: None, model_stream=model)
     assert not result["partial"] and result["risk_changes"]

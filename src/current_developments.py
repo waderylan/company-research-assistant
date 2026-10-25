@@ -16,6 +16,7 @@ from src.task_scope import assigned_question
 from src.live_mcp import LiveGateway, payload_body, sanitized, search_arguments
 from src.request_routing import COMPANY_ALIASES
 from src.response_contract import OUTCOME_TOOL, OutcomeTools, checked_answer, tool
+from src.citation_repair import repair_citations
 from src.source_collection import ROOT, digest
 from src.web_evidence import clean_text, publication_date, canonical_url, source_tier
 
@@ -178,8 +179,10 @@ class LiveTools:
             if set(args) - {"companies", "query", "topic", "include_domains", "output_id"} or not {"companies", "query"} <= args.keys():
                 raise ValueError("Unknown live search argument")
             companies = args["companies"]
-            if not isinstance(companies, list) or not companies or any(c not in self.names for c in companies):
+            allowed = {c.casefold(): c for c in self.names}
+            if not isinstance(companies, list) or not companies or any(not isinstance(c, str) or c.casefold() not in allowed for c in companies):
                 raise ValueError("Search companies exceed request scope")
+            companies = list(dict.fromkeys(allowed[c.casefold()] for c in companies))
             topic = "general" if self.agent == "Filings Research" else args.get("topic", "news")
             if self.agent == "Filings Research" and args.get("topic", "general") != "general":
                 raise ValueError("Filings Research verification uses topic=general")
@@ -242,6 +245,10 @@ async def current_turn(state, emit, *, gateway=None, model_stream=codex_stream, 
             emit(event)
     tools.flush(emit)
     registered = {**state.get("analysis_sources", {}), **tools.sources}
+    repaired = await repair_citations(answer, registered, prompt, model_stream, emit)
+    if repaired != answer and emit_answer:
+        emit({"type": "answer", "data": repaired})
+    answer = repaired
     answer, cited = checked_answer(answer, registered, emit if emit_answer else lambda e: None)
     missing = [*tools.missing, *outcome.missing, *freshness_gaps(answer, registered)]
     if "[unverified source]" in answer:
@@ -322,6 +329,10 @@ async def web_only_turn(state, emit, *, gateway=None, model_stream=codex_stream,
                     continue
             emit(event)
     tools.flush(emit)
+    repaired = await repair_citations(answer, tools.sources, prompt, model_stream, emit)
+    if repaired != answer and emit_answer:
+        emit({"type": "answer", "data": WEB_LABEL + "\n\n" + repaired})
+    answer = repaired
     answer, cited = checked_answer(answer, tools.sources, lambda e: None)
     missing = [*tools.missing, *outcome.missing]
     if "[unverified source]" in answer:

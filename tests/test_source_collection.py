@@ -49,6 +49,21 @@ class ExtractionTests(unittest.TestCase):
         self.assertIn("see prior annual filing", risk)
         self.assertNotIn("Unregistered Sales", risk)
 
+    def test_wrapped_item_cross_references_do_not_truncate_sections(self):
+        for form, start, reference, closing, name in (
+            ("10-K", "Item 7. Management's Discussion", "Item 15 of this Annual Report for more information.", "Item 7A. Market Risk", "mda"),
+            ("10-Q", "Item 2. Management's Discussion", "Item 3 of this Quarterly Report for more information.", "Item 3. | Quantitative and Qualitative Disclosures About Market Risk", "mda"),
+            ("10-K/A", "Item 7. Management's Discussion", "Item 15 of this Annual Report for more information.", "Item 15. | Exhibits and Financial Statement Schedules", "mda"),
+            ("10-K", "Item 1A. Risk Factors", "Item 1B of this Annual Report for more information.", "Item 1B. | Unresolved Staff Comments", "risk_factors"),
+        ):
+            with self.subTest(form=form, name=name):
+                text = start + "\n" + "Opening discussion. " * 60 + "\n" + reference
+                text += "\nMaterial business development after cross-reference.\n" + closing + "\nOther information."
+                span = extract_sections(text, form)[name]
+                body = text[span["start"]:span["end"]]
+                self.assertIn("Material business development", body)
+                self.assertTrue(text[span["end"]:].startswith(closing))
+
     def test_wrong_company_or_period_cannot_pass_http_success(self):
         doc = copy.deepcopy(load_inventory(DEFAULT_INVENTORY)[8])
         def html(name, period):
