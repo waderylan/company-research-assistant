@@ -33,5 +33,6 @@ COPY --chown=appuser:appuser data/corpus/ ./data/corpus/
 COPY --chown=appuser:appuser data/financials/ ./data/financials/
 COPY --chown=appuser:appuser chroma_index/ ./chroma_index/
 USER appuser
+RUN python -c "from src.index_metadata import prepare; from src.research_index import CONFIG; prepare('data/corpus', CONFIG)"
 EXPOSE 8080
 CMD ["sh", "-c", "exec uvicorn main:app --host 0.0.0.0 --port \"${PORT}\""]

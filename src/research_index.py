@@ -12,6 +12,7 @@ from chromadb.utils.embedding_functions import ONNXMiniLM_L6_V2
 from tokenizers import Tokenizer
 
 from src.source_collection import DEFAULT_OUTPUT, ROOT, digest, write_json
+from src.index_metadata import read_manifest
 
 INDEX = ROOT / "chroma_index"
 CONFIG = {
@@ -101,24 +102,8 @@ def chunks(text, document, tokenizer):
 class ResearchIndex:
     def __init__(self, corpus: Path = DEFAULT_OUTPUT, index: Path = INDEX):
         self.corpus, self.path = corpus, index
-        manifest = json.loads((corpus / "manifest.json").read_text(encoding="utf-8"))
-        self.documents = {
-            d["document_id"]: d
-            for d in manifest["documents"]
-            if d["status"] == "verified"
-        }
-        signature = {
-            "config": CONFIG,
-            "documents": [
-                {
-                    key: value
-                    for key, value in d.items()
-                    if key not in {"attempts", "checked_at", "sec_metadata"}
-                }
-                for d in self.documents.values()
-            ],
-        }
-        self.fingerprint = digest(json.dumps(signature, sort_keys=True).encode())
+        documents, self.fingerprint = read_manifest(corpus, CONFIG)
+        self.documents = {d["document_id"]: d for d in documents}
         self.client = chromadb.PersistentClient(
             path=str(index), settings=Settings(anonymized_telemetry=False)
         )

@@ -11,9 +11,6 @@ import urllib.request
 from datetime import date, datetime, timezone
 from pathlib import Path
 
-from bs4 import BeautifulSoup, NavigableString, Tag
-from pypdf import PdfReader
-
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_INVENTORY = ROOT / "data/source_inventory.json"
 DEFAULT_OUTPUT = ROOT / "data/corpus"
@@ -135,6 +132,8 @@ def clean_inline(value: str) -> str:
 
 
 def extract_html(body: bytes, kind: str) -> dict:
+    from bs4 import BeautifulSoup, NavigableString, Tag
+
     soup = BeautifulSoup(body, "html.parser")
     # iXBRL hidden facts, scripts and hidden navigation must not enter readable text.
     for element in list(soup.find_all(True)):
@@ -194,6 +193,8 @@ def extract_html(body: bytes, kind: str) -> dict:
 
 
 def extract_pdf(body: bytes) -> dict:
+    from pypdf import PdfReader
+
     if not body.startswith(b"%PDF-"):
         raise ValueError("Response is not a PDF")
     reader = PdfReader(io.BytesIO(body))
