@@ -15,7 +15,7 @@ Author: Rylan Wade's project record. Branch `pre-deploy-hardening` from `origin/
 | P5 UI additions | `b2a80fd` | Browser check against the container shows models on cards, the routing summary and reroute reason. **Met** |
 | P6 RAGAS rerun | `7347145` | Four metrics reported and replayed; scores fell, reported as measured. **Met** |
 | P7 documents | `80dc53d` | Architecture, README, M11, M12, evaluation, project, index updated; link and path checks pass |
-| P8 final run | this commit | Final probes, SUMMARY, export script. **Partly met** (six probes not run) |
+| P8 final run | this commit | Final probes, SUMMARY, export script. **Met after the finish-up round**: the six skipped probes ran (round 1b) and the probes the fixes affect reran (round 2) |
 
 Plan and steering edits: `e554280` queued M16/M17; `22eb1c2` replaced the routing policy.
 
@@ -23,10 +23,10 @@ Plan and steering edits: `e554280` queued M16/M17; `22eb1c2` replaced the routin
 
 - **Live Cloud Run URL, cold/warm latency, deployed cost, durable-state test:** M14 (deployment-dependent; assignment §5 items 1 and the cold-start part of item 4, §7.2 Deployment).
 - **PROCESS_LOG.md:** left as the template; Rylan Wade writes the 200–300 words.
-- **Six final probes not run** (G06, G09, G13, B04, B06, B15): the Tavily credit cap (100) left about 16 credits. Probe 9 therefore lacks a post-change web-only label check; probe 13's Research call is evidenced by the P2 gate run only.
+- **Six skipped probes:** G06, G09, G13, B04, B06 and B15 ran in the finish-up round (the Tavily cap of 100 was a planning number; the round cap was 300). G09 shows the web-only label; no single turn shows two Tavily callers (see [SUMMARY](SUMMARY.md)).
 - **Spend:** Gemini reached about $1.77 against the original $1.50 cap (one long-context check, $1.685) before the steering update; the new $0.30 budget used about $0.071. Tavily about 96 of 100 credits.
 - **Mermaid** was validated by reading, not `mermaid-cli` (not available offline).
-- **Quality gaps seen in the final run:** B02 (FY2026 outside AMD/Intel coverage gives a gap message), B14 bare and B05 (Financial Data validation failure), bare year-over-year questions infer only one year (B01, B03, B11).
+- **Open after round 2** (classified in [SUMMARY](SUMMARY.md)): G06 (Risk Summary failure for AMD, product defect), B07 (buy/sell advice reaches the unresolved path, product defect), B05 and B14 (R&D not a structured metric; one common inferred year), B02 (answers no covered part), G10 scoped and G13 (test-case defects). The year inference, Financial Data and coverage-gap fixes are in `37d41d6` and `f00ff41` and the commit after them; the hosted RAGAS cohort was not rerun because the Filings Research path is untouched.
 
 ## 3. Things to check (ranked by risk)
 
@@ -72,7 +72,7 @@ Baseline = `origin/main` `8a5ce3f` ([baseline.json](baseline.json) or file:line 
 | Deployment: durable state | no claim | explicit no-claim statement | P7 | in code |
 | MCP sharing: one server, 2+ agents, different contexts | Research, Current Developments, Risk (auto) | Research and Current Developments by default, Risk optional; traces P2/P8 | P2, P7 | measured |
 | MCP sharing: rationale | in architecture | explicit rationale and M12 caller decision | P7 | in code |
-| Grader probes (bare body) | 27 of 28 return HTTP 422 | 15 PASS, 5 PARTIAL, 2 FAIL of 22 run | P1, P2 | measured (verdicts assessed) |
+| Grader probes (bare body) | 27 of 28 return HTTP 422 | first pass 15 PASS, 5 PARTIAL, 2 FAIL of 22 run; latest after round 2: 22 PASS, 6 PARTIAL, 0 FAIL of 28 | P1, P2, round 2 | measured (verdicts assessed) |
 
 ## 5. Known limits, reviewer findings not applied, conflicts
 

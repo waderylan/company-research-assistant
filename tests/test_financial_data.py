@@ -276,6 +276,14 @@ async def test_financial_worker_uses_distinct_tools_and_rejects_unregistered_cit
         financial_store, state, lambda e: None, model_stream=silent, emit_answer=False,
         prefetch=[{"period": "FY", "basis": "annual", "metrics": ["revenue"]}],
     )
+    async def abandoned(*args, **kwargs):
+        raise RuntimeError("Provider repeatedly returned invalid tool arguments")
+        yield
+
+    # Rejected tool arguments end the model's turn without losing the store's rows.
+    result = await financial_turn(financial_store, state, lambda e: None, model_stream=abandoned)
+    assert "[F1]" in result["answer"] and result["partial"]
+
     # An input handoff keeps the store's sources even when the model checks nothing.
     assert handoff["answer"] == "" and handoff["financial_sources"]["F1"]["metric"] == "revenue"
 

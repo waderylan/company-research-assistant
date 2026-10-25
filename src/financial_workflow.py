@@ -203,7 +203,7 @@ async def financial_turn(
             else ""
         )
     )
-    answer, calls = "", 0
+    answer, calls, abandoned = "", 0, False
     async with aclosing(
         model_stream(
             prompt,
@@ -213,20 +213,27 @@ async def financial_turn(
             reason="Select source-linked financial observations with exact fiscal intervals and original accessions",
         )
     ) as stream:
-        async for event in stream:
-            if event["type"] == "token":
-                answer += event["data"]
-                if not emit_answer:
-                    continue
-            if event["type"] == "tool":
-                calls += 1
-            writer(event)
+        try:
+            async for event in stream:
+                if event["type"] == "token":
+                    answer += event["data"]
+                    if not emit_answer:
+                        continue
+                if event["type"] == "tool":
+                    calls += 1
+                writer(event)
+        except RuntimeError as error:
+            # Repeated rejected tool arguments end the model's turn; the store's rows remain usable.
+            if not str(error).startswith("Provider repeatedly"):
+                raise
+            abandoned = True
     answer, cited = checked_answer(
         answer, tools.sources, writer if emit_answer else lambda e: None
     )
     gap = []
     if (
-        not calls
+        abandoned
+        or not calls
         or tools.successful_calls <= initial_calls
         or not cited
         or cited - tools.sources.keys()

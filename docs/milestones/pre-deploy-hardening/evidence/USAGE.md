@@ -23,3 +23,15 @@ Caps for this job (outside RAGAS): Gemini $1.50, Nebius $1.50, Tavily 100 credit
 - **RAGAS:** four hosted question-runs cost about $0.0036; the judge ran on the Codex subscription.
 | 2026-10-24 | M16 read-only container check (planned): G12 filing question and G13 official-update question, bare bodies, Gemini review enabled | max est. $0.042 per Gemini review (expected ~$0.006), up to 2 reviews | Nebius/NVIDIA ~$0.03 | ~2-4 est. (one search expected; running estimate before this check ~96 of 100) | G13 chosen because it uses one search; if the estimate would pass 100 the run stops |
 | 2026-10-24 | M16 read-only container check (done): G12 (Gemini review) and G13 (Filings Research official update) | 0.0057 | ~0.006 | 2 est. | total about 98 of 100 Tavily credits |
+
+## Finish-up round (round 2)
+
+Caps for this round: Tavily 300 credits (the earlier 100 was a planning number; AGENTS.md allows 2,000 project-wide, about 300 used on 2026-10-20 plus about 98 from M15 to M17), Nebius $1.00, Gemini no new live calls beyond the runner's per-run guard of $0.25. The earlier Gemini overage (about $1.77 against the $1.50 cap) stands as already stated above.
+
+| Date | Step | Gemini USD | Nebius USD | Tavily credits | Notes |
+| --- | --- | --- | --- | --- | --- |
+| 2026-10-24 | Step 1 (planned): G06, G13, B04, B15 scoped and bare; G09, B06 bare; local container `hw2-final`, default routing | expected $0.03-0.08; per review max $0.042 (15,000 input tokens x $0.75/M + 8,192 output x $3.75/M); runner stops at $0.25 | expected $0.35-0.50 (baseline costs for these probes were $0.0058-0.1222 each on Nebius) | expected 20-50 (2 credits per uncached call); runner guard 150 | run budget well inside the round caps |
+| 2026-10-24 | Step 1 (done): G06, G13, B04, B15 scoped and bare; G09, B06 bare (10 records) | 0.0703 | 0.2799 (includes one unneeded B06 rerun, $0.0327, made because a progress read raced the runner's file write) | 64 est. (includes 10 for that rerun) | Round total so far: Gemini $0.07 of the $0.25 guard |
+| 2026-10-24 | Diagnostics: two traced requests (B14 bare, B05 scoped) to find the Financial Data failure cause | ~0.01 | ~0.01 | 0 | Not probe records |
+| 2026-10-24 | Step 4 (planned): rerun B01, B03, B11, B15, B05, B14 bare; B02, B05 scoped; regression G01, G02, G03, G04, B09 bare; image with the fixes (`hw2-round2`) | expected $0.04-0.08; per review max $0.042; runner stops at $0.25 | expected $0.15-0.30 (B15 bare was $0.052 before; two fiscal years may raise it) | expected 10-20 (only B15 searches); runner guard 150 | all inside the round caps |
+| 2026-10-24 | Step 4 (done): round 2 reruns and the B14 rerun after the exception fix | 0.042 | 0.424 | 8 est. | Probe records only. Round total with step 1, the duplicate B06 rerun and two diagnostics: Gemini about $0.12 (guard $0.25), Nebius about $0.72 (cap $1.00), Tavily about 72 est. (cap 300; about 170 with M15 to M17). Provider dashboards are authoritative |
