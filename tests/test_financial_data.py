@@ -265,7 +265,19 @@ async def test_financial_worker_uses_distinct_tools_and_rejects_unregistered_cit
     result = await financial_turn(
         financial_store, state, lambda e: None, model_stream=invented
     )
-    assert result["error"] == "Financial evidence validation failed"
+    # A fabricated citation never reaches the answer; the store's own rows replace it.
+    assert "F99" not in result["answer"] and "[F1]" in result["answer"]
+    assert result["partial"] and any("without interpretation" in gap for gap in result["missing_outputs"])
+
+    async def silent(*args, **kwargs):
+        yield {"type": "token", "data": "Revenue was high."}
+
+    handoff = await financial_turn(
+        financial_store, state, lambda e: None, model_stream=silent, emit_answer=False,
+        prefetch=[{"period": "FY", "basis": "annual", "metrics": ["revenue"]}],
+    )
+    # An input handoff keeps the store's sources even when the model checks nothing.
+    assert handoff["answer"] == "" and handoff["financial_sources"]["F1"]["metric"] == "revenue"
 
 
 @pytest.mark.asyncio

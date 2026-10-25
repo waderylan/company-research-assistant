@@ -367,7 +367,8 @@ async def test_graph_hands_data_to_quant_without_streaming_intermediate_answer(
             model_stream=failed_data,
         )
     ]
-    assert roles == ["Financial Data"]
+    # The store's rows still reach Quant, but its uncited, tool-free answer is rejected.
+    assert roles == ["Financial Data", "Financial Analysis / Quant"]
     assert failed[-1]["data"]["status"] == "failed"
     assert not any(e["type"] == "artifacts" for e in failed)
 

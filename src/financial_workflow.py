@@ -224,19 +224,24 @@ async def financial_turn(
     answer, cited = checked_answer(
         answer, tools.sources, writer if emit_answer else lambda e: None
     )
+    gap = []
     if (
         not calls
         or tools.successful_calls <= initial_calls
         or not cited
         or cited - tools.sources.keys()
     ):
-        writer(
-            {
-                "type": "error",
-                "data": "Financial answer lacks verified observation citations or tool use",
-            }
-        )
-        return {"answer": answer, "error": "Financial evidence validation failed"}
+        # The store, not the model, returned these observations, so they stay usable.
+        # Discard the unverified prose; an input handoff needs only the sources, and a
+        # direct answer lists them with their citations under a labeled gap.
+        writer({"type": "trace", "data": {"agent": "Financial Data", "node": "summary_unverified",
+                                          "reason": "The model's summary lacked verified observation citations or a tool check; the store's observations are used without it"}})
+        answer, cited = "", set()
+        if emit_answer:
+            rows = [s for s in tools.sources.values() if s.get("status") != "conflicting"]
+            cited = {s["source_id"] for s in rows}
+            answer = "\n".join(f"-{s['company']} FY{s['fiscal_year']} {s['metric']}: {s['value']} USD ({s['start']} through {s['end']}, accession {s['accession']}) [{s['source_id']}]" for s in rows)
+            gap = ["Financial Data could not verify a written summary, so the answer lists the retrieved observations without interpretation"]
     cited_sources = [tools.sources[s] for s in sorted(cited, key=lambda s: int(s[1:]))]
     if emit_answer:
         writer({"type": "sources", "data": cited_sources})
@@ -245,7 +250,7 @@ async def financial_turn(
     return {
         "answer": answer,
         "financial_sources": tools.sources,
-        "partial": bool(state.get("partial")) or bool(outcome.missing) or bool(conflicts),
-        "missing_outputs": list(dict.fromkeys([*outcome.missing, *conflict_gaps])),
+        "partial": bool(state.get("partial")) or bool(outcome.missing) or bool(conflicts) or bool(gap),
+        "missing_outputs": list(dict.fromkeys([*outcome.missing, *gap, *conflict_gaps])),
         "reported_missing_outputs": outcome.missing,
     }
