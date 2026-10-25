@@ -20,7 +20,7 @@ Current Developments researches dated external events and identifiable outside r
 
 Semantic requests use bounded advanced discovery with explicit research dates, optional domain filters and focused extraction. The gateway discovers the actual tool schema and omits unsupported parameters, including `chunks_per_source`. Research keeps narrow shared-search access; Current Developments also extracts and inspects sources. [Architecture](../../architecture.md#mcp-tool-sharing) owns call/context limits, supported fields, caching, source authority and credit reservations.
 
-The per-host ledger records each uncached call at an estimated two credits; no code limits monthly use (removed 2026-10-20, after the dated budget evidence below). Real acquisition failures, unsupported citations and missing requested evidence remain partial. Configuration is in [.env.example](../../../.env.example).
+The per-instance ledger records each uncached call at an estimated two credits; no code limits monthly use (removed 2026-10-20, after the dated budget evidence below). Real acquisition failures, unsupported citations and missing requested evidence remain partial. Configuration is in [.env.example](../../../.env.example).
 
 `REQUEST_PLANNER=semantic` enables whole-request understanding and independent coverage review by default. `rules` is the frozen regression profile, without model understanding/review. The unchanged [17-row fixture](../../../tests/fixtures/live_routing.json) checks its deterministic worker sequences and price gaps.
 

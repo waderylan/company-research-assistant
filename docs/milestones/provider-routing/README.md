@@ -79,7 +79,7 @@ Before each generation request, `provider_route` records request/activity/invoca
 
 ## Account limits and usage
 
-No code blocks provider or Tavily spend. Credit limits are operating instructions in [AGENTS.md](../../../AGENTS.md); the hosted profile runs wherever its keys are present, including Cloud Run.
+No code blocks provider or Tavily spend. Credit limits are operating instructions in [AGENTS.md](../../../AGENTS.md); the hosted profile runs wherever its keys are present; Cloud Run verification is M14's.
 
 - **Nebius:** $100 promotional credit, received by Rylan Wade at a Nebius networking event during LA Tech Week. The application does not disable card billing; keep total use well below the credit and check the [dashboard](https://tokenfactory.nebius.com/) before large runs.
 - **NVIDIA:** 40 requests per minute, shared across models, workers and local processes. A SQLite sliding window paces calls with at most two active NVIDIA requests. Reaching the window reroutes the call to DeepSeek instead of queueing.
@@ -117,7 +117,7 @@ Provider-boundary behavior covered by regression tests:
 | Constraints such as "filings only" restrict outputs rather than becoming outputs | False partial results |
 | Bracketed `(F1)`, `【F1】` and `[Source: F1]` resolve for registered IDs; bare labels stay uncited | Valid citations rejected for bracket style |
 
-The fixed [development cases](../../../tests/fixtures/provider_routes.json) cover reported figures, filing explanation, Data → Quant → Research, amendment, risk comparison, missing scope and unsupported prices. [Provider tests](../../../tests/test_providers.py) cover fragmented streams, structured arguments, terminal failures, credentials, retries without repeated tools, NVIDIA failure and pacing reroutes to DeepSeek, cancellation, shared rate pacing and recorded usage. Ordinary tests block provider HTTP and isolate ledgers.
+The fixed [development cases](../../../tests/fixtures/provider_routes.json) cover reported figures, filing explanation, Data → Quant → Research, amendment, risk comparison, missing scope and unsupported prices. [Provider tests](../../../tests/test_providers.py) cover fragmented streams, structured arguments, terminal failures, credentials, retries without repeated tools, NVIDIA failure and pacing reroutes to DeepSeek, the Gemini review (recorded stream fixture, hidden-thinking billing, deadline, HTTP error, invalid structure, size cap, key and disable switches), cancellation, per-instance rate pacing and recorded usage. Ordinary tests block provider HTTP and isolate ledgers.
 
 The [full-workflow cases](../../../tests/fixtures/provider_full_workflows.json) request every specialist for AMD and Qualcomm, including dated real MCP research. [Controlled comparisons](../../../scripts/compare_provider_models.py) run Super and DeepSeek on the same financial lookup and the same filing question. Comparison selection is confined to that development process; the normal client and tool validation apply.
 

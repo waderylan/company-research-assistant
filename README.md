@@ -47,7 +47,7 @@ uv run --locked python scripts/quant.py replay BUNDLE_ID
 uv run --locked pytest -q
 ```
 
-Use `--help` on each script for additional commands. [M4](docs/milestones/local-container/README.md) describes the local container profile. [Milestones](docs/milestones/README.md) own status; formal evaluation and Cloud Run deployment remain pending.
+Use `--help` on each script for additional commands. [M4](docs/milestones/local-container/README.md) describes the local container profile. [Milestones](docs/milestones/README.md) own status; RAGAS results are in [evaluation](docs/evaluation.md); Cloud Run deployment and its cold/warm measurements remain pending (M14).
 
 ## Generation providers
 
@@ -109,7 +109,7 @@ uv run --locked python scripts/start_local_container.py --live-mode live
 uv run --locked python scripts/demo_current.py --url http://127.0.0.1:8084 --case nvda --refresh --output artifacts/current-container.json
 ```
 
-Real demonstrations use account credits. Tests force frozen mode, isolated ledgers/caches and blocked default Tavily transport. Docker receives the key through an inherited runtime environment variable; the image contains no credentials. Native and container demonstrations share the per-host live ledger. [Evaluation](docs/evaluation.md) separates these checks from formal scores and deployed-provider measurements.
+Real demonstrations use account credits. Tests force frozen mode, isolated ledgers/caches and blocked default Tavily transport. Docker receives the key through an inherited runtime environment variable; the image contains no credentials. Native and container demonstrations share the per-instance live ledger. [Evaluation](docs/evaluation.md) separates these checks from formal scores and deployed-provider measurements.
 
 Capture the three development questions through the running application:
 
@@ -119,7 +119,7 @@ uv run --locked python scripts/evaluate_usefulness.py --url http://127.0.0.1:808
 
 The capture command records actual answers/traces and the Tavily calls made since it started. `--dataset` accepts a JSON case list with `id`, `question`, `companies` and `years`; capture alone does not establish answer quality or a formal evaluation score.
 
-For matched M12 comparisons, start separate server processes with `RISK_LIVE_CHECK=off` (Research baseline) and `RISK_LIVE_CHECK=on` (both uses). Explicit no-web requests suppress acquisition in either process. Run captures serially when comparing wall times and per-host usage:
+For matched M12 comparisons, start separate server processes with `RISK_LIVE_CHECK=off` (Research baseline) and `RISK_LIVE_CHECK=on` (both uses). Explicit no-web requests suppress acquisition in either process. Run captures serially when comparing wall times and per-instance usage:
 
 ```powershell
 uv run --locked python scripts/compare_risk_live.py --variant research=http://127.0.0.1:8093 --variant both=http://127.0.0.1:8092 --output artifacts/m12/comparison.json
@@ -140,8 +140,12 @@ docker build -t hw2 .
 docker run --rm -p 8080:8080 --env-file .env -e REVIEW_PROVIDER=nebius hw2   # local check; .env stays outside the image
 
 # Draft Cloud Run deployment: do not run before M14 verifies it.
+export GCP_PROJECT_ID=your-project-id GCP_REGION=us-west1     # as in .env.example
 gcloud config set project ${GCP_PROJECT_ID}
+gcloud services enable run.googleapis.com cloudbuild.googleapis.com artifactregistry.googleapis.com secretmanager.googleapis.com
 for k in NEBIUS_API_KEY NVIDIA_API_KEY GEMINI_API_KEY TAVILY_API_KEY; do printf "%s" "${!k}" | gcloud secrets create $k --data-file=-; done
+# Let the Cloud Run runtime service account read the secrets (default account: PROJECT_NUMBER-compute@developer.gserviceaccount.com).
+gcloud projects add-iam-policy-binding ${GCP_PROJECT_ID} --member="serviceAccount:$(gcloud projects describe ${GCP_PROJECT_ID} --format='value(projectNumber)')-compute@developer.gserviceaccount.com" --role=roles/secretmanager.secretAccessor
 gcloud builds submit --tag gcr.io/${GCP_PROJECT_ID}/multi-agent-rag          # .gcloudignore keeps the generated data and drops secrets
 gcloud run deploy multi-agent-rag --image gcr.io/${GCP_PROJECT_ID}/multi-agent-rag --platform managed --region ${GCP_REGION} \
   --allow-unauthenticated --memory 2Gi --cpu 1 --concurrency 4 --timeout 300 --min-instances 0 --max-instances 3 \
@@ -153,6 +157,6 @@ Cold start, concurrency, cross-instance behavior and public-URL checks are M14's
 
 ## Cost and access
 
-Estimated token-based provider cost per request, from the [final probe run](docs/milestones/pre-deploy-hardening/evidence/SUMMARY.md) (single runs, not invoices): greeting, off-domain and clarification replies about $0.0005; a direct filing question $0.009–0.018; a multi-agent financial analysis $0.004–0.020; a news or web-only update $0.008–0.016 plus about 4–8 Tavily credits (two per uncached call); a four-section risk comparison $0.013–0.064. A Gemini answer review costs $0.003–0.007 at 3,000–8,000 input tokens (about $0.011 at the 15,000-token cap); Gemini is $0.75/M input and $3.75/M output until 2027-01-01 and $1.50/$7.50 after. Nebius is $0.14/M and $0.28/M; NVIDIA developer access is free at 40 requests per minute. A request that fans out over many tool rounds on a large input is the main cost risk.
+Estimated token-based provider cost per request, from the [final probe run](docs/milestones/pre-deploy-hardening/evidence/SUMMARY.md) (single runs, not invoices): greeting, off-domain and clarification replies about $0.0005; a direct filing question $0.009–0.018; a multi-agent financial analysis $0.004–0.020; a news or web-only update $0.008–0.016 plus about 4–8 Tavily credits (two per uncached call); a four-section risk comparison $0.013–0.064. A Gemini answer review costs $0.003–0.007 at 3,000–8,000 input tokens (about $0.011 at the 15,000-token cap); Gemini is $0.75/M input and $3.75/M output through 2026-12-31 and $1.50/$7.50 from 2027-01-01. Nebius is $0.14/M and $0.28/M; NVIDIA developer access is free at 40 requests per minute. A request that fans out over many tool rounds on a large input is the main cost risk.
 
 Monitor spend in the [Nebius dashboard](https://tokenfactory.nebius.com/), [Google AI Studio usage](https://aistudio.google.com/usage), Google Cloud billing and the Tavily dashboard; set a Google Cloud budget alert and a Cloud Run `--max-instances` cap before sharing the URL. The usage record (`scripts/providers.py`, `artifacts/live/usage.sqlite3`) is per instance, advisory and not durable; the dashboards are the record of spend. [M11](docs/milestones/provider-routing/README.md#account-limits-and-usage) lists account limits.
