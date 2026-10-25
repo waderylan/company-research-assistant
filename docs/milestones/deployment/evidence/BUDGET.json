@@ -1,0 +1,42 @@
+{
+  "budget": {
+    "name": "billingAccounts/01E38B-DD4A2F-64E5E1/budgets/f1454018-efee-4f6c-8b93-1f473d6b6cc7",
+    "displayName": "CSCI 599 HW2 monthly alert",
+    "budgetFilter": {
+      "projects": [
+        "projects/642623194575"
+      ],
+      "creditTypesTreatment": "EXCLUDE_ALL_CREDITS",
+      "calendarPeriod": "MONTH"
+    },
+    "amount": {
+      "specifiedAmount": {
+        "currencyCode": "USD",
+        "units": "10"
+      }
+    },
+    "thresholdRules": [
+      {
+        "thresholdPercent": 0.5,
+        "spendBasis": "CURRENT_SPEND"
+      },
+      {
+        "thresholdPercent": 0.9,
+        "spendBasis": "CURRENT_SPEND"
+      },
+      {
+        "thresholdPercent": 1,
+        "spendBasis": "CURRENT_SPEND"
+      }
+    ],
+    "notificationsRule": {
+      "monitoringNotificationChannels": [
+        "projects/csci-599-hw2/notificationChannels/13078613824792838782"
+      ]
+    },
+    "etag": "1792897020168816"
+  },
+  "channel_name": "projects/csci-599-hw2/notificationChannels/13078613824792838782",
+  "recipient": "Rylan Wade",
+  "email_delivery": "configured; threshold delivery not exercised"
+}
