@@ -149,18 +149,19 @@ uv run --locked python deploy/cloud_setup.py budget
 uv run --locked python deploy/cloud_setup.py secrets --env-file .env
 
 # Build locally; provider credentials enter only through Secret Manager at runtime.
-docker build -t hw2-m14:caa841b .
+$release=(git rev-parse --short HEAD).Trim()
+$image="us-west1-docker.pkg.dev/csci-599-hw2/hw2/csci599-a2:$release"
+docker build -t $image .
 gcloud auth configure-docker us-west1-docker.pkg.dev --project csci-599-hw2 --quiet
-docker tag hw2-m14:caa841b us-west1-docker.pkg.dev/csci-599-hw2/hw2/csci599-a2:caa841b
-docker push us-west1-docker.pkg.dev/csci-599-hw2/hw2/csci599-a2:caa841b
-uv run --locked python deploy/deploy_service.py
+docker push $image
+uv run --locked python deploy/deploy_service.py --image $image
 
 # Read the ignored URL file without publishing its contents.
 $serviceUrl=(Get-Content -LiteralPath .cloud-run-url -Raw).Trim()
 uv run --locked python scripts/run_probes.py --base $serviceUrl --out artifacts/public-check.json --ids G01 G05 --modes bare --timeout 900 --max-gemini-usd 0.05
 ```
 
-The release above is the frozen product commit `caa841b`; use a new image tag and `deploy/deploy_service.py --image IMAGE` for a later release. The deployment helper passes `--project csci-599-hw2`, binds all four secrets, and configures 2 GiB, one CPU, concurrency four, a 900-second timeout, minimum zero and maximum one instance. It sets `GENERATION_PROFILE=api`, `RISK_LIVE_CHECK=off`, `REVIEW_PROVIDER=gemini` and `REVIEW_GEMINI_MAX_INPUT_TOKENS=15000`. Secret access is granted on each secret to the dedicated runtime account, and key values never enter command arguments or printed output. The budget helper creates/reuses a $10 monthly HW2 budget with 50%, 90% and 100% email alerts to the configured account; it uses stable REST APIs, without the optional gcloud beta component. These scripts deliberately target HW2; a different project needs its own project number, billing account and runtime identity.
+These commands tag the current checkout commit. The original measured M14 image `caa841b` remains available for comparison and rollback. The deployment helper passes `--project csci-599-hw2`, binds all four secrets, and configures 2 GiB, one CPU, concurrency four, a 900-second timeout, minimum zero and maximum one instance. It sets `GENERATION_PROFILE=api`, `RISK_LIVE_CHECK=off`, `REVIEW_PROVIDER=gemini` and `REVIEW_GEMINI_MAX_INPUT_TOKENS=15000`. Secret access is granted on each secret to the dedicated runtime account, and key values never enter command arguments or printed output. The budget helper creates/reuses a $10 monthly HW2 budget with 50%, 90% and 100% email alerts to the configured account; it uses stable REST APIs, without the optional gcloud beta component. These scripts deliberately target HW2; a different project needs its own project number, billing account and runtime identity.
 
 Usage records, Tavily snapshots and Quant artifacts live under `/tmp` on each instance, are advisory and not durable, and are not shared. Maximum one instance keeps links on the creating instance while it remains alive; restart or replacement discards them. NVIDIA pacing remains enabled. Codex is a local development profile and does not appear on Cloud Run. The temporary `deploy.measurement:app` entry point supports deployed static RAGAS; the final `main:app` entry point exposes no measurement routes.
 

@@ -1,6 +1,7 @@
 """Verify the public service in installed Google Chrome, including cancellation."""
 
 import asyncio
+import argparse
 import json
 import sys
 import traceback
@@ -9,12 +10,12 @@ from pathlib import Path
 from playwright.async_api import async_playwright
 
 
-async def main():
+async def main(output=Path("artifacts/m14"), headless=False):
     base = Path(".cloud-run-url").read_text().strip()
-    output = Path("artifacts/m14")
+    output.mkdir(parents=True, exist_ok=True)
     errors, responses = [], []
     async with async_playwright() as p:
-        browser = await p.chromium.launch(channel="chrome", headless=False)
+        browser = await p.chromium.launch(channel="chrome", headless=headless)
         page = await browser.new_page(viewport={"width": 1440, "height": 1100})
         page.on("pageerror", lambda error: errors.append(str(error).replace(base, "[URL REDACTED]")))
         page.on("response", lambda response: responses.append(response) if response.url.endswith("/api/chat") else None)
@@ -78,4 +79,8 @@ async def main():
 if __name__ == "__main__":
     sys.excepthook = lambda kind, error, tb: print("".join(traceback.format_exception(kind, error, tb)).replace(
         Path(".cloud-run-url").read_text().strip(), "[URL REDACTED]"), file=sys.stderr)
-    asyncio.run(main())
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--headless", action="store_true")
+    parser.add_argument("--output-dir", type=Path, default=Path("artifacts/m14"))
+    args = parser.parse_args()
+    asyncio.run(main(args.output_dir, args.headless))

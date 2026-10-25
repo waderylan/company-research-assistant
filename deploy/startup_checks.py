@@ -13,7 +13,7 @@ import httpx
 from playwright.async_api import async_playwright
 
 
-async def measure(base, repeats, output):
+async def measure(base, repeats, output, early_question=False):
     rows = []
     async with async_playwright() as p:
         browser = await p.chromium.launch(channel="chrome", headless=True)
@@ -28,6 +28,11 @@ async def measure(base, repeats, output):
                 response = await page.goto(base, wait_until="domcontentloaded", timeout=120000)
                 visible = time.monotonic() - started
                 early_status = await page.locator("#engine-status").inner_text()
+                early_task = None
+                if early_question and index == 0:
+                    import supplemental_checks as checks
+                    checks.BASE = base
+                    early_task = asyncio.create_task(checks.capture("question_during_initialization", checks.MATCHED))
                 await page.wait_for_function("document.documentElement.dataset.engineReady === 'true'", timeout=120000)
                 ready = time.monotonic() - started
                 await page.wait_for_function("document.querySelector('#generation-profile').dataset.ready && document.querySelector('#year').options.length")
@@ -43,6 +48,9 @@ async def measure(base, repeats, output):
                        "early_status": early_status, "startup": state, "timing_ms": timing,
                        "selected_profile": await page.locator("#generation-profile option:checked").inner_text(),
                        "page_errors": errors}
+                if early_task is not None:
+                    row["early_question"] = await early_task
+                    assert row["early_question"]["status"] == 200 and not row["early_question"]["errors"]
                 rows.append(row)
                 output.write_text(json.dumps({"checked_at": datetime.now(timezone.utc).isoformat(), "browser": "Google Chrome",
                                               "base": "[URL REDACTED]", "samples": rows}, indent=2), encoding="utf-8")
@@ -57,7 +65,8 @@ if __name__ == "__main__":
     parser.add_argument("--local", action="store_true")
     parser.add_argument("--repeats", type=int, default=1)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--early-question", action="store_true", help="send one real filing question while the first page initializes")
     args = parser.parse_args()
     base = "http://127.0.0.1:8127" if args.local else Path(".cloud-run-url").read_text().strip()
     sys.excepthook = lambda kind, error, tb: print("".join(traceback.format_exception(kind, error, tb)).replace(base, "[URL REDACTED]"), file=sys.stderr)
-    asyncio.run(measure(base, args.repeats, args.output))
+    asyncio.run(measure(base, args.repeats, args.output, args.early_question))

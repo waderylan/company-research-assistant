@@ -11,12 +11,20 @@ from contextlib import aclosing
 from pathlib import Path
 
 from fastapi import Depends
-from main import app, Question, ready_runtime
+import main
+from main import app, Question
 from src.generation import stream as generation_stream
 from src.live_mcp import UsageLedger
 from src.provider_limits import ProviderLedger
 from src.research_workflow import research_turn
 from src.source_collection import ROOT
+
+
+async def ready_runtime():
+    # Earlier measurement images initialize eagerly; newer images expose the gate.
+    gate = getattr(main, "ready_runtime", None)
+    if gate is not None:
+        await gate()
 
 
 @app.get("/_m14/runtime", dependencies=[Depends(ready_runtime)])
