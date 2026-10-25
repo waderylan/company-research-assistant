@@ -21,3 +21,5 @@ Caps for this job (outside RAGAS): Gemini $1.50, Nebius $1.50, Tavily 100 credit
 - **Nebius:** about $0.9 (baseline run $0.51, P1–P6 checks, final run about $0.22); under the $1.50 cap.
 - **Tavily:** about 96 estimated credits (native ledger 78, container checks about 6, final run about 12); under the 100-credit cap. Uncached calls are estimated at two credits each.
 - **RAGAS:** four hosted question-runs cost about $0.0036; the judge ran on the Codex subscription.
+| 2026-10-24 | M16 read-only container check (planned): G12 filing question and G13 official-update question, bare bodies, Gemini review enabled | max est. $0.042 per Gemini review (expected ~$0.006), up to 2 reviews | Nebius/NVIDIA ~$0.03 | ~2-4 est. (one search expected; running estimate before this check ~96 of 100) | G13 chosen because it uses one search; if the estimate would pass 100 the run stops |
+| 2026-10-24 | M16 read-only container check (done): G12 (Gemini review) and G13 (Filings Research official update) | 0.0057 | ~0.006 | 2 est. | total about 98 of 100 Tavily credits |

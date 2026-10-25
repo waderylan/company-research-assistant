@@ -85,7 +85,7 @@ No code blocks provider or Tavily spend. Credit limits are operating instruction
 - **NVIDIA:** 40 requests per minute, shared across models, workers and local processes. A SQLite sliding window paces calls with at most two active NVIDIA requests. Reaching the window reroutes the call to DeepSeek instead of queueing.
 - **Gemini:** optional reviewer on Rylan Wade's Google AI Studio key, billed per token at the prices above. Reviews are capped by input size, so a review costs at most about $0.01 at the 15,000-token cap; monitor the [usage page](https://aistudio.google.com/usage) and Google Cloud billing, and set a budget alert.
 - **Tavily:** Rylan Wade allows 2,000 credits for this project. Uncached calls are recorded at an estimated two credits each.
-- **Usage record:** `scripts/providers.py` reports recorded calls and token-estimated cost per provider; `UsageLedger` records Tavily calls. Missing provider usage is recorded as unknown cost. Records are per host and provide visibility only.
+- **Usage record:** `scripts/providers.py` reports recorded calls and token-estimated cost per provider; `UsageLedger` records Tavily calls. Missing provider usage is recorded as unknown cost. Records are per instance, advisory and not durable; the provider and Tavily dashboards are the record of spend.
 
 ## Provider dashboards
 
