@@ -6,6 +6,7 @@ import logging
 import os
 import re
 import sqlite3
+import tempfile
 import uuid
 from contextlib import AsyncExitStack
 from datetime import datetime, timezone
@@ -91,37 +92,94 @@ def failure_reason(value):
     return "MCP transport or tool failure"
 
 
+LEDGER_SCHEMA = "CREATE TABLE IF NOT EXISTS calls(id TEXT PRIMARY KEY, at TEXT, tool TEXT, credits INTEGER, outcome TEXT); CREATE TABLE IF NOT EXISTS settings(key TEXT PRIMARY KEY, value TEXT);"
+log = logging.getLogger("uvicorn.error")
+
+
 class UsageLedger:
-    """Records each uncached Tavily call for usage visibility; it never blocks acquisition."""
+    """Records each uncached Tavily call for usage visibility; it never blocks acquisition.
+
+    The SQLite file is per instance. If it cannot be created or written, the record moves to
+    memory for this process with one warning, and no ledger error reaches a search or startup.
+    """
 
     def __init__(self, path=None):
         self.path = Path(path or os.getenv("LIVE_LEDGER", ROOT / "artifacts/live/usage.sqlite3"))
-        self.path.parent.mkdir(parents=True, exist_ok=True)
-        with self.connect() as db:
-            db.executescript("CREATE TABLE IF NOT EXISTS calls(id TEXT PRIMARY KEY, at TEXT, tool TEXT, credits INTEGER, outcome TEXT); CREATE TABLE IF NOT EXISTS settings(key TEXT PRIMARY KEY, value TEXT);")
+        self.memory = None
+        try:
+            self.path.parent.mkdir(parents=True, exist_ok=True)
+            with self.connect() as db:
+                db.executescript(LEDGER_SCHEMA)
+        except (sqlite3.Error, OSError) as error:
+            self.degrade(error)
+
+    def degrade(self, error):
+        if self.memory is None:
+            self.memory = sqlite3.connect(":memory:", check_same_thread=False)
+            self.memory.executescript(LEDGER_SCHEMA)
+            log.warning("Tavily usage ledger unavailable (%s); using an in-memory per-process record", type(error).__name__)
 
     def connect(self):
-        return sqlite3.connect(self.path, timeout=15)
+        return self.memory if self.memory is not None else sqlite3.connect(self.path, timeout=15)
+
+    def safely(self, operation, fallback=None):
+        for _ in range(2):
+            try:
+                return operation()
+            except (sqlite3.Error, OSError) as error:
+                if self.memory is not None:
+                    return fallback
+                self.degrade(error)
+        return fallback
 
     def record(self, tool):
         if tool not in ALLOW:
             raise ValueError("Tool is outside the live allowlist")
         identity = str(uuid.uuid4())
-        with self.connect() as db:
-            db.execute("INSERT INTO calls VALUES (?,?,?,?,?)", (identity, now(), tool, 2, "started"))
+        def write():
+            with self.connect() as db:
+                db.execute("INSERT INTO calls VALUES (?,?,?,?,?)", (identity, now(), tool, 2, "started"))
+        self.safely(write)
         return identity
 
     def finish(self, identity, outcome):
-        with self.connect() as db:
-            db.execute("UPDATE calls SET outcome=? WHERE id=?", (outcome, identity))
+        def write():
+            with self.connect() as db:
+                db.execute("UPDATE calls SET outcome=? WHERE id=?", (outcome, identity))
+        self.safely(write)
 
     def snapshot(self):
-        with self.connect() as db:
-            db.row_factory = sqlite3.Row
-            calls = [dict(r) for r in db.execute("SELECT * FROM calls ORDER BY at")]
+        def read():
+            with self.connect() as db:
+                db.row_factory = sqlite3.Row
+                return [dict(r) for r in db.execute("SELECT * FROM calls ORDER BY at")]
+        calls = self.safely(read, fallback=[]) or []
         month = now()[:7]
         return {"checked_at": now(), "calls": calls, "estimated_credits": sum(r["credits"] for r in calls),
                 "estimated_credits_this_month": sum(r["credits"] for r in calls if r["at"][:7] == month)}
+
+
+def writable_cache(path):
+    """Snapshot cache directory; an unwritable one falls back to a temporary directory with one warning."""
+    try:
+        path.mkdir(parents=True, exist_ok=True)
+        probe = path / ".write-test"
+        probe.write_text("ok")
+        probe.unlink()
+        return path
+    except OSError as error:
+        fallback = Path(tempfile.gettempdir()) / "live-cache"
+        fallback.mkdir(parents=True, exist_ok=True)
+        log.warning("Tavily snapshot cache %s is not writable (%s); using %s", path, type(error).__name__, fallback)
+        return fallback
+
+
+def best_effort_write(path, value):
+    """Cache writes never fail a search: the snapshot is still returned, only its inspection file is skipped."""
+    try:
+        write_json(path, value)
+    except OSError as error:
+        log.warning("Tavily snapshot write failed (%s); continuing without the cached file", type(error).__name__)
 
 
 class LiveGateway:
@@ -129,7 +187,7 @@ class LiveGateway:
         self.mode = mode or os.getenv("LIVE_MODE") or ("live" if os.getenv("TAVILY_API_KEY") else "off")
         if self.mode not in ("live", "frozen", "off"):
             raise ValueError("LIVE_MODE must be live, frozen, or off")
-        self.path = Path(path or os.getenv("LIVE_CACHE", ROOT / "artifacts/live/cache"))
+        self.path = writable_cache(Path(path or os.getenv("LIVE_CACHE", ROOT / "artifacts/live/cache")))
         self.ledger = ledger or UsageLedger()
 
     async def _session(self, stack):
@@ -172,9 +230,9 @@ class LiveGateway:
         payload = sanitized(payload)
         snapshot = {"schema_version": 1, "tool": tool, "arguments": sanitized(arguments), "retrieved_at": retrieved_at or now(), "payload": payload, "payload_sha256": digest(json.dumps(payload, sort_keys=True).encode()), "mcp": sanitized(metadata)}
         snapshot["snapshot_id"] = digest(json.dumps(snapshot, sort_keys=True).encode())
-        write_json(self.path / (snapshot["snapshot_id"] + ".json"), snapshot)
+        best_effort_write(self.path / (snapshot["snapshot_id"] + ".json"), snapshot)
         key = digest(json.dumps([tool, arguments], sort_keys=True).encode())
-        write_json(self.path / "requests" / (key + ".json"), snapshot)
+        best_effort_write(self.path / "requests" / (key + ".json"), snapshot)
         return snapshot
 
     def inspect(self, identity):
@@ -241,7 +299,7 @@ class LiveGateway:
                 return finish({"error": reason, "mcp": metadata}, "provider_error")
             snapshot = self.store(tool, arguments, payload, metadata)
             # A tool without time_range uses the same deterministic request key.
-            write_json(cached, snapshot)
+            best_effort_write(cached, snapshot)
             self.ledger.finish(identity, "returned")
             return finish({**snapshot, "cache": False, "replayed": False}, "returned")
         except asyncio.CancelledError:

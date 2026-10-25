@@ -2,9 +2,12 @@
 
 import asyncio
 import json
+import logging
 import os
+import tempfile
 import time
 import shutil
+from pathlib import Path
 from contextlib import aclosing, asynccontextmanager, suppress
 
 import anyio
@@ -26,10 +29,11 @@ from src.source_collection import DEFAULT_OUTPUT, ROOT
 from src.source_collection import digest
 from src.live_mcp import LiveGateway
 from src.generation import stream as generation_stream
-from src.generation_context import GenerationProfile
+from src.generation_context import GenerationProfile, default_profile
 from src.request_routing import mentioned_companies, mentioned_years
 
 load_dotenv()
+log = logging.getLogger("uvicorn.error")
 
 
 def log_turn(kind, **fields):
@@ -56,11 +60,24 @@ def infer_scope(question, companies, years, coverage):
     return companies, years, inferred
 
 
+def writable_index(path):
+    """Chroma opens its SQLite index read/write. On a read-only file system, copy it to a temporary directory once."""
+    try:
+        with tempfile.NamedTemporaryFile(dir=path):
+            return path
+    except OSError as error:
+        copy = Path(tempfile.gettempdir()) / "chroma_index"
+        if not copy.exists():
+            shutil.copytree(path, copy)
+        log.warning("research index %s is not writable (%s); using a copy at %s", path, type(error).__name__, copy)
+        return copy
+
+
 @asynccontextmanager
 async def lifespan(app):
     app.state.index = ResearchIndex(
         (ROOT / os.getenv("SOURCE_CORPUS", str(DEFAULT_OUTPUT))).resolve(),
-        (ROOT / os.getenv("RESEARCH_INDEX_DIR", str(INDEX))).resolve(),
+        writable_index((ROOT / os.getenv("RESEARCH_INDEX_DIR", str(INDEX))).resolve()),
     )
     app.state.turns = asyncio.Semaphore(2)
     app.state.financials = FinancialStore(
@@ -68,6 +85,9 @@ async def lifespan(app):
     )
     app.state.artifacts = ArtifactStore()
     app.state.gateway = LiveGateway()
+    # Log the Tavily mode once, never the key, so a missing key is visible in the first lines.
+    log.info("startup: generation profile %s, Tavily mode %s, Tavily key %s", default_profile(), app.state.gateway.mode,
+             "present" if os.getenv("TAVILY_API_KEY") else "missing")
     yield
 
 
@@ -80,7 +100,7 @@ def runtime_profile():
     from src import provider_models, provider_policy
     # Codex uses a local subscription login; hosted generation runs anywhere with keys.
     local = not os.getenv("K_SERVICE")
-    return {"generation_profile": os.getenv("GENERATION_PROFILE", "codex"),
+    return {"generation_profile": default_profile(),
             "profiles": [{"id": "codex", "label": "Codex", "available": local and bool(os.getenv("CODEX_BRIDGE_URL") or shutil.which("codex"))},
                          {"id": "api", "label": "Hosted (NVIDIA + Nebius)",
                           "available": all(os.getenv(p + "_API_KEY") for p in ("NVIDIA", "NEBIUS"))}],
@@ -265,7 +285,7 @@ async def chat(
     request: Request,
     services: TurnServices = Depends(turn_services),
 ):
-    selected_profile = question.generation_profile or os.getenv("GENERATION_PROFILE", "codex")
+    selected_profile = question.generation_profile or default_profile()
     if selected_profile == "codex" and os.getenv("K_SERVICE"):
         raise HTTPException(400, "Codex subscription generation is local only")
     model_stream = services.model_stream or partial(generation_stream, profile=selected_profile)

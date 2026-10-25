@@ -1,9 +1,15 @@
 """Immutable request facts passed explicitly to each generation invocation."""
+import os
 import uuid
 from dataclasses import dataclass, field
 from typing import Literal
 
 GenerationProfile = Literal["codex", "api"]
+
+
+def default_profile() -> str:
+    """The server's default generation profile: GENERATION_PROFILE, else api on Cloud Run (K_SERVICE set) and codex locally."""
+    return os.getenv("GENERATION_PROFILE") or ("api" if os.getenv("K_SERVICE") else "codex")
 
 
 @dataclass(frozen=True)

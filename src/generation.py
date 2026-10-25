@@ -12,7 +12,7 @@ from decimal import Decimal
 from dotenv import load_dotenv
 
 from src import codex_model, provider_client, provider_models, provider_policy
-from src.generation_context import GenerationProfile, RoutingContext
+from src.generation_context import GenerationProfile, RoutingContext, default_profile
 from src.generation_tools import ToolConversation
 from src.provider_limits import LimitError, ProviderLedger
 
@@ -45,7 +45,7 @@ async def stream(prompt, tools, handler, *, model=None, timeout=180, agent="Fili
                  reason="Historical filing research using local evidence", routing_context=None,
                  profile: GenerationProfile | None = None):
     load_dotenv()
-    profile = profile or os.getenv("GENERATION_PROFILE", "codex")
+    profile = profile or default_profile()
     context = routing_context or getattr(handler, "routing_context", None) or RoutingContext(
         companies=len(getattr(handler, "companies", [])) or 1,
         years=len(getattr(handler, "years", [])) or 1)
