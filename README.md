@@ -122,7 +122,7 @@ uv run --locked pytest -q tests
 uv run --locked python scripts/collect_sources.py verify
 ```
 
-Targeting `tests/` avoids collecting historical checkout copies under ignored `artifacts/`. Tests block default provider HTTP and Tavily acquisition. Source verification checks prepared originals and hashes. The final grading-readiness suite passes 450 tests plus four subtests; the earlier reliability release records 420 tests and four subtests. Its source repair, live answer checks, browser verification, and held-out RAGAS rerun are recorded in the linked reliability report. Earlier release records retain their 408-test, retrieval-equivalence, streaming, cancellation, and concurrent-request baselines. [Evaluation](docs/evaluation.md) separates fixtures, local subscription, Docker, hosted workers, and Cloud Run. Successful transport does not establish complete or correct answers to every query.
+Targeting `tests/` avoids collecting historical checkout copies under ignored `artifacts/`. Tests block default provider HTTP and Tavily acquisition. Source verification checks prepared originals and hashes. The local quotation/retrieval follow-up passes 463 tests plus four subtests; the deployed grading-readiness release records 450 tests plus four subtests. [Evaluation](docs/evaluation.md) separates current local checks from earlier subscription, Docker, hosted-worker and Cloud Run measurements. Successful transport does not establish complete or correct answers to every query.
 
 ### Static filing RAGAS
 

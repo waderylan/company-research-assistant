@@ -1,6 +1,40 @@
 # Evaluation
 
-This report separates static Filings Research RAGAS, hosted provider comparisons, full-application checks, and public Cloud Run measurements. The newest static cohort is the local subscription grading-readiness regression below. Earlier local and deployed runs retain their original runtime/index versions and question sets. Scores measure their stated cohort, not universal answer accuracy.
+This report separates static Filings Research RAGAS, hosted provider comparisons, full-application checks, and public Cloud Run measurements. The newest static cohort is the local subscription correctness regression below. Earlier local and deployed runs retain their original runtime/index versions and question sets. Scores measure their stated cohort, not universal answer accuracy.
+
+## Quotation and filed-fact regression (2026-10-27 UTC)
+
+The [correctness checks](milestones/deployment/evidence/CORRECTNESS_2026-10-27.md)
+verify source-scoped quotation coverage and literal table-label navigation. The
+suite passes 463 tests plus four subtests. Final API-profile generation returns
+both Intel risk quotations; installed Chrome returns AMD revenue and current
+liabilities of $9,455 million with working source inspection. Broader development
+probes cover a second issuer's risk comparison and other balance-sheet rows/years.
+
+Four published static Research questions are captured and scored again on a frozen
+runtime using Codex `gpt-6.1-sol`, RAGAS 0.4.3 and the pinned ONNX embeddings, with
+web disabled. All 16 values are present and independently replayed from 73 saved
+judgments. [Report](milestones/deployment/evidence/CORRECTNESS_RAGAS_2026-10-27.json),
+[per-question CSV](milestones/deployment/evidence/CORRECTNESS_RAGAS_2026-10-27.csv),
+[replay](milestones/deployment/evidence/CORRECTNESS_RAGAS_VERIFY_2026-10-27.json).
+
+| n | Faithfulness | Answer relevance | Context precision | Context recall |
+| ---: | ---: | ---: | ---: | ---: |
+| 4 per metric | 1.0000 | 0.7945 | 0.7907 | 1.0000 |
+
+Median retrieval/model-wait/answer-TTFT/total times are 5.183/15.588/15.041/21.923
+seconds, with 49 model-visible contexts. Concurrent local work affects these
+descriptive timings; they are not Cloud Run cold/warm measurements. The questions
+are regression cases and use same-family judging. Small stochastic differences
+from earlier cohorts do not establish a causal quality improvement. Static Research
+scores do not measure every worker, reviewer or live claim.
+
+The three API-profile verification attempts use $0.08116386 in known generation
+estimates, including the retained preliminary partial answer. The final Intel
+quotation request takes 45.092 seconds and costs $0.03244855 across its reported
+model rounds. There are zero Tavily calls. Subscription usage and allocated fees,
+unreported failed usage and platform costs are unavailable. The corpus fingerprint
+remains `970284235e0d647542d02ddd1327fd964a74ccb2b39b7a4f8b7dbaa92fda4176`.
 
 ## Grading-readiness Cloud Run acceptance (2026-10-27 UTC)
 

@@ -7,10 +7,17 @@ from contextlib import aclosing
 from datetime import datetime, timezone
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, model_validator
-from typing import Literal
+from typing import Annotated, Literal
 
 from src.source_collection import ROOT
 from src.generation_context import RoutingContext
+
+
+class QuoteRequirement(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    company: str
+    fiscal_year: int = Field(ge=2020, le=2100)
+    version: Literal["original", "amendment"] | None = None
 
 
 class Output(BaseModel):
@@ -23,6 +30,8 @@ class Output(BaseModel):
     end_date: str | None = None
     external: bool = False
     companies: list[str] = Field(default_factory=list, max_length=4)
+    lookup_terms: list[Annotated[str, Field(min_length=3, max_length=160)]] = Field(default_factory=list, max_length=4, description="Short literal source/table labels for requested filed facts; no values or invented synonyms")
+    quote_requirements: list[QuoteRequirement] = Field(default_factory=list, max_length=8, description="One entry per company/fiscal year/version the user explicitly asks to quote; citations or paraphrases do not satisfy this")
 
 
 SCOPES = ("in_scope", "web_only", "capability", "greeting", "off_domain", "needs_context")
@@ -70,6 +79,11 @@ class AnswerReview(BaseModel):
     results: list[OutputReview]
     missing_requests: list[str]
     unsupported_claims: list[str]
+
+
+def requests_quotations(text):
+    return bool(re.search(r"\b(?:quote|quoting|quotations?|verbatim)\b|exact wording", text, re.I)
+                and not re.search(r"\b(?:do not|don't|no|without)\s+(?:direct\s+|verbatim\s+)?quot", text, re.I))
 
 
 async def structured(prompt, name, schema, model_stream, emit, *, agent, context=None):
@@ -141,11 +155,77 @@ async def decompose(state, model_stream, emit, coverage=None):
         allowed = set(state["companies"]) | set(plan["external_companies"])
         if set(output["companies"]) - allowed:
             raise ValueError("Output company exceeds request scope")
+        if any(q["company"] not in output["companies"] for q in output["quote_requirements"]):
+            raise ValueError("Quotation company exceeds output scope")
         from src.request_routing import mentioned_years
         targets = mentioned_years(output["description"]) or mentioned_years(state["question"])
         if output["kind"] in ("financial_inputs", "checked_calculations", "filing_explanation", "risk_changes") and output["year"] is None and len(targets) == 1:
             output["year"] = next(iter(targets))
+        # Retain explicit quote constraints even when an otherwise valid planner
+        # result omits the optional structured field. Never infer them from a
+        # request for citations alone, or impose them on unrelated mixed outputs.
+        quote_words = r"\b(?:quote|quoting|quotations?|verbatim)\b|exact wording"
+        filing_outputs = [o for o in plan["outputs"] if o["kind"] in ("filing_explanation", "risk_changes")]
+        if (output in filing_outputs and requests_quotations(state["question"])
+                and (len(filing_outputs) == 1 or re.search(quote_words, output["description"], re.I))):
+            quote_years = mentioned_years(output["description"]) or mentioned_years(state["question"]) or set(state["years"])
+            each = bool(re.search(r"\b(both|each|every)\b", output["description"] + " " + state["question"], re.I))
+            if each and plan["needs_prior_year"] and len(quote_years) == 1:
+                target = next(iter(quote_years))
+                quote_years = {target - 1, target}
+            if each or not output["quote_requirements"]:
+                for company in output["companies"]:
+                    for year in sorted(quote_years):
+                        if not any(q["company"] == company and q["fiscal_year"] == year for q in output["quote_requirements"]):
+                            output["quote_requirements"].append({"company": company, "fiscal_year": year, "version": None})
     return plan
+
+
+def quotation_gaps(output, answer, sources):
+    """Require actual, locally cited verbatim text from each requested source scope.
+
+    This supplements semantic review: two citations are not two quotations. Only
+    whitespace/typographic normalization is allowed; numbers and wording stay exact.
+    """
+    import unicodedata
+
+    def normalized(text):
+        text = unicodedata.normalize("NFKC", text).translate(str.maketrans({"’": "'", "‘": "'", "“": '"', "”": '"'}))
+        return " ".join(text.split())
+
+    quotes = []
+    patterns = (r'["“]([^"“”]+)["”]', r'(?m)^\s*>[^\n]*(?:\n\s*>[^\n]*)*')
+    for pattern in patterns:
+        for match in re.finditer(pattern, answer):
+            quote = match[1] if match.lastindex else re.sub(r"(?m)^\s*>\s?", "", match[0])
+            quote = re.sub(r"\[([SFCW]\d+)\]", "", quote).strip().strip('"“”')
+            if not quote:
+                continue
+            boundary = answer.rfind("\n\n", 0, match.start())
+            left = boundary + 2 if boundary >= 0 else 0
+            right = answer.find("\n\n", match.end())
+            paragraph = answer[max(0, left):right if right >= 0 else len(answer)]
+            for sid in re.findall(r"\[([SFCW]\d+)\]", paragraph):
+                source = sources.get(sid, {})
+                # Explicit ellipses may omit text, but every remaining piece must
+                # occur verbatim and in order in the SAME attributed source.
+                remaining = normalized(source.get("context") or source.get("text", ""))
+                pieces = [p.strip() for p in re.split(r"\.{3}|…", normalized(quote)) if p.strip()]
+                if not pieces:
+                    continue
+                for piece in pieces:
+                    position = remaining.find(piece)
+                    if position < 0:
+                        break
+                    remaining = remaining[position + len(piece):]
+                else:
+                    quotes.append(source)
+    gaps = []
+    for requirement in output.get("quote_requirements", []):
+        if not any(all(source.get(key) == value for key, value in requirement.items() if value is not None) for source in quotes):
+            label = f"{requirement['company']} FY{requirement['fiscal_year']}" + (f" {requirement['version']}" if requirement.get("version") else "")
+            gaps.append(f"Missing a source-supported quotation from {label}; a citation or paraphrase alone is insufficient.")
+    return gaps
 
 
 async def coverage(question, outputs, answer, sources, model_stream, emit, *, routing_context=None, risk_live_checks=None, acquisition_checks=None):
@@ -166,7 +246,7 @@ async def coverage(question, outputs, answer, sources, model_stream, emit, *, ro
             continue
         # A complete-section citation establishes cross-section presence/absence.
         # Truncating its tail made valid risk findings look unsupported to review.
-        text = source.get("text", "")
+        text = source.get("context") or source.get("text", "")
         complete_risk = source.get("section") == "risk_factors" and source.get("complete_section")
         excerpt = {**{k: source.get(k) for k in ("source_id", "company", "kind", "document_id", "amends_document_id", "accounting_basis", "revision_basis", "status", "period", "basis", "start", "end", "snapshot_sha256", "warnings", "published_date", "date_source", "date_excerpt", "date_snapshot_id", "source_tier", "title", "value", "unit", "metric", "formula", "source_ids", "fiscal_year", "fiscal_start", "fiscal_end", "filed", "form", "accession", "version", "section", "complete_section")}, "text": text if complete_risk else text[:12000]}
         remaining, observations = 24000, []
@@ -200,6 +280,10 @@ async def coverage(question, outputs, answer, sources, model_stream, emit, *, ro
         if output["kind"] in ("current_developments", "public_reaction", "official_update"):
             valid = valid and any(s.startswith("W") for s in ids)
         row["addressed"] = row.get("addressed") is True and valid
+        quote_missing = quotation_gaps(output, answer, sources)
+        if quote_missing:
+            row["addressed"] = False
+            row["missing"] = " ".join(quote_missing)
         if not row.get("addressed") or not valid:
             missing.append(output["description"] + ": " + (row.get("missing") or "Not supported in the answer"))
     missing.extend(review.get("missing_requests", []))

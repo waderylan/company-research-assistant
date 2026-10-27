@@ -1,0 +1,921 @@
+{
+  "source_base": "178e3050024809e4169c35cf2f04b174e177240e",
+  "scope": "Local correctness follow-up",
+  "runtime_hashes": {
+    "src/analysis_artifacts.py": "00044bb93b156beab7015e20f5f1c1eed0385834d404041a35295db56ac68643",
+    "src/capabilities.py": "69b9403e54990eb13528977442495c9d8a4a3d40f25d06bf8f62bcc7eaa37f0d",
+    "src/citation_repair.py": "cd825f049d2d5ce3adef408082c09ba1e094813cc47cf46ec17f142d2a41002c",
+    "src/codex_model.py": "eaabe97f17cf1d0fe8bede7ec1a6f84c7f31dc103aace9c3f6afd5ac3b615d90",
+    "src/codex_transport.py": "263fb4de22857bb5ea9a696e968718ea8eb266d04856b93f10ba416090d27386",
+    "src/current_developments.py": "68228cbfcf958bf051761afb632d24f17f9b42dff8d758abb02c93c595ae8d27",
+    "src/filing_financials.py": "da9b3ed23c4f4851d3aea2cee880f256ec9ff7ec134be9f07a4a0bf5161eeadf",
+    "src/filing_scope.py": "9db2340c535ab429ef2ae5bdf95d7530264e64daba48d36df0bbd32c07e62fe5",
+    "src/financial_data.py": "916ed5f0fc6f5f99fa55f45cda18e75cc58eaf0a06a052da676f37ef23a6a8a8",
+    "src/financial_workflow.py": "91c274cf5392e58b73150aec85d24656bc81a24a1b9a943ba55ca7ad7b805264",
+    "src/generation.py": "8940defed35399692b5cfe55f8a1abdc606a40f8ada5cf03b10c0b0bb31998d0",
+    "src/generation_context.py": "62a6fdb310cd0f4cbc4a5c4064d7d3b7ce00018fb891419938e934e30031fa1d",
+    "src/generation_tools.py": "eebc1c294e9aecebadeede86ec5eb8c991039893c6968b08c8af477d4860ac8d",
+    "src/index_metadata.py": "527830ebac46d6471bc40d753fa22b8ca5d63a84511bd403a911cde0851ffd55",
+    "src/live_mcp.py": "3def9116ac8be1c7887788a35809ffded9e6b824d7cbe2c306307d5604d73a07",
+    "src/provider_client.py": "87e60bf9ff0befeb4c0af34fbfb7f16b3c9720ea63abbedb30624c154b8aa7e1",
+    "src/provider_limits.py": "e1244f9316d6a5ad8168173d37459c7e78c80e420576f047426b146730bcae3e",
+    "src/provider_models.py": "307498a5320503e8201108113902d142313cc6c551dbd1f68160031b6d97397d",
+    "src/provider_policy.py": "08880351ee562607d14f74b9177e6d118629a862482972fd94ec6f707f7fce25",
+    "src/quant_analysis.py": "941ccbd3f4f95778d1919d4551fad72e8c996c9b3e3033b49e4f4f34200360eb",
+    "src/quant_runner.py": "b626d174dd2c22cc6b132ee6866b7b4ff088404dcabf5312ce6f096675f4d0ef",
+    "src/quant_workflow.py": "7900d12301168fe8e0c4befde038693c878e0e00e9c6d50d56d99b5a537fe18d",
+    "src/request_plan.py": "19051a1bf23aface95ff506317f6a5afc23e704420ce6e2096c57ee8cd382733",
+    "src/request_routing.py": "d6a4b2011c74acd15dbc5298e452390278eb2df7161067a7f74c6a70e83be853",
+    "src/research_index.py": "22a309080be02f0bff05a8815bc30d32dde113d3b6acfa9396a72a9f513f83af",
+    "src/research_workflow.py": "cf8643be25cd2c8a6b4da685e8601c139e671f4f964f2b98ad7e2958123f50f3",
+    "src/response_contract.py": "635b7cb2910e4ccd4cd13d33d755a2049299605bf9de3be043ebe8232a1e281f",
+    "src/risk_live.py": "704faa4002d0c53360702dc28643cb5bbc53ff04c57269b5613c390dedbb863b",
+    "src/risk_summary.py": "75e8b970551754625bb29427c86dc1241b186f02e9c2dd2aa523deb9b5953b8a",
+    "src/source_collection.py": "fd21b54a3dcb1b67fe5e7f319753b82607f154efde116eb49c8dc9e69b929b98",
+    "src/source_inventory.py": "7016cc3a1340d45b3fbfd810f5cbef94e90642aa5d44f5d1eebc28209618022e",
+    "src/startup.py": "0f037cee028ebdb31dbc96c8e3c18c128bd4a8ab110cf7974530e5e642c21a40",
+    "src/supervisor.py": "78d8c155d2de671f9c53623b35a925e63ce6fa5ce393f3aa6e221c4d97712922",
+    "src/task_scope.py": "21d0db70fbbbb2e7eaab829efaae9fc64aadb334fca22f820940a6c6d4728bd4",
+    "src/tool_arguments.py": "602f0523bdc6e25b151a160ae712a456375e7c1fcbd7306e159c890d5e6a53e9",
+    "src/web_evidence.py": "0302e5e7f4a4068656c9ba270a9e15f8123c91c43712e5169d324233b78bcd90",
+    "prompts/answer_coverage.md": "0f2b214f4b9703b0a36309f13c482b9d7f947bd28eae67a9e1b78f53e80daca2",
+    "prompts/current_developments.md": "ffac069f6f5365416acc6c12dfab0e99f2d281d3426529a2b50361517dcbaf13",
+    "prompts/filing_revenue_inputs.md": "61c86953a1d99250a3391a01a615e1225ac3010355c730e2e25a1d6980807cb9",
+    "prompts/filings_research.md": "59362b9e1b343e7950cbe8fd13cd02256fbcaec2bb46cdb7cbce6525808bf9a9",
+    "prompts/financial_data.md": "9fb86f2f87d5ee167644da5dedd516978251e154bff9c69c9b0ae4de3f5896ef",
+    "prompts/quant.md": "08d54c757d0133e4b88c746d81733074413fa24a6a0707b2f281a915161e936a",
+    "prompts/request_plan.md": "98e10f3d6f39226ec8cfe8b64d473bce193604b5f55377a20a9abeaaf8daf2ef",
+    "prompts/risk_summary.md": "214fd6dd32c379b882a1fb73252b3529d3105feb35dde297560b1266364edc24",
+    "prompts/web_only.md": "491b80c16b942b4a50f8c0c12c5d5be7b34d4b71822902c86c88bd70bad5db32"
+  },
+  "tests": {
+    "command": "uv run --locked pytest -q tests",
+    "passed": 463,
+    "subtests_passed": 4,
+    "seconds": 308.46
+  },
+  "verified_cases": [
+    {
+      "case": "verified-api-quotes",
+      "question": "Compare one material change in Intel's FY2024 and FY2025 annual risk disclosures. Quote both versions. Use filings only.",
+      "profile": "api",
+      "status": {
+        "status": "completed",
+        "verified_citations": true,
+        "provider_routes": [
+          {
+            "node": "provider_route",
+            "agent": "Request Planner",
+            "request_id": "e6c69862a18f43529c048709cb6f9e73",
+            "activity_id": "plan",
+            "invocation_id": "128dafeb72f041db89c58437b614e88c",
+            "round": 0,
+            "provider": "nebius",
+            "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+            "publisher": "DeepSeek",
+            "rule": "structured_plan",
+            "reason": "Capability: structured plans are faster on Nebius (measured 3.2 s against 55.8 s on Gemini); planning errors cascade to every worker; Understand every requested output and check original-request coverage",
+            "context_limit": 1024000,
+            "policy": "m11-v3",
+            "task_context": {
+              "request_id": "e6c69862a18f43529c048709cb6f9e73",
+              "activity_id": "plan",
+              "phase": "planner",
+              "companies": 1,
+              "years": 2,
+              "output": "",
+              "evidence_kinds": [],
+              "source_conflict": false
+            },
+            "input_token_bound": 17679,
+            "max_output_tokens": 16384,
+            "maximum_cost_usd": "0.00706258",
+            "queue_seconds": 0.016
+          },
+          {
+            "node": "provider_route",
+            "agent": "Request Planner",
+            "request_id": "e6c69862a18f43529c048709cb6f9e73",
+            "activity_id": "plan",
+            "invocation_id": "128dafeb72f041db89c58437b614e88c",
+            "round": 1,
+            "provider": "nebius",
+            "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+            "publisher": "DeepSeek",
+            "rule": "structured_plan",
+            "reason": "Capability: structured plans are faster on Nebius (measured 3.2 s against 55.8 s on Gemini); planning errors cascade to every worker; Understand every requested output and check original-request coverage",
+            "context_limit": 1024000,
+            "policy": "m11-v3",
+            "task_context": {
+              "request_id": "e6c69862a18f43529c048709cb6f9e73",
+              "activity_id": "plan",
+              "phase": "planner",
+              "companies": 1,
+              "years": 2,
+              "output": "",
+              "evidence_kinds": [],
+              "source_conflict": false
+            },
+            "input_token_bound": 19544,
+            "max_output_tokens": 16384,
+            "maximum_cost_usd": "0.00732368",
+            "queue_seconds": 0.015
+          },
+          {
+            "node": "provider_route",
+            "agent": "Risk Summary",
+            "request_id": "e6c69862a18f43529c048709cb6f9e73",
+            "activity_id": "worker-1",
+            "invocation_id": "8496984d92fd4364aa3330a53fa135c2",
+            "round": 0,
+            "provider": "nebius",
+            "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+            "publisher": "DeepSeek",
+            "rule": "complex_evidence",
+            "reason": "Capability: comparison, mixed evidence, tool orchestration, risk alignment or large context; Compare original filing risks and check each registered finding through shared Tavily MCP",
+            "context_limit": 1024000,
+            "policy": "m11-v3",
+            "task_context": {
+              "request_id": "e6c69862a18f43529c048709cb6f9e73",
+              "activity_id": "worker-1",
+              "phase": "worker",
+              "companies": 1,
+              "years": 2,
+              "output": "risk_changes",
+              "evidence_kinds": [],
+              "source_conflict": false
+            },
+            "input_token_bound": 227749,
+            "max_output_tokens": 32768,
+            "maximum_cost_usd": "0.04105990",
+            "queue_seconds": 0.013
+          },
+          {
+            "node": "provider_route",
+            "agent": "Risk Summary",
+            "request_id": "e6c69862a18f43529c048709cb6f9e73",
+            "activity_id": "worker-1",
+            "invocation_id": "8496984d92fd4364aa3330a53fa135c2",
+            "round": 1,
+            "provider": "nebius",
+            "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+            "publisher": "DeepSeek",
+            "rule": "complex_evidence",
+            "reason": "Capability: comparison, mixed evidence, tool orchestration, risk alignment or large context; Compare original filing risks and check each registered finding through shared Tavily MCP",
+            "context_limit": 1024000,
+            "policy": "m11-v3",
+            "task_context": {
+              "request_id": "e6c69862a18f43529c048709cb6f9e73",
+              "activity_id": "worker-1",
+              "phase": "worker",
+              "companies": 1,
+              "years": 2,
+              "output": "risk_changes",
+              "evidence_kinds": [],
+              "source_conflict": false
+            },
+            "input_token_bound": 261045,
+            "max_output_tokens": 32768,
+            "maximum_cost_usd": "0.04572134",
+            "queue_seconds": 0.018
+          },
+          {
+            "node": "provider_route",
+            "agent": "Risk Summary",
+            "request_id": "e6c69862a18f43529c048709cb6f9e73",
+            "activity_id": "worker-1",
+            "invocation_id": "8496984d92fd4364aa3330a53fa135c2",
+            "round": 2,
+            "provider": "nebius",
+            "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+            "publisher": "DeepSeek",
+            "rule": "complex_evidence",
+            "reason": "Capability: comparison, mixed evidence, tool orchestration, risk alignment or large context; Compare original filing risks and check each registered finding through shared Tavily MCP",
+            "context_limit": 1024000,
+            "policy": "m11-v3",
+            "task_context": {
+              "request_id": "e6c69862a18f43529c048709cb6f9e73",
+              "activity_id": "worker-1",
+              "phase": "worker",
+              "companies": 1,
+              "years": 2,
+              "output": "risk_changes",
+              "evidence_kinds": [],
+              "source_conflict": false
+            },
+            "input_token_bound": 263299,
+            "max_output_tokens": 32768,
+            "maximum_cost_usd": "0.04603690",
+            "queue_seconds": 0.017
+          },
+          {
+            "node": "provider_route",
+            "agent": "Risk Summary",
+            "request_id": "e6c69862a18f43529c048709cb6f9e73",
+            "activity_id": "worker-1",
+            "invocation_id": "8496984d92fd4364aa3330a53fa135c2",
+            "round": 3,
+            "provider": "nebius",
+            "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+            "publisher": "DeepSeek",
+            "rule": "complex_evidence",
+            "reason": "Capability: comparison, mixed evidence, tool orchestration, risk alignment or large context; Compare original filing risks and check each registered finding through shared Tavily MCP",
+            "context_limit": 1024000,
+            "policy": "m11-v3",
+            "task_context": {
+              "request_id": "e6c69862a18f43529c048709cb6f9e73",
+              "activity_id": "worker-1",
+              "phase": "worker",
+              "companies": 1,
+              "years": 2,
+              "output": "risk_changes",
+              "evidence_kinds": [],
+              "source_conflict": false
+            },
+            "input_token_bound": 257579,
+            "max_output_tokens": 32768,
+            "maximum_cost_usd": "0.04523610",
+            "queue_seconds": 0.016
+          },
+          {
+            "node": "provider_route",
+            "agent": "Risk Summary",
+            "request_id": "e6c69862a18f43529c048709cb6f9e73",
+            "activity_id": "worker-1",
+            "invocation_id": "9cba637cd982460ab8b88617121b760d",
+            "round": 0,
+            "provider": "nebius",
+            "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+            "publisher": "DeepSeek",
+            "rule": "complex_evidence",
+            "reason": "Capability: comparison, mixed evidence, tool orchestration, risk alignment or large context; Repair citation identifiers against the existing evidence registry without new searches",
+            "context_limit": 1024000,
+            "policy": "m11-v3",
+            "task_context": {
+              "request_id": "e6c69862a18f43529c048709cb6f9e73",
+              "activity_id": "worker-1",
+              "phase": "worker",
+              "companies": 1,
+              "years": 2,
+              "output": "risk_changes",
+              "evidence_kinds": [],
+              "source_conflict": false
+            },
+            "input_token_bound": 17974,
+            "max_output_tokens": 32768,
+            "maximum_cost_usd": "0.01169140",
+            "queue_seconds": 0.015
+          },
+          {
+            "node": "provider_route",
+            "agent": "Answer Reviewer",
+            "request_id": "e6c69862a18f43529c048709cb6f9e73",
+            "activity_id": "review",
+            "invocation_id": "c45fcdb4bda3434197226f33b2e97316",
+            "round": 0,
+            "provider": "gemini",
+            "model": "gemini-3.8-flash",
+            "publisher": "Google",
+            "rule": "independent_review",
+            "reason": "Independent verification by a second provider; small review input (at most 15,000 tokens) keeps Gemini cost bounded; Understand every requested output and check original-request coverage",
+            "context_limit": 1048576,
+            "policy": "m11-v3",
+            "task_context": {
+              "request_id": "e6c69862a18f43529c048709cb6f9e73",
+              "activity_id": "review",
+              "phase": "reviewer",
+              "companies": 1,
+              "years": 2,
+              "output": "",
+              "evidence_kinds": [
+                "S"
+              ],
+              "source_conflict": false
+            },
+            "input_token_bound": 21747,
+            "max_output_tokens": 8192,
+            "maximum_cost_usd": "0.04703025",
+            "queue_seconds": 0.015
+          }
+        ],
+        "request_id": "e6c69862a18f43529c048709cb6f9e73",
+        "coverage_checked": true
+      },
+      "answer": "**Material change identified**: In the FY2025 10-K (filed 2026-01-23, fiscal period ending 2025-12-27), Intel added an explicit sentence asserting competitors' financial-resource advantage to its competitive-risk factor and changed the wording of the failure scenario from \"foundry strategy\" to \"external foundry strategy.\"\n\n**FY2024 version** (10-K filed 2025-01-31, period ending 2024-12-28): \"Our competitive environment has intensified in recent years, and we expect it to continue to do so in the future, including as a result of the proliferation of AI and high demand for AI-related products and services. If we are not able to compete effectively, or if our foundry strategy is unsuccessful, our financial results will be adversely affected…\" [S69]\n\n**FY2025 version**: \"Our competitive environment has intensified in recent years, and we expect it to continue to do so in the future, including as a result of the proliferation of AI and high demand for AI-related products and services. In addition, many of our competitors have substantially greater financial resources than us. If we are not able to compete effectively, or if our external foundry strategy is unsuccessful, our financial results will be adversely affected…\" [S70]\n\n**Why it matters**: The FY2025 disclosure adds a new competitive vulnerability—that many competitors have \"substantially greater financial resources than us\"—and narrows the stated failure scenario to the \"external\" foundry strategy. Both are wording-level changes to an existing risk factor; neither establishes a newly created economic exposure, since the FY2024 filing already disclosed the competitive environment, AI-driven demand shifts, and the foundry strategy as risk drivers [S69][S70].\n\n**Post-filing check**: No dated post-filing event evidence is available in the registered record, so the classification rests solely on the filed disclosure comparison. That is a gap in follow-up evidence, not proof that the disclosed competitive or resource risks have not materialized.\n\n**Unresolved limitation**: The registered evidence covers only the quoted competitive-risk passage; a claim in the earlier draft that the FY2025 filing repeats the financial-resources disadvantage elsewhere (in an AI-risk factor) is unsupported by the registered sources and is therefore removed.",
+      "sources": [
+        {
+          "document_id": "intc-0000050863-25-000009",
+          "company": "INTC",
+          "fiscal_year": 2024,
+          "fiscal_start": "2023-12-31",
+          "fiscal_end": "2024-12-28",
+          "period_end": "2024-12-28",
+          "form": "10-K",
+          "accession": "0000050863-25-000009",
+          "version": "original",
+          "canonical_url": "https://www.sec.gov/Archives/edgar/data/50863/000005086325000009/intc-20241228.htm",
+          "section": "risk_factors",
+          "start": 142435,
+          "end": 143377,
+          "filed": "2025-01-31",
+          "text_sha256": "ea720899789f93f236b814b0e88db2a943d81e3d0cb91c4bfdce29e094df46f8",
+          "text": "The industry in which we operate is highly competitive and subject to rapid technological, geopolitical, and market developments; changes in industry standards; changes in customer and end-user needs, expectations, and preferences; and frequent product introductions and improvements. When we do not anticipate or respond to these developments, our competitive position can weaken, and our products or technologies can become uncompetitive or obsolete. Our competitive environment has intensified in recent years, and we expect it to continue to do so in the future, including as a result of the proliferation of AI and high demand for AI-related products and services. If we are not able to compete effectively, or if our foundry strategy is unsuccessful, our financial results will be adversely affected, including through reduced revenue and gross margin, and we may be required to accelerate the write-down of the value of certain assets.",
+          "original_url": "/api/originals/intc-0000050863-25-000009",
+          "retrieval_url": "https://www.intc.com/filings-reports/all-sec-filings/content/0000050863-25-000009/intc-20241228.htm",
+          "complete_section": false,
+          "omission_proves_removal": false,
+          "source_id": "S69",
+          "inspection_url": "/api/risks/intc-0000050863-25-000009?start=142435&end=143377",
+          "chunk_id": "df2a45884d258060b27f8f49471d5b57f61f3d6c5717480fc7d6455da758ae33"
+        },
+        {
+          "document_id": "intc-0000050863-26-000011",
+          "company": "INTC",
+          "fiscal_year": 2025,
+          "fiscal_start": "2024-12-29",
+          "fiscal_end": "2025-12-27",
+          "period_end": "2025-12-27",
+          "form": "10-K",
+          "accession": "0000050863-26-000011",
+          "version": "original",
+          "canonical_url": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000011/intc-20251227.htm",
+          "section": "risk_factors",
+          "start": 183064,
+          "end": 184105,
+          "filed": "2026-01-23",
+          "text_sha256": "7d217cd9ec795bc5e517f973b301e1c67bc5256a073dcff50bab54608d7b5d4b",
+          "text": "The industry in which we operate is highly competitive and subject to rapid technological, geopolitical and market developments; changes in industry standards; changes in customer and end-user needs, expectations and preferences; and frequent product introductions and improvements. When we do not anticipate or respond to these developments, our competitive position can weaken and our products or technologies can become uncompetitive or obsolete. Our competitive environment has intensified in recent years, and we expect it to continue to do so in the future, including as a result of the proliferation of AI and high demand for AI-related products and services. In addition, many of our competitors have substantially greater financial resources than us. If we are not able to compete effectively, or if our external foundry strategy is unsuccessful, our financial results will be adversely affected, including through reduced revenue and gross margin, and we may be required to accelerate the write-down of the value of certain assets.",
+          "original_url": "/api/originals/intc-0000050863-26-000011",
+          "retrieval_url": "https://www.intc.com/filings-reports/all-sec-filings/content/0000050863-26-000011/intc-20251227.htm",
+          "complete_section": false,
+          "omission_proves_removal": false,
+          "source_id": "S70",
+          "inspection_url": "/api/risks/intc-0000050863-26-000011?start=183064&end=184105",
+          "chunk_id": "28ccabd9fc83d7d80a0c070c4ea22a17e18dc1b2c8938f6509bb4a02e9cbb18c"
+        }
+      ],
+      "coverage": [
+        {
+          "agent": "Supervisor",
+          "node": "request_understanding",
+          "plan": {
+            "scope": "in_scope",
+            "reply": null,
+            "external_companies": [],
+            "outputs": [
+              {
+                "kind": "risk_changes",
+                "description": "Identify one material change in Intel's risk factor disclosures between the FY2024 and FY2025 annual filings, including any newly added, removed, or reworded risk, and quote the relevant wording from both the FY2024 and FY2025 versions.",
+                "timeframe": null,
+                "year": null,
+                "start_date": null,
+                "end_date": null,
+                "external": false,
+                "companies": [
+                  "INTC"
+                ],
+                "lookup_terms": [
+                  "risk factors"
+                ],
+                "quote_requirements": [
+                  {
+                    "company": "INTC",
+                    "fiscal_year": 2024,
+                    "version": null
+                  },
+                  {
+                    "company": "INTC",
+                    "fiscal_year": 2025,
+                    "version": null
+                  }
+                ],
+                "id": "R1"
+              }
+            ],
+            "timeframe": "recent",
+            "start_date": null,
+            "end_date": null,
+            "needs_prior_year": true
+          },
+          "reason": "Preserve every requested output independently of worker selection"
+        },
+        {
+          "agent": "Supervisor",
+          "node": "answer_coverage",
+          "results": [
+            {
+              "id": "R1",
+              "addressed": true,
+              "citations": [
+                "S69",
+                "S70"
+              ],
+              "missing": ""
+            }
+          ],
+          "missing": [],
+          "unsupported_claims": []
+        }
+      ],
+      "seconds": 45.092,
+      "runtime_unchanged": true,
+      "provider_usage": [
+        {
+          "node": "provider_usage",
+          "agent": "Request Planner",
+          "activity_id": "plan",
+          "invocation_id": "128dafeb72f041db89c58437b614e88c",
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "round": 0,
+          "usage": {
+            "prompt_tokens": 3657,
+            "total_tokens": 4007,
+            "completion_tokens": 350,
+            "completion_tokens_details": {
+              "reasoning_tokens": 103
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 3584
+            },
+            "prompt_cache_hit_tokens": 3584,
+            "prompt_cache_miss_tokens": 73,
+            "reasoning_tokens": 103
+          },
+          "cost_usd": "0.00060998",
+          "cost_basis": "token estimate",
+          "request_seconds": 2.647,
+          "answer_ttft_seconds": null,
+          "total_seconds": 3.057
+        },
+        {
+          "node": "provider_usage",
+          "agent": "Request Planner",
+          "activity_id": "plan",
+          "invocation_id": "128dafeb72f041db89c58437b614e88c",
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "round": 1,
+          "usage": {
+            "prompt_tokens": 4081,
+            "total_tokens": 4400,
+            "completion_tokens": 319,
+            "completion_tokens_details": {
+              "reasoning_tokens": 1
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 3584
+            },
+            "prompt_cache_hit_tokens": 3584,
+            "prompt_cache_miss_tokens": 497,
+            "reasoning_tokens": 1
+          },
+          "cost_usd": "0.00066066",
+          "cost_basis": "token estimate",
+          "request_seconds": 2.113,
+          "answer_ttft_seconds": null,
+          "total_seconds": 5.205
+        },
+        {
+          "node": "provider_usage",
+          "agent": "Risk Summary",
+          "activity_id": "worker-1",
+          "invocation_id": "8496984d92fd4364aa3330a53fa135c2",
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "round": 0,
+          "usage": {
+            "prompt_tokens": 42227,
+            "total_tokens": 43620,
+            "completion_tokens": 1393,
+            "completion_tokens_details": {
+              "reasoning_tokens": 1314
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 3072
+            },
+            "prompt_cache_hit_tokens": 3072,
+            "prompt_cache_miss_tokens": 39155,
+            "reasoning_tokens": 1314
+          },
+          "cost_usd": "0.00630182",
+          "cost_basis": "token estimate",
+          "request_seconds": 9.425,
+          "answer_ttft_seconds": null,
+          "total_seconds": 9.545
+        },
+        {
+          "node": "provider_usage",
+          "agent": "Risk Summary",
+          "activity_id": "worker-1",
+          "invocation_id": "8496984d92fd4364aa3330a53fa135c2",
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "round": 1,
+          "usage": {
+            "prompt_tokens": 48298,
+            "total_tokens": 48632,
+            "completion_tokens": 334,
+            "completion_tokens_details": {
+              "reasoning_tokens": 174
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 48298,
+            "reasoning_tokens": 174
+          },
+          "cost_usd": "0.00685524",
+          "cost_basis": "token estimate",
+          "request_seconds": 5.471,
+          "answer_ttft_seconds": null,
+          "total_seconds": 15.19
+        },
+        {
+          "node": "provider_usage",
+          "agent": "Risk Summary",
+          "activity_id": "worker-1",
+          "invocation_id": "8496984d92fd4364aa3330a53fa135c2",
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "round": 2,
+          "usage": {
+            "prompt_tokens": 48814,
+            "total_tokens": 48876,
+            "completion_tokens": 62,
+            "completion_tokens_details": {
+              "reasoning_tokens": 1
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 48128
+            },
+            "prompt_cache_hit_tokens": 48128,
+            "prompt_cache_miss_tokens": 686,
+            "reasoning_tokens": 1
+          },
+          "cost_usd": "0.00685132",
+          "cost_basis": "token estimate",
+          "request_seconds": 3.414,
+          "answer_ttft_seconds": null,
+          "total_seconds": 18.649
+        },
+        {
+          "node": "provider_usage",
+          "agent": "Risk Summary",
+          "activity_id": "worker-1",
+          "invocation_id": "8496984d92fd4364aa3330a53fa135c2",
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "round": 3,
+          "usage": {
+            "prompt_tokens": 45907,
+            "total_tokens": 46398,
+            "completion_tokens": 491,
+            "completion_tokens_details": {
+              "reasoning_tokens": 1
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 1536
+            },
+            "prompt_cache_hit_tokens": 1536,
+            "prompt_cache_miss_tokens": 44371,
+            "reasoning_tokens": 1
+          },
+          "cost_usd": "0.00656446",
+          "cost_basis": "token estimate",
+          "request_seconds": 6.617,
+          "answer_ttft_seconds": 22.712,
+          "total_seconds": 25.31
+        },
+        {
+          "node": "provider_usage",
+          "agent": "Risk Summary",
+          "activity_id": "worker-1",
+          "invocation_id": "9cba637cd982460ab8b88617121b760d",
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "round": 0,
+          "usage": {
+            "prompt_tokens": 3337,
+            "total_tokens": 5325,
+            "completion_tokens": 1988,
+            "completion_tokens_details": {
+              "reasoning_tokens": 1513
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 3337,
+            "reasoning_tokens": 1513
+          },
+          "cost_usd": "0.00102382",
+          "cost_basis": "token estimate",
+          "request_seconds": 9.499,
+          "answer_ttft_seconds": 7.362,
+          "total_seconds": 9.65
+        },
+        {
+          "node": "provider_usage",
+          "agent": "Answer Reviewer",
+          "activity_id": "review",
+          "invocation_id": "c45fcdb4bda3434197226f33b2e97316",
+          "provider": "gemini",
+          "model": "gemini-3.8-flash",
+          "round": 0,
+          "usage": {
+            "completion_tokens": 54,
+            "prompt_tokens": 4505,
+            "total_tokens": 4559
+          },
+          "cost_usd": "0.00358125",
+          "cost_basis": "token estimate",
+          "request_seconds": 2.457,
+          "answer_ttft_seconds": null,
+          "total_seconds": 2.574
+        }
+      ]
+    },
+    {
+      "case": "browser-verified",
+      "question": "Show AMD FY2025 revenue and current liabilities, using filings only.",
+      "profile": "codex",
+      "status": {
+        "status": "completed",
+        "verified_citations": true,
+        "provider_routes": [
+          {
+            "agent": "Request Planner",
+            "provider": "Codex subscription",
+            "model": "gpt-6.1-sol",
+            "reason": "Understand every requested output and check original-request coverage",
+            "max_tool_calls": 1,
+            "node": "provider_route",
+            "activity_id": "plan",
+            "request_id": "eef09dab30bc4630ba1cdf044e04a1c1",
+            "invocation_id": "dd9546b2d16e4aa3abcac35248b1a9e8",
+            "policy": "local-subscription",
+            "publisher": "OpenAI",
+            "rule": "selected_profile"
+          },
+          {
+            "agent": "Financial Data",
+            "provider": "Codex subscription",
+            "model": "gpt-6.1-sol",
+            "reason": "Select source-linked financial observations with exact fiscal intervals and original accessions",
+            "max_tool_calls": 8,
+            "node": "provider_route",
+            "activity_id": "worker-1",
+            "request_id": "eef09dab30bc4630ba1cdf044e04a1c1",
+            "invocation_id": "2ae7bf49d0b345fca1f47a1cea97793a",
+            "policy": "local-subscription",
+            "publisher": "OpenAI",
+            "rule": "selected_profile"
+          },
+          {
+            "agent": "Filings Research",
+            "provider": "Codex subscription",
+            "model": "gpt-6.1-sol",
+            "reason": "Historical filing research using local evidence",
+            "max_tool_calls": 8,
+            "node": "provider_route",
+            "activity_id": "worker-2",
+            "request_id": "eef09dab30bc4630ba1cdf044e04a1c1",
+            "invocation_id": "42b9857e843947e998462c1e1a6ae9cf",
+            "policy": "local-subscription",
+            "publisher": "OpenAI",
+            "rule": "selected_profile"
+          },
+          {
+            "agent": "Answer Reviewer",
+            "provider": "Codex subscription",
+            "model": "gpt-6.1-sol",
+            "reason": "Understand every requested output and check original-request coverage",
+            "max_tool_calls": 1,
+            "node": "provider_route",
+            "activity_id": "review",
+            "request_id": "eef09dab30bc4630ba1cdf044e04a1c1",
+            "invocation_id": "b6e455ab88a1478ea361f54fde9017cd",
+            "policy": "local-subscription",
+            "publisher": "OpenAI",
+            "rule": "selected_profile"
+          }
+        ],
+        "request_id": "eef09dab30bc4630ba1cdf044e04a1c1",
+        "coverage_checked": true
+      },
+      "answer": "Financial Data:\n\nAMD FY2025 reported revenue: USD 34,639,000,000, consolidated US GAAP, for December 29, 2024–December 27, 2025. [F1]\nOriginal-report basis: Form 10-K filed February 4, 2026, accession 0000002488-26-000018. [F1]\nRequired source inputs are complete; no gaps or conflicts identified.\n\nFrom the filings:\n\nAMD’s original FY2025 Form 10-K consolidated balance sheet reports these current liabilities as of December 27, 2025, in USD millions: [S5]\nAccounts payable: 2,929. [S5]\nAccrued liabilities: 5,250. [S5]\nCurrent portion of long-term debt, net: 874. [S5]\nOther current liabilities: 402. [S5]\nTotal current liabilities: 9,455. [S5]",
+      "sources": [
+        {
+          "kind": "financial_observation",
+          "company": "AMD",
+          "fiscal_year": 2025,
+          "period": "FY",
+          "basis": "annual",
+          "start": "2024-12-29",
+          "end": "2025-12-27",
+          "fiscal_start": "2024-12-29",
+          "fiscal_end": "2025-12-27",
+          "metric": "revenue",
+          "unit": "USD",
+          "accounting_basis": "US GAAP consolidated",
+          "revision_basis": "original_report",
+          "version": "original",
+          "document_id": "amd-0000002488-26-000018",
+          "accession": "0000002488-26-000018",
+          "form": "10-K",
+          "filed": "2026-02-04",
+          "canonical_url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm",
+          "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000002488.json",
+          "snapshot_sha256": "21a29c75076d90fced568785d855fc427a15c7458bc0bb153a9dedd88ad3349e",
+          "retrieved_at": "2026-10-15T17:13:59.996062+00:00",
+          "warnings": [],
+          "inputs": [],
+          "formula": null,
+          "status": "available",
+          "tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "value": 34639000000,
+          "conflicting_comparatives": [],
+          "observation_id": "4e14be23082835cbd76e6ff53e1ec7bb64cd96415e5eeaff8c20ab4fd7fa407d",
+          "source_id": "F1",
+          "section": "financial_observation",
+          "inspection_url": "/api/financial/observations/4e14be23082835cbd76e6ff53e1ec7bb64cd96415e5eeaff8c20ab4fd7fa407d",
+          "text": "AMD FY2025 FY annual: revenue = 34639000000 USD; 2024-12-29 through 2025-12-27; original accession 0000002488-26-000018."
+        },
+        {
+          "source_id": "S5",
+          "chunk_id": "0cf4dff7ec4ac07bc6755b69acac44a845b09904ab32054b0dc4040966bb5b96",
+          "company": "AMD",
+          "canonical_url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm",
+          "page": 0,
+          "form": "10-K",
+          "document_id": "amd-0000002488-26-000018",
+          "text_sha256": "6817ef4c0babfc854211a04133624156a0de8045703a5550cc144941e3afd90c",
+          "kind": "filing",
+          "version": "original",
+          "end": 254159,
+          "section": "other",
+          "fiscal_year": 2025,
+          "period_end": "2025-12-27",
+          "start": 253512,
+          "text": "26,947 | | | 19,049 |\nProperty and equipment, net | 2,312 | | | 1,802 |\nGoodwill | 25,126 | | | 24,839 |\nAcquisition-related intangibles, net | 16,705 | | | 18,930 |\nDeferred tax assets, net | 384 | | | 688 |\nOther non-current assets | 5,452 | | | 3,918 |\nTotal assets | $ | 76,926 | | | $ | 69,226 |\nLIABILITIES AND STOCKHOLDERS’ EQUITY | | |\nCurrent liabilities: | | |\nAccounts payable | $ | 2,929 | | | $ | 2,466 |\nAccrued liabilities | 5,250 | | | 4,260 |\nCurrent portion of long-term debt, net | 874 | | | — |\nOther current liabilities | 402 | | | 555 |\nTotal current liabilities | 9,455 | | | 7,281 |\nLong-term debt, net of current portion |",
+          "context": "l Statements.\n59\nTable of Contents\nAdvanced Micro Devices, Inc.\nConsolidated Balance Sheets\n| | | | | | | | | | |\n| December 27,2025 | | December 28,2024\n| (In millions, except par value amounts)\nASSETS | | |\nCurrent assets: | | |\nCash and cash equivalents | $ | 5,539 | | | $ | 3,787 |\nShort-term investments | 5,013 | | | 1,345 |\nAccounts receivable, net | 6,315 | | | 6,192 |\nInventories | 7,920 | | | 5,734 |\nPrepaid expenses and other current assets | 2,160 | | | 1,991 |\nTotal current assets | 26,947 | | | 19,049 |\nProperty and equipment, net | 2,312 | | | 1,802 |\nGoodwill | 25,126 | | | 24,839 |\nAcquisition-related intangibles, net | 16,705 | | | 18,930 |\nDeferred tax assets, net | 384 | | | 688 |\nOther non-current assets | 5,452 | | | 3,918 |\nTotal assets | $ | 76,926 | | | $ | 69,226 |\nLIABILITIES AND STOCKHOLDERS’ EQUITY | | |\nCurrent liabilities: | | |\nAccounts payable | $ | 2,929 | | | $ | 2,466 |\nAccrued liabilities | 5,250 | | | 4,260 |\nCurrent portion of long-term debt, net | 874 | | | — |\nOther current liabilities | 402 | | | 555 |\nTotal current liabilities | 9,455 | | | 7,281 |\nLong-term debt, net of current portion | 2,348 | | | 1,721 |\nLong-term operating lease liabilities | 625 | | | 491 |\nDeferred tax liabilities | 313 | | | 349 |\nOther long-term liabilities | 1,186 | | | 1,816 |\nCommitments and contingencies (see Note 12) | | |\nStockholders’ equity: | | |\nCapital stock: | | |\nCommon stock, par value $0.01; shares authorized: 4,000; shares issued: 1,695 and 1,680; shares outstanding: 1,630 and 1,622 | 17 | | | 17 |\nAdditional paid-in capital | 63,365 | | | 61,362 |\nTreasury stock, at cost (shares held: 65 and 58) | (7,079) | | | (6,106) |\nRetained earnings | 6,699 | | | 2,364 |\nAccumulated other comprehensive loss | (3) | | | (69) |\nTotal stockholders’ equity | 62,999 | | | 57,568 |\nTotal liabilities and stockholders’ equity | $ | 76,926 | | | $ | 69,226 |",
+          "context_start": 253012,
+          "retrieval_url": "https://ir.amd.com/financial-information/sec-filings/content/0000002488-26-000018/amd-20251227.htm",
+          "original_url": "/api/originals/amd-0000002488-26-000018",
+          "fiscal_start": "2024-12-29",
+          "fiscal_end": "2025-12-27",
+          "amends_document_id": null,
+          "risk_context_note": null,
+          "inspection_url": "/api/sources/0cf4dff7ec4ac07bc6755b69acac44a845b09904ab32054b0dc4040966bb5b96"
+        }
+      ],
+      "coverage": [
+        {
+          "agent": "Supervisor",
+          "node": "request_understanding",
+          "plan": {
+            "scope": "in_scope",
+            "reply": null,
+            "external_companies": [],
+            "outputs": [
+              {
+                "kind": "financial_inputs",
+                "description": "Show AMD FY2025 reported revenue, using filings only.",
+                "timeframe": null,
+                "year": 2025,
+                "start_date": null,
+                "end_date": null,
+                "external": false,
+                "companies": [
+                  "AMD"
+                ],
+                "lookup_terms": [],
+                "quote_requirements": [],
+                "id": "R1"
+              },
+              {
+                "kind": "filing_explanation",
+                "description": "Show AMD FY2025 reported current liabilities from the filed table, using filings only.",
+                "timeframe": null,
+                "year": 2025,
+                "start_date": null,
+                "end_date": null,
+                "external": false,
+                "companies": [
+                  "AMD"
+                ],
+                "lookup_terms": [
+                  "current liabilities"
+                ],
+                "quote_requirements": [],
+                "id": "R2"
+              }
+            ],
+            "timeframe": "recent",
+            "start_date": null,
+            "end_date": null,
+            "needs_prior_year": false
+          },
+          "reason": "Preserve every requested output independently of worker selection"
+        },
+        {
+          "agent": "Supervisor",
+          "node": "answer_coverage",
+          "results": [
+            {
+              "id": "R1",
+              "addressed": true,
+              "citations": [
+                "F1"
+              ],
+              "missing": ""
+            },
+            {
+              "id": "R2",
+              "addressed": true,
+              "citations": [
+                "S5"
+              ],
+              "missing": ""
+            }
+          ],
+          "missing": [],
+          "unsupported_claims": []
+        }
+      ],
+      "seconds": null,
+      "runtime_unchanged": true,
+      "provider_usage": []
+    }
+  ],
+  "development_probes_before_final_risk_tool_constraint": [
+    {
+      "case": "amd-liabilities",
+      "question": "Show AMD FY2025 revenue and current liabilities, using filings only.",
+      "answer": "Financial Data:\n- AMD FY2025 reported revenue: USD 34,639,000,000, consolidated US GAAP, for December 29, 2024–December 27, 2025. [F1]\n- Original-report basis: Form 10-K filed February 4, 2026, accession 0000002488-26-000018. [F1]\n- Input selection complete; no required inputs missing.\n\nFrom the filings:\n- AMD’s original FY2025 Form 10-K reported total current liabilities of $9,455 million as of December 27, 2025, comprising: [S5]\n  - Accounts payable: $2,929 million. [S5]\n  - Accrued liabilities: $5,250 million. [S5]\n  - Current portion of long-term debt, net: $874 million. [S5]\n  - Other current liabilities: $402 million. [S5]",
+      "terminal": "completed",
+      "seconds": 55.915
+    },
+    {
+      "case": "intel-quotes",
+      "question": "Compare one material change in Intel's FY2024 and FY2025 annual risk disclosures. Quote both versions. Use filings only.",
+      "answer": "- **Material change—stronger acknowledgment of AI accelerator failure.** Intel moved from describing limited accelerator success to explicitly calling its Gaudi effort unsuccessful and acknowledging that it missed the AI GPU demand shift. This strengthens management’s assessment of an existing competitive exposure; it does not establish a newly created risk. [S85] [S262]\n  - **FY2024, ended December 28, 2024:** “On the product side, we have had limited market success with our accelerator offerings”. [S85]\n  - **FY2025, ended December 27, 2025:** “Our most recent efforts to compete in the accelerator market with our Gaudi AI accelerators was unsuccessful”. Intel also stated: “We also missed the significant shift in compute demand to GPUs optimized for AI workloads”. [S262]\n- **Why it matters:** The newer disclosure makes the execution shortfall explicit, sharpening the warning that Intel’s R&D investments may not produce competitive products or adequate returns. The earlier filing already acknowledged accelerator weakness, so this is a changed assessment—not a wholly new exposure. [S85] [S262]",
+      "terminal": "completed",
+      "seconds": 40.721
+    },
+    {
+      "case": "amd-assets",
+      "question": "Show AMD FY2024 total current assets from the annual filing, using filings only.",
+      "answer": "- AMD reported total current assets of $19,049 million as of December 28, 2024, in its FY2024 Form 10-K consolidated balance sheet. [S5]",
+      "terminal": "completed",
+      "seconds": 32.82
+    },
+    {
+      "case": "intel-payables",
+      "question": "What were Intel FY2025 accounts payable at fiscal year end? Use annual filings only.",
+      "answer": "- Intel reported accounts payable of $9,882 million at FY2025 year-end, December 27, 2025, in its annual Form 10-K consolidated balance sheet. [S5]",
+      "terminal": "completed",
+      "seconds": 28.777
+    },
+    {
+      "case": "nvidia-quotes",
+      "question": "Compare one changed supply-chain risk in NVIDIA FY2024 and FY2025 annual filings. Give a verbatim quotation from each year. Use filings only.",
+      "answer": "- **Changed risk—product-transition manufacturing issues:** FY2025 makes an existing supply-chain warning concrete by identifying an actual Blackwell-related gross-margin impact. This is changed disclosure, not a newly created economic exposure. [S174] [S302]\n\n- **FY2024**—year ended January 28, 2024; original 10-K filed February 21, 2024:\n  > “The increasing frequency and complexity of newly introduced products may result in unanticipated quality or production issues that could increase the magnitude of inventory provisions, warranty or other costs or result in product delays.” [S174]\n\n- **FY2025**—year ended January 26, 2025; original 10-K filed February 26, 2025:\n  > “For example, our gross margins in the second quarter of fiscal year 2025 were negatively impacted by inventory provisions for low-yielding Blackwell material.” [S302]\n\n- **Why it matters:** The later filing documents realization of the previously disclosed production-risk mechanism: low-yield material led to inventory provisions and reduced gross margins. This occurred within FY2025, not after its filing. [S174] [S302]",
+      "terminal": "completed",
+      "seconds": 37.48
+    }
+  ],
+  "browser": {
+    "installed_google_chrome": true,
+    "page_errors": [],
+    "source_inspection": true
+  },
+  "inspection_routes": [
+    {
+      "url": "/api/financial/observations/4e14be23082835cbd76e6ff53e1ec7bb64cd96415e5eeaff8c20ab4fd7fa407d",
+      "http": 200
+    },
+    {
+      "url": "/api/risks/intc-0000050863-25-000009?start=142435&end=143377",
+      "http": 200
+    },
+    {
+      "url": "/api/risks/intc-0000050863-26-000011?start=183064&end=184105",
+      "http": 200
+    },
+    {
+      "url": "/api/sources/0cf4dff7ec4ac07bc6755b69acac44a845b09904ab32054b0dc4040966bb5b96",
+      "http": 200
+    }
+  ],
+  "known_api_generation_estimate_usd": "0.08116386",
+  "api_attempts": {
+    "count": 3,
+    "preliminary_partial_risk_answer_retained": "artifacts/correctness-fix-42c6308e/api-quotes.json",
+    "final_risk_answer": "verified-api-quotes"
+  },
+  "tavily_calls": 0,
+  "limits": [
+    "Local subscription token usage and allocated fees unavailable",
+    "Token estimates exclude unknown failed usage and platform costs",
+    "Literal source matching establishes provenance, not universal semantic accuracy"
+  ]
+}

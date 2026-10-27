@@ -80,6 +80,14 @@ start_date/end_date using today, so 'summer and early fall' gets that calendar w
 not a fiscal filing anchor. Otherwise both dates are null. Honor no-web/filings-only requests:
 retain an outside-reaction output as unsupported if it cannot be answered without web.
 Keep descriptions specific to the question so omission can be checked later.
+Preserve explicit quotation requests in quote_requirements: one company/fiscal_year
+entry for EACH requested filing, with version only when original/amended wording is
+specified. "Quote both versions" in a two-year comparison requires both years.
+Do not require quotations when the user only asks for explanation or citations.
+For filed table facts outside the structured metrics, set lookup_terms to short
+literal row labels from the request (for example "accounts receivable"). Keep each
+label separate from company names, years, instructions and other requested metrics.
+These terms locate evidence, never supply an answer or a numerical value.
 Describe what each output must contain, not which citation identifiers to use;
 workers own their citation types.
 Constraints such as filings-only, no web, or citation style restrict outputs; they are

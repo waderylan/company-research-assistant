@@ -23,6 +23,13 @@ qualification. Distinguish new wording from new economic exposure. Rephrased lan
 is changed; identical wording moved between subjects is relocated; identical wording
 in the same subject is unchanged. Do not infer relocation from character offsets alone.
 
+When quote_requirements asks for both filings, select a material change with actual
+quotable passages on BOTH sides and print each quotation with its own fiscal label
+and S citation. A complete-section citation or an absence assertion is not an older
+quotation. If any material change is allowed, prefer a rewritten comparison that
+can meet this requirement. For a specifically requested addition/removal with no
+opposite wording, explain the limit and report partial; never invent the quotation.
+
 Every registered finding automatically receives one Tavily search after the newer
 filing unless web is explicitly prohibited or the comparison profile disables it.
 This includes unchanged, relocated and removed wording: a stable disclosure can

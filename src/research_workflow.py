@@ -26,6 +26,16 @@ from src.request_routing import (
 
 TOOLS = [
     {
+        "type": "function", "name": "find_source_text",
+        "description": "Find a literal filed phrase or table row label missed by semantic retrieval. Returns existing cited chunks and table headers/units; does not calculate. Omit company/year to search the selected scope.",
+        "inputSchema": {"type": "object", "properties": {
+            "phrase": {"type": "string", "minLength": 3, "maxLength": 160},
+            "company": {"type": "string"}, "year": {"type": "integer"},
+            "form": {"type": "string", "enum": ["10-K", "10-Q", "10-K/A", "Earnings release"]},
+            "version": {"type": "string", "enum": ["original", "amendment"]}},
+            "required": ["phrase"], "additionalProperties": False},
+    },
+    {
         "type": "function",
         "name": "search_sources",
         "description": "Retrieve passages balanced across every selected company/year unless narrowed by filters. Use one shared query for a comparison, then refine only missing evidence. Use section or version to narrow evidence.",
@@ -125,6 +135,11 @@ class ResearchTools:
                     **{k: getattr(self.index, "documents", {}).get(passage.get("document_id"), {}).get(k) for k in ("amends_document_id", "fiscal_start", "fiscal_end")},
                     "inspection_url": f"/api/sources/{cid}",
                 }
+            elif passage.get("context"):
+                source = self.sources[self.identifiers[cid]]
+                if passage["text"] != source["text"]:
+                    raise ValueError("Repeated passage changed its source text")
+                source.update({key: passage[key] for key in ("context", "context_start") if key in passage})
             result.append(self.sources[self.identifiers[cid]])
         return result
 
@@ -137,10 +152,23 @@ class ResearchTools:
             ):
                 raise ValueError("Inspection requires a registered source_id")
             source = self.sources[arguments["source_id"]]
-            return {
+            inspected = {
                 "source_id": source["source_id"],
                 **self.index.inspect(source["chunk_id"]),
             }
+            source.update(inspected)
+            return inspected
+        if name == "find_source_text":
+            if set(arguments) - {"phrase", "company", "year", "form", "version"}:
+                raise ValueError("Unknown literal lookup argument")
+            company, year = arguments.get("company"), arguments.get("year")
+            if company is not None and company not in self.companies or year is not None and (type(year) is not int or year not in self.years):
+                raise ValueError("Tool filters exceed the request's company/year scope")
+            if arguments.get("form") not in (None, "10-K", "10-Q", "10-K/A", "Earnings release") or arguments.get("version") not in (None, "original", "amendment"):
+                raise ValueError("Unsupported form/version filter")
+            found = self.index.find_text(arguments.get("phrase"), [company] if company else self.companies, [year] if year else self.years,
+                                         version=arguments.get("version"), **filing_scope(self.question, getattr(self.index, "documents", {}), [company] if company else self.companies, [year] if year else self.years, form=arguments.get("form")))
+            return {"sources": self.register(found)}
         if name != "search_sources":
             raise ValueError("Unknown research tool")
         if set(arguments) - {"query", "company", "year", "quarter", "section", "version", "form"}:
@@ -281,6 +309,18 @@ async def research_turn(index, state, writer, *, model_stream=codex_stream, gate
                 for p in index.search(request["question"], [c], [y], k=4,
                                       **filing_scope(request["question"], getattr(index, "documents", {}), [c], [y]))
             ]
+        # The planner names the requested facts, not their values. Give each label
+        # its own bounded lookup so mixed outputs cannot bury a sparse table row.
+        for output in request.get("request_plan", {}).get("outputs", []):
+            if output["kind"] != "filing_explanation" or output.get("external") or output.get("coverage_gap"):
+                continue
+            for term in output.get("lookup_terms", []):
+                for company in output.get("companies") or request["companies"]:
+                    for year in [output["year"]] if output.get("year") else request["years"]:
+                        if company not in request["companies"] or year not in request["years"]:
+                            continue
+                        passages.extend(index.find_text(term, [company], [year], k=2,
+                                                        **filing_scope(request["question"], getattr(index, "documents", {}), [company], [year])))
         if request.get("worker_output") == "filing_explanation" and analysis_sources:
             # Fixed, scoped supplemental searches keep a mixed request from
             # losing an issuer's cash-flow drivers or a release reconciliation.

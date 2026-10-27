@@ -1,0 +1,265 @@
+{
+  "checked_at": "2026-10-27T17:26:57.328452+00:00",
+  "method": "Recorded structured judgments and pinned local embeddings; no model/API calls",
+  "verified_metric_values": 16,
+  "tolerance": 1e-06,
+  "checks": [
+    {
+      "cohort": "correctness_regression",
+      "id": "ragas_holdout_02",
+      "metric": "context_recall",
+      "recorded": 1.0,
+      "recomputed": 1.0,
+      "attributed_reference_statements": 4,
+      "reference_statements": 4
+    },
+    {
+      "cohort": "correctness_regression",
+      "id": "ragas_holdout_02",
+      "metric": "faithfulness",
+      "recorded": 1.0,
+      "recomputed": 1.0,
+      "supported_statements": 24,
+      "total_statements": 24,
+      "rejected_statements": []
+    },
+    {
+      "cohort": "correctness_regression",
+      "id": "ragas_holdout_02",
+      "metric": "answer_relevancy",
+      "recorded": 0.6971864313525851,
+      "recomputed": 0.6971864700317383,
+      "generated_questions": [
+        "What conditions could cause Intel to pause or discontinue Intel 14A, and what manufacturing, supply-chain, and financial risks would follow?",
+        "What conditions could cause Intel to pause or discontinue Intel 14A, and what manufacturing and financial risks would follow?",
+        "Under what conditions might Intel pause or discontinue Intel 14A, and what manufacturing and financial risks would follow?"
+      ],
+      "cosine_similarities": [
+        0.6888371706008911,
+        0.6948792338371277,
+        0.707843005657196
+      ],
+      "noncommittal": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "cohort": "correctness_regression",
+      "id": "ragas_holdout_02",
+      "metric": "context_precision",
+      "recorded": 0.8782627865863615,
+      "recomputed": 0.8782627865863615,
+      "relevant_contexts": 9,
+      "retrieved_contexts": 10,
+      "verdicts": [
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "cohort": "correctness_regression",
+      "id": "ragas_holdout_01",
+      "metric": "context_recall",
+      "recorded": 1.0,
+      "recomputed": 1.0,
+      "attributed_reference_statements": 4,
+      "reference_statements": 4
+    },
+    {
+      "cohort": "correctness_regression",
+      "id": "ragas_holdout_01",
+      "metric": "faithfulness",
+      "recorded": 1.0,
+      "recomputed": 1.0,
+      "supported_statements": 13,
+      "total_statements": 13,
+      "rejected_statements": []
+    },
+    {
+      "cohort": "correctness_regression",
+      "id": "ragas_holdout_01",
+      "metric": "answer_relevancy",
+      "recorded": 0.8880663897602791,
+      "recomputed": 0.8880664706230164,
+      "generated_questions": [
+        "What did AMD disclose in its FY2025 Q1 10-Q about the purpose, closing date, consideration, and planned manufacturing-business disposition of its ZT Systems acquisition?",
+        "What did AMD’s FY2025 Q1 10-Q disclose about the purpose, closing date, consideration, and manufacturing-business disposition of its ZT Systems acquisition?",
+        "What does AMD’s FY2025 Q1 10-Q disclose about the purpose, closing date, consideration, and planned manufacturing-business disposition of its ZT Systems acquisition?"
+      ],
+      "cosine_similarities": [
+        0.8802106976509094,
+        0.8849083781242371,
+        0.8990801572799683
+      ],
+      "noncommittal": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "cohort": "correctness_regression",
+      "id": "ragas_holdout_01",
+      "metric": "context_precision",
+      "recorded": 0.8566544566449383,
+      "recomputed": 0.8566544566449383,
+      "relevant_contexts": 9,
+      "retrieved_contexts": 15,
+      "verdicts": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "cohort": "correctness_regression",
+      "id": "ragas_holdout_03",
+      "metric": "context_recall",
+      "recorded": 1.0,
+      "recomputed": 1.0,
+      "attributed_reference_statements": 4,
+      "reference_statements": 4
+    },
+    {
+      "cohort": "correctness_regression",
+      "id": "ragas_holdout_03",
+      "metric": "faithfulness",
+      "recorded": 1.0,
+      "recomputed": 1.0,
+      "supported_statements": 11,
+      "total_statements": 11,
+      "rejected_statements": []
+    },
+    {
+      "cohort": "correctness_regression",
+      "id": "ragas_holdout_03",
+      "metric": "answer_relevancy",
+      "recorded": 0.878606541188836,
+      "recomputed": 0.8786064982414246,
+      "generated_questions": [
+        "How does NVIDIA’s definition of an indirect customer differ from Qualcomm’s definition of a QTL licensee?",
+        "How does NVIDIA’s definition of an indirect customer differ from Qualcomm’s definition of a QTL licensee?",
+        "How does NVIDIA’s definition of an indirect customer differ from Qualcomm’s definition of a QTL licensee?"
+      ],
+      "cosine_similarities": [
+        0.8786064386367798,
+        0.8786064386367798,
+        0.8786065578460693
+      ],
+      "noncommittal": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "cohort": "correctness_regression",
+      "id": "ragas_holdout_03",
+      "metric": "context_precision",
+      "recorded": 0.5182237515513268,
+      "recomputed": 0.5182237515513268,
+      "relevant_contexts": 9,
+      "retrieved_contexts": 14,
+      "verdicts": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "cohort": "correctness_regression",
+      "id": "ragas_holdout_04",
+      "metric": "context_recall",
+      "recorded": 1.0,
+      "recomputed": 1.0,
+      "attributed_reference_statements": 5,
+      "reference_statements": 5
+    },
+    {
+      "cohort": "correctness_regression",
+      "id": "ragas_holdout_04",
+      "metric": "faithfulness",
+      "recorded": 1.0,
+      "recomputed": 1.0,
+      "supported_statements": 20,
+      "total_statements": 20,
+      "rejected_statements": []
+    },
+    {
+      "cohort": "correctness_regression",
+      "id": "ragas_holdout_04",
+      "metric": "answer_relevancy",
+      "recorded": 0.7141684188911218,
+      "recomputed": 0.71416836977005,
+      "generated_questions": [
+        "What were NVIDIA’s two reportable segments, their FY2024 revenues, and the products and services included in each?",
+        "What were NVIDIA’s two reportable segments, their FY2024 revenues, and the products and services included in each?",
+        "What were NVIDIA’s two reportable segments, their FY2024 revenues, and the products and services included in each?"
+      ],
+      "cosine_similarities": [
+        0.7141684293746948,
+        0.7141684293746948,
+        0.7141684293746948
+      ],
+      "noncommittal": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "cohort": "correctness_regression",
+      "id": "ragas_holdout_04",
+      "metric": "context_precision",
+      "recorded": 0.9095238095108162,
+      "recomputed": 0.9095238095108162,
+      "relevant_contexts": 7,
+      "retrieved_contexts": 10,
+      "verdicts": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    }
+  ]
+}

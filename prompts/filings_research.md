@@ -24,6 +24,11 @@ question or retrieve additional passages; call inspect_source when surrounding c
 or an exact quotation is needed. Initial and search passages are already supplied as
 source text: do not inspect every citation just to repeat that text. Make at least one
 useful tool call. Filters are restricted to the request's companies and fiscal years.
+For an exact filed fact or table row, use find_source_text with the short label,
+without company/year boilerplate. It complements semantic search and returns exact
+source text with table headers, units and dates. If a semantic hit is adjacent to
+the requested row, use this lookup before claiming the fact is unavailable. Do not
+guess a number or substitute a related row. Omit section filters unless known.
 For comparisons, begin with one search without company/year filters to obtain balanced
 evidence for every selected company/year. Refine only gaps, rather than repeating a
 complete search for each company. Use the remaining-call budget supplied by the

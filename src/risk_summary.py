@@ -352,6 +352,13 @@ async def risk_turn(index, state, writer, *, model_stream=codex_stream, emit_ans
                 gaps.append(f"{s['company']} FY{s['fiscal_year']} {s['form']}: complete text exceeds bounded context; inspect separately")
     from src.risk_live import RiskLiveChecks
     live = RiskLiveChecks(state, tools, gateway)
+    from src.request_plan import quotation_gaps, requests_quotations
+    declared_quotes = [q for o in state.get("request_plan", {}).get("outputs", []) if o["kind"] == "risk_changes" for q in o.get("quote_requirements", [])]
+    quote_requirements = [q for q in declared_quotes if q["company"] in state["companies"]]
+    original_question = state.get("original_question", state["question"])
+    if not declared_quotes and requests_quotations(original_question) and re.search(r"\b(?:both|each|every)\b", original_question, re.I):
+        quote_requirements = [{"company": c, "fiscal_year": y} for c in state["companies"] for y in state["years"]]
+    paired_quotes = len(quote_requirements) > 1 and not re.search(r"\b(?:added|removed|newly|new risk|disappeared)\b", original_question, re.I)
 
     class RiskHandler:
         max_tool_calls = tools.max_tool_calls
@@ -368,6 +375,10 @@ async def risk_turn(index, state, writer, *, model_stream=codex_stream, emit_ans
             if name != "record_risk_change":
                 return tools(name, args)
             args = dict(args)
+            if paired_quotes and args.get("classification") in ("added", "removed"):
+                raise ValueError("This request requires quotations from both filings. Select a supported paired wording comparison with risk_pairs, or report partial if none exists; an absence citation cannot supply the missing quotation.")
+            if paired_quotes and any(tools.sources.get(args.get(key), {}).get("complete_section") for key in ("before", "after")):
+                raise ValueError("Use focused before/after paragraph IDs from risk_pairs for the requested quotations, not complete-section absence citations.")
             query = args.pop("live_query", None)
             if query is not None and (not isinstance(query, str) or not 1 <= len(query) <= 130):
                 raise ValueError("Risk live query requires 1–130 characters")
@@ -384,8 +395,15 @@ async def risk_turn(index, state, writer, *, model_stream=codex_stream, emit_ans
                "Prefer a materially rewritten risk with focused before/after paragraph IDs from risk_pairs. "
                "Do not add extra classifications or cite entire sections for a focused wording change. "
                "For added/removed language, the absent side still requires its complete section; inspect the whole section before asserting absence.")
+    prompt += "\nquote_requirements: " + json.dumps(quote_requirements)
+    schemas = scoped_tools(tools)
+    if paired_quotes:
+        for schema in schemas:
+            if schema["name"] == "record_risk_change":
+                schema["inputSchema"]["properties"]["classification"]["enum"] = ["changed", "relocated", "unchanged"]
+        prompt += "\nThis general comparison requires a quotable passage on each side. Select a materially changed paired disclosure, not an addition/removal with an absent side. The tool enforces this request constraint; do not relabel an added risk as changed. Report partial if no requested comparison can be established."
     outcome, answer = OutcomeTools(RiskHandler()), ""
-    async with aclosing(model_stream(prompt, [*scoped_tools(tools), OUTCOME_TOOL], outcome, agent="Risk Summary", reason="Compare original filing risks and check each registered finding through shared Tavily MCP")) as stream:
+    async with aclosing(model_stream(prompt, [*schemas, OUTCOME_TOOL], outcome, agent="Risk Summary", reason="Compare original filing risks and check each registered finding through shared Tavily MCP")) as stream:
         async for event in stream:
             if event["type"] == "token":
                 answer += event["data"]
@@ -410,6 +428,7 @@ async def risk_turn(index, state, writer, *, model_stream=codex_stream, emit_ans
             raise ValueError("Risk citation changed during generation")
     gaps += outcome.missing
     gaps += live.missing
+    gaps += quotation_gaps({"quote_requirements": quote_requirements}, answer, registered)
     if tools.comparisons and not tools.changes:
         gaps.append("No material risk classification was registered; comparison remains unverified")
     if emit_answer:

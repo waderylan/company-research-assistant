@@ -37,7 +37,7 @@ The compiled graph has three nodes: initial `supervisor`, repeated `worker`, and
 | Field | Written by | Purpose |
 | --- | --- | --- |
 | `question`, `companies`, `years`, `scope_inferred`, `generation_request_id` | API | Request scope; `scope_inferred` records that the company selection was filled in |
-| `request_plan`, `original_question`*, `scope_reply`* | Planner / supervisor | Requested outputs with IDs, windows, `scope`, `external_companies`; the planner's direct-reply scope |
+| `request_plan`, `original_question`*, `scope_reply`* | Planner / supervisor | Requested outputs with IDs, windows, company scope, literal `lookup_terms`, source-scoped `quote_requirements`, `scope`, `external_companies`; the planner's direct-reply scope |
 | `task`* (`TaskState`) | Supervisor | `requested_outputs`, `required_workers`, ordered `plan` of `Task(worker, output, reason, depends_on)`, `completed_outputs`, `worker_outcomes`, `registered_evidence` (`EvidenceRef`), `missing_inputs`, `reported_gaps`, `followups`, `tool_calls`, `steps`, `terminal` |
 | `current`*, `evidence`*, `worker_answers`*, `last_failure`*, `error` | Supervisor | Position in the plan, merged source registry, per-worker answers, failure and coverage-gap message |
 | `financial_sources`, `calculations`, `bundle_id`, `analysis_sources`, `analysis_answer` | Data, Quant | F and C evidence and checked calculation bundle |
@@ -72,7 +72,7 @@ Specialization is distinct tools and a distinct prompt per agent; none is a rela
 | --- | --- | --- | --- | --- |
 | Request Planner | Router support (not counted) | Scope, requested outputs and short direct replies | `submit_plan` | [request_plan.md](../prompts/request_plan.md) |
 | Supervisor | Router / Supervisor (not counted) | Worker selection, order, handoffs, termination | none (state fields) | none |
-| Filings Research | Research Agent (RAG and citations) | Filing explanations with S citations | `search_sources`, `inspect_source`, `search_web` (official-update check only) | [filings_research.md](../prompts/filings_research.md) |
+| Filings Research | Research Agent (RAG and citations) | Filing explanations with S citations | `search_sources`, `find_source_text`, `inspect_source`, `search_web` (official-update check only) | [filings_research.md](../prompts/filings_research.md) |
 | Financial Data | Data Agent (structured queries) | Reported GAAP values with F citations | `query_financials`, `inspect_observation` | [financial_data.md](../prompts/financial_data.md) |
 | Financial Analysis / Quant | Code Agent (code generation and analysis) | Checked arithmetic with C citations | `run_analysis`, `inspect_calculation` | [quant.md](../prompts/quant.md) |
 | Risk Summary | Summary Agent (summaries with citations) | Complete-section risk comparison | `inspect_risk`, `risk_pairs`, `record_risk_change` | [risk_summary.md](../prompts/risk_summary.md) |
@@ -106,6 +106,28 @@ The web-only task searches the last 90 days with free-text company names, at mos
 - Completion states are completed, partial, needs clarification, coverage gap, unverified, and failed. Partial answers retain useful findings and identify unsupported requested outputs, without adding optional verification requirements. Ambiguous requests ask for clarification. `REQUEST_PLANNER=semantic` is the default; `rules` keeps deterministic routing for frozen regressions and omits model planning/review. Planner and reviewer calls have one structured tool slot and a 65-second deadline each.
 
 ## Sources and retrieval
+
+Requested filed facts can carry up to four short literal labels in `lookup_terms`.
+Research performs a scoped lookup for each label before generation; its
+`find_source_text` tool also supports adaptive lookups when semantic retrieval misses
+an exact phrase. This complements the embedding search. It returns existing Chroma
+chunk IDs and hash-checked source text, prioritizing annual reports and matching
+table row labels within the permitted scope. Explicit form, quarter, version and
+document filters still apply. Table inspection includes contiguous HTML table
+headers, units and rows when the table fits a 12,000-character bound; other passages
+retain ordinary surrounding context. The same context reaches generation, citation
+inspection and answer review. No new metric adapter or index rebuild is required.
+
+Explicit quotations carry company/year/version requirements independently of
+citations. Coverage checks require quoted answer text to match its locally cited
+source, allowing whitespace, typographic quotes and ordered explicit ellipses.
+An invented quotation, paraphrase or citation alone cannot satisfy this check.
+Risk Summary also checks its own output, including rules-mode execution. General
+comparisons requiring both versions restrict registration to paired, focused
+passages; explicit addition/removal questions preserve their absence semantics and
+remain partial if a requested opposite-side quotation cannot be supplied. Semantic
+review still owns relevance and interpretation; literal matching alone does not
+prove either.
 
 - FastAPI serves the page and static assets before loading research dependencies. During initial browser rendering, `POST /api/startup` holds a request open while one shared task initializes the engine in a worker thread; direct chat/source requests join the same task. Request-based Cloud Run billing therefore supplies CPU during warmup. A disconnected waiter does not cancel initialization for other requests. Startup errors remain visible, return a retryable 503 from warmup, and produce terminal error/completion events for chat. The next request can retry after two seconds. `GET /api/startup` reports idle/loading/ready/failed without starting work. Each new instance repeats this process; no durable conversation state is added.
 - The image build creates an optional canonical metadata payload. Loading verifies its SHA-256 and the complete original corpus manifest's SHA-256, checks current embedding/chunk settings, and preserves the existing corpus fingerprint. Missing, malformed or stale cache inputs fall back to the original manifest calculation. Original files, extraction tables/offsets, source hashes and retrieval validation remain available. Coverage metadata works before Chroma initializes. HTML/PDF parser imports occur only during extraction.

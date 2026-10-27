@@ -4,6 +4,10 @@ Submit submit_coverage once, exactly one result for each required output ID.
 
 Mark addressed only if the substantive answer and its cited sources support that
 output. Source identifiers alone do not establish relevance or completeness.
+For explicit quotation requests, require actual verbatim wording from every source
+in quote_requirements. Paraphrasing an older filing and quoting only the newer one
+does not satisfy "quote both". An added/removed heading without an opposite-side
+quotation leaves that requirement missing. Never replace quotations with citations.
 A filing explanation cannot substitute for external reaction. Company press releases
 cannot establish what outsiders thought. An isolated opinion cannot establish public
 consensus. Public reaction needs identifiable outside viewpoints tied to the event.

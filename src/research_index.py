@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 from functools import cached_property
 from pathlib import Path
 
@@ -219,6 +220,35 @@ class ResearchIndex:
             )
         ]
 
+    def find_text(self, phrase, companies, years, *, form=None, version=None, document_ids=None, k=6):
+        """Literal-label navigation alongside semantic retrieval, over scoped chunks.
+
+        Results keep existing chunk IDs/hashes. No numbers are extracted or derived;
+        the model receives the immutable passage and its table context as evidence.
+        """
+        if not companies or not years or not 1 <= k <= 12 or not isinstance(phrase, str) or not 3 <= len(phrase.strip()) <= 160:
+            raise ValueError("Specify a 3–160 character phrase, company/year scope and k between 1 and 12")
+        if document_ids is not None and not document_ids:
+            return []
+        filters = [{"company": {"$in": companies}}, {"fiscal_year": {"$in": years}}]
+        if document_ids is not None:
+            filters.append({"document_id": {"$in": document_ids}})
+        for name, value in (("form", form), ("version", version)):
+            if value:
+                filters.append({name: value})
+        rows = self.collection().get(where={"$and": filters}, include=["documents", "metadatas"])
+        normalized = " ".join(phrase.casefold().split())
+        found = []
+        for cid, text, metadata in zip(rows["ids"], rows["documents"], rows["metadatas"]):
+            match = re.search(r"(?<!\w)" + re.escape(normalized) + r"(?!\w)", " ".join(text.casefold().split()))
+            if match:
+                labels = [" ".join(line.split("|")[0].casefold().split()) for line in text.splitlines() if "|" in line]
+                row_rank = 0 if normalized in labels else 1 if any(normalized in label for label in labels) else 2
+                found.append((metadata.get("form") != "10-K", row_rank, metadata["document_id"], metadata["start"], cid))
+        # Document order and offsets make repeated lookups stable, independent of
+        # Chroma's storage order. Overlapping chunks preserve their own identities.
+        return [self.inspect(cid) for _, _, _, _, cid in sorted(found)[:k]]
+
     def inspect(self, chunk_id):
         result = self.collection().get(
             ids=[chunk_id], include=["metadatas", "documents"]
@@ -233,6 +263,27 @@ class ResearchIndex:
             max(0, metadata["start"] - 500),
             min(len(text), metadata["end"] + 500),
         )
+        # HTML tables span several embedding chunks. Preserve their column dates,
+        # units and row labels together instead of presenting a neighboring value.
+        # PDF/prose and oversized tables retain the bounded ordinary context.
+        line_start = text.rfind("\n", 0, metadata["start"]) + 1
+        line_end = text.find("\n", line_start)
+        line_end = len(text) if line_end < 0 else line_end
+        if "|" in text[line_start:line_end]:
+            table_left, table_right = line_start, line_end
+            while table_left > 0 and table_right - table_left <= 12000:
+                previous = text.rfind("\n", 0, table_left - 1) + 1
+                if "|" not in text[previous:table_left]:
+                    break
+                table_left = previous
+            while table_right < len(text) and table_right - table_left <= 12000:
+                following = text.find("\n", table_right + 1)
+                following = len(text) if following < 0 else following
+                if "|" not in text[table_right + 1:following]:
+                    break
+                table_right = following
+            if table_right - table_left <= 12000:
+                left, right = min(left, table_left), max(right, table_right)
         document = self.documents[metadata["document_id"]]
         return {
             "chunk_id": chunk_id,
