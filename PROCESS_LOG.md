@@ -2,20 +2,18 @@
 
 Rylan Wade, CSCI 599 Assignment 2
 
-Status: personal-reflection template; Rylan Wade's 200–300-word reflection is pending. Complete the four sections after deployment and retesting; submission readiness requires the completed log.
-
 ## AI tools used
 
-<!-- Record tools and model versions actually used. -->
+I used Codex (gpt-6.1-sol) and Claude Code (Opus and Sonnet 5.5) for development and independent review. Separate agents generated test questions without seeing the implementation's answers.
 
 ## Development narrative
 
-<!-- Describe what worked, what did not, and where you got stuck. -->
+I started with RAG to make company filings easier to understand, then added specialists for related tasks. Stock-price and valuation work expanded the scope and had unresolved public-display rights, so I replaced the Buy-Side Analyst with Current Developments. I chose Nebius because I received $100 in free credits at its networking event during LA Tech Week. Those credits let me explore different models, including DeepSeek V4 Flash. DeepSeek sometimes returned null for tool calls in stream updates that contained no call. Our parser expected a list and crashed. I asked for shared handling that treated null as an empty list and returned malformed tool arguments to the model for correction, so each specialist would not need its own fix.
 
 ## Verification narrative
 
-<!-- Describe verification beyond simply running the application. -->
+I tested full requests through the application and checked the deployed Cloud Run service. A Qualcomm automotive-revenue question reached Financial Data, which lacked that metric, although Research could find it in the filing. The fix added a bounded Research follow-up when structured data was insufficient. I also used independent agents to compare generated answers with source passages. That review found two unsupported interpretations despite RAGAS faithfulness scores of 1. Those errors stayed in the evaluation report because the scores did not establish factual accuracy.
 
 ## What you learned
 
-<!-- Describe what you had to understand or resolve yourself. -->
+An extra grounding reviewer intended to improve reliability also removed valid answers. I had it removed while retaining citation and arithmetic checks. Independent reviews helped identify problems, but I still had to decide which changes to keep based on source support and whether the original request was answered.
