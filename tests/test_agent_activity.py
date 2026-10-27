@@ -167,3 +167,70 @@ async def test_rejected_request_shows_the_server_reason(page):
     await page.locator('#ask').click()
     await page.wait_for_function("!document.getElementById('ask').disabled")
     assert await page.locator('#status').inner_text() == 'Request rejected: 422 — String should have at least 3 characters'
+
+
+@pytest.mark.asyncio
+async def test_clean_eof_without_complete_retains_text_and_freezes_activity(page):
+    import json
+    frames = [("activity", {"id": "worker", "agent": "Filings Research", "status": "running"}), ("token", "Partial streamed evidence.")]
+    async def truncated(route):
+        await route.fulfill(content_type="text/event-stream", body="".join(f"event: {kind}\ndata: {json.dumps(data)}\n\n" for kind, data in frames))
+    await page.route("**/api/chat", truncated)
+    await page.locator("#question").fill("Explain AMD FY2025 strategy")
+    await page.locator("#ask").click()
+    await page.wait_for_function("!document.getElementById('ask').disabled")
+    assert "Interrupted stream" in await page.locator("#status").inner_text()
+    assert "Partial streamed evidence" in await page.locator("#answer").inner_text()
+    assert await page.locator("#agent-activity li").get_attribute("data-status") == "unverified"
+    assert await page.locator("#stop").is_disabled()
+
+
+@pytest.mark.asyncio
+async def test_question_inference_and_explicit_advanced_scope_are_both_submitted(page):
+    import json
+    requests = []
+    async def chat(route):
+        requests.append(route.request.post_data_json)
+        await route.fulfill(content_type="text/event-stream", body='event: complete\ndata: {"status":"completed"}\n\n')
+    await page.route("**/api/chat", chat)
+    await page.locator("#question").fill("Show AMD FY2025 revenue")
+    await page.locator("#ask").click()
+    await page.wait_for_function("!document.getElementById('ask').disabled")
+    assert "companies" not in requests[0] and "years" not in requests[0]
+    await page.locator("#advanced-scope summary").click()
+    await page.locator("#scope-override").check()
+    await page.locator("#company").select_option("QCOM")
+    await page.locator("#ask").click()
+    await page.wait_for_function("!document.getElementById('ask').disabled")
+    assert requests[1]["companies"] == ["QCOM"] and requests[1]["years"] == [2025]
+
+
+@pytest.mark.asyncio
+async def test_web_only_scope_does_not_display_a_fiscal_filter(page):
+    await page.evaluate("""() => {
+      event('trace', {node:'request_understanding',plan:{outputs:[{id:'R1',kind:'current_developments',description:'Apple update',companies:['Apple'],external:true}]}});
+      event('trace', {node:'task_selection',companies:['AMD'],years:[2025],decision:'Current Developments',task:{plan:[{worker:'web'}]}});
+    }""")
+    label = await page.locator('#interpreted-scope').inner_text()
+    assert 'no filing-year filter' in label and 'FY2025' not in label
+
+
+@pytest.mark.asyncio
+async def test_quant_table_primary_single_result_compact_and_phone_readable(page):
+    from src.analysis_artifacts import chart_data, render_chart
+    from tests.test_quant_charts import row
+    rows = [row(), row("C2", basis="ytd", value="2950000000"), row("C3", fiscal_year=2024, value="-1000000000")]
+    png = render_chart(chart_data(rows))
+    await page.route("**/fixture-chart.png", lambda route: route.fulfill(content_type="image/png", body=png))
+    data = {"calculations": [{**r, "display_value": r["value"], "inspection_url": "/api/analysis/fixture/calculations/" + r["source_id"], "start": "2024-12-29", "end": "2025-06-28"} for r in rows], "downloads": [{"name": "PNG chart", "url": "/fixture-chart.png"}]}
+    await page.evaluate("data => displayArtifacts(data)", {**data, "calculations": data["calculations"][:1]})
+    assert not await page.locator("#artifacts details").get_attribute("open")
+    assert (await page.locator("#artifacts table a").inner_text()).strip() == "[C1]"
+    assert "quarter only" in await page.locator("#artifacts table").inner_text()
+    await page.evaluate("data => displayArtifacts(data)", data)
+    await page.set_viewport_size({"width": 390, "height": 844})
+    await page.locator("#artifacts summary").click()
+    assert "YTD" in await page.locator("#artifacts table").inner_text()
+    assert "FY2024" in await page.locator("#artifacts table").inner_text()
+    assert await page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    assert await page.locator(".quant-chart").evaluate("e => e.scrollWidth > e.clientWidth")

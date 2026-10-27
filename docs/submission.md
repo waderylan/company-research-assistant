@@ -4,16 +4,16 @@ The [assignment](reference/assignment/Assignment_2_Description.md), section 5, r
 
 | Deliverable | State | Evidence or remaining action |
 | --- | --- | --- |
-| Public Cloud Run URL | Deployed and verified | The ignored `.cloud-run-url` contains the address. Submit it separately with the ZIP. [M14](milestones/deployment/README.md) records release identity and public checks. |
+| Public Cloud Run URL | Prior release remains live; candidate release required | The ignored `.cloud-run-url` contains the address. [Read-only release inspection](milestones/deployment/evidence/GRADING_READINESS.md) retains revision `csci599-a2-00011-shg`. Deploy and verify the updated candidate before submission. |
 | Source ZIP | Exporter ready; final export follows personal reflection | Commit the finished documents and process log, then run the [README export command](../README.md#submission-archive). `git archive HEAD` excludes uncommitted edits. |
 | Architecture | Documented | [architecture.md](architecture.md) covers diagram, state, distinct agent tools, routing dimensions, RAG settings/prompt, and the single-turn state contract. |
 | Evaluation | Measured and documented | [evaluation.md](evaluation.md) reports the four RAGAS metrics, fixed questions, retrieval/model/total timing, TTFT, cold/warm samples, provider comparisons, costs, and limits. |
-| Personal process log | Incomplete | Rylan Wade must supply 200–300 words total across the four sections in [PROCESS_LOG.md](../PROCESS_LOG.md). The template is not a completed deliverable. |
+| Personal process log | Uncommitted draft for review | Rylan Wade supplied a 234-word body across all four sections in [PROCESS_LOG.md](../PROCESS_LOG.md). Preserve his text; he must approve/finalize it and commit the approved version before final export. |
 | README | Documented | [README.md](../README.md) covers product value, coverage, setup, local operation, provider access, cost estimates, and a deployment recipe using a TA-owned project. |
 
 ## Package and submit
 
-1. Complete the personal reflection. Describe only tools, decisions, difficulties, verification, and lessons that actually occurred.
+1. Review and finalize the existing personal reflection. Describe only tools, decisions, difficulties, verification, and lessons that actually occurred; agent edits do not substitute for Rylan Wade's approval.
 2. Commit the final files. Export `artifacts/submission.zip` and its manifest from that commit using the README command.
 3. Confirm the manifest revision matches the intended source commit and that the ZIP contains the finished process log, architecture, evaluation, README, pinned requirements, and `.env.example`.
 4. Keep `.env`, account login files, private keys, generated indexes, local evidence archives, and `AI_TRANSCRIPT.md` out of the ZIP. The default exporter applies these exclusions.

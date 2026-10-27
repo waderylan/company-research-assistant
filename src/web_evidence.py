@@ -41,7 +41,7 @@ def clean_text(raw):
     for i, line in enumerate(lines):
         # Require a standalone section heading plus linked previews. An article
         # discussing popular stories in prose remains intact.
-        if re.fullmatch(r"#{1,6}\s+(?:Popular Stories|Related Stories|Related Articles|Recommended Stories)\s*", line, re.I) and re.search(r"\[[^\]]+\]\(https?://", "\n".join(lines[i + 1:i + 12])):
+        if re.fullmatch(r"(?:#{1,6}\s+|\*\*)?(?:Popular Stories|Related Stories|Related Articles|Recommended Stories)(?:\*\*)?\s*", line, re.I) and re.search(r"\[[^\]]+\]\(https?://", "\n".join(lines[i + 1:i + 12])):
             lines = lines[:i]
             break
     headings = [(i, re.sub(r"^#+\s*", "", line).strip().casefold())

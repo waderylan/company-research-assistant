@@ -222,6 +222,17 @@
       #examples button { background: transparent; border-color: #dce2dc; color: #52645c; font-size: 12px; padding: 6px 10px; }
       #research { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 28px; }
       .query { grid-column: 1; grid-row: 1; }
+      .advanced-scope { grid-column: 2; grid-row: 1; }
+      .advanced-scope .filters { margin-top: 12px; }
+      #interpreted-scope, #stream-note, #corpus-summary { font-size: 12px; color: #64716b; }
+      .coverage-table { overflow-x: auto; margin: 12px 0; }
+      .coverage-table table { width: 100%; border-collapse: collapse; font-size: 12px; }
+      .coverage-table th, .coverage-table td { padding: 7px; text-align: left; border-bottom: 1px solid #dce2dc; }
+      .coverage-table th { white-space: nowrap; }
+      #artifacts table { min-width: 600px; }
+      #artifacts td:first-child { min-width: 190px; }
+      #artifacts td:nth-child(2) { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+      #artifacts td:last-child { white-space: nowrap; }
       select option { padding: 5px 8px; border-radius: 4px; }
       select option:checked { background: #e1ede5; color: #234a3e; font-weight: 600; }
       .filter-hint { display: block; color: #64716b; font-size: 10px; margin-top: 6px; }
@@ -275,8 +286,8 @@
         }
         #activity-panel, #source-panel, .answer-panel { grid-column: 1; grid-row: auto; }
         #research { grid-template-columns: 1fr; gap: 20px; }
-        .filters { grid-column: 1; grid-row: 1; }
-        .query { grid-column: 1; grid-row: 2; }
+        .advanced-scope { grid-column: 1; grid-row: 2; }
+        .query { grid-column: 1; grid-row: 1; }
         .actions #status { margin-left: 0; flex-basis: 100%; }
       }
     </style>
@@ -288,6 +299,10 @@
         Filings, financials and current developments.
       </p>
       <form id="research">
+        <details class="advanced-scope" id="advanced-scope">
+          <summary>Advanced scope</summary>
+          <label><input id="scope-override" type="checkbox"> Use company and fiscal-year overrides</label>
+          <small>Otherwise the question determines scope. Fiscal years apply to filings and numbers; news uses its own dates.</small>
         <div class="filters">
           <div>
             <label for="company">Companies</label>
@@ -305,11 +320,12 @@
             ><small id="coverage" class="sr-only"></small>
           </div>
         </div>
+        </details>
         <p id="selection" class="sr-only" aria-live="polite"></p>
         <div class="query">
         <label for="question">Research question</label
         ><textarea id="question" required minlength="3" maxlength="2000">
-What has happened at the selected companies since their latest filings? Cite dated sources.</textarea
+What has NVIDIA announced in the last 30 days? Cite dated sources.</textarea
         >
         <div id="examples" aria-label="Research examples">
           <button type="button" disabled data-company="NVDA" data-years="2024,2025" data-question="For NVIDIA FY2024 and FY2025: report revenue and calculate its growth; explain one filed growth driver; compare one materially rewritten export-control risk using a paragraph from each annual filing; and summarize one dated development from the last 90 days. Use before/after filing citations for the risk and separate web citations for news. Keep each part to one or two sentences." title="NVIDIA FY2024–FY2025 revenue, growth, filing driver, risk wording and one recent development">Company research brief</button>
@@ -330,8 +346,27 @@ What has happened at the selected companies since their latest filings? Cite dat
         <button id="stop" type="button" disabled>Stop</button
         ><span id="status" role="status">Ready</span></div>
         <div id="scope-help" role="alert"></div>
+        <p id="interpreted-scope" aria-live="polite"></p>
         </div>
       </form>
+      <details id="available-documents">
+        <summary>Available documents</summary>
+        <p id="corpus-summary">Loading verified document coverage…</p>
+        <div class="coverage-table"><table><thead><tr><th>Company</th><th>Fiscal years</th><th>10-K</th><th>10-Q</th><th>Releases</th><th>10-K/A</th><th>Total</th></tr></thead><tbody id="document-rows"></tbody></table></div>
+        <p>FY means fiscal year. Annual 10-K and quarterly 10-Q reports include financial tables and risk disclosures. Amendments remain separate versions. These are historical windows, not a latest-report claim.</p>
+      </details>
+      <details id="agent-guide">
+        <summary>How the specialists cooperate</summary>
+        <div class="coverage-table"><table><thead><tr><th>Agent</th><th>Role</th></tr></thead><tbody>
+          <tr><td>Supervisor</td><td>Plans outputs, coordinates specialists from state, validates handoffs, and combines supported findings with explicit gaps.</td></tr>
+          <tr><td>Filings Research</td><td>Retrieves and explains filing passages; checks a specific official update when requested.</td></tr>
+          <tr><td>Financial Data</td><td>Retrieves exact reported observations, fiscal intervals, units, and source identity.</td></tr>
+          <tr><td>Financial Analysis / Quant</td><td>Generates bounded Python calculations; publishes checked results and downloads.</td></tr>
+          <tr><td>Risk Summary</td><td>Compares complete risk disclosures with before/after citations; automatic web checks default off.</td></tr>
+          <tr><td>Current Developments</td><td>Searches and extracts dated outside developments and reactions through Tavily MCP.</td></tr>
+        </tbody></table></div>
+        <p>Request Planner and Answer Reviewer support the five specialists. Research and Current Developments share Tavily search for different purposes. Each request is self-contained.</p>
+      </details>
       <div class="layout">
         <section class="panel" id="activity-panel" hidden aria-label="Agent activity">
           <div class="activity-heading"><h2>Activity</h2><span id="agent-elapsed"></span></div>
@@ -348,6 +383,7 @@ What has happened at the selected companies since their latest filings? Cite dat
           <h2>Answer</h2>
           <ul id="request-coverage" hidden aria-label="Requested outputs"></ul>
           <div id="answer" aria-live="polite"></div>
+          <p id="stream-note">Answer tokens stream after tools return. Combined and reviewed text can replace the streamed draft.</p>
           <p id="routing-summary" aria-label="Routing summary"></p>
           <div id="sources"></div>
           <div id="artifacts"></div>
@@ -377,7 +413,7 @@ What has happened at the selected companies since their latest filings? Cite dat
     <script>
       const $ = (id) => document.getElementById(id);
       let coverage = {},
-        controller;
+        controller, terminalComplete = false, requestOutputs = [];
       async function prepareEngine() {
         performance.mark("research-warmup-start");
         try {
@@ -504,6 +540,18 @@ What has happened at the selected companies since their latest filings? Cite dat
         .catch(() => {
           $("status").textContent = "Coverage unavailable";
         });
+      fetch("/api/documents")
+        .then((r) => { if (!r.ok) throw Error(); return r.json(); })
+        .then((data) => {
+          $("corpus-summary").textContent = `${data.documents} verified documents · ${data.chunks ?? "unavailable"} active chunks · ${data.words?.toLocaleString() ?? "unavailable"} extracted words. ${data.corpus_version}`;
+          $("document-rows").replaceChildren(...data.companies.map((row) => {
+            const tr = document.createElement("tr");
+            for (const value of [row.company, row.years.map((y) => "FY" + y).join(", "), row.forms["10-K"] || 0, row.forms["10-Q"] || 0, row.forms["Earnings release"] || 0, row.forms["10-K/A"] || 0, row.documents]) {
+              const td = document.createElement("td"); td.textContent = value; tr.append(td);
+            }
+            return tr;
+          }));
+        }).catch(() => { $("corpus-summary").textContent = "Document summary unavailable; company/year coverage remains visible in Advanced scope."; });
       fetch("/api/runtime")
         .then((r) => { if (!r.ok) throw Error(); return r.json(); })
         .then((runtime) => {
@@ -528,15 +576,17 @@ What has happened at the selected companies since their latest filings? Cite dat
           control.disabled = false;
         })
         .catch(() => { $("status").textContent = "Model settings unavailable"; });
-      $("company").addEventListener("change", () => years());
-      $("year").addEventListener("change", showSelection);
+      $("company").addEventListener("change", () => { $("scope-override").checked = true; years(); });
+      $("year").addEventListener("change", () => { $("scope-override").checked = true; showSelection(); });
       for (const button of document.querySelectorAll("[data-question]")) {
         button.addEventListener("click", () => {
           if (controller) return;
           if (button.dataset.company) {
+            $("scope-override").checked = true;
             for (const option of $("company").options) option.selected = option.value === button.dataset.company;
             years((button.dataset.years || "").split(","));
           }
+          if (/selected companies|selected fiscal years|latest annual filing/.test(button.dataset.question)) $("scope-override").checked = true;
           $("question").value = button.dataset.question;
           $("question").focus();
         });
@@ -684,9 +734,20 @@ What has happened at the selected companies since their latest filings? Cite dat
           return;
         }
         activity.receive(type, data);
+        if (type === "activity" && data.status === "running") $("status").textContent = data.agent === "Answer Reviewer" ? "Checking the answer…" : `${data.agent}: gathering evidence…`;
+        if (type === "trace" && data.node === "task_selection") {
+          const filingWorkers = new Set(["data", "filing_inputs", "quant", "research", "risk"]);
+          const hasFilings = data.task.plan.some((task) => filingWorkers.has(task.worker));
+          const scopes = requestOutputs.filter((o) => !o.external && ["financial_inputs", "checked_calculations", "filing_explanation", "risk_changes"].includes(o.kind))
+            .map((o) => `${(o.companies || data.companies).join(", ")} · ${(o.year ? [o.year] : data.years).map((y) => "FY" + y).join(", ")}`);
+          $("interpreted-scope").textContent = data.decision === "coverage_gap" ? "Requested filing scope is unavailable; see the coverage gap."
+            : hasFilings ? `Interpreted filing scope: ${[...new Set(scopes)].join("; ") || data.companies.join(", ")}. Web outputs use their own company/date windows.`
+            : "Web research uses per-output companies and dates; no filing-year filter. Historical gaps are listed separately.";
+        }
         if (type === "trace" && (data.node === "provider_route" || data.node === "provider_fallback") && data.provider && data.agent) noteRoute(data);
         if (type === "activity") return;
         if (type === "trace" && data.node === "request_understanding") {
+          requestOutputs = data.plan.outputs;
           $("request-coverage").hidden = false;
           $("request-coverage").replaceChildren(...data.plan.outputs.map((output) => {
             const item = document.createElement("li");
@@ -701,7 +762,7 @@ What has happened at the selected companies since their latest filings? Cite dat
             if (item) item.textContent = (result.addressed ? "Addressed: " : "Still needed: ") + item.textContent.replace(/^Researching: /, "");
           }
         }
-        if (type === "token") { answerMarkdown += data; scheduleAnswer(); }
+        if (type === "token") { $("status").textContent = "Streaming answer…"; answerMarkdown += data; scheduleAnswer(); }
         else if (type === "answer") { answerMarkdown = data; scheduleAnswer(); }
         else if (type === "sources") displaySources(data);
         else if (type === "scope") {
@@ -737,6 +798,7 @@ What has happened at the selected companies since their latest filings? Cite dat
           $("trace").textContent +=
             JSON.stringify({ event: type, data }, null, 2) + "\n";
         } else if (type === "complete") {
+          terminalComplete = true;
           renderAnswer();
           if (data.missing_outputs?.length) {
             const missing = document.createElement("p");
@@ -763,6 +825,9 @@ What has happened at the selected companies since their latest filings? Cite dat
       $("research").onsubmit = async (e) => {
         e.preventDefault();
         controller = new AbortController();
+        terminalComplete = false;
+        requestOutputs = [];
+        $("interpreted-scope").textContent = "";
         activity.start();
         answerMarkdown = "";
         answerSources = [];
@@ -786,8 +851,8 @@ What has happened at the selected companies since their latest filings? Cite dat
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
               question: $("question").value,
-              ...(selected("company").length ? { companies: selected("company") } : {}),
-              ...(selected("year").length ? { years: selected("year").map(Number) } : {}),
+              ...($("scope-override").checked && selected("company").length ? { companies: selected("company") } : {}),
+              ...($("scope-override").checked && selected("year").length ? { years: selected("year").map(Number) } : {}),
               // Without runtime metadata, omit the field so the server default applies.
               ...($("generation-profile").dataset.ready
                 ? { generation_profile: $("generation-profile").value }
@@ -824,6 +889,10 @@ What has happened at the selected companies since their latest filings? Cite dat
               if (type && payload) event(type, JSON.parse(payload));
             }
           }
+          if (!terminalComplete) {
+            $("status").textContent = "Interrupted stream · response unverified";
+            $("status").className = "error";
+          }
         } catch (error) {
           activity.finish(error.name === "AbortError" ? "stopped" : "failed");
           $("status").textContent =
@@ -842,7 +911,7 @@ What has happened at the selected companies since their latest filings? Cite dat
         title.textContent = "Verified calculations";
         const table = document.createElement("table"),
           head = document.createElement("tr");
-        for (const label of ["Calculation", "Value", "Unit", "Fiscal dates"]) {
+        for (const label of ["Calculation / basis", "Value", "Unit", "Fiscal dates"]) {
           const cell = document.createElement("th");
           cell.textContent = label;
           head.append(cell);
@@ -851,7 +920,7 @@ What has happened at the selected companies since their latest filings? Cite dat
         for (const row of data.calculations) {
           const tr = document.createElement("tr");
           for (const text of [
-            row.label,
+            `${row.label} · ${row.period || ""} ${row.basis === "quarter" ? "quarter only" : row.basis === "ytd" ? "YTD" : row.basis || ""} · ${row.accounting_basis || "accounting basis unavailable"}`,
             row.display_value,
             row.unit.replaceAll("_", " "),
             `${row.start} → ${row.end}`,
@@ -885,8 +954,13 @@ What has happened at the selected companies since their latest filings? Cite dat
           img = document.createElement("img");
         img.alt =
           "Verified financial calculations; values and units appear in the table.";
+        const plot = document.createElement("details"), summary = document.createElement("summary"), scroll = document.createElement("div");
+        summary.textContent = data.calculations.length === 1 ? "Chart for this value" : "Compare chart (scroll on small screens)";
+        scroll.className = "table-scroll quant-chart";
+        img.style.minWidth = "800px";
         if (chart) img.src = chart.url;
-        $("artifacts").replaceChildren(title, wrapper, nav, img);
+        plot.append(summary, scroll); scroll.append(img);
+        $("artifacts").replaceChildren(title, wrapper, nav, ...(chart ? [plot] : []));
       }
     </script>
   </body>

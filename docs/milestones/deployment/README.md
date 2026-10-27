@@ -4,6 +4,8 @@ Owner: Rylan Wade. The [milestone index](../README.md) owns status and order. Th
 
 ## Agent and retrieval reliability follow-up (2026-10-25)
 
+The later [grading-readiness preparation](evidence/GRADING_READINESS.md) records local scope/evidence repairs, UI and chart checks, a new bounded static RAGAS regression and archive reproduction. It does not replace the public revision or prior measurements; deployment and Cloud Run acceptance of that candidate remain required.
+
 The [reliability report](evidence/RELIABILITY_2026-10-25.md) records the AMD risk/tool failure, malformed Apple citations, three truncated NVIDIA MD&A sections, the corrected runtime/index identity, and bounded live-provider checks. Company research brief is the first UI example: a shorter NVIDIA request that still invokes all five specialists. The original AMD Full company review remains available. New measurements are separate from the earlier formal evaluation and startup baselines.
 
 ## Original Full company review preset follow-up

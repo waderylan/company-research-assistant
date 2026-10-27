@@ -8,6 +8,7 @@ import json
 import os
 import re
 import threading
+import textwrap
 from decimal import Decimal
 from pathlib import Path
 
@@ -19,23 +20,25 @@ _plot_lock = threading.Lock()
 def chart_data(calculations):
     groups = {}
     for row in calculations:
-        scale = Decimal(1000000) if row["unit"] in ("USD", "EUR") else Decimal(1)
-        groups.setdefault((row["metric"], row["unit"]), []).append(
-            {
-                "source_id": row["source_id"],
-                "label": row["label"].replace(
-                    " " + row["metric"].replace("_", " "), ""
-                ),
-                "value": str(Decimal(row["value"]) / scale),
-                "scale": str(scale),
-            }
-        )
+        groups.setdefault((row["metric"], row["unit"]), []).append(row)
     if len(groups) > 8:
         raise ValueError("At most eight metric groups per chart; narrow the analysis")
-    return [
-        {"metric": metric, "unit": unit, "rows": rows}
-        for (metric, unit), rows in groups.items()
-    ]
+    series = []
+    for (metric, unit), rows in groups.items():
+        maximum = max(abs(Decimal(r["value"])) for r in rows)
+        scale, suffix = Decimal(1), ""
+        if unit in ("USD", "EUR"):
+            scale, suffix = next(((Decimal(n), label) for n, label in ((10**9, "billions"), (10**6, "millions"), (10**3, "thousands")) if maximum >= n), (Decimal(1), ""))
+        axis_label = f"{unit} {suffix}".strip() if unit in ("USD", "EUR") else {"percent": "%", "percentage_points": "percentage points"}.get(unit, unit.replace("_", " "))
+        points = []
+        for row in rows:
+            basis = {"quarter": "quarter only", "ytd": "YTD", "annual": "annual"}.get(row.get("basis"), row.get("basis", "basis unavailable"))
+            scope = f"{row['company']} FY{row['fiscal_year']} {row['period']} - {basis}"
+            comparison = re.search(r" vs FY.*$", row["label"])
+            label = scope + (comparison[0] if comparison else "") + f"\n{row.get('accounting_basis', 'accounting basis unavailable')} [{row['source_id']}]"
+            points.append({"source_id": row["source_id"], "label": label, "value": str(Decimal(row["value"]) / scale), "scale": str(scale)})
+        series.append({"metric": metric, "unit": unit, "axis_label": axis_label, "rows": points})
+    return series
 
 
 def render_chart(series):
@@ -44,27 +47,26 @@ def render_chart(series):
     from matplotlib import rc_context
 
     with _plot_lock, rc_context({"text.parse_math": False}):
-        figure = Figure(figsize=(10, max(3.2, 2.6 * len(series))), layout="constrained")
+        heights = [max(1.8, 1.1 + 0.7 * len(g["rows"])) for g in series]
+        figure = Figure(figsize=(8, sum(heights)), layout="constrained")
         FigureCanvasAgg(figure)
-        axes = figure.subplots(len(series), 1, squeeze=False)
+        axes = figure.subplots(len(series), 1, squeeze=False, gridspec_kw={"height_ratios": heights})
         for axis, group in zip(axes.flat, series):
-            labels = [r["label"] for r in group["rows"]]
+            labels = ["\n".join(textwrap.fill(line, 36) for line in r["label"].splitlines()) for r in group["rows"]]
             values = [float(Decimal(r["value"])) for r in group["rows"]]
-            bars = axis.barh(labels, values, color="#174a8b")
+            positions = list(range(len(values)))
+            bars = axis.barh(positions, values, color=["#9b3e35" if value < 0 else "#174a8b" for value in values])
+            axis.set_yticks(positions, labels, fontsize=9)
             axis.bar_label(
                 bars,
-                labels=[f"{Decimal(r['value']):,.2f}" for r in group["rows"]],
+                labels=[f"{Decimal(r['value']):,.3f}".rstrip("0").rstrip(".") for r in group["rows"]],
                 padding=3,
             )
-            axis.margins(x=0.2)
+            axis.margins(x=0.25)
             axis.axvline(0, color="#444444", linewidth=0.7)
             axis.invert_yaxis()
             axis.set_title(group["metric"].replace("_", " ").title())
-            axis.set_xlabel(
-                group["unit"] + " millions"
-                if group["unit"] in ("USD", "EUR")
-                else group["unit"].replace("_", " ")
-            )
+            axis.set_xlabel(group.get("axis_label", group["unit"].replace("_", " ")))
         output = io.BytesIO()
         figure.savefig(output, format="png", dpi=120)
         figure.clear()

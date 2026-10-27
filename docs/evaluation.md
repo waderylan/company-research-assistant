@@ -1,6 +1,21 @@
 # Evaluation
 
-This report separates static Filings Research RAGAS, hosted provider comparisons, full-application checks, and public Cloud Run measurements. The newest static cohort is the [2026-10-25 reliability follow-up](#reliability-follow-up-2026-10-25), captured locally with hosted generation after repairing section metadata. Earlier local and deployed runs retain their original runtime/index versions and question sets. Scores measure their stated cohort, not universal answer accuracy.
+This report separates static Filings Research RAGAS, hosted provider comparisons, full-application checks, and public Cloud Run measurements. The newest static cohort is the local subscription grading-readiness regression below. Earlier local and deployed runs retain their original runtime/index versions and question sets. Scores measure their stated cohort, not universal answer accuracy.
+
+## Grading-readiness regression (2026-10-27 UTC)
+
+Four published held-out questions are now regression cases, not unseen evaluation. The candidate uses local Codex `gpt-6.1-sol` generation/judging and pinned ONNX embeddings, with web disabled. Faithfulness **1.0000**, answer relevance **0.8228**, context precision **0.8100**, and context recall **1.0000** are unweighted means over four values each. All 16 values independently replay from saved judgments. One capacity-failed precision metric is retried without replacing any available number; its initial failure remains recorded. The [report](milestones/deployment/evidence/GRADING_READINESS_RAGAS_2026-10-27.json), [per-question CSV](milestones/deployment/evidence/GRADING_READINESS_RAGAS_2026-10-27.csv), and [arithmetic verification](milestones/deployment/evidence/GRADING_READINESS_RAGAS_VERIFY.json) preserve identities and judgments.
+
+Median retrieval is 2.0335 s, model wait excluding tools 16.9385 s, answer TTFT 12.119 s, and total 18.971 s. There are 48 model-visible contexts. No hosted generation, Tavily, or judge API charge occurs in this cohort; subscription token usage and its allocated cost are unavailable. Small samples, published questions, and same-family judging limit the result. It covers static Research only, not supervisor correctness, news accuracy, or the candidate's Cloud Run behavior.
+
+Capture metadata records the pre-commit Git base plus exact working-source hashes; later UI/chart, metadata and archive changes do not retroactively become this measured runtime. The corpus fingerprint stays `970284235e0d647542d02ddd1327fd964a74ccb2b39b7a4f8b7dbaa92fda4176`. The [release-preparation report](milestones/deployment/evidence/GRADING_READINESS.md) separates these captures from local full-application and browser checks. Existing cold/warm Cloud Run measurements below remain historical; the new candidate is not deployed.
+
+| Query / runtime | Actual providers | Input / billed output tokens | Generation estimate | Retrieval / model wait | Answer TTFT / total | Status |
+| --- | --- | --- | --- | --- | --- | --- |
+| A15 official update plus news; local app, hosted API profile | Nebius, NVIDIA, Google | 139,233 / 2,935 | $0.02406041, including planner, worker rounds and both reviews | Unavailable separately | 42.567 / 53.689 s | Partial: official search returns no sources; distinct shared MCP calls verified. |
+| Static Research regression; local Codex, four requests | OpenAI subscription | Unavailable | No hosted API charge; subscription allocation unavailable | Median 2.0335 / 16.9385 s | Median 12.119 / 18.971 s | Four static captures with all metrics available. |
+
+[Attempt records](milestones/deployment/evidence/GRADING_READINESS_CASES.json) retain actual serving IDs, token use, costs, questions and statuses. A15 and the retained browser request total $0.02722344 in known generation estimates; unreported canceled/earlier browser usage and Tavily/platform charges are excluded. The matched provider-comparison table below remains a separate historical population.
 
 ## Reliability follow-up (2026-10-25)
 
@@ -66,6 +81,24 @@ The four hosted held-out questions were captured again with `--profile api` and 
 The rerun scores lower on faithfulness (−0.0962), answer relevance (−0.0845) and context recall (−0.0500) and higher on context precision (+0.0414). With n=4 and one generation per question these differences are not statistically meaningful; model sampling alone can move them, and the judge rates the same four questions with new answers. All 16 metric values are present; none is replaced with zero. The four rerun question-runs cost an estimated $0.0036 in total (about $0.0009 each) in token-based hosted estimates, against $0.0021 each in the earlier run. The [full report](milestones/pre-deploy-hardening/evidence/RAGAS_2026-10-24.json), [CSV](milestones/pre-deploy-hardening/evidence/SCORES_2026-10-24.csv) and [arithmetic replay](milestones/pre-deploy-hardening/evidence/RAGAS_VERIFY_2026-10-24.json) (16 values recomputed, zero model calls) hold the answers, judgments and timings.
 
 ## Provider comparison and per-query cost (2026-10-24)
+
+The tables below retain their historical source/runtime identities. They are not measurements of the grading-readiness candidate. Generation cost sums every reported planner, worker, review, retry and fallback attempt: input tokens times input rate plus billable output tokens times output rate. Missing usage remains unknown; Gemini billable output includes hidden thinking. NVIDIA's recorded zero token charge describes that developer access, not guaranteed future terms. Tavily credits, subscription fees, local compute and Cloud Run/platform charges remain separate.
+
+| Serving provider / exact model | Workload / n | Latency and answer TTFT | Token estimate at recorded 2026-10-24 rates | Quality check and limits |
+| --- | --- | --- | --- | --- |
+| Nebius / `deepseek-ai/DeepSeek-V4-Flash-0731` | Matched controlled probes, 10 | Median total 2.0885 s; content TTFT 1.5885 s | $0.007708 total; $0.14/M input, $0.28/M output | 10/10 heuristic checks; one run per cell, not a factual-accuracy study. |
+| Google / `gemini-3.8-flash` | Same matched probes, 10 | Median total 4.1450 s; content TTFT 3.6080 s over eight content-emitting cells | $0.076011 total; $0.75/M input, $3.75/M billable output | 10/10 heuristic checks; thinking included; introductory rates through 2026-12-31. |
+| NVIDIA / `nvidia/nemotron-3.5-super-vl-120b-a12b` | Narrow production-role calls, 39 | Median call 1.5 s; separate answer TTFT unavailable | Recorded token charge $0 | Dissimilar roles/inputs prevent matched speed or quality comparison with the rows above. |
+
+Matched records: [controlled comparison](research/routing-comparison-2026-10-24.md). NVIDIA call population: [final local-container probes](milestones/pre-deploy-hardening/evidence/final.json). The production-role aggregates below are a separate population.
+
+| Workload / runtime and cohort | Providers | Input/output tokens | Generation cost | Retrieval / model wait / answer TTFT / total seconds | Status |
+| --- | --- | --- | --- | --- | --- |
+| Direct static Research, deployed development (8), source `caa841b` | NVIDIA and Nebius workers | Per-attempt records in [capture](milestones/deployment/evidence/RAGAS_DEPLOYED.md); not aggregated here | $0.01781052 cohort; $0.00222632/request | Medians 0.954 / 7.495 / 7.136 / 8.837 | Eight captured; static worker only. |
+| Direct static Research, deployed published held-out (4), same source | NVIDIA and Nebius workers | Same capture's per-attempt records | $0.00373198 cohort; $0.00093300/request | Medians 0.889 / 3.928 / 3.250 / 4.614 | Four captured; recall gaps retained. |
+| Matched warm full requests (3), original Cloud Run cohort | Planner, workers and reviews; see [measurements](milestones/deployment/evidence/MEASUREMENTS.json) | Attempt records retain known usage; unavailable fields stay unknown | $0.00808521/request mean | Retrieval/model wait unavailable separately; TTFT 19.0192 median / total 22.6053 median | Cited answers; n=3, not a benchmark. |
+
+Detailed per-query and per-attempt rows in linked JSON/CSV records retain token counts and timing; total time cannot be substituted for retrieval or model wait. The cold/warm table below separates one observed natural-idle cold request from warm service. No new cold sample or second-project deployment is inferred from these records.
 
 **Nebius against Gemini.** The [comparison note](research/routing-comparison-2026-10-24.md) ran ten identical streaming probes on each provider (one run per cell, one client and region): Nebius DeepSeek-V4-Flash had median time to first content token 1,588.5 ms and median total 2,088.5 ms at $0.0077 total; Gemini 3.8 Flash had 3,608.0 ms and 4,145.0 ms at $0.0760 total (hidden thinking billed as output). Both passed 10 of 10 heuristic checks, so the probes do not separate quality. The planner probe took 55.8 s on Gemini against 3.2 s on Nebius, and a 42,000-token context reached the first token in 3.1 s on Gemini against 4.9 s on Nebius at 5.8 times the cost. These measurements set the m11-v3 rows in [M11](milestones/provider-routing/README.md#models-and-routing).
 

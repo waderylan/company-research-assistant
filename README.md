@@ -23,19 +23,13 @@ Recorded model names: **NVIDIA** = `nvidia/nemotron-3.5-super-vl-120b-a12b`; **N
 
 Company research brief selects NVIDIA FY2024–FY2025; Full company review selects AMD FY2024–FY2025. Other company update fills the Apple question and leaves the filing controls unchanged. It demonstrates web research for a company outside the corpus; other public-company names can be entered directly. Select Research to submit any preset.
 
-Each question is self-contained. Browser company/year controls select historical evidence; web research follows the timeframe in the question. No conversation is remembered between turns. Trading, personal portfolio advice, live market prices, and valuation are outside scope. Some reasonable questions still produce incomplete or failed answers; [recorded limitations](docs/milestones/deployment/evidence/PROBE_REVIEW.md) remain part of the evaluation.
+Each question is self-contained. Advanced scope enables optional company/year overrides; otherwise the question determines historical evidence; web research follows the timeframe in the question. No conversation is remembered between turns. Trading, personal portfolio advice, live market prices, and valuation are outside scope. Some reasonable questions still produce incomplete or failed answers; [recorded limitations](docs/milestones/deployment/evidence/PROBE_REVIEW.md) remain part of the evaluation.
 
 ## System design
 
 A LangGraph supervisor delegates to five specialists with different prompts and tools. FastAPI serves one vanilla HTML/JavaScript page and streams answer tokens, routing decisions, agent activity, and citations through Server-Sent Events (SSE).
 
-| Specialist | Responsibility |
-| --- | --- |
-| Filings Research | Retrieves and explains original filing passages; checks an official update when requested. |
-| Financial Data | Retrieves original-accession GAAP observations with units, periods, and source identity. |
-| Financial Analysis / Quant | Executes bounded Python calculations and validates their values and input lineage. |
-| Risk Summary | Compares complete risk sections and preserves added, removed, changed, relocated, and unchanged wording. |
-| Current Developments | Searches and extracts dated external developments and outside reactions. |
+The canonical [agent table](docs/architecture.md#agents-and-tool-access) explains each role and its tools; Request Planner and Answer Reviewer are supporting stages.
 
 Chroma contains 11,764 chunks from 46 verified documents. Local ONNX embeddings avoid a hosted embedding dependency. Generation routes across NVIDIA, Nebius, and an optional Gemini reviewer; provider, model, and reason appear on each agent card. [Architecture](docs/architecture.md) owns the graph, state, routing rules, retrieval settings, and failure handling.
 
@@ -196,7 +190,7 @@ Monitor Cloud Logging for errors, Cloud Monitoring for startup/memory, and provi
 
 ## Submission archive
 
-The assignment requires the public URL, source ZIP, architecture, evaluation, README, and a 200–300-word personal process log. [Submission checklist](docs/submission.md) maps each item to its file and remaining action. `PROCESS_LOG.md` stays a template until Rylan Wade supplies the reflection.
+The assignment requires the public URL, source ZIP, architecture, evaluation, README, and a 200–300-word personal process log. [Submission checklist](docs/submission.md) maps each item to its file and remaining action. Rylan Wade has supplied a draft reflection for review; approval and committing the final text remain required.
 
 Commit final edits before exporting: the exporter reads `git archive HEAD`, so uncommitted changes are excluded.
 

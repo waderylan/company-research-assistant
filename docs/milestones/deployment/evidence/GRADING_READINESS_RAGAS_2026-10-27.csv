@@ -1,0 +1,5 @@
+cohort,id,faithfulness,answer_relevancy,context_precision,context_recall,score_status,total_seconds,retrieval_seconds,model_wait_seconds_excluding_tools,answer_token_ttft_seconds,context_count,partial,api_cost_estimate_usd
+grading_readiness_regression,ragas_holdout_01,1.0,0.8868900187402642,0.8566544566449383,1.0,scored,17.072,2.4,14.655,11.848,15,False,
+grading_readiness_regression,ragas_holdout_02,1.0,0.7336392025833299,0.8782627865863615,1.0,scored,20.16,1.529,18.621,12.153,10,False,
+grading_readiness_regression,ragas_holdout_03,1.0,0.8765792718017723,0.5385225885172034,1.0,scored,17.782,2.514,15.256,12.085,15,False,
+grading_readiness_regression,ragas_holdout_04,1.0,0.7940668183574031,0.9666666666473333,1.0,scored,22.462,1.667,20.783,16.155,8,False,

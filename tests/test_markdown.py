@@ -22,6 +22,8 @@ async def page():
             path = urlsplit(route.request.url).path
             if path == "/api/coverage":
                 await route.fulfill(json={"QCOM": [2025]})
+            elif path == "/api/documents":
+                await route.fulfill(json={"documents": 1, "chunks": 4, "words": 1000, "corpus_version": "fixture", "companies": [{"company": "QCOM", "years": [2025], "forms": {"10-K": 1}, "documents": 1}]})
             elif path == "/api/runtime":
                 await route.fulfill(json={"generation_profile": "codex", "profiles": [
                     {"id": "codex", "label": "Codex", "available": True},

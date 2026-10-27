@@ -1,47 +1,34 @@
 # Architecture
 
-The application is a FastAPI browser chat backed by a LangGraph supervisor and five specialists: Filings Research, Financial Data, Financial Analysis / Quant, Risk Summary, and Current Developments. Each request has a company/year scope, explicit or inferred, and an isolated evidence registry. The orchestration pattern is a LangGraph **supervisor**: one `supervisor` node plans, a `worker` node runs one specialist per step and returns to the supervisor, and a `finish` node composes and reviews the answer. [Project](project.md) defines coverage; [milestones](milestones/README.md) define status.
+The application is a FastAPI browser chat backed by a LangGraph supervisor and five specialists. Each request has an explicit or inferred filing scope, output-specific company/date scope, and an isolated evidence registry. [Project](project.md) defines coverage; [milestones](milestones/README.md) own status.
 
 ```mermaid
-flowchart LR
-  UI[Browser] -->|"POST /api/chat: question, companies, years"| API[FastAPI and SSE]
-  API -->|"State: question, companies, years, scope_inferred"| Sup[Supervisor node]
-  Sup -->|"decompose: scope, reply, outputs, external_companies"| Plan[Request Planner]
-  Plan -->|"request_plan"| Sup
-  Sup -->|"scope reply: capability_answer, empty task.plan"| Fin[Finish node]
-  Sup -->|"task.plan: ordered Task list"| D[Financial Data]
-  D -->|"financial_sources"| Sup
-  Sup --> Q[Quant]
-  Q -->|"analysis_sources, analysis_answer"| Sup
-  Sup --> R[Filings Research]
-  R -->|"research_sources"| Sup
-  Sup --> RS[Risk Summary]
-  RS -->|"risk_sources, risk_changes"| Sup
-  Sup --> L["Current Developments: filing-anchored or web-only"]
-  L -->|"live_sources, current_answer"| Sup
-  Sup -->|"evidence, worker_answers, answer"| Rev[Answer Reviewer]
-  Rev -->|"coverage_review, unsupported claims removed"| Fin
-  Fin -->|"SSE: answer, sources, complete"| API
-  D --> F[SEC Company Facts]
-  Q --> A[Isolated arithmetic and artifacts]
-  R --> V[Chroma index and original filings]
-  RS --> V
-  L --> MCP[Tavily Remote MCP]
-  R -->|"official-update check"| MCP
-  RS -.->|"RISK_LIVE_CHECK=on"| MCP
-  Plan -->|"capability"| PN[Nebius DeepSeek V4 Flash]
-  R -->|"direct fact: cost"| PV[NVIDIA Nemotron Super]
-  D -->|"cost"| PV
-  D -->|"source conflict or large input: capability"| PN
-  R -->|"multi-scope, complex output or large input: capability"| PN
-  Q -->|"capability"| PN
-  RS -->|"capability"| PN
-  L -->|"capability"| PN
-  Rev -->|"small input: independent check"| PG[Gemini 3.8 Flash]
-  Rev -.->|"large input or no key: cost"| PN
+flowchart TD
+  UI[Browser question and optional scope] --> API[FastAPI SSE]
+  API --> Plan[Supervisor node: initial Request Planner call]
+  Plan -->|requested outputs and ordered task.plan| Exec[Worker node: central state-driven executor]
+  Plan -->|direct reply or coverage gap| Finish[Finish: compose and review]
+  Exec -->|choose current task| Data[Financial Data]
+  Exec --> Quant[Financial Analysis / Quant]
+  Exec --> Research[Filings Research]
+  Exec --> Risk[Risk Summary]
+  Exec --> Current[Current Developments / web-only]
+  Data -->|verified F observations| State[Validate and merge immutable evidence; record worker outcome]
+  Quant -->|checked C calculations and artifacts| State
+  Research -->|S passages and optional W update| State
+  Risk -->|before/after S findings| State
+  Current -->|dated W sources| State
+  State -->|next task or one bounded evidence follow-up| Exec
+  State -->|plan exhausted or step limit| Finish
+  Finish --> Reviewer[Answer Reviewer: coverage and claim check]
+  Reviewer -->|one repair and bounded recheck if needed| Result[answer, sources, complete]
+  Result --> API
+  Research -->|official-update verification| MCP[Tavily Remote MCP: tavily_search]
+  Current -->|news or reactions| MCP
+  Risk -.->|opt-in RISK_LIVE_CHECK=on| MCP
 ```
 
-`State` fields travel on the edges: the supervisor writes `request_plan`, `task` and `capability_answer`; each worker writes only its own source registry and answer, and the supervisor merges them into `evidence` after transactional validation. Edge labels to providers show the routing dimension; [Generation routing](#generation-routing) owns the rules.
+The compiled graph has three nodes: initial `supervisor`, repeated `worker`, and `finish`. The worker node invokes a specialist and reads the updated task/evidence state before choosing the next step; it does not call the planner again on each hop. `depends_on` describes handoffs, not a general dependency scheduler. A failed Risk task preserves Data/Quant findings; empty trusted financial inputs skip Quant; Data's `needs_evidence` can insert one filing follow-up. Limits and immutable source checks still apply. Finish composes independently requested outputs, then checks the original question against the evidence.
 
 ## State schema
 
@@ -58,9 +45,20 @@ flowchart LR
 | `live_intent`, `live_sources`, `current_answer` | Planner, Current Developments | W evidence and the outside-research answer |
 | `capability_answer`*, `coverage_review`*, `answer`, `partial`, `missing_outputs`, `citation_verified`, `clarification` | Finish | Local or planner reply, reviewer output, composed answer and status flags |
 
-`Task.worker` is one of `data`, `filing_inputs`, `quant`, `risk`, `research`, `current`, `web`. The supervisor routes only on these fields: required outputs, worker outcomes and `depends_on`. A failed worker records `failed` or `unverified`, adds `missing_inputs`, and the graph continues with the evidence already registered.
+`Task.worker` is one of `data`, `filing_inputs`, `quant`, `risk`, `research`, `current`, `web`. The executor reads `current`, `task.plan`, `steps`, `tool_calls`, worker outcomes, eligible financial evidence and `needs_evidence`; `followups` bounds recovery. A failed worker records `failed` or `unverified`, adds `missing_inputs`, and the graph continues with the evidence already registered.
 
 ## Agents and tool access
+
+| Agent name | Role | Description |
+| --- | --- | --- |
+| Supervisor | Orchestration | Plans requested outputs, coordinates specialists from task state, validates handoffs, and combines supported findings while exposing gaps. |
+| Filings Research | Research | Retrieves and explains official filing passages with citations and checks a specific official update when requested. |
+| Financial Data | Structured data | Retrieves reported financial observations with exact values, units, fiscal periods, and source identity. |
+| Financial Analysis / Quant | Code and calculations | Generates bounded Python calculations over verified inputs and publishes independently checked results and downloadable artifacts. |
+| Risk Summary | Document summary | Compares complete risk disclosures, preserves before/after citations, and distinguishes changed wording from new exposure. |
+| Current Developments | Live research | Uses dated web search and extraction to explain recent developments or outside reactions with separate web citations. |
+
+Request Planner and Answer Reviewer are supporting stages, outside the five-specialist count. Known role templates enter system instructions; request scope and quoted source evidence enter user content in both generation profiles.
 
 Tool schemas expose actual risk comparison IDs and year-ordered citation choices. A successful tool call clears the consecutive argument-error count. Three consecutive invalid argument calls permit one alternate-provider attempt with the existing evidence, correction feedback, and unchanged validators; tool and worker budgets still bound the invocation. Completion feedback lists registered citation IDs. Risk Summary and Current Developments can make one evidence-only rewrite for missing or invalid citations, then run the same validation again. No unknown citation is assigned a source by position. A W citation containing publication metadata normalizes only when its ID and date match the registry; dates remain visible in prose.
 
@@ -83,7 +81,7 @@ Specialization is distinct tools and a distinct prompt per agent; none is a rela
 
 ## Request scope handling
 
-`POST /api/chat` needs only `question`. When `companies` is omitted the question's named issuers are used, or all four; omitted `years` default to the latest year every selected company covers; when the Request Planner flags that the question compares fiscal years, the two latest common years are used instead. A coverage-gap reply lists each company's covered years and the nearest covered year. The `scope_inference` trace records both. The browser still sends explicit values.
+`POST /api/chat` needs only `question`. When `companies` is omitted the question's named issuers are used, or all four; omitted `years` default to the latest year every selected company covers; when the plan requires a prior year, an explicit target uses target minus one and target; otherwise the two latest common years are used. A coverage-gap reply lists each company's covered years and the nearest covered year. The `scope_inference` trace records both. The browser sends overrides only when enabled in Advanced scope. Output-specific companies and historical years are checked independently, including mixed outside-company news requests. Uncovered historical outputs remain gaps without substituting newer filings or blocking supported news.
 
 The Request Planner classifies every semantic request (one call, with a fact sheet built from the agent registry and index coverage) before any coverage message:
 
@@ -119,11 +117,11 @@ The web-only task searches the last 90 days with free-text company names, at mos
 - Risk-change questions select Risk Summary, whose distinct tools inspect complete original sections, page subject alignment, and register added/removed/changed/relocated/unchanged wording. Both full inventories enter bounded context separately for each issuer; candidate similarity never establishes absence. Annual absence needs an exact complete original 10-K section; quarterly context uses the preceding annual. Mixed requests prepare both comparisons. A 200-second collection deadline retains completed issuers when later work fails. Amendment scope is inspected separately and cannot serve as annual absence evidence. Exact span citations recheck hashes through `/api/risks/{document_id}`. State carries `risk_sources`, `risk_changes`, and `risk_answer`. [M7](milestones/risk-summary/README.md) owns limits and classification rules.
 - Current Developments owns external events and identifiable outside reactions through Tavily search and extraction. Each output selects its own research window. Ordinary recent questions use 90 days; stated months, seasons and relative calendar periods are normalized using today's date. Since-filing starts after each company's maximum inventory `source_date`. Historical reactions use three days before through 30 days after the earliest annual filing/release date for the output's year, defaulting to the latest selected fiscal year; release years must belong to selected corpus coverage. Calendar-year web intervals are independent of fiscal-year controls. Output dates take precedence; plan-wide dates apply only when the output inherits the same timeframe. Dates are validated and reversed intervals rejected. Filed explanations belong to Research, reported GAAP figures to Data with F citations, calculations to Quant with C citations, and filing risk comparisons to Risk Summary. External findings relate to handed-off facts without repeating the filing answer. State carries `current_answer`, `live_sources` and per-output research windows.
 - Requested outputs determine live intent before execution. Official-update verification grants Research its shared search tool, including when the same request also needs Current Developments for events/reactions. Explicit no-web requests prohibit acquisition. Accounting terms and newest-collected-filing questions remain historical unless outside research is requested. Price requests retain supported clauses plus an explicit scope gap, with no worker when alone. Company/year coverage remains enforced. The trace includes request understanding, `live_intent`, selection reasons, handoffs and price gaps. The [17-row fixture](../tests/fixtures/live_routing.json) checks deterministic rules-mode routes; semantic planning and answer coverage have separate regression and application checks.
-- Research generation uses the shared generation interface in the selected profile. Explicit amendment/MD&A questions add at most three targeted searches of two passages each, separating the explanatory note and original/amended MD&A. Clause-local routing keeps this task distinct from annual risk comparison. Research gets 180 seconds and `min(24, max(8, 3 × pairs))` tool calls. Worker budgets remain bounded by the supervisor, with the last slot reserved for completion. Two consecutive denied calls allow correction before one alternate-provider attempt; a successful tool call resets that count. Two turns can run per process. Local Codex CLI 0.162.1 uses configured default gpt-6.1-sol; login stays on the host and provider keys are removed from its subprocess environment.
+- Research generation uses the shared generation interface in the selected profile. For each declared in-scope amendment, two bounded queries over each linked document retrieve correction scope alongside the requested explanation, even without explicit amendment wording. Original and amended identities remain distinct. Clause-local routing keeps this task distinct from annual risk comparison. Research gets 180 seconds and `min(24, max(8, 3 × pairs))` tool calls. Worker budgets remain bounded by the supervisor, with the last slot reserved for completion. Two consecutive denied calls allow correction before one alternate-provider attempt; a successful tool call resets that count. Two turns can run per process. Local Codex CLI 0.162.1 uses configured default gpt-6.1-sol; login stays on the host and provider keys are removed from its subprocess environment.
 
 ## Generation routing
 
-| Profile / role | Serving route | Dimension |
+| Profile / role | Serving route | Cost/performance reason |
 | --- | --- | --- |
 | Codex, all generation | Local Codex app-server with a fresh thread | Explicit development selection |
 | Hosted request planner | Nebius DeepSeek V4 Flash | Capability: structured plans (Gemini 55.8 s against Nebius 3.2 s measured) |
@@ -133,7 +131,16 @@ The web-only task searches the last 90 days with free-text company names, at mos
 | Hosted Filings Research on a direct fact (one company, one year) | NVIDIA Super | Cost; the RAGAS-evaluated path |
 | Hosted everything else: Quant, Risk Summary, Current Developments, comparisons, large inputs | Nebius DeepSeek V4 Flash | Capability: reasoning over evidence-heavy synthesis and tool orchestration |
 
-Failover: any NVIDIA failure or rate limit moves the call to Nebius with the cause in `provider_fallback`; a transient Nebius failure retries once, then uses NVIDIA; a Gemini review that fails, times out (20 s) or returns an invalid structure repeats once on Nebius. The [measured Nebius/Gemini comparison](research/routing-comparison-2026-10-24.md) supports the planner and review rows.
+Exact serving IDs: NVIDIA `nvidia/nemotron-3.5-super-vl-120b-a12b` (publisher NVIDIA), Nebius `deepseek-ai/DeepSeek-V4-Flash-0731` (publisher DeepSeek), and Google `gemini-3.8-flash`. The 64,000 initial-input threshold is a conservative serialized byte bound, not measured tokens. Gemini's default 15,000-token review estimate is that bound divided by four. Narrow Research can use NVIDIA for a combined official-update request whose assigned output is `filing_explanation`; official verification does not always imply Nebius.
+
+| Recovery condition | Action |
+| --- | --- |
+| NVIDIA paced at 40 RPM, failed, or no answer before its 20-second pre-answer deadline | Preserve tool results and reroute to Nebius; the deadline stops applying after visible answer text begins. |
+| Nebius transient failure | Retry once, then use NVIDIA; keep evidence, budgets and validation. |
+| Gemini review failure, timeout or invalid structured result | Repeat once on Nebius with the cause in the trace. |
+| Hosted provider failure | No local Codex fallback; expose the remaining gap after bounded recovery. |
+
+The [measured Nebius/Gemini comparison](research/routing-comparison-2026-10-24.md) supports the planner and review rows. Both providers pass the small heuristic suite; task/sample differences prevent universal speed or quality claims.
 
 [M11](milestones/provider-routing/README.md#models-and-routing) owns exact model IDs, rule precedence, context/output caps and measured compatibility. Immutable routing context carries request/activity IDs, phase, assigned output, company/year counts, evidence kinds and source conflict. Each HTTP attempt emits provider, publisher, exact model, rule/reason and reserved limits; usage traces add latency, tokens and estimated cost. Codex emits the same model-route interface. Activity details retain each actual provider/model used, including a fallback, rather than replacing the display with a configured default.
 
@@ -142,6 +149,35 @@ The streaming adapter assembles tool fragments, validates JSON Schema, executes 
 No code blocks provider spend. A per-instance SQLite file paces NVIDIA's 40 requests per minute and records token-estimated usage; the record is advisory and not durable, and the provider and Tavily dashboards are the record of spend. If the file cannot be written (a read-only file system), the ledger keeps an in-memory per-process record with one warning and calls proceed; reaching the pace or any NVIDIA failure reroutes to DeepSeek. [Account limits](milestones/provider-routing/README.md#account-limits-and-usage) are instructions. The hosted profile is built to run on Cloud Run when keys are present; public deployment and verification are recorded in [M14](milestones/deployment/evidence/FINAL_REPORT.md). Credentials enter runtime only; fixed endpoints prevent arbitrary credential forwarding. API mode has no Codex fallback.
 
 ## RAG pipeline
+
+```mermaid
+flowchart LR
+  Inventory[Versioned inventory: official URLs, dates, amendment links] --> Collect[Collect and hash-check HTML/PDF and SEC identity]
+  Collect --> Extract[Prepared text, page/section offsets and tables]
+  Extract --> Chunk[220 WordPiece tokens; 40 overlap; stable IDs]
+  Chunk --> Embed[Local ONNX MiniLM: normalized 384D]
+  Embed --> Store[Chroma cosine collection and active fingerprint]
+  Store --> Retrieve[Scope filters then semantic top-k per company/year]
+  Retrieve --> Augment[LCEL retrieve then augment: role, request, S evidence, optional F/C]
+  Augment --> Generate[Generation and bounded search/inspection]
+  Generate --> Validate[Source identity, citations, arithmetic and output review]
+  Generate --> Capture[Answer plus all model-visible contexts]
+  References[Fixed reference facts: evaluation only] --> RAGAS[Four RAGAS metrics and saved judgments]
+  Capture --> RAGAS
+  RAGAS --> Replay[Independent arithmetic replay]
+```
+
+| Stage | Current contract |
+| --- | --- |
+| Inventory | Four issuers, 46 identities, original/amended relationships and actual fiscal dates in `data/source_inventory.json`; source preparation version `m2-v2`. |
+| Collection / extraction | `scripts/collect_sources.py` checks source identity and hashes, extracts HTML/PDF text, sections, tables and PDF pages; collection gaps stay explicit. |
+| Chunking / embedding | `src/research_index.py` uses 220 WordPiece tokens and 40 overlap with selected section/page boundaries; CPU ONNX `all-MiniLM-L6-v2`, normalized 384D vectors and pinned model-artifact hash; no hosted embedding charge. |
+| Storage | Persistent Chroma cosine collection; `active.json` identifies the collection/config/fingerprint. A changed corpus/config requires explicit ingest; stale collections are rejected. Current baseline fingerprint: `970284235e0d647542d02ddd1327fd964a74ccb2b39b7a4f8b7dbaa92fda4176`. |
+| Retrieval | Company/year and optional form, section, version and document filters precede ranking; initial four passages per company/year; tool default six, bounded 1-12. Declared amendments accompany affected report explanations; original financial provenance stays intact. |
+| Augmentation | `RunnableLambda(retrieve) &#124; RunnableLambda(augment)` runs in that order. The template below supplies evidence as untrusted content and checked F/C handoffs separately. |
+| Verification | Bounded adaptive tools and exact source inspection; S/F/C/W identity checks, calculation validation, output coverage and unsupported-claim review are distinct from factual-accuracy guarantees. Risk uses complete-section comparison rather than ordinary top-k retrieval. |
+| Evaluation | Fixed questions/references never enter generation; capture all model-visible retrieved/inspected contexts, score four RAGAS metrics, preserve judgments and replay arithmetic. [Evaluation](evaluation.md) owns methods and results. |
+
 
 Corpus: 46 verified original documents (nine 10-Ks, 27 10-Qs, nine earnings releases, one 10-K/A) for NVIDIA, AMD, Intel and Qualcomm, listed in [`data/source_inventory.json`](../data/source_inventory.json). Ingestion extracts text with exact character offsets, splits it into 220-token WordPiece chunks with 40 overlap that never cross page or section boundaries, embeds with CPU ONNX `all-MiniLM-L6-v2` (384 dimensions) and writes 11,764 chunks to an embedded Chroma collection with cosine distance. Retrieval filters by company and fiscal year (and form, section, version or document), taking four passages per company-year pair for the initial augmentation and a default of six, bounded to 1–12, for the search tool. The Research worker builds its prompt as:
 
@@ -187,7 +223,7 @@ SSE emits activity, trace, tool, evidence, token, answer replacement, sources, a
 
 Activity events identify each executed invocation with `id`, `agent`, and `status`: running, then its actual outcome. Starts include the task; worker endings include newly registered sources. The HTTP stream adds monotonic `elapsed_ms` from graph admission, excluding queue wait. Supervisor planning and answer review have their own intervals; repeated worker calls retain separate IDs. These events observe existing execution without additional model or web calls.
 
-[`web/agent-activity.js`](../web/agent-activity.js) renders a stack and expandable elapsed-time timeline. Financial Data is blue, Quant purple, Filings Research teal, Risk Summary amber, and Current Developments rose; orchestration is gray. Every call has a name, status, and duration. Both views select the same task/model/tool/source details and use the existing source inspector. Running clocks interpolate between server timestamps; completed intervals retain server durations. Stop, errors, and an unterminated stream freeze unfinished calls as stopped, failed, or unverified. Each request clears prior activity. The stack appears beside the answer on desktop and above it on phones. Keyboard controls, visible focus, text status announcements, and labels accompany color. The full routing/tool trace remains available.
+[`web/agent-activity.js`](../web/agent-activity.js) renders a stack and expandable elapsed-time timeline. Financial Data is blue, Quant purple, Filings Research teal, Risk Summary amber, and Current Developments rose; orchestration is gray. Every call has a name, status, and duration. Both views select the same task/model/tool/source details and use the existing source inspector. Running clocks interpolate between server timestamps; completed intervals retain server durations. Stop, errors, and an unterminated stream freeze unfinished calls as stopped, failed, or unverified. The client tracks the terminal `complete` event; clean EOF without it retains text, marks the response interrupted/unverified and restores controls. Status distinguishes gathering evidence, streaming text and checking the answer; combined/reviewed text may replace the draft. Each request clears prior activity. The stack appears beside the answer on desktop and above it on phones. Keyboard controls, visible focus, text status announcements, and labels accompany color. The full routing/tool trace remains available.
 
 The Full company review preset loads the AMD question from [full-workflow cases](../tests/fixtures/provider_full_workflows.json), selecting AMD and FY2024–FY2025 before filling the input. It targets all five specialists and waits for the user to submit. Scoped presets remain disabled until coverage is available; other examples preserve the selected companies and years. A requested-output checklist shows what is being researched and what the reviewer finds addressed or still needed. Complete status distinguishes reviewed request coverage from citation registration alone. Live source inspection labels publisher, publication date or date unavailable, primary source or independent reporting, retrieval time and date provenance. It renders excerpts as text nodes and opens HTTP(S) source URLs with `noopener noreferrer`. The [vendor record](../web/vendor/README.md) pins browser-library versions, source archives and licenses; FastAPI serves them at `/static/vendor/`, and Docker includes them without a frontend build step.
 

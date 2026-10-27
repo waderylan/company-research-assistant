@@ -43,6 +43,9 @@ def main():
     index = ResearchIndex(args.corpus.resolve(), args.index.resolve())
     if args.command == "ingest":
         result = index.ingest()
+        from src.index_metadata import prepare
+        from src.research_index import CONFIG
+        prepare(index.corpus, CONFIG)
     elif args.command == "status":
         result = {"coverage": index.coverage(), "chunks": index.collection().count()}
     elif args.command == "inspect":

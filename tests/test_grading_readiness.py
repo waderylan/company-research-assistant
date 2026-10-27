@@ -102,9 +102,10 @@ async def test_ordinary_explanation_includes_declared_amendment(small_index):
     assert {s["document_id"] for s in result["research_sources"].values()} >= {"original", "amendment"}
 
 
-def test_related_previews_do_not_inherit_article_identity():
+@pytest.mark.parametrize("heading", ["## Popular Stories", "Popular Stories", "**Related Articles**"])
+def test_related_previews_do_not_inherit_article_identity(heading):
     article = "# NVIDIA update\n\nPublished: October 25, 2026\n\nNVIDIA announced an update.\n"
-    assert "Unrelated" not in clean_text(article + "\n## Popular Stories\n[Unrelated merger](https://example.com/merger)\nJanuary 1, 2024\n")
+    assert "Unrelated" not in clean_text(article + f"\n{heading}\n[Unrelated merger](https://example.com/merger)\nJanuary 1, 2024\n")
     assert "popular stories" in clean_text(article + "The popular stories helped explain readership.")
 
 

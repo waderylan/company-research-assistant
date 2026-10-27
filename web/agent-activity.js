@@ -85,10 +85,15 @@ class AgentActivity {
           call.models.push({provider: data.provider, model: data.model, reason: data.reason});
         this.render();
       }
+      if (call && data.node === "provider_fallback") {
+        call.fallbacks ??= [];
+        call.fallbacks.push(data.reason);
+        this.render();
+      }
     } else if (type === "trace" && data.node === "live_mcp" && this.active) {
       const call = this.calls.get(this.active);
       if (call.agent === data.agent) {
-        call.tools.push(`${data.server || "Tavily MCP"} · ${data.tool}`);
+        call.tools.push(`${data.server || "Tavily MCP"} · ${data.tool} · ${data.agent} · ${call.agent === "Filings Research" ? "official-update check" : "dated outside research"} · ${data.outcome || "outcome unavailable"} · ${data.cache ? "cached" : "uncached"} · snapshot ${data.snapshot_id || "unavailable"}`);
         if (this.selected === call.id) this.renderDetails();
       }
     } else if (type === "tool" && this.active) {
@@ -209,7 +214,7 @@ class AgentActivity {
     const heading = document.createElement("h3");
     heading.textContent = call.agent;
     this.details.append(heading);
-    for (const text of [call.task, ...(call.models || []).flatMap((model) =>
+    for (const text of [call.task, ...(call.fallbacks || []), ...(call.models || []).flatMap((model) =>
       [[model.provider, model.model].filter(Boolean).join(" · "), model.reason])]) {
       if (!text) continue;
       const line = document.createElement("p");

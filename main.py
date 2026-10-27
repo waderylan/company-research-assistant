@@ -219,6 +219,16 @@ def coverage():
     return metadata_coverage(documents)
 
 
+@app.get("/api/documents")
+def available_documents():
+    from src.index_metadata import document_summary
+    try:
+        return document_summary((ROOT / os.getenv("SOURCE_CORPUS", str(DEFAULT_OUTPUT))).resolve(),
+                                (ROOT / os.getenv("RESEARCH_INDEX_DIR", str(INDEX))).resolve())
+    except (OSError, ValueError, KeyError) as error:
+        raise HTTPException(503, "Prepare corpus metadata and a matching index before showing document totals") from error
+
+
 @app.get("/api/sources/{chunk_id}", dependencies=[Depends(ready_runtime)])
 def source(chunk_id: str):
     try:
