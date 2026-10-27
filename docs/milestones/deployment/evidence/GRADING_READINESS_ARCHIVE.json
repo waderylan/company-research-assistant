@@ -1,0 +1,262 @@
+{
+  "basis": "Intermediate committed-source ZIP plus prospective implementation overlay, then full normalized runtime equality with the local Linux image. Final committed-source export is inspected separately after commit.",
+  "setup": {
+    "checks": [
+      {
+        "name": "sync",
+        "seconds": 19.525,
+        "exit_code": 0
+      },
+      {
+        "name": "identity",
+        "seconds": 0.777,
+        "exit_code": 0
+      },
+      {
+        "name": "fresh-index",
+        "seconds": 1089.97,
+        "exit_code": 0
+      },
+      {
+        "name": "metadata",
+        "seconds": 62.465,
+        "exit_code": 0
+      },
+      {
+        "name": "arithmetic",
+        "seconds": 2.957,
+        "exit_code": 0
+      },
+      {
+        "name": "docker-build",
+        "seconds": 52.01,
+        "exit_code": 0
+      }
+    ],
+    "basis": "Prospective pre-commit source overlay; genuinely empty Chroma directory, preexisting local ONNX model cache and uv package cache"
+  },
+  "no_git_metadata": {
+    "git_commit": "f051770533e9fef1257b9ccd9bb236fe60dde522",
+    "revision_source": "submission archive",
+    "reference_spans": 8
+  },
+  "chunk_equivalence": {
+    "matching_chunk_records": 11764,
+    "fingerprint": "970284235e0d647542d02ddd1327fd964a74ccb2b39b7a4f8b7dbaa92fda4176"
+  },
+  "ragas_arithmetic": {
+    "verified_metric_values": 16,
+    "new_model_calls": 0
+  },
+  "docker": {
+    "image": "hw2-grading-readiness:661e591a",
+    "image_id": "sha256:8024408b0d79d757bc74de8b7ecdb8a93f4b1ffe2342495f19381bb9fcf770cd",
+    "container": "73631413a6166d136da7bc2ce8f904cc81f9e22e4a91e249ba9aee96281025a5",
+    "uid": "10001",
+    "seconds": 12.89,
+    "normalized_runtime_hashes": {
+      "main.py": "28de5e695fe80a2fd46bf197c846bd5285f7d47ecaa92bd7fbba74d5169fb516",
+      "web/index.html": "3151fc3eb398fbfb92a175c66886ce9d3f178a1e05902b70bed9753c7cb19738",
+      "web/agent-activity.js": "ba427ab872bb1c48e92851ed73e66aaa3a7d7675216286d68afb679d9b6b0747",
+      "src/analysis_artifacts.py": "00044bb93b156beab7015e20f5f1c1eed0385834d404041a35295db56ac68643",
+      "src/capabilities.py": "8ab4529b3cd1bb33a1f618e5e9c498d12300f8bbf0b3781dd28bb10ea3121cb6",
+      "src/citation_repair.py": "cd825f049d2d5ce3adef408082c09ba1e094813cc47cf46ec17f142d2a41002c",
+      "src/codex_model.py": "82a40e318c834a12e08862f984279951e1617a942915fcda49edf34653ddb343",
+      "src/codex_transport.py": "263fb4de22857bb5ea9a696e968718ea8eb266d04856b93f10ba416090d27386",
+      "src/current_developments.py": "55a3816f664b8710575de51209435d046474e0c6b9af9c1fa022eb5963249da2",
+      "src/filing_financials.py": "da9b3ed23c4f4851d3aea2cee880f256ec9ff7ec134be9f07a4a0bf5161eeadf",
+      "src/filing_scope.py": "17dec4c15409390eab5259351083f2f077f338f388e45b4ac95d0e4d9dea71f3",
+      "src/financial_data.py": "916ed5f0fc6f5f99fa55f45cda18e75cc58eaf0a06a052da676f37ef23a6a8a8",
+      "src/financial_workflow.py": "c274a88ad58ab48ba9c587f8060e3c28d88779e000e6cb782c9c1a78b0e3d1c9",
+      "src/generation.py": "043b18d567e248269e2752ee60f938d29c7ff6ef38dcde815c4c8464b5f96641",
+      "src/generation_context.py": "f7115e58f7d8e48a3ca90bd2a41a7d25478e0e3f1db09e4d69b0106c20d22f45",
+      "src/generation_tools.py": "624d609b6b6f6759dea83b4397a7153e20bc219434aa54feff84ad06d2507059",
+      "src/index_metadata.py": "13ab07c4b9e9eb345db140f044755c2fd7878939b0d88f91ac9cf9cd1e5088b9",
+      "src/live_mcp.py": "029bd1582cdd5835b3d1429dd732053e730e5160b8cc7c86fea56a86b4a92c39",
+      "src/provider_client.py": "86b3f86f02f3b25b80f8b0aac29754693c632ef8a7963733836f52a49720f722",
+      "src/provider_limits.py": "5ff061f8f2f6eeeb54343c64c0b676d8e0f1a28b09c9a29e58ac612704c022f9",
+      "src/provider_models.py": "a68b54c9aeb929be0deb0defc270c4f7f73fcfd0aa06df0529dd3e19fef0edb4",
+      "src/provider_policy.py": "c14016a77d804153c41a1995e9562682a928cc2c0dd483810862ed036d2f3ce0",
+      "src/quant_analysis.py": "a1b84bb79de9adf6007393eca204da6ae2153ea486fce22f0ff1b22c5f31a6f6",
+      "src/quant_runner.py": "b626d174dd2c22cc6b132ee6866b7b4ff088404dcabf5312ce6f096675f4d0ef",
+      "src/quant_workflow.py": "7900d12301168fe8e0c4befde038693c878e0e00e9c6d50d56d99b5a537fe18d",
+      "src/request_plan.py": "25e132a2b2e6854b942d16570770e72dda7e36d899728ef71d6dd8c5184fe2f9",
+      "src/request_routing.py": "93b04695354239c75de636d71f031dab6b8188bd40ae3d4d91a3d876628b03f3",
+      "src/research_index.py": "5f590a3eeadf5515177d26032ef15d6a1dd1bcab3a66329f3496d6d54bf44330",
+      "src/research_workflow.py": "02a3f7389c3ab52e100dc398c8cefad7382ce466547df4df2aadbd11016e4df2",
+      "src/response_contract.py": "d041fc62603ae6ce2a955cec80f2bc38a7710b79a84c9cf661e398612d153510",
+      "src/risk_live.py": "f16849f9753f99c0da600a6d1778773ffb4d7decfab6a283b14882d9d3aea258",
+      "src/risk_summary.py": "758b87d27ba941af500ee4b1170d9ae8fa5285a558ea46db4a5ec1de37c815cb",
+      "src/source_collection.py": "12f76cf754cf04dafc73106d43b57feb8def6537f9ec1435f8b1d4ff542f1d1d",
+      "src/source_inventory.py": "7016cc3a1340d45b3fbfd810f5cbef94e90642aa5d44f5d1eebc28209618022e",
+      "src/startup.py": "01e3fdccd5d27dc9f3aab6acdcfbe3419080651408e3764d508891ce6be72177",
+      "src/supervisor.py": "0ac8af9ad12e4a8e57f3c7795254414fedb1763aefdbbf219cf0ffd9ff2b90e1",
+      "src/task_scope.py": "21d0db70fbbbb2e7eaab829efaae9fc64aadb334fca22f820940a6c6d4728bd4",
+      "src/tool_arguments.py": "2dfebbeadbc0fb9bddb887201085e3471251d8947a4a465f770b1371f4aac783",
+      "src/web_evidence.py": "0302e5e7f4a4068656c9ba270a9e15f8123c91c43712e5169d324233b78bcd90",
+      "prompts/answer_coverage.md": "ec42b9f4be5dfe35bedf35768482f6c62e4b4efa0925f34ebe611310b56e2089",
+      "prompts/current_developments.md": "7100244e9553eb059f72cd3a53a17363590f7662878a87e6b2df774260354d99",
+      "prompts/filing_revenue_inputs.md": "61c86953a1d99250a3391a01a615e1225ac3010355c730e2e25a1d6980807cb9",
+      "prompts/filings_research.md": "ced5f0f0bfdabbf539902f811836459843b8989e710696ea75690bb77b1d550e",
+      "prompts/financial_data.md": "d4387c78b61e6ba80e05747286dd3d4e800606c7f44af2e306f797c07f9167e2",
+      "prompts/quant.md": "d680832a3f6944211cf43a8ddd51b0394af5263441ffa0d4cabcdb9ffda66a66",
+      "prompts/request_plan.md": "75154ce31f2ea59a6df140ebed7ff7e8791f1ae87e213744fd013f9ecc847ab0",
+      "prompts/risk_summary.md": "1d60a944355a436898de63ffc0b11f94ca679e8b1607bae16de178066094f209",
+      "prompts/web_only.md": "2e59a0058bb8379311125334a8e3d298004f4f88e7a422608ceaca4a66a9e6df"
+    },
+    "checks": [
+      {
+        "path": "/",
+        "status": 200
+      },
+      {
+        "path": "/api/documents",
+        "status": 200
+      },
+      {
+        "path": "/api/runtime",
+        "status": 200
+      },
+      {
+        "path": "/api/coverage",
+        "status": 200
+      },
+      {
+        "path": "/api/sources/d7eae2dff7b7dcd81adefafe2548a7d9e69f702c4bf528737e048d7a1ce43b59",
+        "status": 200
+      },
+      {
+        "path": "/api/originals/nvda-0001045810-24-000124",
+        "status": 200
+      },
+      {
+        "path": "/api/analysis/8e83448ee9c46f009a2dcd4832caa17df2c2c34a3b0988a894932c998b898442/files/table.csv",
+        "status": 200
+      },
+      {
+        "path": "/api/analysis/8e83448ee9c46f009a2dcd4832caa17df2c2c34a3b0988a894932c998b898442/files/chart.png",
+        "status": 200
+      },
+      {
+        "path": "/api/analysis/8e83448ee9c46f009a2dcd4832caa17df2c2c34a3b0988a894932c998b898442/files/analysis.py",
+        "status": 200
+      },
+      {
+        "path": "/api/analysis/8e83448ee9c46f009a2dcd4832caa17df2c2c34a3b0988a894932c998b898442/files/bundle.json",
+        "status": 200
+      },
+      {
+        "path": "/api/analysis/8e83448ee9c46f009a2dcd4832caa17df2c2c34a3b0988a894932c998b898442/calculations/C1",
+        "status": 200
+      },
+      {
+        "path": "/api/analysis/8e83448ee9c46f009a2dcd4832caa17df2c2c34a3b0988a894932c998b898442/observations/F1",
+        "status": 200
+      },
+      {
+        "path": "/api/analysis/8e83448ee9c46f009a2dcd4832caa17df2c2c34a3b0988a894932c998b898442/observations/F2",
+        "status": 200
+      },
+      {
+        "path": "/api/analysis/8e83448ee9c46f009a2dcd4832caa17df2c2c34a3b0988a894932c998b898442/snapshots/21a29c75076d90fced568785d855fc427a15c7458bc0bb153a9dedd88ad3349e",
+        "status": 200
+      },
+      {
+        "path": "/api/originals/amd-0000002488-25-000012",
+        "status": 200
+      },
+      {
+        "path": "/api/originals/amd-0000002488-26-000018",
+        "status": 200
+      }
+    ],
+    "calculation": {
+      "company": "AMD",
+      "fiscal_year": 2025,
+      "period": "FY",
+      "basis": "annual",
+      "start": "2024-12-29",
+      "end": "2025-12-27",
+      "fiscal_start": "2024-12-29",
+      "fiscal_end": "2025-12-27",
+      "metric": "revenue_growth",
+      "unit": "percent",
+      "revision_basis": "original_report",
+      "accounting_basis": "US GAAP consolidated",
+      "filed": "2026-02-04",
+      "kind": "calculation",
+      "calculation_kind": "growth",
+      "source_id": "C1",
+      "label": "AMD FY2025 revenue growth vs FY2024",
+      "requested_label": "Revenue growth",
+      "inputs": [
+        "F2",
+        "F1"
+      ],
+      "source_ids": [
+        "F1",
+        "F2"
+      ],
+      "formula": "(F2 / F1 - 1) * 100",
+      "value": "34.33779329067287182470428540",
+      "display_value": "34.3378",
+      "warnings": []
+    },
+    "basis": "Linux amd64 local container; no provider credentials, no generation or Tavily; actual SEC observations and checked Quant replay"
+  },
+  "cli_checks": [
+    {
+      "script": "scripts/export_submission.py",
+      "exit_code": 0
+    },
+    {
+      "script": "scripts/evaluate_ragas.py",
+      "exit_code": 0
+    },
+    {
+      "script": "scripts/research.py",
+      "exit_code": 0
+    },
+    {
+      "script": "scripts/collect_sources.py",
+      "exit_code": 0
+    },
+    {
+      "script": "scripts/financials.py",
+      "exit_code": 0
+    },
+    {
+      "script": "scripts/release_identity.py",
+      "exit_code": 0
+    }
+  ],
+  "cloud_read_only": {
+    "revision": "csci599-a2-00011-shg",
+    "traffic": [
+      {
+        "latestRevision": true,
+        "percent": 100,
+        "revisionName": "csci599-a2-00011-shg"
+      }
+    ],
+    "resources": {
+      "limits": {
+        "cpu": "1",
+        "memory": "2Gi"
+      }
+    },
+    "image": "us-west1-docker.pkg.dev/csci-599-hw2/hw2/csci599-a2:99a43dcb1073f3c4e71a8dc60724bba072a44566",
+    "concurrency": 4,
+    "timeout": 900,
+    "annotations": {
+      "autoscaling.knative.dev/maxScale": "1",
+      "run.googleapis.com/startup-cpu-boost": "true"
+    }
+  },
+  "limits": [
+    "No second GCP project is provisioned.",
+    "No candidate image is pushed or deployed.",
+    "Fresh index timing uses cached ONNX artifact and uv downloads; no fresh network-download duration is measured.",
+    "The personal reflection remains an uncommitted draft; final submission export follows approval and committing it."
+  ]
+}

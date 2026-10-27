@@ -5,7 +5,7 @@ Owner: Rylan Wade. Checks run locally on 2026-10-26/27 (UTC 2026-10-27). The [mi
 ## Source and evidence basis
 
 - Baseline: `99a43dc`. The first implementation commit repairs scope, evidence, quarter derivation and request logging. [Case records](GRADING_READINESS_CASES.json) retain each exact question, request ID, working-source hashes, source identities, provider attempts, tool outcomes and terminal status. Working-source hashes distinguish pre-commit captures from later UI-only changes.
-- Corpus: `m2-v2`, prepared 2026-10-25; fingerprint `970284235e0d647542d02ddd1327fd964a74ccb2b39b7a4f8b7dbaa92fda4176`, 46 documents and 11,764 chunks. Offline source verification reports 46 targets and no failures. The integrated suite passes 442 tests plus four subtests; later presentation-only checks are recorded separately.
+- Corpus: `m2-v2`, prepared 2026-10-25; fingerprint `970284235e0d647542d02ddd1327fd964a74ccb2b39b7a4f8b7dbaa92fda4176`, 46 documents and 11,764 chunks. Offline source verification reports 46 targets and no failures. The final integrated suite passes 450 tests plus four subtests.
 - Local Codex is development evidence. A15 and the browser grounded request use actual hosted providers from the local application, not Cloud Run. No candidate deployment, image publication or traffic shift occurs.
 - Read-only Cloud Run inspection retains `csci599-a2-00011-shg` at 100% traffic. Prior deployment and RAGAS records keep their original identities.
 
@@ -39,4 +39,14 @@ The official-source update in A15 is still unsupported. A1's liabilities remain 
 
 ## Release and submission handoff
 
-The updated service still requires an authorized deployment and Cloud Run acceptance pass. Local verification does not update the public service. Keep existing resource settings unless a separate change is justified. [Submission](../../../submission.md) owns reflection approval, committed-source final ZIP inspection, and Brightspace ZIP-plus-URL submission. Archive reproduction evidence is added after its local checks complete.
+The updated service still requires an authorized deployment and Cloud Run acceptance pass. Local verification does not update the public service. Keep existing resource settings unless a separate change is justified. [Submission](../../../submission.md) owns reflection approval, committed-source final ZIP inspection, and Brightspace ZIP-plus-URL submission.
+
+## Archive reproduction
+
+[Measured record](GRADING_READINESS_ARCHIVE.json): an intermediate source ZIP is extracted to an OS temporary directory outside Git, with intended implementation files overlaid for pre-commit verification. Locked setup takes 19.525 s. A genuinely empty Chroma build takes 1089.970 s (18.17 minutes), producing the same fingerprint and exactly matching all 11,764 archived chunk IDs, texts and metadata. The ONNX model and uv downloads are cached; source originals/prepared data/snapshots are included. No fresh network-download duration is claimed.
+
+Archive-owned evaluation metadata resolves its embedded source revision rather than a parent repository, checks eight fixed reference spans, and independently replays 16 historical saved metric values with no new judge calls. The source revision printed in this intermediate trial identifies its initial archive; prospective code is identified by hashes, not misrepresented as that commit. The final candidate's embedded manifest identifies its eventual committed source.
+
+The standard Linux amd64 Docker build succeeds in 52.010 s with prepared inputs and dependency layers warmed separately. It runs as UID 10001 under one CPU/2 GiB. Sixteen HTTP checks inspect the page/metadata, filing passage/original, frozen financial observations/snapshot, checked growth calculation and CSV/PNG/code/ledger. No provider keys, hosted generation, Tavily or CLI authentication enter this check. Normalized image runtime hashes match the workspace. The local image is `hw2-grading-readiness:661e591a`, ID `sha256:8024408b0d79d757bc74de8b7ecdb8a93f4b1ffe2342495f19381bb9fcf770cd`; it is not pushed. The container is stopped after verification.
+
+The exporter selects current manifest-referenced inputs and active chunks, excludes all Chroma collections and old runs, and embeds revision and payload hashes. Archive manifests bind to committed inventory bytes; formatting-only local line-ending differences preserve all document identities and the corpus fingerprint. Runtime requirements remain separate from the exact evaluation export. Final source export and its manifest checks follow committed implementation changes; the unapproved reflection remains excluded.

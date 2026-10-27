@@ -54,6 +54,30 @@ The recorded price basis is Nebius $0.14/M input and $0.28/M output tokens; Gemi
 
 ## Run locally
 
+### Start from the submitted ZIP
+
+Commands use PowerShell on Windows (PowerShell 7 also runs on other supported hosts), Python 3.13 and uv. Docker commands require Linux-container support. Extract the ZIP to a new directory and change into its root; Git is unnecessary. `SUBMISSION_REVISION.json` identifies the committed source and hashes every included payload file. The live address is supplied separately with the submission; the existing checkout stores it in ignored `.cloud-run-url`.
+
+```powershell
+Expand-Archive -LiteralPath submission.zip -DestinationPath company-research
+Set-Location company-research
+uv sync --locked
+Copy-Item .env.example .env
+uv run --locked python scripts/release_identity.py
+uv run --locked python scripts/research.py ingest
+uv run --locked uvicorn main:app --host 127.0.0.1 --port 8080
+```
+
+Before starting the server, edit `.env` with `GENERATION_PROFILE=api`, your Nebius, NVIDIA and Tavily keys; Gemini review is optional. Local subscription development requires a separate authenticated Codex installation; the TA deployment uses provider keys only. No student credentials or private image access is required.
+
+The archive supplies the `m2-v2` corpus prepared on 2026-10-25: 46 source identities, their selected originals, extracted texts/section/table metadata, SEC identity records, four Company Facts snapshots, and 11,764 active chunks with stable IDs/text/metadata. No historical runs or prebuilt Chroma collections are copied. Its corpus fingerprint is `970284235e0d647542d02ddd1327fd964a74ccb2b39b7a4f8b7dbaa92fda4176`. Ingest rebuilds embeddings/index locally from those texts; the pinned ONNX MiniLM model downloads on first use and has no hosted embedding API charge. A genuinely empty-index build on the measured Windows host takes about **18.17 minutes** with the ONNX artifact and package downloads already cached; other machines vary. [Release preparation evidence](docs/milestones/deployment/evidence/GRADING_READINESS.md#archive-reproduction) records the trial and its cache basis.
+
+For a Git clone without prepared inputs, use the collection steps below. To reproduce originals from official URLs, use `data/source_inventory.json` and `scripts/collect_sources.py collect`; exact historical Company Facts snapshots supplied in the ZIP preserve the reported observation basis. Refreshing SEC data can change snapshots and must not be presented as the archived version. A fresh network-download duration is unavailable; no download timing is inferred from cached/offline preparation.
+
+FY means fiscal year; GAAP means generally accepted accounting principles. A 10-K is an annual report, a 10-Q an interim quarterly report, and a 10-K/A an amendment to a specific annual filing. An amendment corrects its declared scope and does not replace all original financial observations.
+
+### Start from a Git clone
+
 Requirements: Python 3.13, [uv](https://docs.astral.sh/uv/), network access for initial source/model downloads, and generation credentials. Run commands from the repository root. Examples use PowerShell.
 
 ```powershell
@@ -70,7 +94,7 @@ uv run --locked python scripts/financials.py collect
 uv run --locked uvicorn main:app --host 127.0.0.1 --port 8080
 ```
 
-Open `http://127.0.0.1:8080`. The page loads while the research engine initializes. Timeline and agent cards show invocations; citations open the source inspector; Stop cancels the active request. Collection and ingestion generate ignored `data/corpus/`, `data/financials/`, and `chroma_index/` directories. The source ZIP excludes those generated directories; setup rebuilds them from the tracked inventory.
+Open `http://127.0.0.1:8080`. The page loads while the research engine initializes. Timeline and agent cards show invocations; citations open the source inspector; Stop cancels the active request. Collection and ingestion generate ignored `data/corpus/`, `data/financials/`, and `chroma_index/` directories. The submission ZIP includes selected verified corpus inputs and financial snapshots; only the Chroma index is rebuilt locally. A Git clone downloads sources using the collection commands above.
 
 Existing cached installations need `uv run --locked python scripts/collect_sources.py collect --offline`, then `uv run --locked python scripts/research.py ingest` and an application restart after the `m2-v2` section-boundary correction. Fresh collection uses the corrected extractor. The [reliability report](docs/milestones/deployment/evidence/RELIABILITY_2026-10-25.md) records current answer checks and timings; full five-specialist reports take longer than a single news lookup.
 
@@ -98,11 +122,13 @@ uv run --locked pytest -q tests
 uv run --locked python scripts/collect_sources.py verify
 ```
 
-Targeting `tests/` avoids collecting historical checkout copies under ignored `artifacts/`. Tests block default provider HTTP and Tavily acquisition. Source verification checks prepared originals and hashes. The reliability regression suite passes 420 tests and four subtests. Its source repair, live answer checks, browser verification, and held-out RAGAS rerun are recorded in the linked reliability report. Earlier release records retain their 408-test, retrieval-equivalence, streaming, cancellation, and concurrent-request baselines. [Evaluation](docs/evaluation.md) separates fixtures, local subscription, Docker, hosted workers, and Cloud Run. Successful transport does not establish complete or correct answers to every query.
+Targeting `tests/` avoids collecting historical checkout copies under ignored `artifacts/`. Tests block default provider HTTP and Tavily acquisition. Source verification checks prepared originals and hashes. The final grading-readiness suite passes 450 tests plus four subtests; the earlier reliability release records 420 tests and four subtests. Its source repair, live answer checks, browser verification, and held-out RAGAS rerun are recorded in the linked reliability report. Earlier release records retain their 408-test, retrieval-equivalence, streaming, cancellation, and concurrent-request baselines. [Evaluation](docs/evaluation.md) separates fixtures, local subscription, Docker, hosted workers, and Cloud Run. Successful transport does not establish complete or correct answers to every query.
 
 ### Static filing RAGAS
 
 RAGAS evaluates the same Research worker on fixed source-reviewed questions with web disabled. Local Codex judging and ONNX embeddings require no hosted judge/embedding key. Capture and scoring are separate:
+
+`uv sync --locked` includes the exact evaluation group pinned in `uv.lock`. For a pip environment, install `requirements.txt` followed by `requirements-evaluation.txt` (exact RAGAS, LangChain evaluation adapters, and their dependencies); the Docker runtime installs only `requirements.txt`.
 
 ```powershell
 uv run --locked python scripts/evaluate_ragas.py capture --dataset tests/fixtures/ragas_development.json --output artifacts/ragas/development.json
@@ -160,7 +186,7 @@ These commands contain secret names, not values. [Cloud Run secret configuration
 The standard Dockerfile builds from current source and prepared runtime data, downloads the checksum-verified embedding model during the build, and runs as a non-root user. Its allowlist excludes `.env`, local credentials, logs, and development environments. Runtime requires environment variables, without host mounts or embedding-model downloads.
 
 ```powershell
-$release = (git rev-parse --short HEAD).Trim()
+$release = (uv run --locked python scripts/release_identity.py --short).Trim()
 $image = "$region-docker.pkg.dev/$projectId/$repository/${service}:$release"
 docker build --platform linux/amd64 -t $image .
 gcloud auth configure-docker "$region-docker.pkg.dev" --project $projectId --quiet
@@ -190,7 +216,7 @@ Monitor Cloud Logging for errors, Cloud Monitoring for startup/memory, and provi
 
 ## Submission archive
 
-The assignment requires the public URL, source ZIP, architecture, evaluation, README, and a 200–300-word personal process log. [Submission checklist](docs/submission.md) maps each item to its file and remaining action. Rylan Wade has supplied a draft reflection for review; approval and committing the final text remain required.
+The assignment requires the public URL, source ZIP, architecture, evaluation, README, and a 200–300-word personal process log. [Submission checklist](docs/submission.md) maps each item to its file and remaining action. The working checkout has Rylan Wade's draft reflection for review. Archives contain only the committed process log; final approval and committing his text remain required.
 
 Commit final edits before exporting: the exporter reads `git archive HEAD`, so uncommitted changes are excluded.
 
@@ -198,4 +224,4 @@ Commit final edits before exporting: the exporter reads `git archive HEAD`, so u
 uv run --locked python scripts/export_submission.py
 ```
 
-This writes `artifacts/submission.zip` and `artifacts/submission.manifest.json`. It includes tracked source, documentation, `requirements.txt`, `.env.example`, and `PROCESS_LOG.md`; it excludes secrets, `AI_TRANSCRIPT.md`, caches, local artifacts, and generated runtime data. Setup rebuilds the data. `--with-runtime-data` is for local verification only. Submit the final ZIP and public URL through Brightspace; its deadline is listed there.
+This writes `artifacts/submission.zip` and `artifacts/submission.manifest.json`. It includes tracked source, documentation, `requirements.txt`, `.env.example`, and `PROCESS_LOG.md`; it also includes selected current originals, prepared texts/details, financial snapshots, active chunk text/metadata, and `SUBMISSION_REVISION.json`. It excludes secrets, `AI_TRANSCRIPT.md`, caches, old corpus runs, inactive indexes, local artifacts, and Chroma vectors. Rebuild the active index with the archive setup below. Submit the final ZIP and public URL through Brightspace; its deadline is listed there.

@@ -6,7 +6,7 @@ from scripts.export_submission import included
 
 
 @pytest.mark.parametrize("path", [".env", ".env.local", ".env.production", ".codex-tmp/x.json", "artifacts/ragas/judge.json", "AI_TRANSCRIPT.md",
-                                  "src/__pycache__/main.cpython-313.pyc", ".git/config", ".venv/lib/x.py", "chroma_index/chroma.sqlite3", "data/corpus/raw/a.html", "data/financials/manifest.json"])
+                                  "src/__pycache__/main.cpython-313.pyc", ".git/config", ".venv/lib/x.py", "chroma_index/chroma.sqlite3", "data/corpus/raw/a.html", "data/financials/manifest.json", ".codex/auth.json", ".config/gcloud/state.json", "credentials.json", ".cloud-run-url"])
 def test_secrets_local_state_and_generated_data_are_excluded(path):
     assert not included(path)
 

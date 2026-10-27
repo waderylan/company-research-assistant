@@ -18,6 +18,7 @@ from ragas.metrics.collections import AnswerRelevancy, ContextPrecision, Context
 from scripts.ragas_support import ADAPTER_VERSION, JUDGMENT_CONTEXT, CodexJudge, LocalJudgeEmbedding, capture_case, runtime_hashes
 from src.research_index import CONFIG, ResearchIndex
 from src.source_collection import ROOT, digest, now, write_json
+from scripts.release_identity import identity
 
 
 def dataset(path):
@@ -44,7 +45,8 @@ def verify_references(cases, index):
 
 
 def metadata():
-    return {"checked_at": now(), "git_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
+    revision = identity(ROOT)
+    return {"checked_at": now(), "git_commit": revision["git_revision"], "revision_source": revision["revision_source"],
             "runtime_hashes": runtime_hashes(), "adapter": ADAPTER_VERSION,
             "evaluator_hashes": {p.name: digest(p.read_bytes()) for p in (ROOT / "scripts/evaluate_ragas.py", ROOT / "scripts/ragas_support.py")},
             "versions": {name: importlib.metadata.version(name) for name in ("ragas", "langchain-community", "langchain-core", "chromadb", "onnxruntime", "pydantic")},

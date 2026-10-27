@@ -1,0 +1,18 @@
+{
+  "transport_retry_history": [
+    {
+      "id": "ragas_holdout_04",
+      "metric": "context_precision",
+      "previous": {
+        "value": null,
+        "status": "error",
+        "reason": "RuntimeError: Codex turn failed: {'message': 'Selected model is at capacity. Please try a different model.', 'codexErrorInfo': 'serverOverloaded', 'additionalDetails': None, 'misalignment': None}",
+        "seconds": 17.98
+      },
+      "initial_scores_sha256": "79290a2af1e1c9f696432674216da42d710f1865f81a567540c23282e1464b37",
+      "retried_at": "2026-10-27T06:44:57.479679+00:00"
+    }
+  ],
+  "policy": "Only unavailable precision retried; all available numeric scores preserved",
+  "final_value": 0.9666666666473333
+}
