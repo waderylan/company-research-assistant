@@ -35,7 +35,7 @@ Chroma holds 11,764 chunks from 46 verified documents, using local ONNX embeddin
 
 ## Cost estimate
 
-These token-based USD estimates come from October 24–25, 2026 runs, not invoices or guaranteed prices. [Evaluation](docs/evaluation.md#provider-comparison-and-per-query-cost-2026-10-24) records workloads and pricing assumptions.
+These token-based USD estimates come from October 24–25, 2026 runs, not invoices or guaranteed prices. [Recorded usage](docs/milestones/deployment/evidence/USAGE.md) preserves the cost basis; [evaluation](docs/evaluation.md#cost-per-query) gives per-query Cloud Run measurements.
 
 | Workload | Generation estimate per request | Additional retrieval cost |
 | --- | ---: | --- |

@@ -8,7 +8,7 @@ Owner: Rylan Wade. The [milestone index](../README.md) owns order and status. St
 - [evaluate_ragas.py](../../../scripts/evaluate_ragas.py) captures the real Research worker and runs the four pinned RAGAS collection metrics using local Codex judging and ONNX embeddings. Missing or invalid metrics remain unavailable rather than becoming zero. Explicit reference errata preserve original datasets/captures.
 - [report_ragas.py](../../../scripts/report_ragas.py) exports full-precision per-question scores, timings, usage, source identities and structured judge responses. [verify_ragas_report.py](../../../scripts/verify_ragas_report.py) replays arithmetic without model calls. Recorded metric inputs retain every model-visible context, including uncited retrievals and inspected metadata.
 - Explicit annual/interim/quarter scope filters improve retrieval before semantic ranking. Mixed-form requests and original/amended versions remain available; empty scope filters cannot fall back to the whole index. Company/year context remains visible to direct hosted routing.
-- [Evaluation](../../evaluation.md) owns measured values, paired changes, calibration, independent source/claim reviews, hosted costs, methodological corrections and remaining limits. [Dated evidence](evidence/RAGAS_2026-10-22.json) preserves the original cohort identities and source/code hashes.
+- [Evaluation](../../evaluation.md) reports RAGAS metrics, latency, query costs, provider comparisons, and reproduction. [Dated evidence](evidence/RAGAS_2026-10-22.json) preserves experimental details, cohort identities, and source/code hashes.
 
 ## Verification and reproduction
 
@@ -18,7 +18,7 @@ The fixed question set is now published. Further tuning on its held-out cases re
 
 ## Integrated evidence and limits
 
-- [Evaluation](../../evaluation.md#earlier-engineering-evidence) links checked arithmetic, agent handoffs, shared MCP, adversarial cases, failure recovery, and browser engineering checks with their original runtime identities.
+- [Full-application checks](../deployment/evidence/GRADING_READINESS.md) record checked arithmetic, agent handoffs, shared MCP, adversarial cases, failure recovery, and browser behavior with their measured runtime identities.
 - [M14](../deployment/README.md) records public startup, browser/source/artifact inspection, cancellation, concurrency, deployed static RAGAS, and operating-cost estimates.
 - Formal RAGAS covers the static Research worker only. No unified score for all five specialists, live-web factual accuracy, or semantic risk-label accuracy is claimed. Small cohorts and stochastic judging retain the limitations in evaluation.
-- [Submission](../../submission.md) tracks the unfinished personal process log, final packaging, and upload; these are not missing RAGAS measurements.
+- [Submission](../../submission.md) tracks required documents, final packaging, and upload.

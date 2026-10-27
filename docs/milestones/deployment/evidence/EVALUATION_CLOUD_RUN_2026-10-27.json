@@ -1,0 +1,2202 @@
+{
+  "date_utc": "2026-10-27T22:52:26.053260+00:00",
+  "serving_revision": "csci599-a2-00016-geq",
+  "traffic_percent": 100,
+  "image": "us-west1-docker.pkg.dev/csci-599-hw2/hw2/csci599-a2:91d9618a2994a2df2d1fe6a64162ce3b50727b09",
+  "method": {
+    "total": "Client wall time from POST through terminal stream completion",
+    "ttft": "Client time to first visible answer token",
+    "retrieval": "Client-observed SSE interval from initial_retrieval through its evidence event; includes augmentation/delivery, excludes adaptive tool lookups",
+    "llm": "Sum of reported provider_usage.request_seconds across planner, worker, repair and review API rounds; includes provider/network time",
+    "cold": "First request following logged natural idle shutdown; new instance and initialization confirmed in logs; no scaling/settings changes",
+    "warm": "Three immediate sequential repeats of the same amendment request"
+  },
+  "cases": [
+    {
+      "id": "cold_amendment",
+      "request": {
+        "question": "What does AMD's FY2025 10-K/A amendment correct? Use only the local filing corpus; do not browse.",
+        "companies": [
+          "AMD"
+        ],
+        "years": [
+          2025
+        ],
+        "generation_profile": "api"
+      },
+      "started_at": "2026-10-27T22:50:53.904892+00:00",
+      "total_seconds": 32.0839,
+      "answer_ttft_seconds": 29.4771,
+      "initial_retrieval_augmentation_seconds": 4.2056,
+      "llm_api_seconds": 10.598,
+      "generation_estimate_usd": "0.00902781",
+      "http_status": 200,
+      "completion": {
+        "status": "completed",
+        "verified_citations": true,
+        "provider_routes": [
+          {
+            "node": "provider_route",
+            "agent": "Request Planner",
+            "request_id": "fd08ac08593f4145aa5ac150f9382b55",
+            "activity_id": "plan",
+            "invocation_id": "2603bd96e6ae4ec68ccaad066fe40aec",
+            "round": 0,
+            "provider": "nebius",
+            "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+            "publisher": "DeepSeek",
+            "rule": "structured_plan",
+            "reason": "Capability: structured plans are faster on Nebius (measured 3.2 s against 55.8 s on Gemini); planning errors cascade to every worker; Understand every requested output and check original-request coverage",
+            "context_limit": 1024000,
+            "policy": "m11-v3",
+            "task_context": {
+              "request_id": "fd08ac08593f4145aa5ac150f9382b55",
+              "activity_id": "plan",
+              "phase": "planner",
+              "companies": 1,
+              "years": 1,
+              "output": "",
+              "evidence_kinds": [],
+              "source_conflict": true
+            },
+            "input_token_bound": 16040,
+            "max_output_tokens": 16384,
+            "maximum_cost_usd": "0.00683312",
+            "queue_seconds": 0.001
+          },
+          {
+            "node": "provider_route",
+            "agent": "Filings Research",
+            "request_id": "fd08ac08593f4145aa5ac150f9382b55",
+            "activity_id": "worker-1",
+            "invocation_id": "76924b1acb0649c3ba3724368f726f6c",
+            "round": 0,
+            "provider": "nebius",
+            "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+            "publisher": "DeepSeek",
+            "rule": "complex_evidence",
+            "reason": "Capability: comparison, mixed evidence, tool orchestration, risk alignment or large context; Historical filing research using local evidence",
+            "context_limit": 1024000,
+            "policy": "m11-v3",
+            "task_context": {
+              "request_id": "fd08ac08593f4145aa5ac150f9382b55",
+              "activity_id": "worker-1",
+              "phase": "worker",
+              "companies": 1,
+              "years": 1,
+              "output": "filing_explanation",
+              "evidence_kinds": [],
+              "source_conflict": true
+            },
+            "input_token_bound": 32382,
+            "max_output_tokens": 32768,
+            "maximum_cost_usd": "0.01370852",
+            "queue_seconds": 0.001
+          },
+          {
+            "node": "provider_route",
+            "agent": "Filings Research",
+            "request_id": "fd08ac08593f4145aa5ac150f9382b55",
+            "activity_id": "worker-1",
+            "invocation_id": "76924b1acb0649c3ba3724368f726f6c",
+            "round": 1,
+            "provider": "nebius",
+            "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+            "publisher": "DeepSeek",
+            "rule": "complex_evidence",
+            "reason": "Capability: comparison, mixed evidence, tool orchestration, risk alignment or large context; Historical filing research using local evidence",
+            "context_limit": 1024000,
+            "policy": "m11-v3",
+            "task_context": {
+              "request_id": "fd08ac08593f4145aa5ac150f9382b55",
+              "activity_id": "worker-1",
+              "phase": "worker",
+              "companies": 1,
+              "years": 1,
+              "output": "filing_explanation",
+              "evidence_kinds": [],
+              "source_conflict": true
+            },
+            "input_token_bound": 45029,
+            "max_output_tokens": 32768,
+            "maximum_cost_usd": "0.01547910",
+            "queue_seconds": 0.001
+          },
+          {
+            "node": "provider_route",
+            "agent": "Filings Research",
+            "request_id": "fd08ac08593f4145aa5ac150f9382b55",
+            "activity_id": "worker-1",
+            "invocation_id": "76924b1acb0649c3ba3724368f726f6c",
+            "round": 2,
+            "provider": "nebius",
+            "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+            "publisher": "DeepSeek",
+            "rule": "complex_evidence",
+            "reason": "Capability: comparison, mixed evidence, tool orchestration, risk alignment or large context; Historical filing research using local evidence",
+            "context_limit": 1024000,
+            "policy": "m11-v3",
+            "task_context": {
+              "request_id": "fd08ac08593f4145aa5ac150f9382b55",
+              "activity_id": "worker-1",
+              "phase": "worker",
+              "companies": 1,
+              "years": 1,
+              "output": "filing_explanation",
+              "evidence_kinds": [],
+              "source_conflict": true
+            },
+            "input_token_bound": 44327,
+            "max_output_tokens": 32768,
+            "maximum_cost_usd": "0.01538082",
+            "queue_seconds": 0.001
+          },
+          {
+            "node": "provider_route",
+            "agent": "Answer Reviewer",
+            "request_id": "fd08ac08593f4145aa5ac150f9382b55",
+            "activity_id": "review",
+            "invocation_id": "bca12b2174c649329daecdf21ea89be9",
+            "round": 0,
+            "provider": "gemini",
+            "model": "gemini-3.8-flash",
+            "publisher": "Google",
+            "rule": "independent_review",
+            "reason": "Independent verification by a second provider; small review input (at most 15,000 tokens) keeps Gemini cost bounded; Understand every requested output and check original-request coverage",
+            "context_limit": 1048576,
+            "policy": "m11-v3",
+            "task_context": {
+              "request_id": "fd08ac08593f4145aa5ac150f9382b55",
+              "activity_id": "review",
+              "phase": "reviewer",
+              "companies": 1,
+              "years": 1,
+              "output": "",
+              "evidence_kinds": [
+                "S"
+              ],
+              "source_conflict": true
+            },
+            "input_token_bound": 21695,
+            "max_output_tokens": 8192,
+            "maximum_cost_usd": "0.04699125",
+            "queue_seconds": 0.001
+          }
+        ],
+        "request_id": "fd08ac08593f4145aa5ac150f9382b55",
+        "coverage_checked": true
+      },
+      "answer": "AMD's Form 10-K/A for fiscal year ended December 27, 2025, filed as document amd-0000002488-26-000021, amends the original Form 10-K (amd-0000002488-26-000018) solely to correct an inadvertent error in the presentation of certain numerical disclosures in Management's Discussion and Analysis of Financial Condition and Results of Operations (MD&A) [S8].\n\nAfter filing the original 10-K on February 4, 2026, AMD identified that the year-over-year changes in average selling price (ASP) and unit shipment figures within the Client revenue disclosure were inadvertently transposed, resulting in an incorrect depiction of those year-over-year changes [S8]. The correct presentation states: \"Client net revenue of $10.6 billion in 2025 increased by 51%, compared to net revenue of $7.1 billion in 2024, primarily driven by a 15% increase in unit shipments of processors and a 31% increase in average selling price of processors, reflecting strong demand for AMD desktop and mobile Ryzen processors\" [S8]. The corrected MD&A disclosure is included in Part II of the amendment [S1].\n\nThe amendment does not amend, update, or change any other items or disclosures contained in the original filing [S1]. It does not reflect or purport to reflect any information or events occurring after the date of the original filing, nor does it modify or update disclosures affected by subsequent events [S1]. The amendment should be read in conjunction with the original filing and AMD's other filings made with the SEC subsequent to the original filing [S1]. The cover page check boxes confirm the amendment is not flagged as reflecting a correction of an error to previously issued financial statements or a restatement requiring recovery analysis [S7].",
+      "sources": [
+        {
+          "source_id": "S1",
+          "chunk_id": "026933755674163a77382565d16d0149c6523b36e682560a5ffa521a1a91a4eb",
+          "text": "7.1 billion in 2024, primarily driven by a 15% increase in unit shipments of processors and a 31% increase in average selling price of processors, reflecting strong demand for AMD desktop and mobile Ryzen processors.\u201d The corrected MD&A disclosure is included in Part II of this Amendment.\nExcept as described above, this Amendment does not amend, update or change any other items or disclosures contained in the Original Filing. This Amendment does not reflect or purport to reflect any information or events occurring after the date of the Original Filing nor does it modify or update the disclosures contained in the Original Filing that may be affected by subsequent events. Accordingly, this Amendment should be read in conjunction with the Original Filing and the Company\u2019s other filings made with the SEC subsequent to the filing of the Original Filing.\nPART II",
+          "end": 6974,
+          "text_sha256": "f0225112341cafc712f1f52d1e811e70393f816bffb56c9a528bcb820138dd53",
+          "document_id": "amd-0000002488-26-000021",
+          "page": 0,
+          "period_end": "2025-12-27",
+          "start": 6106,
+          "version": "amendment",
+          "fiscal_year": 2025,
+          "company": "AMD",
+          "section": "other",
+          "kind": "filing",
+          "form": "10-K/A",
+          "canonical_url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000021/amd-20251227.htm",
+          "distance": 0.4122171401977539,
+          "amends_document_id": "amd-0000002488-26-000018",
+          "fiscal_start": "2024-12-29",
+          "fiscal_end": "2025-12-27",
+          "inspection_url": "/api/sources/026933755674163a77382565d16d0149c6523b36e682560a5ffa521a1a91a4eb"
+        },
+        {
+          "source_id": "S7",
+          "chunk_id": "6a708847f7c2e66086164b742f6c3ffb9a2995321b0ae93058c960b805c05666",
+          "text": "\u2610 | Smaller reporting company | \u2610 | Emerging growth company | \u2610\nIf an emerging growth company, indicate by check mark if the registrant has elected not to use the extended transition period for complying with any new or revised financial accounting standards provided pursuant to Section 13(a) of the Exchange Act. \u2610\nIndicate by check mark whether the registrant has filed a report on and attestation to its management\u2019s assessment of the effectiveness of its internal control over financial reporting under Section 404(b) of the Sarbanes-Oxley Act (15 U.S.C.7262(b)) by the registered public accounting firm that prepared or issued its audit report. \u2611\nIf securities are registered pursuant to Section 12(b) of the Act, indicate by check mark whether the financial statements of the registrant included in the filing reflect the correction of an error to previously issued financial statements. \u2610\nIndicate by check mark whether any of those error corrections are restatements that required a recovery analysis of incentive-based compensation received by any of the registrant\u2019s",
+          "section": "other",
+          "end": 3958,
+          "page": 0,
+          "fiscal_year": 2025,
+          "form": "10-K/A",
+          "start": 2881,
+          "version": "amendment",
+          "text_sha256": "f0225112341cafc712f1f52d1e811e70393f816bffb56c9a528bcb820138dd53",
+          "kind": "filing",
+          "period_end": "2025-12-27",
+          "canonical_url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000021/amd-20251227.htm",
+          "company": "AMD",
+          "document_id": "amd-0000002488-26-000021",
+          "distance": 0.6138501167297363,
+          "amends_document_id": "amd-0000002488-26-000018",
+          "fiscal_start": "2024-12-29",
+          "fiscal_end": "2025-12-27",
+          "inspection_url": "/api/sources/6a708847f7c2e66086164b742f6c3ffb9a2995321b0ae93058c960b805c05666"
+        },
+        {
+          "source_id": "S8",
+          "chunk_id": "e01380d73522ded6c0e8fceba2f543e21718eb271f8bf8177d5d0c76c3b8e7ad",
+          "text": "to its Annual Report on Form 10-K for the fiscal year ended December 27, 2025, previously filed with the Securities and Exchange Commission (\u201cSEC\u201d) on February 4, 2026 (the \u201cOriginal Filing\u201d), solely for the purpose of correcting an inadvertent error in the presentation of certain numerical disclosures in the Management\u2019s Discussion and Analysis of Financial Condition and Results of Operations (\u201cMD&A\u201d). After filing the Original Filing, the Company identified that the year-over-year changes in average selling price (\u201cASP\u201d) and unit shipment figures within the Client revenue disclosure were inadvertently transposed, resulting in an incorrect depiction of the year\u2011over\u2011year changes in ASP and unit shipments. The correct presentation is \u201cClient net revenue of $10.6 billion in 2025 increased by 51%, compared to net revenue of $7.1 billion in 2024, primarily driven by a 15% increase in unit shipments of processors and a 31% increase in average selling price of processors, reflecting strong demand for AMD desktop and",
+          "period_end": "2025-12-27",
+          "end": 6297,
+          "canonical_url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000021/amd-20251227.htm",
+          "version": "amendment",
+          "kind": "filing",
+          "text_sha256": "f0225112341cafc712f1f52d1e811e70393f816bffb56c9a528bcb820138dd53",
+          "form": "10-K/A",
+          "page": 0,
+          "section": "other",
+          "start": 5271,
+          "document_id": "amd-0000002488-26-000021",
+          "company": "AMD",
+          "fiscal_year": 2025,
+          "distance": 0.5051231980323792,
+          "amends_document_id": "amd-0000002488-26-000018",
+          "fiscal_start": "2024-12-29",
+          "fiscal_end": "2025-12-27",
+          "inspection_url": "/api/sources/e01380d73522ded6c0e8fceba2f543e21718eb271f8bf8177d5d0c76c3b8e7ad"
+        }
+      ],
+      "provider_usage": [
+        {
+          "node": "provider_usage",
+          "agent": "Request Planner",
+          "activity_id": "plan",
+          "invocation_id": "2603bd96e6ae4ec68ccaad066fe40aec",
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "round": 0,
+          "usage": {
+            "prompt_tokens": 3261,
+            "total_tokens": 3525,
+            "completion_tokens": 264,
+            "completion_tokens_details": {
+              "reasoning_tokens": 101
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 3261,
+            "reasoning_tokens": 101
+          },
+          "cost_usd": "0.00053046",
+          "cost_basis": "token estimate",
+          "request_seconds": 2.337,
+          "answer_ttft_seconds": null,
+          "total_seconds": 2.591
+        },
+        {
+          "node": "provider_usage",
+          "agent": "Filings Research",
+          "activity_id": "worker-1",
+          "invocation_id": "76924b1acb0649c3ba3724368f726f6c",
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "round": 0,
+          "usage": {
+            "prompt_tokens": 8628,
+            "total_tokens": 8897,
+            "completion_tokens": 269,
+            "completion_tokens_details": {
+              "reasoning_tokens": 163
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 8628,
+            "reasoning_tokens": 163
+          },
+          "cost_usd": "0.00128324",
+          "cost_basis": "token estimate",
+          "request_seconds": 2.084,
+          "answer_ttft_seconds": null,
+          "total_seconds": 2.096
+        },
+        {
+          "node": "provider_usage",
+          "agent": "Filings Research",
+          "activity_id": "worker-1",
+          "invocation_id": "76924b1acb0649c3ba3724368f726f6c",
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "round": 1,
+          "usage": {
+            "prompt_tokens": 12133,
+            "total_tokens": 12300,
+            "completion_tokens": 167,
+            "completion_tokens_details": {
+              "reasoning_tokens": 106
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 8448
+            },
+            "prompt_cache_hit_tokens": 8448,
+            "prompt_cache_miss_tokens": 3685,
+            "reasoning_tokens": 106
+          },
+          "cost_usd": "0.00174538",
+          "cost_basis": "token estimate",
+          "request_seconds": 1.826,
+          "answer_ttft_seconds": null,
+          "total_seconds": 4.137
+        },
+        {
+          "node": "provider_usage",
+          "agent": "Filings Research",
+          "activity_id": "worker-1",
+          "invocation_id": "76924b1acb0649c3ba3724368f726f6c",
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "round": 2,
+          "usage": {
+            "prompt_tokens": 11684,
+            "total_tokens": 12058,
+            "completion_tokens": 374,
+            "completion_tokens_details": {
+              "reasoning_tokens": 1
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 1024
+            },
+            "prompt_cache_hit_tokens": 1024,
+            "prompt_cache_miss_tokens": 10660,
+            "reasoning_tokens": 1
+          },
+          "cost_usd": "0.00174048",
+          "cost_basis": "token estimate",
+          "request_seconds": 2.598,
+          "answer_ttft_seconds": 5.97,
+          "total_seconds": 6.737
+        },
+        {
+          "node": "provider_usage",
+          "agent": "Answer Reviewer",
+          "activity_id": "review",
+          "invocation_id": "bca12b2174c649329daecdf21ea89be9",
+          "provider": "gemini",
+          "model": "gemini-3.8-flash",
+          "round": 0,
+          "usage": {
+            "completion_tokens": 57,
+            "prompt_tokens": 4686,
+            "total_tokens": 4743
+          },
+          "cost_usd": "0.00372825",
+          "cost_basis": "token estimate",
+          "request_seconds": 1.753,
+          "answer_ttft_seconds": null,
+          "total_seconds": 1.766
+        }
+      ],
+      "provider_failures": [],
+      "live_mcp_calls": 0
+    },
+    {
+      "id": "warm_amendment_1",
+      "request": {
+        "question": "What does AMD's FY2025 10-K/A amendment correct? Use only the local filing corpus; do not browse.",
+        "companies": [
+          "AMD"
+        ],
+        "years": [
+          2025
+        ],
+        "generation_profile": "api"
+      },
+      "started_at": "2026-10-27T22:51:25.991133+00:00",
+      "total_seconds": 10.9808,
+      "answer_ttft_seconds": 8.1168,
+      "initial_retrieval_augmentation_seconds": 1.9238,
+      "llm_api_seconds": 8.827,
+      "generation_estimate_usd": "0.00769676",
+      "http_status": 200,
+      "completion": {
+        "status": "completed",
+        "verified_citations": true,
+        "provider_routes": [
+          {
+            "node": "provider_route",
+            "agent": "Request Planner",
+            "request_id": "ec9265396dbb4db5af82cf06f5a38bdf",
+            "activity_id": "plan",
+            "invocation_id": "6f3b0900a7c14f219512092657ef807b",
+            "round": 0,
+            "provider": "nebius",
+            "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+            "publisher": "DeepSeek",
+            "rule": "structured_plan",
+            "reason": "Capability: structured plans are faster on Nebius (measured 3.2 s against 55.8 s on Gemini); planning errors cascade to every worker; Understand every requested output and check original-request coverage",
+            "context_limit": 1024000,
+            "policy": "m11-v3",
+            "task_context": {
+              "request_id": "ec9265396dbb4db5af82cf06f5a38bdf",
+              "activity_id": "plan",
+              "phase": "planner",
+              "companies": 1,
+              "years": 1,
+              "output": "",
+              "evidence_kinds": [],
+              "source_conflict": true
+            },
+            "input_token_bound": 16040,
+            "max_output_tokens": 16384,
+            "maximum_cost_usd": "0.00683312",
+            "queue_seconds": 0.001
+          },
+          {
+            "node": "provider_route",
+            "agent": "Filings Research",
+            "request_id": "ec9265396dbb4db5af82cf06f5a38bdf",
+            "activity_id": "worker-1",
+            "invocation_id": "3df2853a30f741bc917731bd25ad89a3",
+            "round": 0,
+            "provider": "nebius",
+            "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+            "publisher": "DeepSeek",
+            "rule": "complex_evidence",
+            "reason": "Capability: comparison, mixed evidence, tool orchestration, risk alignment or large context; Historical filing research using local evidence",
+            "context_limit": 1024000,
+            "policy": "m11-v3",
+            "task_context": {
+              "request_id": "ec9265396dbb4db5af82cf06f5a38bdf",
+              "activity_id": "worker-1",
+              "phase": "worker",
+              "companies": 1,
+              "years": 1,
+              "output": "filing_explanation",
+              "evidence_kinds": [],
+              "source_conflict": true
+            },
+            "input_token_bound": 32357,
+            "max_output_tokens": 32768,
+            "maximum_cost_usd": "0.01370502",
+            "queue_seconds": 0.001
+          },
+          {
+            "node": "provider_route",
+            "agent": "Filings Research",
+            "request_id": "ec9265396dbb4db5af82cf06f5a38bdf",
+            "activity_id": "worker-1",
+            "invocation_id": "3df2853a30f741bc917731bd25ad89a3",
+            "round": 1,
+            "provider": "nebius",
+            "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+            "publisher": "DeepSeek",
+            "rule": "complex_evidence",
+            "reason": "Capability: comparison, mixed evidence, tool orchestration, risk alignment or large context; Historical filing research using local evidence",
+            "context_limit": 1024000,
+            "policy": "m11-v3",
+            "task_context": {
+              "request_id": "ec9265396dbb4db5af82cf06f5a38bdf",
+              "activity_id": "worker-1",
+              "phase": "worker",
+              "companies": 1,
+              "years": 1,
+              "output": "filing_explanation",
+              "evidence_kinds": [],
+              "source_conflict": true
+            },
+            "input_token_bound": 36656,
+            "max_output_tokens": 32768,
+            "maximum_cost_usd": "0.01430688",
+            "queue_seconds": 0.001
+          },
+          {
+            "node": "provider_route",
+            "agent": "Filings Research",
+            "request_id": "ec9265396dbb4db5af82cf06f5a38bdf",
+            "activity_id": "worker-1",
+            "invocation_id": "3df2853a30f741bc917731bd25ad89a3",
+            "round": 2,
+            "provider": "nebius",
+            "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+            "publisher": "DeepSeek",
+            "rule": "complex_evidence",
+            "reason": "Capability: comparison, mixed evidence, tool orchestration, risk alignment or large context; Historical filing research using local evidence",
+            "context_limit": 1024000,
+            "policy": "m11-v3",
+            "task_context": {
+              "request_id": "ec9265396dbb4db5af82cf06f5a38bdf",
+              "activity_id": "worker-1",
+              "phase": "worker",
+              "companies": 1,
+              "years": 1,
+              "output": "filing_explanation",
+              "evidence_kinds": [],
+              "source_conflict": true
+            },
+            "input_token_bound": 35903,
+            "max_output_tokens": 32768,
+            "maximum_cost_usd": "0.01420146",
+            "queue_seconds": 0.001
+          },
+          {
+            "node": "provider_route",
+            "agent": "Answer Reviewer",
+            "request_id": "ec9265396dbb4db5af82cf06f5a38bdf",
+            "activity_id": "review",
+            "invocation_id": "a36552833b394042ac2923e3c2e0c8d0",
+            "round": 0,
+            "provider": "gemini",
+            "model": "gemini-3.8-flash",
+            "publisher": "Google",
+            "rule": "independent_review",
+            "reason": "Independent verification by a second provider; small review input (at most 15,000 tokens) keeps Gemini cost bounded; Understand every requested output and check original-request coverage",
+            "context_limit": 1048576,
+            "policy": "m11-v3",
+            "task_context": {
+              "request_id": "ec9265396dbb4db5af82cf06f5a38bdf",
+              "activity_id": "review",
+              "phase": "reviewer",
+              "companies": 1,
+              "years": 1,
+              "output": "",
+              "evidence_kinds": [
+                "S"
+              ],
+              "source_conflict": true
+            },
+            "input_token_bound": 18909,
+            "max_output_tokens": 8192,
+            "maximum_cost_usd": "0.04490175",
+            "queue_seconds": 0.001
+          }
+        ],
+        "request_id": "ec9265396dbb4db5af82cf06f5a38bdf",
+        "coverage_checked": true
+      },
+      "answer": "AMD's FY2025 Form 10-K/A (amendment) corrects a specific error in the Management's Discussion and Analysis (MD&A) section of the original Form 10-K for the fiscal year ended December 27, 2025 [S1]. The original filing had inadvertently transposed the year-over-year changes in average selling price (ASP) and unit shipment figures within the Client revenue disclosure [S1].\n\nThe corrected disclosure reads: \"Client net revenue of $10.6 billion in 2025 increased by 51%, compared to net revenue of $7.1 billion in 2024, primarily driven by a 15% increase in unit shipments of processors and a 31% increase in average selling price of processors, reflecting strong demand for AMD desktop and mobile Ryzen processors\" [S1]. The corrected MD&A is included in Part II of the amendment [S1].\n\nPer the amendment's explicit statement, it does not amend, update, or change any other items or disclosures in the original filing, and it does not reflect events occurring after the original filing date [S1]. The amendment should be read in conjunction with the original 10-K and AMD's subsequent SEC filings [S1]. The amendment corresponds to original document amd-0000002488-26-000018 [S1][S4].",
+      "sources": [
+        {
+          "source_id": "S1",
+          "chunk_id": "026933755674163a77382565d16d0149c6523b36e682560a5ffa521a1a91a4eb",
+          "text": "7.1 billion in 2024, primarily driven by a 15% increase in unit shipments of processors and a 31% increase in average selling price of processors, reflecting strong demand for AMD desktop and mobile Ryzen processors.\u201d The corrected MD&A disclosure is included in Part II of this Amendment.\nExcept as described above, this Amendment does not amend, update or change any other items or disclosures contained in the Original Filing. This Amendment does not reflect or purport to reflect any information or events occurring after the date of the Original Filing nor does it modify or update the disclosures contained in the Original Filing that may be affected by subsequent events. Accordingly, this Amendment should be read in conjunction with the Original Filing and the Company\u2019s other filings made with the SEC subsequent to the filing of the Original Filing.\nPART II",
+          "start": 6106,
+          "end": 6974,
+          "form": "10-K/A",
+          "fiscal_year": 2025,
+          "page": 0,
+          "section": "other",
+          "document_id": "amd-0000002488-26-000021",
+          "kind": "filing",
+          "company": "AMD",
+          "period_end": "2025-12-27",
+          "text_sha256": "f0225112341cafc712f1f52d1e811e70393f816bffb56c9a528bcb820138dd53",
+          "version": "amendment",
+          "canonical_url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000021/amd-20251227.htm",
+          "distance": 0.3826409578323364,
+          "amends_document_id": "amd-0000002488-26-000018",
+          "fiscal_start": "2024-12-29",
+          "fiscal_end": "2025-12-27",
+          "inspection_url": "/api/sources/026933755674163a77382565d16d0149c6523b36e682560a5ffa521a1a91a4eb"
+        },
+        {
+          "source_id": "S4",
+          "chunk_id": "e95472515b2207eba08b61d200b5082a33affe7033e924e6ad66e9173c737ecf",
+          "text": "for Executive and Senior Vice Presidents Amended and Restated Effective August 19, 2025, , filed as Exhibit 10.75 to AMD\u2019s Annual Report on Form 10-K for the fiscal year ended December 27, 2025, is hereby incorporated by reference. |\n| | | |\n| | | | | | | | | | | | | |\n| 19.1 | | | Advanced Micro Devices, Inc. Stock Trading Policy, filed as Exhibit 19.1 to AMD\u2019s Annual Report on Form 10-K for the fiscal year ended December 27, 2025, is hereby incorporated by reference. |\n| | | |\n| 21 | | | List of AMD subsidiaries, filed as Exhibit 21 to AMD\u2019s Annual Report on Form 10-K for the fiscal year ended December 27, 2025, is hereby incorporated by reference. |\n| | | |\n| 23 | | | Consent of Independent Registered Public Accounting Firm, filed as Exhibit 23 to AMD\u2019s Annual Report on Form 10-K for the fiscal year ended December 27, 2025",
+          "start": 70412,
+          "company": "AMD",
+          "version": "amendment",
+          "page": 0,
+          "document_id": "amd-0000002488-26-000021",
+          "fiscal_year": 2025,
+          "period_end": "2025-12-27",
+          "form": "10-K/A",
+          "section": "other",
+          "text_sha256": "f0225112341cafc712f1f52d1e811e70393f816bffb56c9a528bcb820138dd53",
+          "kind": "filing",
+          "end": 71249,
+          "canonical_url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000021/amd-20251227.htm",
+          "distance": 0.44238609075546265,
+          "amends_document_id": "amd-0000002488-26-000018",
+          "fiscal_start": "2024-12-29",
+          "fiscal_end": "2025-12-27",
+          "inspection_url": "/api/sources/e95472515b2207eba08b61d200b5082a33affe7033e924e6ad66e9173c737ecf"
+        }
+      ],
+      "provider_usage": [
+        {
+          "node": "provider_usage",
+          "agent": "Request Planner",
+          "activity_id": "plan",
+          "invocation_id": "6f3b0900a7c14f219512092657ef807b",
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "round": 0,
+          "usage": {
+            "prompt_tokens": 3261,
+            "total_tokens": 3529,
+            "completion_tokens": 268,
+            "completion_tokens_details": {
+              "reasoning_tokens": 65
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 3072
+            },
+            "prompt_cache_hit_tokens": 3072,
+            "prompt_cache_miss_tokens": 189,
+            "reasoning_tokens": 65
+          },
+          "cost_usd": "0.00053158",
+          "cost_basis": "token estimate",
+          "request_seconds": 1.74,
+          "answer_ttft_seconds": null,
+          "total_seconds": 1.753
+        },
+        {
+          "node": "provider_usage",
+          "agent": "Filings Research",
+          "activity_id": "worker-1",
+          "invocation_id": "3df2853a30f741bc917731bd25ad89a3",
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "round": 0,
+          "usage": {
+            "prompt_tokens": 8623,
+            "total_tokens": 8731,
+            "completion_tokens": 108,
+            "completion_tokens_details": {
+              "reasoning_tokens": 60
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 1792
+            },
+            "prompt_cache_hit_tokens": 1792,
+            "prompt_cache_miss_tokens": 6831,
+            "reasoning_tokens": 60
+          },
+          "cost_usd": "0.00123746",
+          "cost_basis": "token estimate",
+          "request_seconds": 1.63,
+          "answer_ttft_seconds": null,
+          "total_seconds": 1.64
+        },
+        {
+          "node": "provider_usage",
+          "agent": "Filings Research",
+          "activity_id": "worker-1",
+          "invocation_id": "3df2853a30f741bc917731bd25ad89a3",
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "round": 1,
+          "usage": {
+            "prompt_tokens": 9643,
+            "total_tokens": 9746,
+            "completion_tokens": 103,
+            "completion_tokens_details": {
+              "reasoning_tokens": 42
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 8448
+            },
+            "prompt_cache_hit_tokens": 8448,
+            "prompt_cache_miss_tokens": 1195,
+            "reasoning_tokens": 42
+          },
+          "cost_usd": "0.00137886",
+          "cost_basis": "token estimate",
+          "request_seconds": 1.453,
+          "answer_ttft_seconds": null,
+          "total_seconds": 3.103
+        },
+        {
+          "node": "provider_usage",
+          "agent": "Filings Research",
+          "activity_id": "worker-1",
+          "invocation_id": "3df2853a30f741bc917731bd25ad89a3",
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "round": 2,
+          "usage": {
+            "prompt_tokens": 9174,
+            "total_tokens": 9449,
+            "completion_tokens": 275,
+            "completion_tokens_details": {
+              "reasoning_tokens": 1
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 1024
+            },
+            "prompt_cache_hit_tokens": 1024,
+            "prompt_cache_miss_tokens": 8150,
+            "reasoning_tokens": 1
+          },
+          "cost_usd": "0.00136136",
+          "cost_basis": "token estimate",
+          "request_seconds": 1.769,
+          "answer_ttft_seconds": 4.286,
+          "total_seconds": 4.875
+        },
+        {
+          "node": "provider_usage",
+          "agent": "Answer Reviewer",
+          "activity_id": "review",
+          "invocation_id": "a36552833b394042ac2923e3c2e0c8d0",
+          "provider": "gemini",
+          "model": "gemini-3.8-flash",
+          "round": 0,
+          "usage": {
+            "completion_tokens": 52,
+            "prompt_tokens": 3990,
+            "total_tokens": 4042
+          },
+          "cost_usd": "0.00318750",
+          "cost_basis": "token estimate",
+          "request_seconds": 2.235,
+          "answer_ttft_seconds": null,
+          "total_seconds": 2.248
+        }
+      ],
+      "provider_failures": [],
+      "live_mcp_calls": 0
+    },
+    {
+      "id": "warm_amendment_2",
+      "request": {
+        "question": "What does AMD's FY2025 10-K/A amendment correct? Use only the local filing corpus; do not browse.",
+        "companies": [
+          "AMD"
+        ],
+        "years": [
+          2025
+        ],
+        "generation_profile": "api"
+      },
+      "started_at": "2026-10-27T22:51:36.973968+00:00",
+      "total_seconds": 15.6387,
+      "answer_ttft_seconds": 12.4085,
+      "initial_retrieval_augmentation_seconds": 1.781,
+      "llm_api_seconds": 12.996,
+      "generation_estimate_usd": "0.01622311",
+      "http_status": 200,
+      "completion": {
+        "status": "completed",
+        "verified_citations": true,
+        "provider_routes": [
+          {
+            "node": "provider_route",
+            "agent": "Request Planner",
+            "request_id": "a0acfc1ea5a84589a53eec8cc3245558",
+            "activity_id": "plan",
+            "invocation_id": "b8a883abd9764ab4af44d7ca0be45e40",
+            "round": 0,
+            "provider": "nebius",
+            "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+            "publisher": "DeepSeek",
+            "rule": "structured_plan",
+            "reason": "Capability: structured plans are faster on Nebius (measured 3.2 s against 55.8 s on Gemini); planning errors cascade to every worker; Understand every requested output and check original-request coverage",
+            "context_limit": 1024000,
+            "policy": "m11-v3",
+            "task_context": {
+              "request_id": "a0acfc1ea5a84589a53eec8cc3245558",
+              "activity_id": "plan",
+              "phase": "planner",
+              "companies": 1,
+              "years": 1,
+              "output": "",
+              "evidence_kinds": [],
+              "source_conflict": true
+            },
+            "input_token_bound": 16040,
+            "max_output_tokens": 16384,
+            "maximum_cost_usd": "0.00683312",
+            "queue_seconds": 0.001
+          },
+          {
+            "node": "provider_route",
+            "agent": "Filings Research",
+            "request_id": "a0acfc1ea5a84589a53eec8cc3245558",
+            "activity_id": "worker-1",
+            "invocation_id": "9082bb9b7ccc483294bf774c7a64df1b",
+            "round": 0,
+            "provider": "nebius",
+            "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+            "publisher": "DeepSeek",
+            "rule": "complex_evidence",
+            "reason": "Capability: comparison, mixed evidence, tool orchestration, risk alignment or large context; Historical filing research using local evidence",
+            "context_limit": 1024000,
+            "policy": "m11-v3",
+            "task_context": {
+              "request_id": "a0acfc1ea5a84589a53eec8cc3245558",
+              "activity_id": "worker-1",
+              "phase": "worker",
+              "companies": 1,
+              "years": 1,
+              "output": "filing_explanation",
+              "evidence_kinds": [],
+              "source_conflict": true
+            },
+            "input_token_bound": 33165,
+            "max_output_tokens": 32768,
+            "maximum_cost_usd": "0.01381814",
+            "queue_seconds": 0.001
+          },
+          {
+            "node": "provider_route",
+            "agent": "Filings Research",
+            "request_id": "a0acfc1ea5a84589a53eec8cc3245558",
+            "activity_id": "worker-1",
+            "invocation_id": "9082bb9b7ccc483294bf774c7a64df1b",
+            "round": 1,
+            "provider": "nebius",
+            "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+            "publisher": "DeepSeek",
+            "rule": "complex_evidence",
+            "reason": "Capability: comparison, mixed evidence, tool orchestration, risk alignment or large context; Historical filing research using local evidence",
+            "context_limit": 1024000,
+            "policy": "m11-v3",
+            "task_context": {
+              "request_id": "a0acfc1ea5a84589a53eec8cc3245558",
+              "activity_id": "worker-1",
+              "phase": "worker",
+              "companies": 1,
+              "years": 1,
+              "output": "filing_explanation",
+              "evidence_kinds": [],
+              "source_conflict": true
+            },
+            "input_token_bound": 44403,
+            "max_output_tokens": 32768,
+            "maximum_cost_usd": "0.01539146",
+            "queue_seconds": 0.001
+          },
+          {
+            "node": "provider_route",
+            "agent": "Filings Research",
+            "request_id": "a0acfc1ea5a84589a53eec8cc3245558",
+            "activity_id": "worker-1",
+            "invocation_id": "9082bb9b7ccc483294bf774c7a64df1b",
+            "round": 2,
+            "provider": "nebius",
+            "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+            "publisher": "DeepSeek",
+            "rule": "complex_evidence",
+            "reason": "Capability: comparison, mixed evidence, tool orchestration, risk alignment or large context; Historical filing research using local evidence",
+            "context_limit": 1024000,
+            "policy": "m11-v3",
+            "task_context": {
+              "request_id": "a0acfc1ea5a84589a53eec8cc3245558",
+              "activity_id": "worker-1",
+              "phase": "worker",
+              "companies": 1,
+              "years": 1,
+              "output": "filing_explanation",
+              "evidence_kinds": [],
+              "source_conflict": true
+            },
+            "input_token_bound": 56254,
+            "max_output_tokens": 32768,
+            "maximum_cost_usd": "0.01705060",
+            "queue_seconds": 0.001
+          },
+          {
+            "node": "provider_route",
+            "agent": "Filings Research",
+            "request_id": "a0acfc1ea5a84589a53eec8cc3245558",
+            "activity_id": "worker-1",
+            "invocation_id": "9082bb9b7ccc483294bf774c7a64df1b",
+            "round": 3,
+            "provider": "nebius",
+            "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+            "publisher": "DeepSeek",
+            "rule": "complex_evidence",
+            "reason": "Capability: comparison, mixed evidence, tool orchestration, risk alignment or large context; Historical filing research using local evidence",
+            "context_limit": 1024000,
+            "policy": "m11-v3",
+            "task_context": {
+              "request_id": "a0acfc1ea5a84589a53eec8cc3245558",
+              "activity_id": "worker-1",
+              "phase": "worker",
+              "companies": 1,
+              "years": 1,
+              "output": "filing_explanation",
+              "evidence_kinds": [],
+              "source_conflict": true
+            },
+            "input_token_bound": 55598,
+            "max_output_tokens": 32768,
+            "maximum_cost_usd": "0.01695876",
+            "queue_seconds": 0.001
+          },
+          {
+            "node": "provider_route",
+            "agent": "Answer Reviewer",
+            "request_id": "a0acfc1ea5a84589a53eec8cc3245558",
+            "activity_id": "review",
+            "invocation_id": "c2ac3178ef11499194f458dd9601baf5",
+            "round": 0,
+            "provider": "gemini",
+            "model": "gemini-3.8-flash",
+            "publisher": "Google",
+            "rule": "independent_review",
+            "reason": "Independent verification by a second provider; small review input (at most 15,000 tokens) keeps Gemini cost bounded; Understand every requested output and check original-request coverage",
+            "context_limit": 1048576,
+            "policy": "m11-v3",
+            "task_context": {
+              "request_id": "a0acfc1ea5a84589a53eec8cc3245558",
+              "activity_id": "review",
+              "phase": "reviewer",
+              "companies": 1,
+              "years": 1,
+              "output": "",
+              "evidence_kinds": [
+                "S"
+              ],
+              "source_conflict": true
+            },
+            "input_token_bound": 39641,
+            "max_output_tokens": 8192,
+            "maximum_cost_usd": "0.06045075",
+            "queue_seconds": 0.001
+          }
+        ],
+        "request_id": "a0acfc1ea5a84589a53eec8cc3245558",
+        "coverage_checked": true
+      },
+      "answer": "AMD's FY2025 Form 10-K/A amendment [S13] was filed solely to correct an inadvertent error in certain numerical disclosures in the Management's Discussion and Analysis of Financial Condition and Results of Operations (MD&A) [S13]. It amends AMD's original Form 10-K for the fiscal year ended December 27, 2025, previously filed with the SEC on February 4, 2026 [S13].\n\nThe specific issue: after filing the original 10-K, AMD identified that the year-over-year changes in average selling price (ASP) and unit shipment figures within the Client revenue disclosure were inadvertently transposed, resulting in an incorrect depiction of the year-over-year changes in ASP and unit shipments [S13]. The correct presentation states: \"Client net revenue of $10.6 billion in 2025 increased by 51%, compared to net revenue of $7.1 billion in 2024, primarily driven by a 15% increase in unit shipments of processors and a 31% increase in average selling price of processors, reflecting strong demand for AMD desktop and mobile Ryzen processors\" [S1][S13]. The corrected MD&A disclosure is included in Part II of the amendment [S1].\n\nThe amendment does not amend, update or change any other items or disclosures in the original filing, does not reflect or purport to reflect any information or events occurring after the original filing date, and should be read in conjunction with the original 10-K [S1]. The amendment's cover page checkbox indicates the financial statements in the filing do not reflect correction of an error to previously issued financial statements, and no error correction restatement required a recovery analysis of incentive-based compensation [S7]. The amendment also re-files the exhibit index referencing items incorporated from the original filing [S2][S3].",
+      "sources": [
+        {
+          "source_id": "S1",
+          "chunk_id": "026933755674163a77382565d16d0149c6523b36e682560a5ffa521a1a91a4eb",
+          "text": "7.1 billion in 2024, primarily driven by a 15% increase in unit shipments of processors and a 31% increase in average selling price of processors, reflecting strong demand for AMD desktop and mobile Ryzen processors.\u201d The corrected MD&A disclosure is included in Part II of this Amendment.\nExcept as described above, this Amendment does not amend, update or change any other items or disclosures contained in the Original Filing. This Amendment does not reflect or purport to reflect any information or events occurring after the date of the Original Filing nor does it modify or update the disclosures contained in the Original Filing that may be affected by subsequent events. Accordingly, this Amendment should be read in conjunction with the Original Filing and the Company\u2019s other filings made with the SEC subsequent to the filing of the Original Filing.\nPART II",
+          "text_sha256": "f0225112341cafc712f1f52d1e811e70393f816bffb56c9a528bcb820138dd53",
+          "page": 0,
+          "period_end": "2025-12-27",
+          "section": "other",
+          "start": 6106,
+          "end": 6974,
+          "form": "10-K/A",
+          "fiscal_year": 2025,
+          "version": "amendment",
+          "kind": "filing",
+          "canonical_url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000021/amd-20251227.htm",
+          "company": "AMD",
+          "document_id": "amd-0000002488-26-000021",
+          "distance": 0.411950945854187,
+          "amends_document_id": "amd-0000002488-26-000018",
+          "fiscal_start": "2024-12-29",
+          "fiscal_end": "2025-12-27",
+          "inspection_url": "/api/sources/026933755674163a77382565d16d0149c6523b36e682560a5ffa521a1a91a4eb"
+        },
+        {
+          "source_id": "S2",
+          "chunk_id": "e95472515b2207eba08b61d200b5082a33affe7033e924e6ad66e9173c737ecf",
+          "text": "for Executive and Senior Vice Presidents Amended and Restated Effective August 19, 2025, , filed as Exhibit 10.75 to AMD\u2019s Annual Report on Form 10-K for the fiscal year ended December 27, 2025, is hereby incorporated by reference. |\n| | | |\n| | | | | | | | | | | | | |\n| 19.1 | | | Advanced Micro Devices, Inc. Stock Trading Policy, filed as Exhibit 19.1 to AMD\u2019s Annual Report on Form 10-K for the fiscal year ended December 27, 2025, is hereby incorporated by reference. |\n| | | |\n| 21 | | | List of AMD subsidiaries, filed as Exhibit 21 to AMD\u2019s Annual Report on Form 10-K for the fiscal year ended December 27, 2025, is hereby incorporated by reference. |\n| | | |\n| 23 | | | Consent of Independent Registered Public Accounting Firm, filed as Exhibit 23 to AMD\u2019s Annual Report on Form 10-K for the fiscal year ended December 27, 2025",
+          "version": "amendment",
+          "text_sha256": "f0225112341cafc712f1f52d1e811e70393f816bffb56c9a528bcb820138dd53",
+          "company": "AMD",
+          "page": 0,
+          "canonical_url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000021/amd-20251227.htm",
+          "fiscal_year": 2025,
+          "kind": "filing",
+          "period_end": "2025-12-27",
+          "document_id": "amd-0000002488-26-000021",
+          "end": 71249,
+          "start": 70412,
+          "section": "other",
+          "form": "10-K/A",
+          "distance": 0.450133740901947,
+          "amends_document_id": "amd-0000002488-26-000018",
+          "fiscal_start": "2024-12-29",
+          "fiscal_end": "2025-12-27",
+          "inspection_url": "/api/sources/e95472515b2207eba08b61d200b5082a33affe7033e924e6ad66e9173c737ecf"
+        },
+        {
+          "source_id": "S3",
+          "chunk_id": "f3476abb3be7d16cc1305537bd93d5da4a720a82a35646cbb4e4b314f266b5e8",
+          "text": "10-K for the fiscal year ended December 29, 2007, is hereby incorporated by reference. |\n| | | |\n| *10.7 | | Form of Change in Control Agreement, filed as Exhibit 10.11 to AMD\u2019s Annual Report on Form 10-K for the fiscal year ended December 26, 2009, is hereby incorporated by reference. |\n| | | |\n| *10.8 | | Offer Letter, between Advanced Micro Devices, Inc. and Mark D. Papermaster, dated October 7, 2011, filed as Exhibit 10.63 to AMD\u2019s Annual Report on Form 10-K for the period ended December 31, 2011, is hereby incorporated by reference. |\n| | | |\n| 10.9 | | Settlement Agreement, between Advanced Micro Devices, Inc. and Intel Corporation, dated November 11, 2009, filed as Exhibit 10.1 to AMD\u2019s Current Report on Form 8-K dated November 11, 2009, is hereby incorporated by reference. |\n| | | |\n99\nTable of Contents\n| | | | | |",
+          "form": "10-K",
+          "period_end": "2025-12-27",
+          "text_sha256": "6817ef4c0babfc854211a04133624156a0de8045703a5550cc144941e3afd90c",
+          "fiscal_year": 2025,
+          "section": "other",
+          "page": 0,
+          "canonical_url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm",
+          "version": "original",
+          "company": "AMD",
+          "kind": "filing",
+          "end": 382501,
+          "start": 381667,
+          "document_id": "amd-0000002488-26-000018",
+          "distance": 0.47263091802597046,
+          "amends_document_id": null,
+          "fiscal_start": "2024-12-29",
+          "fiscal_end": "2025-12-27",
+          "inspection_url": "/api/sources/f3476abb3be7d16cc1305537bd93d5da4a720a82a35646cbb4e4b314f266b5e8"
+        },
+        {
+          "source_id": "S7",
+          "chunk_id": "6a708847f7c2e66086164b742f6c3ffb9a2995321b0ae93058c960b805c05666",
+          "text": "\u2610 | Smaller reporting company | \u2610 | Emerging growth company | \u2610\nIf an emerging growth company, indicate by check mark if the registrant has elected not to use the extended transition period for complying with any new or revised financial accounting standards provided pursuant to Section 13(a) of the Exchange Act. \u2610\nIndicate by check mark whether the registrant has filed a report on and attestation to its management\u2019s assessment of the effectiveness of its internal control over financial reporting under Section 404(b) of the Sarbanes-Oxley Act (15 U.S.C.7262(b)) by the registered public accounting firm that prepared or issued its audit report. \u2611\nIf securities are registered pursuant to Section 12(b) of the Act, indicate by check mark whether the financial statements of the registrant included in the filing reflect the correction of an error to previously issued financial statements. \u2610\nIndicate by check mark whether any of those error corrections are restatements that required a recovery analysis of incentive-based compensation received by any of the registrant\u2019s",
+          "page": 0,
+          "start": 2881,
+          "document_id": "amd-0000002488-26-000021",
+          "kind": "filing",
+          "period_end": "2025-12-27",
+          "text_sha256": "f0225112341cafc712f1f52d1e811e70393f816bffb56c9a528bcb820138dd53",
+          "fiscal_year": 2025,
+          "end": 3958,
+          "company": "AMD",
+          "section": "other",
+          "version": "amendment",
+          "form": "10-K/A",
+          "canonical_url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000021/amd-20251227.htm",
+          "distance": 0.6138501167297363,
+          "amends_document_id": "amd-0000002488-26-000018",
+          "fiscal_start": "2024-12-29",
+          "fiscal_end": "2025-12-27",
+          "inspection_url": "/api/sources/6a708847f7c2e66086164b742f6c3ffb9a2995321b0ae93058c960b805c05666"
+        },
+        {
+          "source_id": "S13",
+          "chunk_id": "e01380d73522ded6c0e8fceba2f543e21718eb271f8bf8177d5d0c76c3b8e7ad",
+          "text": "to its Annual Report on Form 10-K for the fiscal year ended December 27, 2025, previously filed with the Securities and Exchange Commission (\u201cSEC\u201d) on February 4, 2026 (the \u201cOriginal Filing\u201d), solely for the purpose of correcting an inadvertent error in the presentation of certain numerical disclosures in the Management\u2019s Discussion and Analysis of Financial Condition and Results of Operations (\u201cMD&A\u201d). After filing the Original Filing, the Company identified that the year-over-year changes in average selling price (\u201cASP\u201d) and unit shipment figures within the Client revenue disclosure were inadvertently transposed, resulting in an incorrect depiction of the year\u2011over\u2011year changes in ASP and unit shipments. The correct presentation is \u201cClient net revenue of $10.6 billion in 2025 increased by 51%, compared to net revenue of $7.1 billion in 2024, primarily driven by a 15% increase in unit shipments of processors and a 31% increase in average selling price of processors, reflecting strong demand for AMD desktop and",
+          "section": "other",
+          "document_id": "amd-0000002488-26-000021",
+          "text_sha256": "f0225112341cafc712f1f52d1e811e70393f816bffb56c9a528bcb820138dd53",
+          "form": "10-K/A",
+          "company": "AMD",
+          "period_end": "2025-12-27",
+          "kind": "filing",
+          "end": 6297,
+          "canonical_url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000021/amd-20251227.htm",
+          "start": 5271,
+          "page": 0,
+          "version": "amendment",
+          "fiscal_year": 2025,
+          "distance": 0.6200175881385803,
+          "amends_document_id": "amd-0000002488-26-000018",
+          "fiscal_start": "2024-12-29",
+          "fiscal_end": "2025-12-27",
+          "inspection_url": "/api/sources/e01380d73522ded6c0e8fceba2f543e21718eb271f8bf8177d5d0c76c3b8e7ad"
+        }
+      ],
+      "provider_usage": [
+        {
+          "node": "provider_usage",
+          "agent": "Request Planner",
+          "activity_id": "plan",
+          "invocation_id": "b8a883abd9764ab4af44d7ca0be45e40",
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "round": 0,
+          "usage": {
+            "prompt_tokens": 3261,
+            "total_tokens": 3624,
+            "completion_tokens": 363,
+            "completion_tokens_details": {
+              "reasoning_tokens": 151
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 3072
+            },
+            "prompt_cache_hit_tokens": 3072,
+            "prompt_cache_miss_tokens": 189,
+            "reasoning_tokens": 151
+          },
+          "cost_usd": "0.00055818",
+          "cost_basis": "token estimate",
+          "request_seconds": 2.335,
+          "answer_ttft_seconds": null,
+          "total_seconds": 2.348
+        },
+        {
+          "node": "provider_usage",
+          "agent": "Filings Research",
+          "activity_id": "worker-1",
+          "invocation_id": "9082bb9b7ccc483294bf774c7a64df1b",
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "round": 0,
+          "usage": {
+            "prompt_tokens": 8641,
+            "total_tokens": 8863,
+            "completion_tokens": 222,
+            "completion_tokens_details": {
+              "reasoning_tokens": 119
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 1792
+            },
+            "prompt_cache_hit_tokens": 1792,
+            "prompt_cache_miss_tokens": 6849,
+            "reasoning_tokens": 119
+          },
+          "cost_usd": "0.00127190",
+          "cost_basis": "token estimate",
+          "request_seconds": 1.898,
+          "answer_ttft_seconds": null,
+          "total_seconds": 1.912
+        },
+        {
+          "node": "provider_usage",
+          "agent": "Filings Research",
+          "activity_id": "worker-1",
+          "invocation_id": "9082bb9b7ccc483294bf774c7a64df1b",
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "round": 1,
+          "usage": {
+            "prompt_tokens": 12205,
+            "total_tokens": 12455,
+            "completion_tokens": 250,
+            "completion_tokens_details": {
+              "reasoning_tokens": 145
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 8448
+            },
+            "prompt_cache_hit_tokens": 8448,
+            "prompt_cache_miss_tokens": 3757,
+            "reasoning_tokens": 145
+          },
+          "cost_usd": "0.00177870",
+          "cost_basis": "token estimate",
+          "request_seconds": 2.045,
+          "answer_ttft_seconds": null,
+          "total_seconds": 4.32
+        },
+        {
+          "node": "provider_usage",
+          "agent": "Filings Research",
+          "activity_id": "worker-1",
+          "invocation_id": "9082bb9b7ccc483294bf774c7a64df1b",
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "round": 2,
+          "usage": {
+            "prompt_tokens": 15781,
+            "total_tokens": 15904,
+            "completion_tokens": 123,
+            "completion_tokens_details": {
+              "reasoning_tokens": 62
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 12032
+            },
+            "prompt_cache_hit_tokens": 12032,
+            "prompt_cache_miss_tokens": 3749,
+            "reasoning_tokens": 62
+          },
+          "cost_usd": "0.00224378",
+          "cost_basis": "token estimate",
+          "request_seconds": 1.581,
+          "answer_ttft_seconds": null,
+          "total_seconds": 6.173
+        },
+        {
+          "node": "provider_usage",
+          "agent": "Filings Research",
+          "activity_id": "worker-1",
+          "invocation_id": "9082bb9b7ccc483294bf774c7a64df1b",
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "round": 3,
+          "usage": {
+            "prompt_tokens": 15347,
+            "total_tokens": 15721,
+            "completion_tokens": 374,
+            "completion_tokens_details": {
+              "reasoning_tokens": 1
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 1024
+            },
+            "prompt_cache_hit_tokens": 1024,
+            "prompt_cache_miss_tokens": 14323,
+            "reasoning_tokens": 1
+          },
+          "cost_usd": "0.00225330",
+          "cost_basis": "token estimate",
+          "request_seconds": 2.958,
+          "answer_ttft_seconds": 8.154,
+          "total_seconds": 9.134
+        },
+        {
+          "node": "provider_usage",
+          "agent": "Answer Reviewer",
+          "activity_id": "review",
+          "invocation_id": "c2ac3178ef11499194f458dd9601baf5",
+          "provider": "gemini",
+          "model": "gemini-3.8-flash",
+          "round": 0,
+          "usage": {
+            "completion_tokens": 68,
+            "prompt_tokens": 10483,
+            "total_tokens": 10551
+          },
+          "cost_usd": "0.00811725",
+          "cost_basis": "token estimate",
+          "request_seconds": 2.179,
+          "answer_ttft_seconds": null,
+          "total_seconds": 2.192
+        }
+      ],
+      "provider_failures": [],
+      "live_mcp_calls": 0
+    },
+    {
+      "id": "warm_amendment_3",
+      "request": {
+        "question": "What does AMD's FY2025 10-K/A amendment correct? Use only the local filing corpus; do not browse.",
+        "companies": [
+          "AMD"
+        ],
+        "years": [
+          2025
+        ],
+        "generation_profile": "api"
+      },
+      "started_at": "2026-10-27T22:51:52.615233+00:00",
+      "total_seconds": 12.7717,
+      "answer_ttft_seconds": 9.5968,
+      "initial_retrieval_augmentation_seconds": 1.6783,
+      "llm_api_seconds": 10.481,
+      "generation_estimate_usd": "0.00950161",
+      "http_status": 200,
+      "completion": {
+        "status": "completed",
+        "verified_citations": true,
+        "provider_routes": [
+          {
+            "node": "provider_route",
+            "agent": "Request Planner",
+            "request_id": "9ba46273b4704694b6672e3152a00cc6",
+            "activity_id": "plan",
+            "invocation_id": "857dbf8717ed4105aa7c1c299fe6c9df",
+            "round": 0,
+            "provider": "nebius",
+            "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+            "publisher": "DeepSeek",
+            "rule": "structured_plan",
+            "reason": "Capability: structured plans are faster on Nebius (measured 3.2 s against 55.8 s on Gemini); planning errors cascade to every worker; Understand every requested output and check original-request coverage",
+            "context_limit": 1024000,
+            "policy": "m11-v3",
+            "task_context": {
+              "request_id": "9ba46273b4704694b6672e3152a00cc6",
+              "activity_id": "plan",
+              "phase": "planner",
+              "companies": 1,
+              "years": 1,
+              "output": "",
+              "evidence_kinds": [],
+              "source_conflict": true
+            },
+            "input_token_bound": 16040,
+            "max_output_tokens": 16384,
+            "maximum_cost_usd": "0.00683312",
+            "queue_seconds": 0.001
+          },
+          {
+            "node": "provider_route",
+            "agent": "Filings Research",
+            "request_id": "9ba46273b4704694b6672e3152a00cc6",
+            "activity_id": "worker-1",
+            "invocation_id": "79c028b1bcf6446e87aa901e3b585cac",
+            "round": 0,
+            "provider": "nebius",
+            "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+            "publisher": "DeepSeek",
+            "rule": "complex_evidence",
+            "reason": "Capability: comparison, mixed evidence, tool orchestration, risk alignment or large context; Historical filing research using local evidence",
+            "context_limit": 1024000,
+            "policy": "m11-v3",
+            "task_context": {
+              "request_id": "9ba46273b4704694b6672e3152a00cc6",
+              "activity_id": "worker-1",
+              "phase": "worker",
+              "companies": 1,
+              "years": 1,
+              "output": "filing_explanation",
+              "evidence_kinds": [],
+              "source_conflict": true
+            },
+            "input_token_bound": 33109,
+            "max_output_tokens": 32768,
+            "maximum_cost_usd": "0.01381030",
+            "queue_seconds": 0.001
+          },
+          {
+            "node": "provider_route",
+            "agent": "Filings Research",
+            "request_id": "9ba46273b4704694b6672e3152a00cc6",
+            "activity_id": "worker-1",
+            "invocation_id": "79c028b1bcf6446e87aa901e3b585cac",
+            "round": 1,
+            "provider": "nebius",
+            "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+            "publisher": "DeepSeek",
+            "rule": "complex_evidence",
+            "reason": "Capability: comparison, mixed evidence, tool orchestration, risk alignment or large context; Historical filing research using local evidence",
+            "context_limit": 1024000,
+            "policy": "m11-v3",
+            "task_context": {
+              "request_id": "9ba46273b4704694b6672e3152a00cc6",
+              "activity_id": "worker-1",
+              "phase": "worker",
+              "companies": 1,
+              "years": 1,
+              "output": "filing_explanation",
+              "evidence_kinds": [],
+              "source_conflict": true
+            },
+            "input_token_bound": 45447,
+            "max_output_tokens": 32768,
+            "maximum_cost_usd": "0.01553762",
+            "queue_seconds": 0.048
+          },
+          {
+            "node": "provider_route",
+            "agent": "Filings Research",
+            "request_id": "9ba46273b4704694b6672e3152a00cc6",
+            "activity_id": "worker-1",
+            "invocation_id": "79c028b1bcf6446e87aa901e3b585cac",
+            "round": 2,
+            "provider": "nebius",
+            "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+            "publisher": "DeepSeek",
+            "rule": "complex_evidence",
+            "reason": "Capability: comparison, mixed evidence, tool orchestration, risk alignment or large context; Historical filing research using local evidence",
+            "context_limit": 1024000,
+            "policy": "m11-v3",
+            "task_context": {
+              "request_id": "9ba46273b4704694b6672e3152a00cc6",
+              "activity_id": "worker-1",
+              "phase": "worker",
+              "companies": 1,
+              "years": 1,
+              "output": "filing_explanation",
+              "evidence_kinds": [],
+              "source_conflict": true
+            },
+            "input_token_bound": 44734,
+            "max_output_tokens": 32768,
+            "maximum_cost_usd": "0.01543780",
+            "queue_seconds": 0.001
+          },
+          {
+            "node": "provider_route",
+            "agent": "Answer Reviewer",
+            "request_id": "9ba46273b4704694b6672e3152a00cc6",
+            "activity_id": "review",
+            "invocation_id": "fb76033809bf411d8c50bedbbf67cccc",
+            "round": 0,
+            "provider": "gemini",
+            "model": "gemini-3.8-flash",
+            "publisher": "Google",
+            "rule": "independent_review",
+            "reason": "Independent verification by a second provider; small review input (at most 15,000 tokens) keeps Gemini cost bounded; Understand every requested output and check original-request coverage",
+            "context_limit": 1048576,
+            "policy": "m11-v3",
+            "task_context": {
+              "request_id": "9ba46273b4704694b6672e3152a00cc6",
+              "activity_id": "review",
+              "phase": "reviewer",
+              "companies": 1,
+              "years": 1,
+              "output": "",
+              "evidence_kinds": [
+                "S"
+              ],
+              "source_conflict": true
+            },
+            "input_token_bound": 23451,
+            "max_output_tokens": 8192,
+            "maximum_cost_usd": "0.04830825",
+            "queue_seconds": 0.001
+          }
+        ],
+        "request_id": "9ba46273b4704694b6672e3152a00cc6",
+        "coverage_checked": true
+      },
+      "answer": "AMD's Form 10-K/A for the fiscal year ended December 27, 2025 (document amd-0000002488-26-000021) amends the original Form 10-K (amd-0000002488-26-000018) solely to correct an inadvertent error in the presentation of certain numerical disclosures in Management's Discussion and Analysis of Financial Condition and Results of Operations [S8].\n\nAfter filing the original Form 10-K on February 4, 2026, AMD identified that the year-over-year changes in average selling price (ASP) and unit shipment figures within the Client revenue disclosure were inadvertently transposed, resulting in an incorrect depiction of those year-over-year changes [S8]. The corrected presentation states: \"Client net revenue of $10.6 billion in 2025 increased by 51%, compared to net revenue of $7.1 billion in 2024, primarily driven by a 15% increase in unit shipments of processors and a 31% increase in average selling price of processors, reflecting strong demand for AMD desktop and mobile Ryzen processors\" [S8]. The corrected MD&A disclosure is included in Part II of the Amendment [S2].\n\nThe Amendment states it does not amend, update or change any other items or disclosures contained in the Original Filing, does not reflect or purport to reflect any information or events occurring after the date of the Original Filing, and should be read in conjunction with the Original Filing and AMD's other SEC filings made subsequent to it [S2]. The cover page also indicates the filing does not reflect a correction of an error to previously issued financial statements and no recovery analysis is required under Rule 10D-1(b) [S7][S10].",
+      "sources": [
+        {
+          "source_id": "S2",
+          "chunk_id": "026933755674163a77382565d16d0149c6523b36e682560a5ffa521a1a91a4eb",
+          "text": "7.1 billion in 2024, primarily driven by a 15% increase in unit shipments of processors and a 31% increase in average selling price of processors, reflecting strong demand for AMD desktop and mobile Ryzen processors.\u201d The corrected MD&A disclosure is included in Part II of this Amendment.\nExcept as described above, this Amendment does not amend, update or change any other items or disclosures contained in the Original Filing. This Amendment does not reflect or purport to reflect any information or events occurring after the date of the Original Filing nor does it modify or update the disclosures contained in the Original Filing that may be affected by subsequent events. Accordingly, this Amendment should be read in conjunction with the Original Filing and the Company\u2019s other filings made with the SEC subsequent to the filing of the Original Filing.\nPART II",
+          "text_sha256": "f0225112341cafc712f1f52d1e811e70393f816bffb56c9a528bcb820138dd53",
+          "form": "10-K/A",
+          "period_end": "2025-12-27",
+          "section": "other",
+          "company": "AMD",
+          "start": 6106,
+          "page": 0,
+          "version": "amendment",
+          "fiscal_year": 2025,
+          "document_id": "amd-0000002488-26-000021",
+          "canonical_url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000021/amd-20251227.htm",
+          "end": 6974,
+          "kind": "filing",
+          "distance": 0.35109859704971313,
+          "amends_document_id": "amd-0000002488-26-000018",
+          "fiscal_start": "2024-12-29",
+          "fiscal_end": "2025-12-27",
+          "inspection_url": "/api/sources/026933755674163a77382565d16d0149c6523b36e682560a5ffa521a1a91a4eb"
+        },
+        {
+          "source_id": "S7",
+          "chunk_id": "6a708847f7c2e66086164b742f6c3ffb9a2995321b0ae93058c960b805c05666",
+          "text": "\u2610 | Smaller reporting company | \u2610 | Emerging growth company | \u2610\nIf an emerging growth company, indicate by check mark if the registrant has elected not to use the extended transition period for complying with any new or revised financial accounting standards provided pursuant to Section 13(a) of the Exchange Act. \u2610\nIndicate by check mark whether the registrant has filed a report on and attestation to its management\u2019s assessment of the effectiveness of its internal control over financial reporting under Section 404(b) of the Sarbanes-Oxley Act (15 U.S.C.7262(b)) by the registered public accounting firm that prepared or issued its audit report. \u2611\nIf securities are registered pursuant to Section 12(b) of the Act, indicate by check mark whether the financial statements of the registrant included in the filing reflect the correction of an error to previously issued financial statements. \u2610\nIndicate by check mark whether any of those error corrections are restatements that required a recovery analysis of incentive-based compensation received by any of the registrant\u2019s",
+          "kind": "filing",
+          "form": "10-K/A",
+          "end": 3958,
+          "text_sha256": "f0225112341cafc712f1f52d1e811e70393f816bffb56c9a528bcb820138dd53",
+          "canonical_url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000021/amd-20251227.htm",
+          "section": "other",
+          "period_end": "2025-12-27",
+          "page": 0,
+          "company": "AMD",
+          "version": "amendment",
+          "document_id": "amd-0000002488-26-000021",
+          "fiscal_year": 2025,
+          "start": 2881,
+          "distance": 0.6138501167297363,
+          "amends_document_id": "amd-0000002488-26-000018",
+          "fiscal_start": "2024-12-29",
+          "fiscal_end": "2025-12-27",
+          "inspection_url": "/api/sources/6a708847f7c2e66086164b742f6c3ffb9a2995321b0ae93058c960b805c05666"
+        },
+        {
+          "source_id": "S8",
+          "chunk_id": "e01380d73522ded6c0e8fceba2f543e21718eb271f8bf8177d5d0c76c3b8e7ad",
+          "text": "to its Annual Report on Form 10-K for the fiscal year ended December 27, 2025, previously filed with the Securities and Exchange Commission (\u201cSEC\u201d) on February 4, 2026 (the \u201cOriginal Filing\u201d), solely for the purpose of correcting an inadvertent error in the presentation of certain numerical disclosures in the Management\u2019s Discussion and Analysis of Financial Condition and Results of Operations (\u201cMD&A\u201d). After filing the Original Filing, the Company identified that the year-over-year changes in average selling price (\u201cASP\u201d) and unit shipment figures within the Client revenue disclosure were inadvertently transposed, resulting in an incorrect depiction of the year\u2011over\u2011year changes in ASP and unit shipments. The correct presentation is \u201cClient net revenue of $10.6 billion in 2025 increased by 51%, compared to net revenue of $7.1 billion in 2024, primarily driven by a 15% increase in unit shipments of processors and a 31% increase in average selling price of processors, reflecting strong demand for AMD desktop and",
+          "document_id": "amd-0000002488-26-000021",
+          "end": 6297,
+          "company": "AMD",
+          "start": 5271,
+          "form": "10-K/A",
+          "page": 0,
+          "section": "other",
+          "canonical_url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000021/amd-20251227.htm",
+          "fiscal_year": 2025,
+          "period_end": "2025-12-27",
+          "version": "amendment",
+          "text_sha256": "f0225112341cafc712f1f52d1e811e70393f816bffb56c9a528bcb820138dd53",
+          "kind": "filing",
+          "distance": 0.3631684184074402,
+          "amends_document_id": "amd-0000002488-26-000018",
+          "fiscal_start": "2024-12-29",
+          "fiscal_end": "2025-12-27",
+          "inspection_url": "/api/sources/e01380d73522ded6c0e8fceba2f543e21718eb271f8bf8177d5d0c76c3b8e7ad"
+        },
+        {
+          "source_id": "S10",
+          "chunk_id": "f281bf28ce814453ab7cb263b17b03bf3ac48709da24cf2a291fee8a1d59c3b2",
+          "text": "previously issued financial statements. \u2610\nIndicate by check mark whether any of those error corrections are restatements that required a recovery analysis of incentive-based compensation received by any of the registrant\u2019s executive officers during the relevant recovery period pursuant to \u00a7240.10D-1(b). \u2610\nIndicate by check mark whether the registrant is a shell company (as defined by Rule 12b-2 of the Exchange Act). Yes \u2610 No \u2611\nAs of June 28, 2025, the aggregate market value of the registrant\u2019s common stock held by non-affiliates of the registrant was approximately $232.3 billion based on the reported closing sale price of $143.81 per share as reported on The NASDAQ Global Select Market (NASDAQ) on June 27, 2025, which was the last business day of the registrant\u2019s most recently completed second fiscal quarter.\nIndicate the number of shares outstanding of each of the registrant\u2019s classes of common stock, as of the latest practicable date: 1,630,",
+          "page": 0,
+          "section": "other",
+          "end": 4693,
+          "form": "10-K/A",
+          "text_sha256": "f0225112341cafc712f1f52d1e811e70393f816bffb56c9a528bcb820138dd53",
+          "canonical_url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000021/amd-20251227.htm",
+          "version": "amendment",
+          "fiscal_year": 2025,
+          "start": 3736,
+          "kind": "filing",
+          "document_id": "amd-0000002488-26-000021",
+          "period_end": "2025-12-27",
+          "company": "AMD",
+          "distance": 0.5498372316360474,
+          "amends_document_id": "amd-0000002488-26-000018",
+          "fiscal_start": "2024-12-29",
+          "fiscal_end": "2025-12-27",
+          "inspection_url": "/api/sources/f281bf28ce814453ab7cb263b17b03bf3ac48709da24cf2a291fee8a1d59c3b2"
+        }
+      ],
+      "provider_usage": [
+        {
+          "node": "provider_usage",
+          "agent": "Request Planner",
+          "activity_id": "plan",
+          "invocation_id": "857dbf8717ed4105aa7c1c299fe6c9df",
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "round": 0,
+          "usage": {
+            "prompt_tokens": 3261,
+            "total_tokens": 3571,
+            "completion_tokens": 310,
+            "completion_tokens_details": {
+              "reasoning_tokens": 129
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 3072
+            },
+            "prompt_cache_hit_tokens": 3072,
+            "prompt_cache_miss_tokens": 189,
+            "reasoning_tokens": 129
+          },
+          "cost_usd": "0.00054334",
+          "cost_basis": "token estimate",
+          "request_seconds": 1.915,
+          "answer_ttft_seconds": null,
+          "total_seconds": 1.927
+        },
+        {
+          "node": "provider_usage",
+          "agent": "Filings Research",
+          "activity_id": "worker-1",
+          "invocation_id": "79c028b1bcf6446e87aa901e3b585cac",
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "round": 0,
+          "usage": {
+            "prompt_tokens": 8632,
+            "total_tokens": 8908,
+            "completion_tokens": 276,
+            "completion_tokens_details": {
+              "reasoning_tokens": 171
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 1536
+            },
+            "prompt_cache_hit_tokens": 1536,
+            "prompt_cache_miss_tokens": 7096,
+            "reasoning_tokens": 171
+          },
+          "cost_usd": "0.00128576",
+          "cost_basis": "token estimate",
+          "request_seconds": 1.829,
+          "answer_ttft_seconds": null,
+          "total_seconds": 1.845
+        },
+        {
+          "node": "provider_usage",
+          "agent": "Filings Research",
+          "activity_id": "worker-1",
+          "invocation_id": "79c028b1bcf6446e87aa901e3b585cac",
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "round": 1,
+          "usage": {
+            "prompt_tokens": 12181,
+            "total_tokens": 12351,
+            "completion_tokens": 170,
+            "completion_tokens_details": {
+              "reasoning_tokens": 109
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 8448
+            },
+            "prompt_cache_hit_tokens": 8448,
+            "prompt_cache_miss_tokens": 3733,
+            "reasoning_tokens": 109
+          },
+          "cost_usd": "0.00175294",
+          "cost_basis": "token estimate",
+          "request_seconds": 1.833,
+          "answer_ttft_seconds": null,
+          "total_seconds": 4.008
+        },
+        {
+          "node": "provider_usage",
+          "agent": "Filings Research",
+          "activity_id": "worker-1",
+          "invocation_id": "79c028b1bcf6446e87aa901e3b585cac",
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "round": 2,
+          "usage": {
+            "prompt_tokens": 11728,
+            "total_tokens": 12083,
+            "completion_tokens": 355,
+            "completion_tokens_details": {
+              "reasoning_tokens": 1
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 1024
+            },
+            "prompt_cache_hit_tokens": 1024,
+            "prompt_cache_miss_tokens": 10704,
+            "reasoning_tokens": 1
+          },
+          "cost_usd": "0.00174132",
+          "cost_basis": "token estimate",
+          "request_seconds": 2.546,
+          "answer_ttft_seconds": 5.789,
+          "total_seconds": 6.557
+        },
+        {
+          "node": "provider_usage",
+          "agent": "Answer Reviewer",
+          "activity_id": "review",
+          "invocation_id": "fb76033809bf411d8c50bedbbf67cccc",
+          "provider": "gemini",
+          "model": "gemini-3.8-flash",
+          "round": 0,
+          "usage": {
+            "completion_tokens": 63,
+            "prompt_tokens": 5256,
+            "total_tokens": 5319
+          },
+          "cost_usd": "0.00417825",
+          "cost_basis": "token estimate",
+          "request_seconds": 2.358,
+          "answer_ttft_seconds": null,
+          "total_seconds": 2.368
+        }
+      ],
+      "provider_failures": [],
+      "live_mcp_calls": 0
+    },
+    {
+      "id": "warm_revenue",
+      "request": {
+        "question": "Show Qualcomm FY2025 annual revenue, using filings only; do not browse.",
+        "companies": [
+          "QCOM"
+        ],
+        "years": [
+          2025
+        ],
+        "generation_profile": "api"
+      },
+      "started_at": "2026-10-27T22:52:05.392063+00:00",
+      "total_seconds": 20.6611,
+      "answer_ttft_seconds": 17.9899,
+      "initial_retrieval_augmentation_seconds": null,
+      "llm_api_seconds": 19.462,
+      "generation_estimate_usd": "0.00305963",
+      "http_status": 200,
+      "completion": {
+        "status": "completed",
+        "verified_citations": true,
+        "provider_routes": [
+          {
+            "node": "provider_route",
+            "agent": "Request Planner",
+            "request_id": "28ba8cd4cf8a4ce58cdd993f019b3f5b",
+            "activity_id": "plan",
+            "invocation_id": "5ec4ef95a8fb47f4b99ce62d79ac40f4",
+            "round": 0,
+            "provider": "nebius",
+            "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+            "publisher": "DeepSeek",
+            "rule": "structured_plan",
+            "reason": "Capability: structured plans are faster on Nebius (measured 3.2 s against 55.8 s on Gemini); planning errors cascade to every worker; Understand every requested output and check original-request coverage",
+            "context_limit": 1024000,
+            "policy": "m11-v3",
+            "task_context": {
+              "request_id": "28ba8cd4cf8a4ce58cdd993f019b3f5b",
+              "activity_id": "plan",
+              "phase": "planner",
+              "companies": 1,
+              "years": 1,
+              "output": "",
+              "evidence_kinds": [],
+              "source_conflict": false
+            },
+            "input_token_bound": 16016,
+            "max_output_tokens": 16384,
+            "maximum_cost_usd": "0.00682976",
+            "queue_seconds": 0.001
+          },
+          {
+            "node": "provider_route",
+            "agent": "Financial Data",
+            "request_id": "28ba8cd4cf8a4ce58cdd993f019b3f5b",
+            "activity_id": "worker-1",
+            "invocation_id": "c0f23c0de44245f88919fa09214bf6e1",
+            "round": 0,
+            "provider": "nvidia",
+            "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+            "publisher": "NVIDIA",
+            "rule": "grounded_synthesis",
+            "reason": "Cost: the tools return the numbers; the free model formats source-linked rows; Select source-linked financial observations with exact fiscal intervals and original accessions",
+            "context_limit": 1048576,
+            "policy": "m11-v3",
+            "task_context": {
+              "request_id": "28ba8cd4cf8a4ce58cdd993f019b3f5b",
+              "activity_id": "worker-1",
+              "phase": "worker",
+              "companies": 1,
+              "years": 1,
+              "output": "financial_inputs",
+              "evidence_kinds": [],
+              "source_conflict": false
+            },
+            "input_token_bound": 9777,
+            "max_output_tokens": 4096,
+            "maximum_cost_usd": "0",
+            "queue_seconds": 0.001
+          },
+          {
+            "node": "provider_route",
+            "agent": "Financial Data",
+            "request_id": "28ba8cd4cf8a4ce58cdd993f019b3f5b",
+            "activity_id": "worker-1",
+            "invocation_id": "c0f23c0de44245f88919fa09214bf6e1",
+            "round": 1,
+            "provider": "nvidia",
+            "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+            "publisher": "NVIDIA",
+            "rule": "grounded_synthesis",
+            "reason": "Cost: the tools return the numbers; the free model formats source-linked rows; Select source-linked financial observations with exact fiscal intervals and original accessions",
+            "context_limit": 1048576,
+            "policy": "m11-v3",
+            "task_context": {
+              "request_id": "28ba8cd4cf8a4ce58cdd993f019b3f5b",
+              "activity_id": "worker-1",
+              "phase": "worker",
+              "companies": 1,
+              "years": 1,
+              "output": "financial_inputs",
+              "evidence_kinds": [],
+              "source_conflict": false
+            },
+            "input_token_bound": 11771,
+            "max_output_tokens": 4096,
+            "maximum_cost_usd": "0",
+            "queue_seconds": 0.001
+          },
+          {
+            "node": "provider_route",
+            "agent": "Financial Data",
+            "request_id": "28ba8cd4cf8a4ce58cdd993f019b3f5b",
+            "activity_id": "worker-1",
+            "invocation_id": "c0f23c0de44245f88919fa09214bf6e1",
+            "round": 2,
+            "provider": "nvidia",
+            "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+            "publisher": "NVIDIA",
+            "rule": "grounded_synthesis",
+            "reason": "Cost: the tools return the numbers; the free model formats source-linked rows; Select source-linked financial observations with exact fiscal intervals and original accessions",
+            "context_limit": 1048576,
+            "policy": "m11-v3",
+            "task_context": {
+              "request_id": "28ba8cd4cf8a4ce58cdd993f019b3f5b",
+              "activity_id": "worker-1",
+              "phase": "worker",
+              "companies": 1,
+              "years": 1,
+              "output": "financial_inputs",
+              "evidence_kinds": [],
+              "source_conflict": false
+            },
+            "input_token_bound": 11256,
+            "max_output_tokens": 4096,
+            "maximum_cost_usd": "0",
+            "queue_seconds": 0.001
+          },
+          {
+            "node": "provider_route",
+            "agent": "Answer Reviewer",
+            "request_id": "28ba8cd4cf8a4ce58cdd993f019b3f5b",
+            "activity_id": "review",
+            "invocation_id": "9b2f9b51522549e5b9a2d38d83a6372e",
+            "round": 0,
+            "provider": "gemini",
+            "model": "gemini-3.8-flash",
+            "publisher": "Google",
+            "rule": "independent_review",
+            "reason": "Independent verification by a second provider; small review input (at most 15,000 tokens) keeps Gemini cost bounded; Understand every requested output and check original-request coverage",
+            "context_limit": 1048576,
+            "policy": "m11-v3",
+            "task_context": {
+              "request_id": "28ba8cd4cf8a4ce58cdd993f019b3f5b",
+              "activity_id": "review",
+              "phase": "reviewer",
+              "companies": 1,
+              "years": 1,
+              "output": "",
+              "evidence_kinds": [
+                "F"
+              ],
+              "source_conflict": false
+            },
+            "input_token_bound": 15559,
+            "max_output_tokens": 8192,
+            "maximum_cost_usd": "0.04238925",
+            "queue_seconds": 0.001
+          }
+        ],
+        "request_id": "28ba8cd4cf8a4ce58cdd993f019b3f5b",
+        "coverage_checked": true
+      },
+      "answer": "Qualcomm FY2025 total annual revenue was $44,284,000,000 USD, as reported in its original 10-K for the fiscal year ended September 28, 2025 (filed November 5, 2025; accession 0000804328-25-000085) [F1].",
+      "sources": [
+        {
+          "kind": "financial_observation",
+          "company": "QCOM",
+          "fiscal_year": 2025,
+          "period": "FY",
+          "basis": "annual",
+          "start": "2024-09-30",
+          "end": "2025-09-28",
+          "fiscal_start": "2024-09-30",
+          "fiscal_end": "2025-09-28",
+          "metric": "revenue",
+          "unit": "USD",
+          "accounting_basis": "US GAAP consolidated",
+          "revision_basis": "original_report",
+          "version": "original",
+          "document_id": "qcom-0000804328-25-000085",
+          "accession": "0000804328-25-000085",
+          "form": "10-K",
+          "filed": "2025-11-05",
+          "canonical_url": "https://www.sec.gov/Archives/edgar/data/804328/000080432825000085/qcom-20250928.htm",
+          "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000804328.json",
+          "snapshot_sha256": "bb7a668b9d54074b397cd3ada697e4db1ab09a0f8fd7837ef83cf5345a9728f2",
+          "retrieved_at": "2026-10-15T17:14:02.024934+00:00",
+          "warnings": [],
+          "inputs": [],
+          "formula": null,
+          "status": "available",
+          "tag": "us-gaap:Revenues",
+          "value": 44284000000,
+          "conflicting_comparatives": [],
+          "observation_id": "489bdb470c3685532617178a77cf900deeb76ab7ca000f71788cbe093a0342ae",
+          "source_id": "F1",
+          "section": "financial_observation",
+          "inspection_url": "/api/financial/observations/489bdb470c3685532617178a77cf900deeb76ab7ca000f71788cbe093a0342ae",
+          "text": "QCOM FY2025 FY annual: revenue = 44284000000 USD; 2024-09-30 through 2025-09-28; original accession 0000804328-25-000085."
+        }
+      ],
+      "provider_usage": [
+        {
+          "node": "provider_usage",
+          "agent": "Request Planner",
+          "activity_id": "plan",
+          "invocation_id": "5ec4ef95a8fb47f4b99ce62d79ac40f4",
+          "provider": "nebius",
+          "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "round": 0,
+          "usage": {
+            "prompt_tokens": 3255,
+            "total_tokens": 3536,
+            "completion_tokens": 281,
+            "completion_tokens_details": {
+              "reasoning_tokens": 97
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 2560
+            },
+            "prompt_cache_hit_tokens": 2560,
+            "prompt_cache_miss_tokens": 695,
+            "reasoning_tokens": 97
+          },
+          "cost_usd": "0.00053438",
+          "cost_basis": "token estimate",
+          "request_seconds": 1.913,
+          "answer_ttft_seconds": null,
+          "total_seconds": 1.924
+        },
+        {
+          "node": "provider_usage",
+          "agent": "Financial Data",
+          "activity_id": "worker-1",
+          "invocation_id": "c0f23c0de44245f88919fa09214bf6e1",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+          "round": 0,
+          "usage": {
+            "prompt_tokens": 2296,
+            "completion_tokens": 29,
+            "total_tokens": 2325,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          },
+          "cost_usd": "0",
+          "cost_basis": "free developer endpoint",
+          "request_seconds": 13.942,
+          "answer_ttft_seconds": null,
+          "total_seconds": 13.955
+        },
+        {
+          "node": "provider_usage",
+          "agent": "Financial Data",
+          "activity_id": "worker-1",
+          "invocation_id": "c0f23c0de44245f88919fa09214bf6e1",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+          "round": 1,
+          "usage": {
+            "prompt_tokens": 3083,
+            "completion_tokens": 34,
+            "total_tokens": 3117,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          },
+          "cost_usd": "0",
+          "cost_basis": "free developer endpoint",
+          "request_seconds": 0.61,
+          "answer_ttft_seconds": null,
+          "total_seconds": 14.567
+        },
+        {
+          "node": "provider_usage",
+          "agent": "Financial Data",
+          "activity_id": "worker-1",
+          "invocation_id": "c0f23c0de44245f88919fa09214bf6e1",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+          "round": 2,
+          "usage": {
+            "prompt_tokens": 2557,
+            "completion_tokens": 93,
+            "total_tokens": 2650,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          },
+          "cost_usd": "0",
+          "cost_basis": "free developer endpoint",
+          "request_seconds": 0.757,
+          "answer_ttft_seconds": 14.922,
+          "total_seconds": 15.327
+        },
+        {
+          "node": "provider_usage",
+          "agent": "Answer Reviewer",
+          "activity_id": "review",
+          "invocation_id": "9b2f9b51522549e5b9a2d38d83a6372e",
+          "provider": "gemini",
+          "model": "gemini-3.8-flash",
+          "round": 0,
+          "usage": {
+            "completion_tokens": 47,
+            "prompt_tokens": 3132,
+            "total_tokens": 3179
+          },
+          "cost_usd": "0.00252525",
+          "cost_basis": "token estimate",
+          "request_seconds": 2.24,
+          "answer_ttft_seconds": null,
+          "total_seconds": 2.251
+        }
+      ],
+      "provider_failures": [],
+      "live_mcp_calls": 0
+    }
+  ],
+  "warm_matched": {
+    "n": 3,
+    "median_answer_ttft_seconds": 9.5968,
+    "median_total_seconds": 12.7717,
+    "median_initial_retrieval_augmentation_seconds": 1.781,
+    "median_llm_api_seconds": 10.481
+  },
+  "providers": [
+    {
+      "provider": "nvidia",
+      "models": [
+        "nvidia/nemotron-3.5-super-vl-120b-a12b"
+      ],
+      "roles": [
+        "Financial Data"
+      ],
+      "usage_bearing_rounds": 3,
+      "median_api_seconds": 0.757,
+      "maximum_api_seconds": 13.942,
+      "input_tokens": 7936,
+      "billable_output_tokens": 156,
+      "generation_estimate_usd": "0"
+    },
+    {
+      "provider": "nebius",
+      "models": [
+        "deepseek-ai/DeepSeek-V4-Flash-0731"
+      ],
+      "roles": [
+        "Filings Research",
+        "Request Planner"
+      ],
+      "usage_bearing_rounds": 18,
+      "median_api_seconds": 1.9055,
+      "maximum_api_seconds": 2.958,
+      "input_tokens": 160699,
+      "billable_output_tokens": 4552,
+      "generation_estimate_usd": "0.02377242"
+    },
+    {
+      "provider": "gemini",
+      "models": [
+        "gemini-3.8-flash"
+      ],
+      "roles": [
+        "Answer Reviewer"
+      ],
+      "usage_bearing_rounds": 5,
+      "median_api_seconds": 2.235,
+      "maximum_api_seconds": 2.358,
+      "input_tokens": 27547,
+      "billable_output_tokens": 287,
+      "generation_estimate_usd": "0.02173650"
+    }
+  ],
+  "known_generation_estimate_usd": "0.04550892",
+  "live_mcp_calls": 0,
+  "tavily_credits": 0,
+  "cold_log_evidence": {
+    "before": [
+      {
+        "logName": "projects/csci-599-hw2/logs/run.googleapis.com%2Fstderr",
+        "resource": {
+          "labels": {
+            "revision_name": "csci599-a2-00016-geq"
+          }
+        },
+        "textPayload": "INFO:     Finished server process [1]",
+        "timestamp": "2026-10-27T16:57:03.639635Z"
+      },
+      {
+        "logName": "projects/csci-599-hw2/logs/run.googleapis.com%2Fstderr",
+        "resource": {
+          "labels": {
+            "revision_name": "csci599-a2-00016-geq"
+          }
+        },
+        "textPayload": "INFO:     Application shutdown complete.",
+        "timestamp": "2026-10-27T16:57:03.639498Z"
+      },
+      {
+        "logName": "projects/csci-599-hw2/logs/run.googleapis.com%2Fstderr",
+        "resource": {
+          "labels": {
+            "revision_name": "csci599-a2-00016-geq"
+          }
+        },
+        "textPayload": "INFO:     Waiting for application shutdown.",
+        "timestamp": "2026-10-27T16:57:03.639199Z"
+      },
+      {
+        "logName": "projects/csci-599-hw2/logs/run.googleapis.com%2Fstderr",
+        "resource": {
+          "labels": {
+            "revision_name": "csci599-a2-00016-geq"
+          }
+        },
+        "textPayload": "INFO:     Shutting down",
+        "timestamp": "2026-10-27T16:57:03.537691Z"
+      }
+    ],
+    "after": [
+      {
+        "labels": {
+          "instanceId": "00e8a408bdd2091fe3c4dedb90189d40dccad767ccfe61338c315d444fe0468174cd390365879682c4b83449e91c76fcea5873ce3d7e6a96224a47c9e3881ad0430771ec2721640a5a51503f23272fe98b0144161a21f41d"
+        },
+        "resource": {
+          "labels": {
+            "revision_name": "csci599-a2-00016-geq"
+          }
+        },
+        "textPayload": "INFO:     research engine ready: elapsed_ms=10899 attempt=1",
+        "timestamp": "2026-10-27T22:51:08.820676Z"
+      },
+      {
+        "labels": {
+          "instanceId": "00e8a408bdd2091fe3c4dedb90189d40dccad767ccfe61338c315d444fe0468174cd390365879682c4b83449e91c76fcea5873ce3d7e6a96224a47c9e3881ad0430771ec2721640a5a51503f23272fe98b0144161a21f41d"
+        },
+        "resource": {
+          "labels": {
+            "revision_name": "csci599-a2-00016-geq"
+          }
+        },
+        "textPayload": "INFO:     research services: generation profile api, Tavily mode live, Tavily key present",
+        "timestamp": "2026-10-27T22:51:08.819857Z"
+      },
+      {
+        "labels": {
+          "instanceId": "00e8a408bdd2091fe3c4dedb90189d40dccad767ccfe61338c315d444fe0468174cd390365879682c4b83449e91c76fcea5873ce3d7e6a96224a47c9e3881ad0430771ec2721640a5a51503f23272fe98b0144161a21f41d"
+        },
+        "resource": {
+          "labels": {
+            "revision_name": "csci599-a2-00016-geq"
+          }
+        },
+        "textPayload": "Default STARTUP TCP probe succeeded after 1 attempt for container \"csci599-a2-1\" on port 8080.",
+        "timestamp": "2026-10-27T22:50:57.742552Z"
+      },
+      {
+        "labels": {
+          "instanceId": "00e8a408bdd2091fe3c4dedb90189d40dccad767ccfe61338c315d444fe0468174cd390365879682c4b83449e91c76fcea5873ce3d7e6a96224a47c9e3881ad0430771ec2721640a5a51503f23272fe98b0144161a21f41d"
+        },
+        "resource": {
+          "labels": {
+            "revision_name": "csci599-a2-00016-geq"
+          }
+        },
+        "textPayload": "INFO:     Uvicorn running on http://0.0.0.0:8080 (Press CTRL+C to quit)",
+        "timestamp": "2026-10-27T22:50:57.741745Z"
+      },
+      {
+        "labels": {
+          "instanceId": "00e8a408bdd2091fe3c4dedb90189d40dccad767ccfe61338c315d444fe0468174cd390365879682c4b83449e91c76fcea5873ce3d7e6a96224a47c9e3881ad0430771ec2721640a5a51503f23272fe98b0144161a21f41d"
+        },
+        "resource": {
+          "labels": {
+            "revision_name": "csci599-a2-00016-geq"
+          }
+        },
+        "textPayload": "INFO:     Application startup complete.",
+        "timestamp": "2026-10-27T22:50:57.715548Z"
+      },
+      {
+        "labels": {
+          "instanceId": "00e8a408bdd2091fe3c4dedb90189d40dccad767ccfe61338c315d444fe0468174cd390365879682c4b83449e91c76fcea5873ce3d7e6a96224a47c9e3881ad0430771ec2721640a5a51503f23272fe98b0144161a21f41d"
+        },
+        "resource": {
+          "labels": {
+            "revision_name": "csci599-a2-00016-geq"
+          }
+        },
+        "textPayload": "INFO:     Waiting for application startup.",
+        "timestamp": "2026-10-27T22:50:57.709393Z"
+      },
+      {
+        "labels": {
+          "instanceId": "00e8a408bdd2091fe3c4dedb90189d40dccad767ccfe61338c315d444fe0468174cd390365879682c4b83449e91c76fcea5873ce3d7e6a96224a47c9e3881ad0430771ec2721640a5a51503f23272fe98b0144161a21f41d"
+        },
+        "resource": {
+          "labels": {
+            "revision_name": "csci599-a2-00016-geq"
+          }
+        },
+        "textPayload": "INFO:     Started server process [1]",
+        "timestamp": "2026-10-27T22:50:57.709301Z"
+      },
+      {
+        "labels": {
+          "instanceId": "00e8a408bdd2091fe3c4dedb90189d40dccad767ccfe61338c315d444fe0468174cd390365879682c4b83449e91c76fcea5873ce3d7e6a96224a47c9e3881ad0430771ec2721640a5a51503f23272fe98b0144161a21f41d"
+        },
+        "resource": {
+          "labels": {
+            "revision_name": "csci599-a2-00016-geq"
+          }
+        },
+        "textPayload": "Starting new instance. Reason: AUTOSCALING - Instance started due to configured scaling factors (e.g. CPU utilization, request throughput, etc.) or no existing capacity for current traffic.",
+        "timestamp": "2026-10-27T22:50:54.094875Z"
+      }
+    ]
+  },
+  "limits": [
+    "Five filings-only requests; one natural-idle cold request and three matched warm repeats",
+    "Initial retrieval is an SSE-observed stage, not an isolated server-side vector-search timer",
+    "Token estimates exclude subscription, Tavily, Cloud Run, storage, secrets, builds and egress charges",
+    "Different serving roles prevent a matched provider speed or quality ranking",
+    "Completed status and registered citations do not establish factual accuracy"
+  ]
+}

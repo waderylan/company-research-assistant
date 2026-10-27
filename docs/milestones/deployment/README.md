@@ -1,6 +1,6 @@
 # M14 — Deployment and submission
 
-Owner: Rylan Wade. The [milestone index](../README.md) owns status and order. The [README](../../../README.md#container-image-and-cloud-run) owns portable deployment commands; [evaluation](../../evaluation.md#cloud-run-deployment-2026-10-24) owns measured results. Recorded evidence below retains its original source and runtime identity.
+Owner: Rylan Wade. The [milestone index](../README.md) owns status and order. The [README](../../../README.md#container-image-and-cloud-run) owns portable deployment commands; [evaluation](../../evaluation.md#latency) owns measured results. Recorded evidence below retains its original source and runtime identity.
 
 ## Grading-readiness deployment (2026-10-27 UTC)
 
