@@ -1,41 +1,41 @@
 # Public-Company Research Assistant
 
-Company research often starts with three separate questions: what the filing says, whether the numbers support it, and what happened afterward. This assistant combines those tasks in one cited answer. It compares original disclosures, retrieves reported financial observations, runs checked calculations, and adds dated web research when requested.
+This assistant combines three company-research tasks in one cited answer: what the filings say, whether the numbers support the explanation, and what happened afterward. It compares disclosures, retrieves reported financial observations, runs checked calculations, and adds dated web research when requested.
 
-The initial audience is finance students, junior analysts, and self-directed investors researching NVIDIA, AMD, Intel, and Qualcomm. Filing coverage includes FY2024–FY2025 for all four and FY2026 for NVIDIA. Other public companies receive explicitly labeled web-only updates. The [coverage record](docs/project.md) lists the actual fiscal dates and source boundaries.
+It serves finance students, junior analysts, and self-directed investors researching semiconductor stocks: NVIDIA, AMD, Intel, and Qualcomm. Filings cover FY2024–FY2025 for all four and FY2026 for NVIDIA; other public companies receive labeled web-only updates. The [coverage record](docs/project.md) lists fiscal dates and source boundaries.
 
-Answers expose the evidence behind the conclusion. Filing citations open the source passage; financial citations open the reported observation; calculation links open frozen inputs, code, results, and downloads. An answer reviewer checks requested outputs and removes claims unsupported by the cited evidence. Missing evidence stays visible as a partial answer.
+Filing citations open source passages; financial citations open reported observations; calculation links open frozen inputs, code, results, and downloads. An answer reviewer checks requested outputs and removes unsupported claims. Missing evidence produces an explicit partial answer.
 
-Rylan Wade's CSCI 599 Assignment 2. The [documentation map](docs/README.md) links the architecture, evaluation, and submission requirements.
+The [documentation map](docs/README.md) links architecture, evaluation, and submission requirements.
 
 ## Research workflows
 
-These sample calls come from the [public checks recorded on October 25, 2026](docs/milestones/deployment/evidence/RELIABILITY_2026-10-25.json). Responses are shortened examples from those runs; current web results and routing can vary. Citation IDs belong to each recorded request. The full answers include the other requested outputs and their evidence.
+Calls and responses below abbreviate [public checks from October 25, 2026](docs/milestones/deployment/evidence/RELIABILITY_2026-10-25.json). Citation IDs belong to those requests; web results and routing can vary.
 
-Recorded model names: **NVIDIA** = `nvidia/nemotron-3.5-super-vl-120b-a12b`; **Nebius** = `deepseek-ai/DeepSeek-V4-Flash-0731`; **Gemini** = `gemini-3.8-flash`. Every row also uses Request Planner on Nebius and Answer Reviewer on Gemini; the table lists the specialist routes.
+Recorded models: **NVIDIA** = `nvidia/nemotron-3.5-super-vl-120b-a12b`; **Nebius** = `deepseek-ai/DeepSeek-V4-Flash-0731`; **Gemini** = `gemini-3.8-flash`. Each row also uses Nebius planning and Gemini review; the table lists specialist routes.
 
 | Sample call | Specialists used | Recorded models | Shortened recorded response |
 | --- | --- | --- | --- |
-| **Company research brief preset:** For NVIDIA FY2024 and FY2025: report revenue and calculate its growth; explain one filed growth driver; compare one materially rewritten export-control risk using a paragraph from each annual filing; and summarize one dated development from the last 90 days. Use before/after filing citations for the risk and separate web citations for news. Keep each part to one or two sentences. | Financial Data; Financial Analysis / Quant; Risk Summary; Filings Research; Current Developments | Financial Data: NVIDIA. The other four specialists: Nebius. | Revenue rises from $60.922 billion to $130.497 billion, or 114.20% `[F1][F2][C1]`. Export-control wording expands to Tier 2 countries and potential inventory charges under worldwide licensing requirements `[S256][S257]`. |
-| **Full company review preset:** For AMD FY2024 and FY2025, show reported revenue and gross profit, calculate revenue growth and gross margin, explain the filed business drivers, compare one material change in annual risk disclosures, and research one dated development from the last 90 days. Keep filing evidence separate from current web evidence and cite every part. | Financial Data; Financial Analysis / Quant; Risk Summary; Filings Research; Current Developments | Financial Data: NVIDIA. The other four specialists: Nebius. | Revenue rises from $25.785 billion to $34.639 billion, or 34.34% `[F1][F3][C1]`. Gross margin is 49.35% in FY2024 and 49.52% in FY2025 `[C2][C3]`. |
+| **Company research brief preset:** Compare NVIDIA FY2024–FY2025 revenue and growth; explain one filed driver; quote before/after export-control risk paragraphs; summarize one dated development from the last 90 days. Cite filings and web evidence separately; keep each part to one or two sentences. | Financial Data; Financial Analysis / Quant; Risk Summary; Filings Research; Current Developments | Financial Data: NVIDIA. Other specialists: Nebius. | Revenue rises from $60.922 billion to $130.497 billion, or 114.20% `[F1][F2][C1]`. Export-control wording expands to Tier 2 countries and potential inventory charges under worldwide licensing requirements `[S256][S257]`. |
+| **Full company review preset:** Compare AMD FY2024–FY2025 revenue, gross profit, revenue growth, and gross margin; explain filed drivers; compare one annual risk change; research one dated development from the last 90 days. Cite each part, separating filings from web evidence. | Financial Data; Financial Analysis / Quant; Risk Summary; Filings Research; Current Developments | Financial Data: NVIDIA. Other specialists: Nebius. | Revenue rises from $25.785 billion to $34.639 billion, or 34.34% `[F1][F3][C1]`. Gross margin is 49.35% in FY2024 and 49.52% in FY2025 `[C2][C3]`. |
 | **Other company update preset:** recent developments at apple | Current Developments | Nebius | Web-only update, not filing-grounded. September 9, 2026: Apple's product event covers new iPhones, Apple Watch models, AirPods, and Siri capabilities, according to Wired and CBS News `[W3][W5]`. |
 | Summarize one dated recent development at Microsoft from the last 90 days, with a source. | Current Developments | Nebius | Web-only update, not filing-grounded. October 22, 2026: Microsoft announces Copilot Studio capabilities including agent accounts, business process memory, and event or schedule triggers `[W2]`. |
 
-Company research brief selects NVIDIA FY2024–FY2025; Full company review selects AMD FY2024–FY2025. Other company update fills the Apple question and leaves the filing controls unchanged. It demonstrates web research for a company outside the corpus; other public-company names can be entered directly. Select Research to submit any preset.
+Company research brief selects NVIDIA FY2024–FY2025; Full company review selects AMD FY2024–FY2025. Other company update fills the Apple question without changing filing controls. Enter other public-company names directly. Select Research to submit.
 
-Each question is self-contained. Advanced scope enables optional company/year overrides; otherwise the question determines historical evidence; web research follows the timeframe in the question. No conversation is remembered between turns. Trading, personal portfolio advice, live market prices, and valuation are outside scope. Some reasonable questions still produce incomplete or failed answers; [recorded limitations](docs/milestones/deployment/evidence/PROBE_REVIEW.md) remain part of the evaluation.
+Each question is self-contained, with no conversation memory. Advanced scope optionally overrides company/year selection; web research follows the question's timeframe. Trading, personal portfolio advice, live prices, and valuation are outside scope. Reasonable questions can still fail or remain incomplete; see [recorded limitations](docs/milestones/deployment/evidence/PROBE_REVIEW.md).
 
 ## System design
 
-A LangGraph supervisor delegates to five specialists with different prompts and tools. FastAPI serves one vanilla HTML/JavaScript page and streams answer tokens, routing decisions, agent activity, and citations through Server-Sent Events (SSE).
+A LangGraph supervisor delegates to five specialists with distinct prompts and tools. FastAPI serves one vanilla HTML/JavaScript page, streaming answer tokens, routing decisions, activity, and citations through Server-Sent Events (SSE).
 
-The canonical [agent table](docs/architecture.md#agents-and-tool-access) explains each role and its tools; Request Planner and Answer Reviewer are supporting stages.
+The [agent table](docs/architecture.md#agents-and-tool-access) defines roles and tools; Request Planner and Answer Reviewer are supporting stages.
 
-Chroma contains 11,764 chunks from 46 verified documents. Local ONNX embeddings avoid a hosted embedding dependency. Generation routes across NVIDIA, Nebius, and an optional Gemini reviewer; provider, model, and reason appear on each agent card. [Architecture](docs/architecture.md) owns the graph, state, routing rules, retrieval settings, and failure handling.
+Chroma holds 11,764 chunks from 46 verified documents, using local ONNX embeddings. Generation routes across NVIDIA, Nebius, and optional Gemini review; agent cards show provider, model, and reason. [Architecture](docs/architecture.md) documents state, routing, retrieval, and failure handling.
 
 ## Cost estimate
 
-These USD estimates use recorded October 24–25, 2026 runs. They are token-based estimates, not invoices or guaranteed prices. [Evaluation](docs/evaluation.md#provider-comparison-and-per-query-cost-2026-10-24) retains workloads and the pricing basis.
+These token-based USD estimates come from October 24–25, 2026 runs, not invoices or guaranteed prices. [Evaluation](docs/evaluation.md#provider-comparison-and-per-query-cost-2026-10-24) records workloads and pricing assumptions.
 
 | Workload | Generation estimate per request | Additional retrieval cost |
 | --- | ---: | --- |
@@ -46,17 +46,17 @@ These USD estimates use recorded October 24–25, 2026 runs. They are token-base
 | Four-section risk comparison | $0.013–$0.064 | Extra credits if automatic live risk checks are enabled |
 | Mixed public Cloud Run probe set, 55 attempts | $0.00380 median; $0.01402 mean; $0.10746 maximum | Web use varies; the set includes two rejected empty requests |
 
-As a planning example, 100 requests at the recorded public-set mean would cost about **$1.40 in generation**. With one vCPU and 2 GiB in `us-west1`, request-based Cloud Run list rates give a baseline of **$0.000029 per billable second**: `$0.000024 + 2 × $0.0000025`. Assuming 30 billable seconds per isolated request adds about **$0.09 per 100 requests**, for approximately **$1.49 before Tavily and other charges**. Thirty seconds is an illustrative assumption, not a measured mean. Concurrency shares allocation; startup CPU boost and shutdown can add billable time.
+For 100 requests at the recorded public-set mean, generation costs about **$1.40**. One vCPU and 2 GiB in `us-west1` costs **$0.000029 per billable second** at the recorded request-based list rates. Assuming 30 seconds per isolated request adds **$0.09**, totaling **$1.49 before Tavily and other charges**. The 30-second assumption is illustrative; concurrency shares allocation, while startup boost and shutdown can add billable time.
 
-Free allowances, promotional credits, and subscription fees are excluded, as are request fees, Artifact Registry storage, Secret Manager, builds, egress, and Tavily plan charges. Minimum zero permits scale-to-zero; stored images and secrets can still incur charges. Consult [Cloud Run pricing](https://cloud.google.com/run/pricing) and the [provider dashboards](docs/milestones/provider-routing/README.md#provider-dashboards) for current prices and usage.
+Estimates exclude free allowances, credits, subscriptions, request fees, image storage, secrets, builds, egress, and Tavily charges. Scale-to-zero does not eliminate storage charges. Check [Cloud Run pricing](https://cloud.google.com/run/pricing) and [provider dashboards](docs/milestones/provider-routing/README.md#provider-dashboards) before budgeting.
 
-The recorded price basis is Nebius $0.14/M input and $0.28/M output tokens; Gemini $0.75/M input and $3.75/M output through 2026-12-31; NVIDIA developer access has no recorded token charge and allows 40 requests/minute. Access terms can change. Large contexts, repeated tool rounds, retries, and answer rechecks increase cost. No application spend cutoff stops the hosted service. Set billing alerts and monitor provider accounts before large runs.
+Recorded rates: Nebius $0.14/M input and $0.28/M output; Gemini $0.75/M input and $3.75/M output through 2026-12-31; NVIDIA developer access has no recorded token charge and allows 40 requests/minute. Terms can change. Context size, tool rounds, and retries increase cost. The service has no spend cutoff; set billing alerts and monitor usage.
 
 ## Run locally
 
 ### Start from the submitted ZIP
 
-Commands use PowerShell on Windows (PowerShell 7 also runs on other supported hosts), Python 3.13 and uv. Docker commands require Linux-container support. Extract the ZIP to a new directory and change into its root; Git is unnecessary. `SUBMISSION_REVISION.json` identifies the committed source and hashes every included payload file. The live address is supplied separately with the submission; the existing checkout stores it in ignored `.cloud-run-url`.
+Use Python 3.13, [uv](https://docs.astral.sh/uv/), and PowerShell (PowerShell 7 supports other hosts); Docker requires Linux containers. Extract into a new directory; Git is unnecessary. `SUBMISSION_REVISION.json` identifies the source revision and payload hashes. The submission supplies the live URL separately; `.cloud-run-url` stores it locally.
 
 ```powershell
 Expand-Archive -LiteralPath submission.zip -DestinationPath company-research
@@ -68,24 +68,24 @@ uv run --locked python scripts/research.py ingest
 uv run --locked uvicorn main:app --host 127.0.0.1 --port 8080
 ```
 
-Before starting the server, edit `.env` with `GENERATION_PROFILE=api`, your Nebius, NVIDIA and Tavily keys; Gemini review is optional. Local subscription development requires a separate authenticated Codex installation; the TA deployment uses provider keys only. No student credentials or private image access is required.
+Before starting the server, set `GENERATION_PROFILE=api` and your provider keys in `.env` as described under **Generation providers**. TA setup uses its own credentials and builds from source.
 
-The archive supplies the `m2-v2` corpus prepared on 2026-10-25: 46 source identities, their selected originals, extracted texts/section/table metadata, SEC identity records, four Company Facts snapshots, and 11,764 active chunks with stable IDs/text/metadata. No historical runs or prebuilt Chroma collections are copied. Its corpus fingerprint is `970284235e0d647542d02ddd1327fd964a74ccb2b39b7a4f8b7dbaa92fda4176`. Ingest rebuilds embeddings/index locally from those texts; the pinned ONNX MiniLM model downloads on first use and has no hosted embedding API charge. A genuinely empty-index build on the measured Windows host takes about **18.17 minutes** with the ONNX artifact and package downloads already cached; other machines vary. [Release preparation evidence](docs/milestones/deployment/evidence/GRADING_READINESS.md#archive-reproduction) records the trial and its cache basis.
+The archive supplies corpus `m2-v2`, prepared 2026-10-25: 46 source identities and selected originals, extracted texts/section/table metadata, SEC identity records, four Company Facts snapshots, and 11,764 active chunks with stable IDs/text/metadata. Fingerprint: `970284235e0d647542d02ddd1327fd964a74ccb2b39b7a4f8b7dbaa92fda4176`. Ingest rebuilds the omitted Chroma index locally; the pinned ONNX MiniLM model downloads on first use with no hosted embedding charge. An empty-index build takes **18.17 minutes** on the measured Windows host with model/package downloads cached; other machines vary. [Reproduction evidence](docs/milestones/deployment/evidence/GRADING_READINESS.md#archive-reproduction) records the conditions.
 
-For a Git clone without prepared inputs, use the collection steps below. To reproduce originals from official URLs, use `data/source_inventory.json` and `scripts/collect_sources.py collect`; exact historical Company Facts snapshots supplied in the ZIP preserve the reported observation basis. Refreshing SEC data can change snapshots and must not be presented as the archived version. A fresh network-download duration is unavailable; no download timing is inferred from cached/offline preparation.
+The Git-clone steps below download originals from official URLs in `data/source_inventory.json`. The ZIP preserves historical Company Facts snapshots; refreshing SEC data can change their observation basis. Fresh network-download time has not been measured.
 
-FY means fiscal year; GAAP means generally accepted accounting principles. A 10-K is an annual report, a 10-Q an interim quarterly report, and a 10-K/A an amendment to a specific annual filing. An amendment corrects its declared scope and does not replace all original financial observations.
+FY means fiscal year; GAAP means generally accepted accounting principles. A 10-K is annual, a 10-Q interim quarterly, and a 10-K/A an annual-filing amendment. Amendments correct only their declared scope.
 
 ### Start from a Git clone
 
-Requirements: Python 3.13, [uv](https://docs.astral.sh/uv/), network access for initial source/model downloads, and generation credentials. Run commands from the repository root. Examples use PowerShell.
+Use the same Python/uv prerequisites, with network access for initial downloads. Run from the repository root:
 
 ```powershell
 uv sync --locked
 Copy-Item .env.example .env
 ```
 
-Edit the ignored `.env`. For the hosted profile, set `GENERATION_PROFILE=api` and supply `NEBIUS_API_KEY`, `NVIDIA_API_KEY`, and `TAVILY_API_KEY`. Add `GEMINI_API_KEY` for the independent small-input reviewer; without it Nebius reviews. Build the local data once:
+Configure the ignored `.env` under **Generation providers**, then collect data and start the server:
 
 ```powershell
 uv run --locked python scripts/collect_sources.py collect
@@ -94,11 +94,11 @@ uv run --locked python scripts/financials.py collect
 uv run --locked uvicorn main:app --host 127.0.0.1 --port 8080
 ```
 
-Open `http://127.0.0.1:8080`. The page loads while the research engine initializes. Timeline and agent cards show invocations; citations open the source inspector; Stop cancels the active request. Collection and ingestion generate ignored `data/corpus/`, `data/financials/`, and `chroma_index/` directories. The submission ZIP includes selected verified corpus inputs and financial snapshots; only the Chroma index is rebuilt locally. A Git clone downloads sources using the collection commands above.
+Open `http://127.0.0.1:8080`; the page loads while the engine initializes. Timeline/cards show invocations, citations open the inspector, and Stop cancels requests. Collection generates ignored `data/corpus/`, `data/financials/`, and `chroma_index/` directories; ZIP setup rebuilds only the index.
 
-Existing cached installations need `uv run --locked python scripts/collect_sources.py collect --offline`, then `uv run --locked python scripts/research.py ingest` and an application restart after the `m2-v2` section-boundary correction. Fresh collection uses the corrected extractor. The [reliability report](docs/milestones/deployment/evidence/RELIABILITY_2026-10-25.md) records current answer checks and timings; full five-specialist reports take longer than a single news lookup.
+Older cached installations need `uv run --locked python scripts/collect_sources.py collect --offline`, then ingest and restart for the `m2-v2` section-boundary correction. Fresh collection includes it. The [reliability report](docs/milestones/deployment/evidence/RELIABILITY_2026-10-25.md) records answer checks and timings.
 
-The API also accepts a bare question; company/year controls are optional:
+Company/year controls are optional in API requests:
 
 ```powershell
 $body = @{question="What does AMD's FY2025 10-K/A amendment correct? Use filings only."} | ConvertTo-Json
@@ -107,13 +107,13 @@ $body | curl.exe -N http://127.0.0.1:8080/api/chat -H 'Content-Type: application
 
 ### Generation providers
 
-The default local `GENERATION_PROFILE=codex` uses an authenticated Codex CLI subscription. The hosted `api` profile uses provider keys and never falls back to local CLI authentication. The browser Models control selects the profile per request. `/api/runtime` lists availability and model identities without keys. Exact hosted IDs are pinned in `src/provider_models.py` and documented in `.env.example`.
+The authenticated Codex subscription (`GENERATION_PROFILE=codex`, the local default) supported inexpensive development experiments before switching to API models. This profile requires a separately installed, authenticated Codex CLI. For `GENERATION_PROFILE=api`, set `NEBIUS_API_KEY`, `NVIDIA_API_KEY`, and `TAVILY_API_KEY`; optional `GEMINI_API_KEY` enables small-input review, otherwise Nebius reviews. Deployment uses API keys only. The Models control selects a profile per request; `/api/runtime` lists availability. Exact IDs are pinned in `src/provider_models.py` and `.env.example`.
 
 ### Live Tavily
 
-`TAVILY_API_KEY` enables live retrieval by default through Tavily Remote MCP using Streamable HTTP. Explicit no-web instructions suppress acquisition. Filings Research and Current Developments share `tavily_search`; the latter also extracts content. Risk Summary's automatic per-finding search is opt-in with `RISK_LIVE_CHECK=on`; its default is off. Caches and usage ledgers are per instance, advisory, and lost on replacement.
+`TAVILY_API_KEY` enables Tavily Remote MCP over Streamable HTTP; no-web instructions suppress acquisition. Filings Research and Current Developments share `tavily_search`; the latter also extracts pages. Risk Summary's per-finding searches require `RISK_LIVE_CHECK=on` (default off). Caches and advisory usage ledgers are per instance, lost on replacement.
 
-Each chat turn logs request and response JSON records to stdout, with answer text capped at 6,000 characters in the log. Cloud Run stores stdout in Cloud Logging. `REQUEST_LOG=off` disables these records. Keys are excluded from traces and logs; questions and answers can contain user-submitted information.
+Turns log request/response JSON to stdout, captured by Cloud Logging; logged answers stop at 6,000 characters. `REQUEST_LOG=off` disables these records. Logs exclude keys but include user questions and answers.
 
 ## Verification
 
@@ -122,30 +122,30 @@ uv run --locked pytest -q tests
 uv run --locked python scripts/collect_sources.py verify
 ```
 
-Targeting `tests/` avoids collecting historical checkout copies under ignored `artifacts/`. Tests block default provider HTTP and Tavily acquisition. Source verification checks prepared originals and hashes. The local quotation/retrieval follow-up passes 463 tests plus four subtests; the deployed grading-readiness release records 450 tests plus four subtests. [Evaluation](docs/evaluation.md) separates current local checks from earlier subscription, Docker, hosted-worker and Cloud Run measurements. Successful transport does not establish complete or correct answers to every query.
+Target `tests/` to avoid historical checkouts under `artifacts/`. Tests block provider HTTP and Tavily; source verification checks originals and hashes. [Evaluation](docs/evaluation.md) separates local, Docker, hosted-worker, and Cloud Run results. Passing tests or HTTP requests do not establish universal answer correctness.
 
 ### Static filing RAGAS
 
-RAGAS evaluates the same Research worker on fixed source-reviewed questions with web disabled. Local Codex judging and ONNX embeddings require no hosted judge/embedding key. Capture and scoring are separate:
+RAGAS evaluates Research on fixed source-reviewed questions with web disabled. Local Codex judging and ONNX embeddings need no hosted judge/embedding key. Capture and scoring run separately:
 
-`uv sync --locked` includes the exact evaluation group pinned in `uv.lock`. For a pip environment, install `requirements.txt` followed by `requirements-evaluation.txt` (exact RAGAS, LangChain evaluation adapters, and their dependencies); the Docker runtime installs only `requirements.txt`.
+`uv sync --locked` installs pinned evaluation dependencies. With pip, install `requirements.txt`, then `requirements-evaluation.txt`; Docker installs only runtime requirements.
 
 ```powershell
 uv run --locked python scripts/evaluate_ragas.py capture --dataset tests/fixtures/ragas_development.json --output artifacts/ragas/development.json
 uv run --locked python scripts/evaluate_ragas.py score --dataset tests/fixtures/ragas_development.json --capture artifacts/ragas/development.json --output artifacts/ragas/development-scores.json
 ```
 
-[Evaluation](docs/evaluation.md#reproduction-and-verification) links captures, metric definitions, the published held-out set, reference erratum, and arithmetic replay. Published questions are regression cases; further tuning requires a fresh held-out set.
+[Evaluation](docs/evaluation.md#reproduction-and-verification) links captures, metrics, held-out questions, the reference erratum, and arithmetic replay. Published questions are regression cases; further tuning needs fresh held-out questions.
 
 ## Container image and Cloud Run
 
-This recipe targets a TA-owned GCP project using placeholder identifiers and the TA's provider credentials. It builds locally from source and uses Secret Manager; no existing private image, project, billing identifier, or service-account JSON key is required. The account-specific helpers under `deploy/` reproduce the original deployment and are not used here.
+This recipe builds from source in a TA-owned GCP project using its provider credentials and Secret Manager. No private image or service-account JSON key is required. Account-specific helpers under `deploy/` reproduce the original release separately.
 
 Prerequisites: authenticated [Google Cloud CLI](https://cloud.google.com/sdk/docs/install), Docker with Linux containers, a billing-enabled project, and prepared data from **Run locally**. The deploying identity needs permission to enable APIs, create the repository/runtime identity/secrets, deploy Cloud Run, grant public invocation, and act as the runtime identity. Organization policies must permit a public service.
 
 ### 1. Select a project and provision resources
 
-Use a project controlled by the deployer. For a new project, run `gcloud projects create YOUR_GCP_PROJECT_ID` and attach its billing account in Cloud Billing before continuing. Replace the placeholder below; the remaining names are examples.
+For a new project, run `gcloud projects create YOUR_GCP_PROJECT_ID` and attach billing in Cloud Billing. Replace the project placeholder below; other names are examples.
 
 ```powershell
 $projectId = 'YOUR_GCP_PROJECT_ID'
@@ -165,7 +165,7 @@ On later releases, reuse the repository, runtime identity, and secrets. Configur
 
 ### 2. Store provider keys in Secret Manager
 
-Open [Secret Manager](https://console.cloud.google.com/security/secret-manager) in the selected project. Create secrets named `NEBIUS_API_KEY`, `NVIDIA_API_KEY`, and `TAVILY_API_KEY`, entering the deployer's key values through the console. With `$useGemini = $true`, also create `GEMINI_API_KEY`. Set `$useGemini = $false` to use Nebius review and omit that fourth secret. Reuse existing secrets on later deployments; rotate a key by adding a new secret version.
+In the project's [Secret Manager](https://console.cloud.google.com/security/secret-manager), create `NEBIUS_API_KEY`, `NVIDIA_API_KEY`, and `TAVILY_API_KEY` using your keys. With `$useGemini = $true`, add `GEMINI_API_KEY`; otherwise set it false for Nebius review. Reuse secrets on later deployments; rotate keys by adding versions.
 
 Grant the runtime identity access on each secret and assemble references:
 
@@ -183,7 +183,7 @@ These commands contain secret names, not values. [Cloud Run secret configuration
 
 ### 3. Build and deploy
 
-The standard Dockerfile builds from current source and prepared runtime data, downloads the checksum-verified embedding model during the build, and runs as a non-root user. Its allowlist excludes `.env`, local credentials, logs, and development environments. Runtime requires environment variables, without host mounts or embedding-model downloads.
+The Dockerfile packages source, prepared data, and a checksum-verified embedding model, then runs as a non-root user. Its allowlist excludes credentials, logs, and development environments. Runtime needs environment variables, without host mounts or model downloads.
 
 ```powershell
 $release = (uv run --locked python scripts/release_identity.py --short).Trim()
@@ -194,9 +194,9 @@ docker push $image
 gcloud run deploy $service --project $projectId --region $region --image $image --service-account $runtimeAccount --allow-unauthenticated --memory 2Gi --cpu 1 --concurrency 4 --timeout 900 --min-instances 0 --max-instances 1 --cpu-throttling --set-env-vars "GENERATION_PROFILE=api,RISK_LIVE_CHECK=off,REVIEW_PROVIDER=$reviewProvider,REVIEW_GEMINI_MAX_INPUT_TOKENS=15000" --set-secrets $secretBindings --format='value(status.url)' --quiet | Set-Content -LiteralPath .cloud-run-url
 ```
 
-Only Secret Manager references enter the deployment arguments; credentials are not baked into the image. Two GiB covers the observed approximately 1.1 GiB memory samples. Concurrency four supports overlapping HTTP requests; the application admits two worker turns per process. Maximum one instance keeps temporary inspection links on their creating instance while it lives. Minimum zero retains platform cold-start latency.
+Deployment passes secret references, not credentials. Two GiB covers observed memory samples of about 1.1 GiB. Concurrency four supports overlapping requests; the app admits two worker turns per process. Maximum one instance keeps inspection links on their creating instance; minimum zero permits cold starts.
 
-The recipe uses the same build, secret-binding, and service-configuration pattern as the measured release. Its syntax and source references are checked; a second-project provisioning run is not claimed. Historical deployment details and measured limits remain in [M14](docs/milestones/deployment/README.md).
+This follows the measured release's build, secret, and service configuration. Syntax/source references are checked; a second-project deployment has not been performed. [M14](docs/milestones/deployment/README.md) records historical measurements and limits.
 
 ### 4. Verify and operate
 
@@ -208,15 +208,15 @@ uv run --locked python deploy/startup_checks.py --repeats 1 --output artifacts/d
 uv run --locked python deploy/browser_check.py --headless --output-dir artifacts/deployment/browser
 ```
 
-The startup check prepares the engine without generation. The browser check makes hosted requests, inspects citations/routing, and exercises Stop; provider charges can apply. The browser tools require installed Google Chrome. Ask a fresh filing question and a dated current-development question, then inspect providers, reasons, citations, and terminal status. Record cold and warm observations separately.
+Startup checks prepare the engine without generation. Browser checks require Google Chrome and make billable hosted requests, inspecting citations, routing, and Stop. Ask fresh filing and current-development questions; inspect providers, reasons, citations, and terminal status. Record cold/warm observations separately.
 
-The production entry point is `main:app`; temporary RAGAS measurement routes are excluded. Usage ledgers, Tavily snapshots, and Quant downloads are per-instance files lost on replacement. The application claims no durable conversation memory. Request-held initialization supplies CPU during warmup under request-based billing.
+Production uses `main:app`, excluding temporary RAGAS routes. Ledgers, Tavily snapshots, and Quant downloads are lost on instance replacement; the app retains no conversation memory. Request-held initialization supplies warmup CPU under request-based billing.
 
 Monitor Cloud Logging for errors, Cloud Monitoring for startup/memory, and provider dashboards for spend. Roll back with `gcloud run services update-traffic SERVICE --to-revisions REVISION=100 --region REGION --project PROJECT`. Billing alerts and instance limits do not cap provider charges. Remove the TA service and unused images/secrets when verification is complete.
 
 ## Submission archive
 
-The assignment requires the public URL, source ZIP, architecture, evaluation, README, and a 200–300-word personal process log. [Submission checklist](docs/submission.md) maps each item to its file and remaining action. [PROCESS_LOG.md](PROCESS_LOG.md) contains Rylan Wade's finalized personal reflection. Archives contain committed files from the selected revision.
+The [submission checklist](docs/submission.md) maps required deliverables: public URL, source ZIP, architecture, evaluation, README, and a 200–300-word [personal process log](PROCESS_LOG.md). The reflection is finalized.
 
 Commit final edits before exporting: the exporter reads `git archive HEAD`, so uncommitted changes are excluded.
 
@@ -224,4 +224,4 @@ Commit final edits before exporting: the exporter reads `git archive HEAD`, so u
 uv run --locked python scripts/export_submission.py
 ```
 
-This writes `artifacts/submission.zip` and `artifacts/submission.manifest.json`. It includes tracked source, documentation, `requirements.txt`, `.env.example`, and `PROCESS_LOG.md`; it also includes selected current originals, prepared texts/details, financial snapshots, active chunk text/metadata, and `SUBMISSION_REVISION.json`. It excludes secrets, `AI_TRANSCRIPT.md`, caches, old corpus runs, inactive indexes, local artifacts, and Chroma vectors. Rebuild the active index with the archive setup below. Submit the final ZIP and public URL through Brightspace; its deadline is listed there.
+This writes `artifacts/submission.zip` and `artifacts/submission.manifest.json`, containing tracked source/docs, pinned requirements, `.env.example`, the process log, selected originals, prepared texts/metadata, financial snapshots, active chunks, and `SUBMISSION_REVISION.json`. It excludes secrets, `AI_TRANSCRIPT.md`, caches, historical runs, local artifacts, and Chroma vectors. Rebuild the index using ZIP setup above. Submit the ZIP and public URL through Brightspace by its listed deadline.
