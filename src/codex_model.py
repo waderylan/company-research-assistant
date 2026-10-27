@@ -23,6 +23,8 @@ async def stream(
 ):
     """Yield model text and inspected tool events; close the process on cancellation."""
     max_calls = getattr(handler, "max_tool_calls", 8)
+    from src.generation_context import separate_role
+    role, prompt = separate_role(prompt, agent)
     if type(max_calls) is not int or not 1 <= max_calls <= 24:
         raise ValueError("Worker tool budget must be between 1 and 24")
     transport = connection()
@@ -71,7 +73,7 @@ async def stream(
                     "model": model or os.getenv("RESEARCH_MODEL", "gpt-6.1-sol"),
                     "environments": [],
                     "dynamicTools": tools,
-                    "baseInstructions": f"You are the {agent} specialist in a public-company research application. Follow the supplied role instructions using only the provided evidence and dynamic tools.",
+                    "baseInstructions": f"You are the {agent} specialist in a public-company research application. Use only the provided evidence and dynamic tools.\n" + role,
                     "developerInstructions": "Use only the supplied dynamic tools. Never access files, shell, web, or other tools. Do not issue personalized portfolio allocations or trade instructions. Do not address a named user. Stream the final answer; put progress messages in commentary.",
                 },
             )

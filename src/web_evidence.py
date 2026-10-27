@@ -38,6 +38,12 @@ def clean_text(raw):
         body = soup.find("article") or soup.find("main") or soup
         text = body.get_text("\n", strip=True)
     lines = [line.strip() for line in text.splitlines()]
+    for i, line in enumerate(lines):
+        # Require a standalone section heading plus linked previews. An article
+        # discussing popular stories in prose remains intact.
+        if re.fullmatch(r"#{1,6}\s+(?:Popular Stories|Related Stories|Related Articles|Recommended Stories)\s*", line, re.I) and re.search(r"\[[^\]]+\]\(https?://", "\n".join(lines[i + 1:i + 12])):
+            lines = lines[:i]
+            break
     headings = [(i, re.sub(r"^#+\s*", "", line).strip().casefold())
                 for i, line in enumerate(lines) if re.match(r"^#{1,2}\s+\S", line)]
     if headings:
@@ -125,7 +131,7 @@ def publication_date(row, text):
     labeled = re.search(rf"(?im)^\s*(?:\*\*)?(?:published(?: on| at)?|publication date|date published|datePublished)\s*(?:\*\*)?\s*[:\-]?\s*({DATE}[^\n]*)", page)
     if labeled and (parsed := _date(labeled[1])):
         return result(parsed, "page_label", labeled[0].strip())
-    dateline = re.search(rf"(?m)^([A-Z][A-Z .&/-]{{1,60}}(?:,\s*[A-Za-z. ]{{2,15}})?(?:\s+[–—-]\s*|,\s*)(?i:{DATE})\s+[–—-])", page[:2500])
+    dateline = re.search(rf"(?m)^([A-Z][A-Z .&/-]{{1,60}}(?:,\s*[A-Za-z. ]{{2,15}})?(?:\s+[–—-]\s*|,\s*)(?i:{DATE})\s+(?:\((?i:GLOBE NEWSWIRE|PRNewswire|BUSINESS WIRE)\)\s*)?[–—-])", page[:2500])
     if dateline and (parsed := _date(dateline[1])):
         return result(parsed, "dateline", dateline[1].strip())
     # A standalone release timestamp near the header is a publication dateline.

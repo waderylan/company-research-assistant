@@ -46,7 +46,7 @@ log = logging.getLogger("uvicorn.error")
 def log_turn(kind, **fields):
     """One JSON line per turn on stdout, which Cloud Logging stores; REQUEST_LOG=off disables it."""
     if os.getenv("REQUEST_LOG", "on") != "off":
-        print(json.dumps({"event": kind, **fields}, ensure_ascii=False), flush=True)
+        print(json.dumps({"event": kind, **fields}, ensure_ascii=True), flush=True)
 
 
 def infer_scope(question, companies, years, coverage):

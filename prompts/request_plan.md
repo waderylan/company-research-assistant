@@ -86,6 +86,12 @@ Constraints such as filings-only, no web, or citation style restrict outputs; th
 never outputs themselves.
 
 Set timeframe/year/start_date/end_date on each outside output when its timing differs.
+Set companies on EVERY output to only the companies that output requests. Use indexed
+tickers for the four covered companies and external_companies names for outside ones.
+AMD figures plus NVIDIA news requests AMD financial_inputs and NVDA current_developments,
+never AMD news. Set year on historical outputs when the question names a target year.
+Fourth-quarter amounts (Q4 or fourth-quarter) require checked_calculations: annual
+minus compatible nine-month inputs. Never label an annual amount as a quarterly one.
 A historical reaction and recent news are separate outputs with separate windows.
 For a reaction to an explicitly named fiscal year set year to that year. Otherwise
 leave year null and use the latest selected release. Explicit dates always take precedence.

@@ -82,7 +82,9 @@ async def stream(prompt, tools, handler, *, model=None, timeout=180, agent="Fili
                         "Other outputs in the original question belong to other specialists. "
                         "Assess report_outcome completeness only for your assigned output. "
                         "Do not list other specialists' tasks as missing or repeat their answers.")
-    messages = [{"role": "system", "content": instruction}, {"role": "user", "content": prompt}]
+    from src.generation_context import separate_role
+    role, content = separate_role(prompt, agent)
+    messages = [{"role": "system", "content": instruction + "\n" + role}, {"role": "user", "content": content}]
     ledger = ProviderLedger()
     request_id = context.request_id
     visible = False

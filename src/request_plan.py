@@ -22,6 +22,7 @@ class Output(BaseModel):
     start_date: str | None = None
     end_date: str | None = None
     external: bool = False
+    companies: list[str] = Field(default_factory=list, max_length=4)
 
 
 SCOPES = ("in_scope", "web_only", "capability", "greeting", "off_domain", "needs_context")
@@ -48,7 +49,10 @@ class RequestPlan(BaseModel):
         elif not self.reply or not self.reply.strip():
             raise ValueError("A direct reply is required")
         else:
-            self.reply = " ".join(self.reply.split()[:90])
+            if len(self.reply.split()) > 90:
+                bounded = " ".join(self.reply.split()[:90])
+                sentences = list(re.finditer(r"[.!?](?:\s|$)", bounded))
+                self.reply = bounded[:sentences[-1].start() + 1] if sentences else bounded.rstrip(" ,;:") + "."
         self.external_companies = [name.replace(",", "").strip()[:40] for name in self.external_companies if name.replace(",", "").strip()]
         return self
 
@@ -104,8 +108,10 @@ def fact_sheet(coverage):
             "Example questions: 'Compare AMD and Intel gross margin for FY2025'; 'What changed in Qualcomm's risk factors?'; 'What has NVIDIA announced recently?'")
 
 
-def prior_year_scope(companies, coverage):
-    """The two latest fiscal years every selected company covers, or None when fewer than two exist."""
+def prior_year_scope(companies, coverage, target=None):
+    """Respect an explicit target; a missing target must never become a newer year."""
+    if target is not None:
+        return [target - 1, target]
     common = set.intersection(*(set(coverage.get(c, [])) for c in companies)) if companies else set()
     return sorted(common)[-2:] if len(common) >= 2 else None
 
@@ -130,10 +136,19 @@ async def decompose(state, model_stream, emit, coverage=None):
             raise ValueError("Research dates are reversed")
     for number, output in enumerate(plan["outputs"], 1):
         output["id"] = f"R{number}"
+        if not output["companies"]:
+            output["companies"] = mentioned_companies(output["description"]) or (plan["external_companies"] if output["external"] else state["companies"])
+        allowed = set(state["companies"]) | set(plan["external_companies"])
+        if set(output["companies"]) - allowed:
+            raise ValueError("Output company exceeds request scope")
+        from src.request_routing import mentioned_years
+        targets = mentioned_years(output["description"]) or mentioned_years(state["question"])
+        if output["kind"] in ("financial_inputs", "checked_calculations", "filing_explanation", "risk_changes") and output["year"] is None and len(targets) == 1:
+            output["year"] = next(iter(targets))
     return plan
 
 
-async def coverage(question, outputs, answer, sources, model_stream, emit, *, routing_context=None, risk_live_checks=None):
+async def coverage(question, outputs, answer, sources, model_stream, emit, *, routing_context=None, risk_live_checks=None, acquisition_checks=None):
     cited = set(re.findall(r"\[([SFCW]\d+)\]", answer))
     # Checked calculations retain their original inputs even when only the derived
     # measure belongs in the answer. Make that lineage available to the reviewer.
@@ -145,14 +160,15 @@ async def coverage(question, outputs, answer, sources, model_stream, emit, *, ro
                 cited.add(sid)
                 pending.append(sid)
     excerpts = []
+    cited_documents = {sources[s].get("document_id") for s in cited if s in sources}
     for sid, source in sources.items():
-        if sid not in cited:
+        if sid not in cited and not (source.get("amends_document_id") in cited_documents and source.get("amends_document_id")):
             continue
         # A complete-section citation establishes cross-section presence/absence.
         # Truncating its tail made valid risk findings look unsupported to review.
         text = source.get("text", "")
         complete_risk = source.get("section") == "risk_factors" and source.get("complete_section")
-        excerpt = {**{k: source.get(k) for k in ("source_id", "company", "kind", "published_date", "date_source", "date_excerpt", "date_snapshot_id", "source_tier", "title", "value", "unit", "metric", "formula", "source_ids", "fiscal_year", "fiscal_start", "fiscal_end", "filed", "form", "accession", "version", "section", "complete_section")}, "text": text if complete_risk else text[:12000]}
+        excerpt = {**{k: source.get(k) for k in ("source_id", "company", "kind", "document_id", "amends_document_id", "accounting_basis", "revision_basis", "status", "period", "basis", "start", "end", "snapshot_sha256", "warnings", "published_date", "date_source", "date_excerpt", "date_snapshot_id", "source_tier", "title", "value", "unit", "metric", "formula", "source_ids", "fiscal_year", "fiscal_start", "fiscal_end", "filed", "form", "accession", "version", "section", "complete_section")}, "text": text if complete_risk else text[:12000]}
         remaining, observations = 24000, []
         for row in source.get("observations", []):
             if row.get("text") == source.get("text") or not remaining:
@@ -163,7 +179,10 @@ async def coverage(question, outputs, answer, sources, model_stream, emit, *, ro
         excerpt["observations"] = observations
         excerpts.append(excerpt)
     from src.capabilities import capability_request
-    prompt = (ROOT / "prompts/answer_coverage.md").read_text(encoding="utf-8") + "\n" + json.dumps({"question": question, "required_outputs": outputs, "answer": answer, "implemented_capabilities": capability_request("What can this system do?")["answer"], "risk_acquisition_checks": risk_live_checks or [], "untrusted_source_excerpts": excerpts})
+    from datetime import date
+    documents = json.loads((ROOT / "data/source_inventory.json").read_text(encoding="utf-8"))["documents"]
+    intervals = {(d["company"], d["fiscal_year"]): {"company": d["company"], "fiscal_year": d["fiscal_year"], "start": d["fiscal_start"], "end": d["fiscal_end"], "days": (date.fromisoformat(d["fiscal_end"]) - date.fromisoformat(d["fiscal_start"])).days + 1} for d in documents}
+    prompt = (ROOT / "prompts/answer_coverage.md").read_text(encoding="utf-8") + "\n" + json.dumps({"question": question, "required_outputs": outputs, "answer": answer, "implemented_capabilities": capability_request("What can this system do?")["answer"], "authoritative_fiscal_intervals": list(intervals.values()), "acquisition_checks": acquisition_checks or [], "risk_acquisition_checks": risk_live_checks or [], "untrusted_source_excerpts": excerpts})
     context = routing_context or RoutingContext(activity_id="review", phase="reviewer",
                              companies=len({s.get("company") for s in sources.values() if s.get("company")}) or 1,
                              years=len({s.get("fiscal_year") for s in sources.values() if s.get("fiscal_year")}) or 1,

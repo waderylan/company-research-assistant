@@ -54,7 +54,7 @@ def research_windows(state, output=None):
     mode = output.get("timeframe") or plan.get("timeframe", "since_filing")
     bounds = date_bounds(plan, output)
     today = datetime.now(timezone.utc).date()
-    anchor = anchors(state["companies"])
+    anchor = anchors(output.get("companies") or state["companies"])
     year = output.get("year") or max(state["years"])
     if mode == "reaction" and year not in state["years"]:
         raise ValueError("Research event year exceeds selected fiscal scope")
@@ -102,7 +102,9 @@ class LiveTools:
         self.sources, self.events, self.missing, self.warnings = {}, [], [], []
         self.identifiers = {}
         kinds = {"official_update"} if agent == "Filings Research" else {"current_developments", "public_reaction"}
-        self.outputs = [o for o in state.get("request_plan", {}).get("outputs", []) if o["kind"] in kinds]
+        self.outputs = [o for o in state.get("request_plan", {}).get("outputs", []) if o["kind"] in kinds and not o.get("external")]
+        if self.outputs:
+            self.names = list(dict.fromkeys(c for o in self.outputs for c in (o.get("companies") or state["companies"])))
         self.output_windows = {o["id"]: research_windows(state, o) for o in self.outputs} if windows is None else {}
         self.windows = next(iter(self.output_windows.values()), research_windows(state)) if windows is None else windows
         self.offset = max([state.get("live_offset", 0), *[int(s[1:]) for s in state.get("analysis_sources", {}) if re.fullmatch(r"W\d+", s)]])
@@ -191,6 +193,8 @@ class LiveTools:
                 if "output_id" in args and args["output_id"] not in self.output_windows:
                     raise ValueError("Search output_id exceeds assigned outputs")
                 windows = self.output_windows.get(args.get("output_id"), self.windows)
+                if any(c not in windows for c in companies):
+                    raise ValueError("Search company exceeds the selected output's scope")
                 arguments.pop("time_range", None)
                 arguments.update(start_date=min(windows[c]["start_date"] for c in companies), end_date=max(windows[c]["end_date"] for c in companies))
                 arguments["search_depth"] = "advanced"
@@ -257,7 +261,7 @@ async def current_turn(state, emit, *, gateway=None, model_stream=codex_stream, 
         windows = tools.output_windows.get(output.get("id"), tools.windows)
         reaction = output["kind"] == "public_reaction"
         explicit = any(date_bounds(state.get("request_plan", {}), output).values())
-        for company in state["companies"]:
+        for company in windows:
             supported = False
             for sid, source in tools.sources.items():
                 if sid not in cited or company not in (source.get("company") or "").split(","):

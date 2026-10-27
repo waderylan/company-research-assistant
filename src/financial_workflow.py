@@ -10,7 +10,7 @@ from src.generation import stream as codex_stream
 from src.task_scope import assigned_question
 from src.financial_data import METRICS, TAGS
 from src.source_collection import ROOT
-from src.request_routing import requested_metrics
+from src.request_routing import requested_metrics, quarter_number
 from src.response_contract import OUTCOME_TOOL, OutcomeTools, checked_answer
 
 TOOLS = [
@@ -50,8 +50,8 @@ TOOLS = [
 
 def request_filters(question):
     """Make the initial period explicit; model tools can refine within the scope."""
-    quarter = re.search(r"\bQ([1-4])(?:\b|-)", question, re.I)
-    period = "Q" + quarter[1] if quarter else "FY"
+    quarter = quarter_number(question)
+    period = f"Q{quarter}" if quarter else "FY"
     basis = (
         "annual"
         if not quarter
@@ -141,8 +141,6 @@ class FinancialTools:
 async def financial_turn(
     store, state, writer, *, model_stream=codex_stream, emit_answer=True, prefetch=None
 ):
-    if re.search(r"\bcurrent liabilities\b", state["question"], re.I):
-        return {"answer": "Current liabilities are outside the supported structured metrics.", "partial": True, "missing_outputs": ["Original-report current liabilities are unavailable in the structured store."], "financial_sources": {}}
     tools = FinancialTools(store, state["companies"], state["years"])
     outcome = OutcomeTools(tools)
     filters = request_filters(state["question"])
@@ -244,7 +242,7 @@ async def financial_turn(
         writer({"type": "trace", "data": {"agent": "Financial Data", "node": "summary_unverified",
                                           "reason": "The model's summary lacked verified observation citations or a tool check; the store's observations are used without it"}})
         answer, cited = "", set()
-        if emit_answer:
+        if emit_answer or state.get("preserve_data_answer"):
             rows = [s for s in tools.sources.values() if s.get("status") != "conflicting"]
             cited = {s["source_id"] for s in rows}
             answer = "\n".join(f"-{s['company']} FY{s['fiscal_year']} {s['metric']}: {s['value']} USD ({s['start']} through {s['end']}, accession {s['accession']}) [{s['source_id']}]" for s in rows)

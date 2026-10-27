@@ -361,7 +361,7 @@ def plan_request(question, *, financial_only=False):
         and bool(re.search(r"\b(divided by|ratio|conversion)\b", question, re.I))
     )
     if cash_conversion:
-        if re.search(r"\bQ4\b|\bfourth quarter\b", question, re.I):
+        if quarter_number(question) == 4:
             return RequestPlan("analysis_data", "Derive Q4-only inputs before calculating cash conversion", synthesize=explanation, required_calculations=("quarter", "ratio"))
         return RequestPlan(
             "analysis_data",
@@ -369,7 +369,7 @@ def plan_request(question, *, financial_only=False):
             synthesize=explanation,
             required_calculations=("ratio", "margin") if re.search(r"\bmargin", question, re.I) else ("ratio",),
         )
-    if metrics and not components and re.search(r"\bQ4\b|\bfourth quarter\b", question, re.I) and not re.search(r"\b(adjusted|non.GAAP|EPS|EBITDA)\b", question, re.I):
+    if metrics and not components and quarter_number(question) == 4 and not re.search(r"\b(adjusted|non.GAAP|EPS|EBITDA)\b", question, re.I):
         required = ("quarter",) + (("margin",) if re.search(r"\bmargin", question, re.I) else ())
         return RequestPlan("analysis_data", "Derive the requested Q4-only amount from compatible annual and nine-month inputs", synthesize=explanation, required_calculations=required)
     # Explanations add a filing-evidence step; they do not replace supported inputs.
@@ -474,3 +474,10 @@ def plan_request(question, *, financial_only=False):
         "research",
         "Search filing evidence for requests outside a supported structured lookup",
     )
+def quarter_number(question):
+    """Normalize literal and verbal fiscal-quarter requests in every worker."""
+    found = set(map(int, re.findall(r"\bQ([1-4])(?:\b|-)", question, re.I)))
+    for number, word in enumerate(("first", "second", "third", "fourth"), 1):
+        if re.search(rf"\b{word}[ -]quarter\b", question, re.I):
+            found.add(number)
+    return next(iter(found)) if len(found) == 1 else None

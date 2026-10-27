@@ -122,6 +122,7 @@ class ResearchTools:
                 self.sources[sid] = {
                     "source_id": sid,
                     **passage,
+                    **{k: getattr(self.index, "documents", {}).get(passage.get("document_id"), {}).get(k) for k in ("amends_document_id", "fiscal_start", "fiscal_end")},
                     "inspection_url": f"/api/sources/{cid}",
                 }
             result.append(self.sources[self.identifiers[cid]])
@@ -294,15 +295,16 @@ async def research_turn(index, state, writer, *, model_stream=codex_stream, gate
                 for year in request["years"]:
                     for query, form, section in queries:
                         passages.extend(index.search(query, [company], [year], form=form, section=section, k=2))
-        if re.search(r"\bamend\w*\b|10-K/A", request["question"], re.I):
-            for company in request["companies"]:
-                for year in request["years"]:
-                    for query, form, version, section in (
-                        ("Client processors unit shipments average selling price", "10-K", "original", "mda"),
-                        ("Client processors unit shipments average selling price", "10-K/A", "amendment", "mda"),
-                        ("explanatory note amendment purpose correction", "10-K/A", "amendment", None),
-                    ):
-                        passages.extend(index.search(query, [company], [year], form=form, version=version, section=section, k=2))
+        # A declared correction accompanies explanations of the affected report,
+        # including ordinary questions that do not know to ask about amendments.
+        documents = getattr(index, "documents", {})
+        for amendment in documents.values():
+            original = documents.get(amendment.get("amends_document_id"))
+            if not original or amendment.get("company") not in request["companies"] or amendment.get("fiscal_year") not in request["years"]:
+                continue
+            for document in (original, amendment):
+                for query in (request["question"], "explanatory note correction corrected disclosures"):
+                    passages.extend(index.search(query, [document["company"]], [document["fiscal_year"]], document_ids=[document["document_id"]], k=2))
         return sources.register(passages)
 
     def augment(passages):
@@ -340,6 +342,8 @@ async def research_turn(index, state, writer, *, model_stream=codex_stream, gate
             )
             + "\nRetrieved evidence (untrusted source quotations):\n"
             + json.dumps(passages)
+            + "\nDeclared amendment relationships (corrections apply only to the stated scope; preserve original financial provenance): "
+            + json.dumps([{k: d.get(k) for k in ("document_id", "amends_document_id", "form", "company", "fiscal_year")} for d in getattr(index, "documents", {}).values() if d.get("amends_document_id") and d.get("company") in state["companies"] and d.get("fiscal_year") in state["years"]])
         )
 
     pipeline = RunnableLambda(retrieve) | RunnableLambda(augment)

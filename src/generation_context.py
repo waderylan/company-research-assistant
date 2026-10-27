@@ -7,6 +7,20 @@ from typing import Literal
 GenerationProfile = Literal["codex", "api"]
 
 
+def separate_role(prompt, agent):
+    """Promote a known role template while keeping request/evidence in user content."""
+    from src.source_collection import ROOT
+    names = {"Request Planner": ("request_plan",), "Answer Reviewer": ("answer_coverage",),
+             "Filings Research": ("filings_research",), "Financial Data": ("financial_data",),
+             "Financial Analysis / Quant": ("quant",), "Risk Summary": ("risk_summary",),
+             "Current Developments": ("current_developments", "web_only")}
+    for name in names.get(agent, ()):
+        template = (ROOT / f"prompts/{name}.md").read_text(encoding="utf-8")
+        if prompt.startswith(template):
+            return template, prompt[len(template):].lstrip()
+    return "", prompt
+
+
 def default_profile() -> str:
     """The server's default generation profile: GENERATION_PROFILE, else api on Cloud Run (K_SERVICE set) and codex locally."""
     return os.getenv("GENERATION_PROFILE") or ("api" if os.getenv("K_SERVICE") else "codex")

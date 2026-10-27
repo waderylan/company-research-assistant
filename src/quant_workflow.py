@@ -13,7 +13,7 @@ from src.financial_data import METRICS
 from src.financial_workflow import FinancialTools
 from src.quant_analysis import run_isolated, validate_results
 from src.source_collection import ROOT
-from src.request_routing import requested_metrics
+from src.request_routing import requested_metrics, quarter_number
 from decimal import Decimal
 from src.response_contract import OUTCOME_TOOL, OutcomeTools, checked_answer
 
@@ -45,10 +45,10 @@ TOOLS = [
 
 def prefetch_for_analysis(question):
     metrics = requested_metrics(question) or list(METRICS)
-    quarter = re.search(r"\bQ([1-4])(?:\b|-)", question, re.I)
+    quarter = quarter_number(question)
     if not quarter:
         return [{"period": "FY", "basis": "annual", "metrics": metrics}]
-    number = int(quarter[1])
+    number = quarter
     if number == 4:
         return [
             {"period": "FY", "basis": "annual", "metrics": metrics},

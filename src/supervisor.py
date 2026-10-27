@@ -215,9 +215,7 @@ def tasks_for(question, *, intent=None, price_gap=None):
     if capability and not capability["question"]:
         return [], plan_request("")
     scoped = filing_clauses(question, developments=intent == "developments") if price_gap or intent == "developments" else question
-    if re.search(r"\bcurrent liabilities\b", scoped, re.I):
-        tasks, base = [Task(worker="data", output="financial_inputs", reason="Identify the requested structured metric gap")], plan_request(scoped)
-    elif scoped:
+    if scoped:
         tasks, base = filing_tasks(scoped)
     else:
         tasks, base = [], plan_request("")
@@ -317,11 +315,13 @@ def cooperative_graph(
     from src.filing_financials import filing_revenue_turn
     from src.current_developments import current_turn
 
-    provider_routes = []
+    provider_routes, acquisition_checks = [], []
 
     def recorded_writer(event):
         if event["type"] == "trace" and event["data"].get("node") == "provider_route":
             provider_routes.append(event["data"])
+        if event["type"] == "trace" and event["data"].get("node") == "live_mcp":
+            acquisition_checks.append(event["data"])
         get_stream_writer()(event)
 
     class GraphState(State, total=False):
@@ -401,6 +401,9 @@ def cooperative_graph(
                 tasks, base = tasks_for(state["question"], intent=intent, price_gap=price_gap)
                 owners = {"financial_inputs": "data", "checked_calculations": "quant", "filing_explanation": "research", "risk_changes": "risk", "official_update": "research", "current_developments": "current", "public_reaction": "current"}
                 needed = {owners[k] for k in kinds if k in owners}
+                from src.request_routing import quarter_number
+                if quarter_number(state["question"]) == 4 and ("data" in needed or "quant" in needed):
+                    needed.add("quant")
                 if external:
                     # Outside research on unindexed issuers is a web-only mode, not a filing task.
                     live = [o for o in semantic["outputs"] if o["kind"] in ("current_developments", "public_reaction")]
@@ -417,7 +420,7 @@ def cooperative_graph(
                 tasks = [t for t in tasks if t.worker in needed and (t.worker not in ("current", "web") or not forbidden)]
                 for worker in ("data", "quant", "risk", "research", "current"):
                     if worker in needed and not any(t.worker == worker for t in tasks) and (worker != "current" or not forbidden):
-                        tasks.append(Task(worker=worker, output=next(k for k,v in owners.items() if v == worker and k in kinds) if worker != "data" or "financial_inputs" in kinds else "financial_inputs", reason="Requested output identified from the whole question"))
+                        tasks.append(Task(worker=worker, output=next((k for k,v in owners.items() if v == worker and k in kinds), "checked_calculations" if worker == "quant" else "financial_inputs"), reason="Requested output or required derivation identified from the whole question"))
                 if "web" in needed and not forbidden:
                     tasks.append(Task(worker="web", output="current_developments", reason="Web-only update for companies outside filing coverage: " + ", ".join(external)))
                 order = ["data", "filing_inputs", "quant", "risk", "research", "current", "web"]
@@ -431,17 +434,32 @@ def cooperative_graph(
         # A bare question gets one fiscal year by default; a plan that compares years needs the prior one too.
         if state.get("years_inferred") and semantic.get("needs_prior_year") and len(state["years"]) < 2:
             from src.request_plan import prior_year_scope
-            widened = prior_year_scope(companies, index.coverage())
+            targets = mentioned_years(original_question)
+            widened = prior_year_scope(companies, index.coverage(), max(targets) if targets else None)
             if widened:
                 state = {**state, "years": widened}
                 writer({"type": "trace", "data": {"agent": "Supervisor", "node": "scope_inference", "inferred": ["years"], "companies": companies, "years": widened,
-                                                 "reason": "The plan compares fiscal years; the two latest years every selected company covers are used"}})
+                                                 "reason": "Use the explicit target and prior year, or latest common years when no target is named"}})
         if not error and os.getenv("REQUEST_PLANNER", "semantic") == "semantic":
             historical = not semantic or any(o["kind"] in ("financial_inputs", "checked_calculations", "filing_explanation", "risk_changes") and not (semantic.get("external_companies") and o.get("external")) for o in semantic["outputs"])
-            if semantic.get("external_companies"):
-                # Years named for an outside company do not select indexed fiscal years.
-                historical = False
-            error = scope_error(state["question"], companies, state["years"], index.coverage(), check_years=historical)
+            if semantic:
+                historical_kinds = {"financial_inputs", "checked_calculations", "filing_explanation", "risk_changes"}
+                for output in semantic["outputs"]:
+                    if output["kind"] not in historical_kinds or output.get("external"):
+                        continue
+                    selected = output.get("companies") or companies
+                    years = [output["year"]] if output.get("year") else state["years"]
+                    gap = scope_error("", selected, years, index.coverage(), check_years=True)
+                    if gap:
+                        output["coverage_gap"] = gap
+                        planning_gap.append(output["description"] + ": " + gap)
+                viable = [o for o in semantic["outputs"] if not o.get("coverage_gap") and not o.get("external")]
+                owner_kinds = {"data": {"financial_inputs", "checked_calculations"}, "quant": {"checked_calculations", "financial_inputs"}, "filing_inputs": {"financial_inputs", "checked_calculations"}, "risk": {"risk_changes"}, "research": {"filing_explanation", "official_update"}, "current": {"current_developments", "public_reaction"}}
+                tasks = [t for t in tasks if t.worker == "web" or any(o["kind"] in owner_kinds[t.worker] for o in viable)]
+                if not tasks and planning_gap:
+                    error = "\n".join(planning_gap)
+            else:
+                error = scope_error(state["question"], companies, state["years"], index.coverage(), check_years=historical)
         # Preserve the supported annual component boundary.
         period_gap = None
         capability_gaps = list(planning_gap)
@@ -620,10 +638,17 @@ def cooperative_graph(
                 ),
             }
             local = copy.deepcopy(local)
+            owned = {"data": {"financial_inputs", "checked_calculations"}, "quant": {"checked_calculations", "financial_inputs"}, "filing_inputs": {"financial_inputs", "checked_calculations"}, "risk": {"risk_changes"}, "research": {"filing_explanation", "official_update"}, "current": {"current_developments", "public_reaction"}, "web": set()}[step.worker]
+            assigned = [o for o in state.get("request_plan", {}).get("outputs", []) if o["kind"] in owned and not o.get("external") and not o.get("coverage_gap")]
+            if assigned:
+                local["companies"] = list(dict.fromkeys(c for o in assigned for c in o.get("companies", state["companies"])))
+                if all(o.get("year") for o in assigned) and not state.get("request_plan", {}).get("needs_prior_year"):
+                    local["years"] = sorted({o["year"] for o in assigned})
             if step.worker == "quant":
                 local["excluded_financial_inputs"] = [{k: source.get(k) for k in ("source_id", "company", "fiscal_year", "metric", "status")} for source in local.get("financial_sources", {}).values() if source.get("status") != "available"]
                 local["financial_sources"] = {sid: source for sid, source in local.get("financial_sources", {}).items() if source.get("status") == "available"}
             local["worker_output"] = step.output
+            local["preserve_data_answer"] = not any(t.worker == "quant" for t in task.plan) or any(o["kind"] == "financial_inputs" for o in state.get("request_plan", {}).get("outputs", []))
             if (
                 step.worker == "research"
                 and len(task.plan) > 1
@@ -664,7 +689,7 @@ def cooperative_graph(
                         emit,
                         model_stream=bounded_model,
                         emit_answer=last,
-                        prefetch=([{"period": "FY", "basis": "annual", "metrics": ["revenue"]}] if state.get("revenue_component") else prefetch_for_analysis(state["question"]))
+                        prefetch=([{"period": "FY", "basis": "annual", "metrics": ["revenue"]}] if state.get("revenue_component") else prefetch_for_analysis(local["question"]))
                         if any(t.worker == "quant" for t in task.plan)
                         else None,
                     )
@@ -871,7 +896,8 @@ def cooperative_graph(
             # or filing output. Preserve specialist evidence when the task is mixed.
             has_conflicts = any(source.get("status") == "conflicting" for source in state.get("evidence", {}).values())
             mixed = ("risk" in answers or "current" in answers or "web" in answers or has_conflicts
-                     or ("quant" in answers and "research" in answers))
+                     or ("quant" in answers and "research" in answers)
+                     or ("data" in answers and "research" in answers))
             include = [
                 t.worker
                 for t in task.plan
@@ -879,7 +905,7 @@ def cooperative_graph(
                 and (mixed or t.worker == next(reversed(answers)))
             ]
             include = list(dict.fromkeys(include))
-            if "quant" in include and "data" in include and not has_conflicts:
+            if "quant" in include and "data" in include and not has_conflicts and not any(o["kind"] == "financial_inputs" for o in state.get("request_plan", {}).get("outputs", [])):
                 include.remove("data")
             # Review can remove a research sentence that embeds otherwise valid
             # arithmetic. Retain Quant's independent brief whenever review runs.
@@ -911,11 +937,11 @@ def cooperative_graph(
             writer({"type": "activity", "data": {"id": "review", "agent": "Answer Reviewer", "status": "running", "task": "Check answer"}})
             review_status = "failed"
             try:
-                review = await coverage(state.get("original_question", state["question"]), state["request_plan"]["outputs"], answer, state.get("evidence", {}), model_stream, writer, routing_context=RoutingContext.from_state(state, activity_id="review", phase="reviewer"), risk_live_checks=state.get("risk_live_checks"))
+                review = await coverage(state.get("original_question", state["question"]), state["request_plan"]["outputs"], answer, state.get("evidence", {}), model_stream, writer, routing_context=RoutingContext.from_state(state, activity_id="review", phase="reviewer"), risk_live_checks=state.get("risk_live_checks"), acquisition_checks=acquisition_checks)
                 answer = remove_unsupported(answer, review["unsupported_claims"])
                 if review["unsupported_claims"]:
                     removed = review["unsupported_claims"]
-                    review = await coverage(state.get("original_question", state["question"]), state["request_plan"]["outputs"], answer, state.get("evidence", {}), model_stream, writer, routing_context=RoutingContext.from_state(state, activity_id="review", phase="reviewer"), risk_live_checks=state.get("risk_live_checks"))
+                    review = await coverage(state.get("original_question", state["question"]), state["request_plan"]["outputs"], answer, state.get("evidence", {}), model_stream, writer, routing_context=RoutingContext.from_state(state, activity_id="review", phase="reviewer"), risk_live_checks=state.get("risk_live_checks"), acquisition_checks=acquisition_checks)
                     # One bounded repair pass. If a second check finds more unsupported
                     # claims, remove them and retain the partial outcome.
                     answer = remove_unsupported(answer, review["unsupported_claims"])
