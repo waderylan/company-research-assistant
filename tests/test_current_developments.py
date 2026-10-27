@@ -24,6 +24,30 @@ def frozen(*, error=None):
     return gateway
 
 
+@pytest.mark.parametrize("semantic", [False, True])
+@pytest.mark.parametrize("rows", [[], [{"url": "https://nvidia.com/empty", "content": ""}]])
+def test_empty_success_and_request_limit_keep_distinct_worker_visible_outcomes(semantic, rows):
+    state = {**STATE, **({"request_plan": {"timeframe": "recent", "outputs": []}} if semantic else {})}
+    gateway = LiveGateway(mode="frozen")
+    tools = LiveTools(state, gateway, agent="Filings Research")
+    arguments = search_arguments(["NVDA"], "NVIDIA update", "general")
+    if semantic:
+        arguments.pop("time_range", None)
+        arguments.update(tools.windows["NVDA"], search_depth="advanced")
+    gateway.store("tavily_search", arguments, {"structuredContent": {"results": rows}}, {"server": {"name": "tavily-mcp"}})
+    result = tools("search_web", {"companies": ["NVDA"], "query": "NVIDIA update"})
+    assert result == {"sources": [], "outcome": "returned", "result_count": len(rows), "usable_source_count": 0}
+    assert tools.events[-1]["data"]["outcome"] == "returned"
+    expected = "no usable sources" if rows else "no results returned"
+    assert expected in (tools.warnings + tools.missing)[0]
+    stopped = tools("search_web", {"companies": ["NVDA"], "query": "NVIDIA update"})
+    assert stopped["outcome"] == "budget_stop"
+    assert "not performed" in stopped["error"]
+    assert "unavailable" not in " ".join([*tools.warnings, *tools.missing])
+    assert tools.request["searches"] == 1
+    assert gateway.ledger.snapshot()["calls"] == []
+
+
 def test_search_and_extract_share_identity_and_keep_the_supplied_publication_date():
     tools = LiveTools(STATE, frozen())
     common = {'retrieved_at': FIXTURE['retrieved_at'], 'snapshot_id': 'frozen'}
@@ -258,9 +282,9 @@ async def test_live_failure_is_partial_and_retains_earlier_data(monkeypatch, fai
         return {"answer": "Original revenue [F1].", "financial_sources": {"F1": source(company="NVDA")}}
     async def model(prompt, schema, handler, **kwargs):
         result = handler("search_web", {"companies": ["NVDA"], "query": "NVIDIA update"})
-        assert "Live search unavailable:" in result["error"]
-        handler("report_outcome", {"status": "partial", "missing": ["Live search unavailable: " + failure]})
-        yield {"type": "token", "data": "Live search unavailable: " + failure}
+        assert ("Live retrieval disabled:" if failure == "off" else "Live search unavailable:") in result["error"]
+        handler("report_outcome", {"status": "partial", "missing": [result["error"]]})
+        yield {"type": "token", "data": result["error"]}
     result = [e async for e in events(Index(), "Show NVIDIA revenue and what has happened since the filing.", ["NVDA"], [2025], worker_overrides={"data": data}, gateway=gateway, model_stream=model)]
     assert result[-1]["data"]["status"] == "partial"
     final = next(e["data"] for e in reversed(result) if e["type"] == "answer")

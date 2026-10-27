@@ -55,7 +55,13 @@ When automatic_risk_live_checks is false, risk_changes covers only the filings;
 preserve any explicitly requested post-filing materialization check as a separate
 current_developments output. Never silently drop that requested result.
 
-A revenue-change explanation normally needs checked_calculations and filing_explanation.
+A request to explain why revenue changed needs filing_explanation. Filed drivers,
+including percentages already reported by management, do not require new arithmetic.
+Add checked_calculations when answering requires a new derived amount, growth rate,
+ratio or difference, or the user requests a chart. Comparing reported levels alone
+does not require arithmetic. Preserve both outputs when
+the user asks to calculate a change AND explain its causes; do not turn a qualitative
+explanation into an unrequested numerical deliverable.
 Data retrieval is an automatic dependency of arithmetic. Do not list financial_inputs
 merely as an internal prerequisite; include it when the user requests reported values.
 A request for people's reaction additionally needs public_reaction.
@@ -107,7 +113,8 @@ The plan's global timeframe is only the fallback for outputs without their own w
 
 Set needs_prior_year true only when an output needs more than one fiscal year of filings:
 a comparison across years, a trend, or what changed from the prior year. Leave it false for
-a single-period lookup. It only matters when the user selected no fiscal year.
+a single-period lookup or an explanation of drivers reported in that period's filing.
+It only matters when the user selected no fiscal year.
 Do not invent numerical deliverables. Comparing FY2025 levels alone does not request
 FY2024 inputs or growth. A qualitative question about whether a company mainly sells
 phones needs filing_explanation; a full segment-share reconciliation is not required.

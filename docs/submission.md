@@ -5,21 +5,21 @@ The [assignment](reference/assignment/Assignment_2_Description.md), section 5, r
 | Deliverable | State | Evidence or remaining action |
 | --- | --- | --- |
 | Public Cloud Run URL | Updated service deployed and verified | The ignored `.cloud-run-url` contains the address. [Release checks](milestones/deployment/evidence/GRADING_READINESS_RELEASE_2026-10-27.md) verify revision `csci599-a2-00016-geq` at 100% traffic, with the A10 quotation failure retained. |
-| Source ZIP | Regenerated from committed changes; final export follows personal reflection | The current archive excludes the unapproved reflection draft. Commit the finalized process log and run the [README export command](../README.md#submission-archive) again before submission. `git archive HEAD` excludes uncommitted edits. |
+| Source ZIP | Export and verify the intended submission revision | Use the [README export command](../README.md#submission-archive). The archive includes committed files only; verify its revision manifest and payload before submission. |
 | Architecture | Documented | [architecture.md](architecture.md) covers diagram, state, distinct agent tools, routing dimensions, RAG settings/prompt, and the single-turn state contract. |
 | Evaluation | Measured and documented | [evaluation.md](evaluation.md) reports the four RAGAS metrics, fixed questions, retrieval/model/total timing, TTFT, cold/warm samples, provider comparisons, costs, and limits. |
-| Personal process log | Uncommitted draft for review | Rylan Wade supplied a 234-word body across all four sections in [PROCESS_LOG.md](../PROCESS_LOG.md). Preserve his text; he must approve/finalize it and commit the approved version before final export. |
+| Personal process log | Finalized and committed | [PROCESS_LOG.md](../PROCESS_LOG.md) contains Rylan Wade's personal reflection across the four required sections. |
 | README | Documented | [README.md](../README.md) covers product value, coverage, setup, local operation, provider access, cost estimates, and a deployment recipe using a TA-owned project. |
 
 ## Package and submit
 
-1. Review and finalize the existing personal reflection. Describe only tools, decisions, difficulties, verification, and lessons that actually occurred; agent edits do not substitute for Rylan Wade's approval.
+1. Confirm the required documents are present and the personal reflection remains Rylan Wade's account of tools, decisions, verification, and lessons.
 2. Commit the final files. Export `artifacts/submission.zip` and its manifest from that commit using the README command.
 3. Confirm `SUBMISSION_REVISION.json` inside the ZIP and the external manifest match the intended source commit. Inspect payload hashes, finished process log, architecture, evaluation, README, runtime/evaluation requirements, lockfile, `.env.example`, current corpus chunks/metadata/originals and financial snapshots.
 4. Keep `.env`, account login files, private keys, generated indexes, local evidence archives, and `AI_TRANSCRIPT.md` out of the ZIP. The default exporter applies these exclusions.
 5. Submit the ZIP and public URL to Brightspace. Confirm its deadline and retain the submission receipt; no Brightspace submission is recorded by this repository.
 
-The source archive includes selected verified corpus inputs and rebuilds only its active Chroma index through the documented setup. The deployed image contains prepared runtime data. Neither deployment nor a saved ZIP completes the Brightspace submission. An inspected candidate ZIP that excludes the uncommitted reflection is not the final submission ZIP.
+The source archive includes selected verified corpus inputs and rebuilds only its active Chroma index through the documented setup. The deployed image contains prepared runtime data. Neither deployment nor a saved ZIP completes the Brightspace submission.
 
 ## Local reproduction evidence
 
@@ -30,8 +30,8 @@ The source archive includes selected verified corpus inputs and rebuilds only it
 | Local implementation, tests and reproduction | Completed; [release-preparation report](milestones/deployment/evidence/GRADING_READINESS.md) records measured checks. |
 | Deploy updated service | Completed; revision `csci599-a2-00016-geq` receives 100% traffic. |
 | Verify the updated service on Cloud Run | Completed bounded release pass: browser streaming, citations, providers/shared MCP, Stop and overlapping requests. A10 before/after quotation acceptance remains unfinished. |
-| Finalize personal reflection | Still required; approve the existing 234-word draft and commit it. |
-| Generate and inspect final submission ZIP | Current committed-source archive regenerated and inspected; final submission export still required after reflection approval/commit. |
+| Finalize personal reflection | Completed; Rylan Wade's reflection is committed. |
+| Generate and inspect final submission ZIP | Export the intended submission commit and verify its revision manifest and required contents. |
 | Submit ZIP plus public URL to Brightspace | Still required; retain the submission receipt. |
 
 ## Evaluation boundaries

@@ -56,3 +56,6 @@ the evidence cannot establish, not optional extra verification. An empty or fail
 followup does not invalidate findings already supported. Zero findings and uncovered
 requested companies are real gaps. Preserve supported findings when
 other parts remain missing. Never claim that no news exists merely because search failed.
+outcome=returned with zero results is a completed search without matches, not an outage.
+budget_stop means an additional call was not performed because the request limit was
+reached; disabled means acquisition was disabled. Preserve these distinctions in the answer.

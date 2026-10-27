@@ -255,7 +255,7 @@ class LiveGateway:
                 request.setdefault("urls", set()).update(r["url"] for r in rows if isinstance(r, dict) and isinstance(r.get("url"), str) and re.match(r"^https?://", r["url"]))
             event.update(outcome=outcome, server=result.get("mcp", {}).get("server", {}).get("name"), result_count=len(rows), snapshot_id=result.get("snapshot_id"), cache=result.get("cache", False))
             emit({"type": "trace", "data": sanitized(event)})
-            return result
+            return {**result, "outcome": outcome, "result_count": len(rows)}
         if request.get(count, 0) >= limit:
             return finish({"error": "request budget stop"}, "budget_stop")
         request[count] = request.get(count, 0) + 1

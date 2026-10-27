@@ -1,6 +1,6 @@
 # Milestones
 
-This is the authoritative implementation order and status. Completed records link measured evidence and retain its original release identity. M15–M17 were completed before M14; their numeric labels do not imply execution order. [Submission](../submission.md) tracks the remaining personal reflection, final archive, and upload.
+This is the authoritative implementation order and status. Completed records link measured evidence and retain its original release identity. M15–M17 were completed before M14; their numeric labels do not imply execution order. [Submission](../submission.md) tracks required deliverables, final archive verification, and upload.
 
 | Milestone | Record | Status |
 | --- | --- | --- |
@@ -17,7 +17,7 @@ This is the authoritative implementation order and status. Completed records lin
 | M11 | [Provider routing](provider-routing/README.md) | Policy m11-v3 deployed: Nebius, NVIDIA, optional capped Gemini review; earlier m11-v2 acceptance retained |
 | M12 | [Risk Summary live check: implement and compare](risk-live-check/README.md) | Verified locally; matched comparison complete; caller decision made in M15 (Risk Summary search off by default) |
 | M13 | [Experience and evaluation](experience-evaluation/README.md) | Static RAGAS measured locally and through Cloud Run; broader workflow evidence and scoring limits documented |
-| M14 | [Deployment and submission](deployment/README.md) | [Grading-readiness release](deployment/evidence/GRADING_READINESS_RELEASE_2026-10-27.md) deployed and checked at revision `csci599-a2-00016-geq`, 100% traffic; A10 quotation acceptance, reflection approval, final export and submission remain |
+| M14 | [Deployment and submission](deployment/README.md) | [Grading-readiness release](deployment/evidence/GRADING_READINESS_RELEASE_2026-10-27.md) deployed and checked at revision `csci599-a2-00016-geq`, 100% traffic; A10 quotation acceptance, final export and submission remain |
 | M15 | [Pre-deploy hardening](pre-deploy-hardening/README.md) | Verified locally; probes, image, routing, RAGAS rerun and documents in [FINAL_REPORT](pre-deploy-hardening/evidence/FINAL_REPORT.md) |
 | M16 | [Deploy-safety cleanup](deploy-safety/README.md) | Verified locally: read-only container starts and answers; precedes M14 |
 | M17 | [Submission documentation audit](documentation-audit/README.md) | Verified locally: two independent audits and fixes; precedes M14 |

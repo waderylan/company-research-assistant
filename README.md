@@ -216,7 +216,7 @@ Monitor Cloud Logging for errors, Cloud Monitoring for startup/memory, and provi
 
 ## Submission archive
 
-The assignment requires the public URL, source ZIP, architecture, evaluation, README, and a 200–300-word personal process log. [Submission checklist](docs/submission.md) maps each item to its file and remaining action. The working checkout has Rylan Wade's draft reflection for review. Archives contain only the committed process log; final approval and committing his text remain required.
+The assignment requires the public URL, source ZIP, architecture, evaluation, README, and a 200–300-word personal process log. [Submission checklist](docs/submission.md) maps each item to its file and remaining action. [PROCESS_LOG.md](PROCESS_LOG.md) contains Rylan Wade's finalized personal reflection. Archives contain committed files from the selected revision.
 
 Commit final edits before exporting: the exporter reads `git archive HEAD`, so uncommitted changes are excluded.
 

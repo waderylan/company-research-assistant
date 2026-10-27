@@ -140,7 +140,7 @@ Matched records: [controlled comparison](research/routing-comparison-2026-10-24.
 
 Detailed per-query and per-attempt rows in linked JSON/CSV records retain token counts and timing; total time cannot be substituted for retrieval or model wait. The cold/warm table below separates one observed natural-idle cold request from warm service. No new cold sample or second-project deployment is inferred from these records.
 
-**Nebius against Gemini.** The [comparison note](research/routing-comparison-2026-10-24.md) ran ten identical streaming probes on each provider (one run per cell, one client and region): Nebius DeepSeek-V4-Flash had median time to first content token 1,588.5 ms and median total 2,088.5 ms at $0.0077 total; Gemini 3.8 Flash had 3,608.0 ms and 4,145.0 ms at $0.0760 total (hidden thinking billed as output). Both passed 10 of 10 heuristic checks, so the probes do not separate quality. The planner probe took 55.8 s on Gemini against 3.2 s on Nebius, and a 42,000-token context reached the first token in 3.1 s on Gemini against 4.9 s on Nebius at 5.8 times the cost. These measurements set the m11-v3 rows in [M11](milestones/provider-routing/README.md#models-and-routing).
+The matched probes also expose task-specific tradeoffs: the planner took 55.8 s on Gemini against 3.2 s on Nebius, while a 42,000-token context reached the first token in 3.1 s on Gemini against 4.9 s on Nebius at 5.8 times the cost. These measurements inform the m11-v3 rows in [M11](milestones/provider-routing/README.md#models-and-routing); aggregate speed alone does not establish the best provider for every role.
 
 **Per-provider calls in the final run** (medians and counts computed over the records in final.json; local container, [final.json](milestones/pre-deploy-hardening/evidence/final.json) `calls`):
 
@@ -211,7 +211,7 @@ Remaining limits are substantive:
 - Hosted customer-definition prose wrongly treats a licensing relationship as excluding chip purchases. Hosted segment prose overstates nesting of the whole Data Center market. Both are useful answers with unsupported interpretations. **RAGAS faithfulness scores all four earlier hosted answers as 1 anyway** (the 2026-10-24 rerun scores 0.9038). That ceiling is not 100% factual accuracy; independent review catches errors the judge misses.
 - Native bounded source/calibration checks pass. Hosted semantic acceptance remains limited by those two material overstatements. No claim is made that the full five-agent application or deployment passes from these direct-worker results.
 
-## Latency, providers and cost
+## Historical latency, providers and cost (2026-10-22)
 
 This section reports the 2026-10-22 runs and their routing (NVIDIA and Nebius, policy m11-v2 era). The 2026-10-24 rerun's routing (19 NVIDIA rounds, 3 Nebius rounds, policy m11-v3), timings and cost are in [Hosted RAGAS rerun](#hosted-ragas-rerun-with-policy-m11-v3-2026-10-24) and [Provider comparison and per-query cost](#provider-comparison-and-per-query-cost-2026-10-24).
 
@@ -240,7 +240,7 @@ The [root README](../README.md#static-filing-ragas) owns runnable commands. [Rec
 
 The [acceptance record](milestones/experience-evaluation/evidence/ACCEPTANCE_2026-10-22.json) contains final regression, link, credential and runtime checks. The [independent report audit](milestones/experience-evaluation/evidence/REPORT_REVIEW_2026-10-22.json) passes 164 consistency checks, including a second recomputation of all 96 values; maximum numeric error is 8.77e-8. The [Linux container check](milestones/experience-evaluation/evidence/CONTAINER_2026-10-22.json) uses actual scoped Chroma retrieval and citation verification with a deterministic model fixture, plus actual FastAPI capability SSE. It is not a hosted model benchmark. Its first ASGI harness omitted application lifespan initialization; initializing lifespan fixes that harness failure, and the repeated check passes.
 
-Those historical static-RAG measurements do not establish full-application or deployed behavior; the M14 results below are separate. Rylan Wade's personal process log remains a template.
+Those historical static-RAG measurements do not establish full-application or deployed behavior; the M14 results below are separate.
 
 ## Earlier engineering evidence
 

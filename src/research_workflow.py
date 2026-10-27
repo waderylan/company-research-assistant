@@ -453,7 +453,7 @@ async def research_turn(index, state, writer, *, model_stream=codex_stream, gate
     if live:
         live_missing = [*live.missing]
         if not live.request.get("searches"):
-            live_missing.append("Live search unavailable: official update check was not performed")
+            live_missing.append("Official update check was not performed")
         if "[unverified source]" in answer:
             live_missing.append("A live citation is unregistered or malformed")
     return {

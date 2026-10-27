@@ -166,8 +166,9 @@ class LiveTools:
             self.sources[sid] = source
             result.append(self.model_source(source))
         if not result:
-            (self.warnings if self.state.get("request_plan") else self.missing).append("Live search unavailable: empty results")
-        return {"sources": result}
+            message = "Live retrieval completed: no usable sources returned" if body.get("results") else "Live retrieval completed: no results returned"
+            (self.warnings if self.state.get("request_plan") else self.missing).append(message)
+        return {"sources": result, "outcome": "returned", "result_count": len(body.get("results", [])), "usable_source_count": len(result)}
 
     def __call__(self, name, args):
         if not isinstance(args, dict):
@@ -213,9 +214,15 @@ class LiveTools:
             raise ValueError("Unknown live source tool")
         snapshot = run_live(self.gateway.fetch(tool_name, arguments, request=self.request, agent=self.agent, emit=self.events.append, refresh=bool(re.search(r"\brefresh\b", self.state["question"], re.I))))
         if snapshot.get("error"):
-            message = "Live search unavailable: " + sanitized(snapshot["error"])
+            status = snapshot.get("outcome", "unavailable")
+            if status == "budget_stop":
+                message = "Live retrieval request limit reached: additional call was not performed"
+            elif status == "disabled":
+                message = "Live retrieval disabled: call was not performed"
+            else:
+                message = "Live search unavailable: " + sanitized(snapshot["error"])
             (self.warnings if self.state.get("request_plan") else self.missing).append(message)
-            return {"error": message}
+            return {"error": message, "outcome": status, "result_count": snapshot.get("result_count", 0)}
         return self.register(snapshot, companies)
 
     def flush(self, emit):
@@ -235,7 +242,7 @@ def freshness_gaps(answer, sources):
 async def current_turn(state, emit, *, gateway=None, model_stream=codex_stream, emit_answer=True):
     tools = LiveTools(state, gateway or LiveGateway())
     if state.get("live_intent") != "developments":
-        return {"answer": "Live search unavailable: request has no developments intent.", "partial": True, "missing_outputs": ["Live search unavailable: request has no developments intent."], "live_sources": {}}
+        return {"answer": "Live research was not requested.", "partial": True, "missing_outputs": ["Live research was not requested."], "live_sources": {}}
     outcome, answer = OutcomeTools(tools), ""
     anchor = anchors(state["companies"])
     prompt = (ROOT / "prompts/current_developments.md").read_text(encoding="utf-8") + "\nRequest: " + json.dumps({"question": assigned_question(state, "current_developments", "public_reaction"), "companies": state["companies"], "filing_anchors": anchor, "research_windows": tools.windows, "output_windows": tools.output_windows, "required_outputs": tools.outputs, "handoff_role_note": state.get("handoff_role_note"), "handed_off_evidence": state.get("analysis_sources", {})})
@@ -278,7 +285,7 @@ async def current_turn(state, emit, *, gateway=None, model_stream=codex_stream, 
             if not supported:
                 missing.append(f"No supported public reaction found for {company} in the requested window" if reaction else f"No dated development found for {company} within the search budget")
     if not tools.sources and not tools.missing:
-        missing.extend(tools.warnings or ["Live search unavailable: no search results registered"])
+        missing.extend(tools.warnings or ["No live sources registered"])
     if not answer.strip():
         answer = "; ".join(missing)
     if emit_answer:
@@ -345,7 +352,7 @@ async def web_only_turn(state, emit, *, gateway=None, model_stream=codex_stream,
         if not any(sid in cited and name in (source.get("company") or "").split(",") for sid, source in tools.sources.items()):
             missing.append(f"No dated development found for {name} within the search budget")
     if not tools.sources and not tools.missing:
-        missing.extend(tools.warnings or ["Live search temporarily unavailable: no search results registered"])
+        missing.extend(tools.warnings or ["No live sources registered"])
     if not answer.strip():
         answer = "; ".join(missing)
     answer = WEB_LABEL + "\n\n" + answer

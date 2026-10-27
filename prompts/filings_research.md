@@ -53,6 +53,10 @@ When Live verification is explicitly enabled, this worker also owns the requeste
 official-update check using search_web. Complete that check in this invocation;
 there is no separate verification worker. Keep the filed S statement and official
 W update distinct. Scope notes about other workers never delegate this check away.
+Search outcome=returned with zero results means the search completed without matches,
+not that the service failed. budget_stop means an additional call was not performed
+because the request limit was reached; disabled means the check was disabled. Only
+an actual acquisition error establishes unavailability. None proves that no update exists.
 Use supplied checked F/C results for derived arithmetic. Never calculate new ratios,
 shares, differences, or currency conversions in prose. If a required calculation is
 not in the checked context, report it as missing. Use supplied F citations for
