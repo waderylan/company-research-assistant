@@ -4,8 +4,8 @@ The [assignment](reference/assignment/Assignment_2_Description.md), section 5, r
 
 | Deliverable | State | Evidence or remaining action |
 | --- | --- | --- |
-| Public Cloud Run URL | Prior release remains live; candidate release required | The ignored `.cloud-run-url` contains the address. [Read-only release inspection](milestones/deployment/evidence/GRADING_READINESS.md) retains revision `csci599-a2-00011-shg`. Deploy and verify the updated candidate before submission. |
-| Source ZIP | Exporter ready; final export follows personal reflection | Commit the finished documents and process log, then run the [README export command](../README.md#submission-archive). `git archive HEAD` excludes uncommitted edits. |
+| Public Cloud Run URL | Updated service deployed and verified | The ignored `.cloud-run-url` contains the address. [Release checks](milestones/deployment/evidence/GRADING_READINESS_RELEASE_2026-10-27.md) verify revision `csci599-a2-00016-geq` at 100% traffic, with the A10 quotation failure retained. |
+| Source ZIP | Regenerated from committed changes; final export follows personal reflection | The current archive excludes the unapproved reflection draft. Commit the finalized process log and run the [README export command](../README.md#submission-archive) again before submission. `git archive HEAD` excludes uncommitted edits. |
 | Architecture | Documented | [architecture.md](architecture.md) covers diagram, state, distinct agent tools, routing dimensions, RAG settings/prompt, and the single-turn state contract. |
 | Evaluation | Measured and documented | [evaluation.md](evaluation.md) reports the four RAGAS metrics, fixed questions, retrieval/model/total timing, TTFT, cold/warm samples, provider comparisons, costs, and limits. |
 | Personal process log | Uncommitted draft for review | Rylan Wade supplied a 234-word body across all four sections in [PROCESS_LOG.md](../PROCESS_LOG.md). Preserve his text; he must approve/finalize it and commit the approved version before final export. |
@@ -23,15 +23,15 @@ The source archive includes selected verified corpus inputs and rebuilds only it
 
 ## Local reproduction evidence
 
-[Archive checks](milestones/deployment/evidence/GRADING_READINESS_ARCHIVE.json) record locked setup outside Git, a genuinely fresh 11,764-chunk build with exact chunk/text/metadata equivalence, archive-owned evaluation revision and reference setup, saved-score arithmetic replay, and a Linux image with 16 successful source/observation/snapshot/calculation/download checks. Runtime hashes match normalized workspace source. The intermediate reproduction uses a prospective source overlay; the final candidate manifest is generated only after the intended implementation commits. No separate TA-owned GCP project or candidate Cloud Run release is created.
+[Archive checks](milestones/deployment/evidence/GRADING_READINESS_ARCHIVE.json) record locked setup outside Git, a genuinely fresh 11,764-chunk build with exact chunk/text/metadata equivalence, archive-owned evaluation revision and reference setup, saved-score arithmetic replay, and a Linux image with 16 successful source/observation/snapshot/calculation/download checks. Runtime hashes match normalized workspace source. The intermediate reproduction uses a prospective source overlay; subsequent exports use committed source. The [Cloud Run release](milestones/deployment/evidence/GRADING_READINESS_RELEASE_2026-10-27.md) is verified in the existing project; no independent TA-owned project is provisioned.
 
 | Release/submission action | Current state |
 | --- | --- |
 | Local implementation, tests and reproduction | Completed; [release-preparation report](milestones/deployment/evidence/GRADING_READINESS.md) records measured checks. |
-| Deploy updated service | Still required; current traffic stays on `csci599-a2-00011-shg`. |
-| Verify the updated service on Cloud Run | Still required after deployment, including browser streaming, citations, both providers/shared MCP, cancellation and overlapping requests. |
+| Deploy updated service | Completed; revision `csci599-a2-00016-geq` receives 100% traffic. |
+| Verify the updated service on Cloud Run | Completed bounded release pass: browser streaming, citations, providers/shared MCP, Stop and overlapping requests. A10 before/after quotation acceptance remains unfinished. |
 | Finalize personal reflection | Still required; approve the existing 234-word draft and commit it. |
-| Generate and inspect final submission ZIP | Still required after reflection approval/commit; the implementation candidate is separate from the submission archive. |
+| Generate and inspect final submission ZIP | Current committed-source archive regenerated and inspected; final submission export still required after reflection approval/commit. |
 | Submit ZIP plus public URL to Brightspace | Still required; retain the submission receipt. |
 
 ## Evaluation boundaries

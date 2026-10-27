@@ -2,9 +2,13 @@
 
 Owner: Rylan Wade. The [milestone index](../README.md) owns status and order. The [README](../../../README.md#container-image-and-cloud-run) owns portable deployment commands; [evaluation](../../evaluation.md#cloud-run-deployment-2026-10-24) owns measured results. Recorded evidence below retains its original source and runtime identity.
 
+## Grading-readiness deployment (2026-10-27 UTC)
+
+[Release acceptance](evidence/GRADING_READINESS_RELEASE_2026-10-27.md) records runtime source `91d9618`, revision `csci599-a2-00016-geq` at 100% traffic, staged and public requests, real browser streaming, shared MCP and concurrent isolation. A10's missing after-quotation remains unfinished; Q4 calculations pass with a partial summary status. Resource settings and secret references are preserved. Reflection finalization, the final export after its commit and Brightspace submission remain required.
+
 ## Agent and retrieval reliability follow-up (2026-10-25)
 
-The later [grading-readiness preparation](evidence/GRADING_READINESS.md) records local scope/evidence repairs, UI and chart checks, a new bounded static RAGAS regression and archive reproduction. It does not replace the public revision or prior measurements; deployment and Cloud Run acceptance of that candidate remain required.
+The later [grading-readiness preparation](evidence/GRADING_READINESS.md) records local scope/evidence repairs, UI and chart checks, a bounded static RAGAS regression and archive reproduction. The deployment above separately records public acceptance; prior measurements retain their original runtime identities.
 
 The [reliability report](evidence/RELIABILITY_2026-10-25.md) records the AMD risk/tool failure, malformed Apple citations, three truncated NVIDIA MD&A sections, the corrected runtime/index identity, and bounded live-provider checks. Company research brief is the first UI example: a shorter NVIDIA request that still invokes all five specialists. The original AMD Full company review remains available. New measurements are separate from the earlier formal evaluation and startup baselines.
 
