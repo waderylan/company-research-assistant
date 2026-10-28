@@ -19,7 +19,7 @@ async def main(args):
         page.on("pageerror", lambda error: errors.append(str(error)))
         await page.goto(args.url)
         await page.wait_for_function(
-            "document.getElementById('year').options.length > 0"
+            "document.querySelector('#generation-profile').dataset.ready"
         )
         await page.get_by_role("button", name="Research", exact=True).click()
         await page.wait_for_function(

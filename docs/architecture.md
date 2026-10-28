@@ -156,7 +156,7 @@ Sharing centralizes credentials, caching, scrubbing, accounting, and traces whil
 
 ## Request scope handling
 
-`POST /api/chat` requires only `question`. Omitted `companies` use named issuers, otherwise all four; omitted `years` use the latest common covered year. Prior-year requests use explicit target minus one and target, otherwise the latest two common years. Coverage gaps list covered/nearest years; `scope_inference` traces selection. Advanced scope enables browser overrides. Each output's companies/years are checked independently, so uncovered history remains a gap without substituting newer filings or blocking supported news.
+`POST /api/chat` requires only `question`. The browser sends the question and generation profile without company/year overrides. Omitted `companies` use named issuers, otherwise all four; omitted `years` use the latest common covered year. Prior-year requests use explicit target minus one and target, otherwise the latest two common years. Coverage gaps list covered/nearest years; `scope_inference` traces selection. The interface displays interpreted scope; presets supply question text only. Optional API `companies` and `years` remain available to programmatic callers. Each output's companies/years are checked independently, so uncovered history remains a gap without substituting newer filings or blocking supported news.
 
 One Request Planner call classifies semantic requests using an agent-registry/index-coverage fact sheet before any coverage message:
 
@@ -170,7 +170,7 @@ Web-only tasks use free-text company names, the last 90 days, at most two search
 
 ## Request and evidence
 
-- Scope validation precedes generation. Exclusions narrow company selection; calendar timestamps never become fiscal years. Historical year-end scope is retained; unsupported companies/years yield coverage gaps. Missing prior-turn context prompts clarification. Browser company corrections retain compatible years.
+- Scope validation precedes generation. Exclusions narrow company selection; calendar timestamps never become fiscal years. Historical year-end scope is retained; unsupported companies/years yield coverage gaps. Missing prior-turn context prompts clarification. Browser scope is inferred afresh for each question.
 - Optional `companies`, `years`, and `generation_profile=codex|api` accompany chat requests. The locked-during-request Models control selects a profile; omission uses the server default. Request-bound streams carry selection through planner/workers/reviewer without changing environment variables, supporting concurrent profiles. `GET /api/runtime` exposes availability/model IDs without keys.
 - Semantic planning handles casual language, misspellings, and outside reactions. `request_plan` preserves output IDs/descriptions, timeframes, reaction years, and dates independently of workers. Supervisor enforces scope, permissions, and Data → Quant arithmetic dependencies, including supported annual filing inputs. Research owns explanations, Risk complete-section comparisons, and Current Developments outside research. Mixed requests can invoke all five; narrow requests avoid unrelated workers.
 - Capability shortcuts use `src/capabilities.py` without model calls. Other wording uses semantic planning with the same local descriptions, including combined-answer support, and no external worker. Mixed “and research”/“and look up” clauses remain scoped research outputs. Capability claims need no citations.

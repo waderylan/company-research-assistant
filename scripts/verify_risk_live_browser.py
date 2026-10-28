@@ -22,12 +22,8 @@ async def verify(args):
         page = await browser.new_page()
         page.on("pageerror", lambda error: errors.append(str(error)))
         await page.goto(args.url)
-        await page.wait_for_function("document.getElementById('year').options.length > 0")
-        await page.locator("#company").select_option(row["companies"])
-        await page.locator("#year").select_option(list(map(str, row["years"])))
+        await page.wait_for_function("document.querySelector('#generation-profile').dataset.ready")
         await page.get_by_role("button", name="Compare risk changes", exact=True).click()
-        assert await page.locator("#company").evaluate("e=>Array.from(e.selectedOptions,o=>o.value)") == row["companies"]
-        assert await page.locator("#year").evaluate("e=>Array.from(e.selectedOptions,o=>Number(o.value))") == row["years"]
         await page.route("**/api/chat", lambda route: route.fulfill(content_type="text/event-stream", body=frames))
         await page.locator("#question").fill(row["question"])
         await page.locator("#ask").click()

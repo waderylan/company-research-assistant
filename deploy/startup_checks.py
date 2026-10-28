@@ -35,7 +35,7 @@ async def measure(base, repeats, output, early_question=False):
                     early_task = asyncio.create_task(checks.capture("question_during_initialization", checks.MATCHED))
                 await page.wait_for_function("document.documentElement.dataset.engineReady === 'true'", timeout=120000)
                 ready = time.monotonic() - started
-                await page.wait_for_function("document.querySelector('#generation-profile').dataset.ready && document.querySelector('#year').options.length")
+                await page.wait_for_function("document.querySelector('#generation-profile').dataset.ready")
                 timing = await page.evaluate("""() => ({
                     navigation: performance.getEntriesByType('navigation').map(n => ({responseStart:n.responseStart, domContentLoaded:n.domContentLoadedEventEnd})),
                     paint: performance.getEntriesByType('paint').map(p => ({name:p.name, startTime:p.startTime})),

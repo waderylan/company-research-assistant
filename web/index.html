@@ -67,14 +67,6 @@
         padding: 5px;
         font-size: 13px;
       }
-      .filters {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 14px;
-        margin-bottom: 0;
-        grid-column: 2;
-        grid-row: 1;
-      }
       button {
         cursor: pointer;
         background: #244e42;
@@ -220,10 +212,6 @@
       }
       #examples { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
       #examples button { background: transparent; border-color: #dce2dc; color: #52645c; font-size: 12px; padding: 6px 10px; }
-      #research { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 28px; }
-      .query { grid-column: 1; grid-row: 1; }
-      .advanced-scope { grid-column: 2; grid-row: 1; }
-      .advanced-scope .filters { margin-top: 12px; }
       #interpreted-scope, #stream-note, #corpus-summary { font-size: 12px; color: #64716b; }
       .coverage-table { overflow-x: auto; margin: 12px 0; }
       .coverage-table table { width: 100%; border-collapse: collapse; font-size: 12px; }
@@ -235,7 +223,6 @@
       #artifacts td:last-child { white-space: nowrap; }
       select option { padding: 5px 8px; border-radius: 4px; }
       select option:checked { background: #e1ede5; color: #234a3e; font-weight: 600; }
-      .filter-hint { display: block; color: #64716b; font-size: 10px; margin-top: 6px; }
       .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; }
       .actions button { margin: 0; }
       #ask { min-width: 112px; }
@@ -285,9 +272,6 @@
           grid-template-columns: 1fr;
         }
         #activity-panel, #source-panel, .answer-panel { grid-column: 1; grid-row: auto; }
-        #research { grid-template-columns: 1fr; gap: 20px; }
-        .advanced-scope { grid-column: 1; grid-row: 2; }
-        .query { grid-column: 1; grid-row: 1; }
         .actions #status { margin-left: 0; flex-basis: 100%; }
       }
     </style>
@@ -299,41 +283,18 @@
         Filings, financials and current developments.
       </p>
       <form id="research">
-        <details class="advanced-scope" id="advanced-scope">
-          <summary>Advanced scope</summary>
-          <label><input id="scope-override" type="checkbox"> Use company and fiscal-year overrides</label>
-          <small>Otherwise the question determines scope. Fiscal years apply to filings and numbers; news uses its own dates.</small>
-        <div class="filters">
-          <div>
-            <label for="company">Companies</label>
-            <select id="company" multiple size="4">
-              <option value="NVDA" selected>NVIDIA</option>
-              <option value="AMD">AMD</option>
-              <option value="INTC">Intel</option>
-              <option value="QCOM">Qualcomm</option>
-            </select>
-            <small class="filter-hint">Ctrl/Cmd for multiple</small>
-          </div>
-          <div>
-            <label for="year">Fiscal years (up to two)</label
-            ><select id="year" multiple size="3"></select
-            ><small id="coverage" class="sr-only"></small>
-          </div>
-        </div>
-        </details>
-        <p id="selection" class="sr-only" aria-live="polite"></p>
         <div class="query">
         <label for="question">Research question</label
         ><textarea id="question" required minlength="3" maxlength="2000">
 What has NVIDIA announced in the last 30 days? Cite dated sources.</textarea
         >
         <div id="examples" aria-label="Research examples">
-          <button type="button" disabled data-company="NVDA" data-years="2024,2025" data-question="For NVIDIA FY2024 and FY2025: report revenue and calculate its growth; explain one filed growth driver; compare one materially rewritten export-control risk using a paragraph from each annual filing; and summarize one dated development from the last 90 days. Use before/after filing citations for the risk and separate web citations for news. Keep each part to one or two sentences." title="NVIDIA FY2024–FY2025 revenue, growth, filing driver, risk wording and one recent development">Company research brief</button>
-          <button type="button" disabled data-company="AMD" data-years="2024,2025" data-question="For AMD FY2024 and FY2025, show reported revenue and gross profit, calculate revenue growth and gross margin, explain the filed business drivers, compare one material change in annual risk disclosures, and research one dated development from the last 90 days. Keep filing evidence separate from current web evidence and cite every part." title="AMD FY2024–FY2025 financials, calculations, filing drivers, risks and recent developments">Full company review</button>
-          <button type="button" data-question="What has happened at the selected companies since their latest filings? Cite dated sources.">Current developments</button>
+          <button type="button" data-question="For NVIDIA FY2024 and FY2025: report revenue and calculate its growth; explain one filed growth driver; compare one materially rewritten export-control risk using a paragraph from each annual filing; and summarize one dated development from the last 90 days. Use before/after filing citations for the risk and separate web citations for news. Keep each part to one or two sentences." title="NVIDIA FY2024–FY2025 revenue, growth, filing driver, risk wording and one recent development">Company research brief</button>
+          <button type="button" data-question="For AMD FY2024 and FY2025, show reported revenue and gross profit, calculate revenue growth and gross margin, explain the filed business drivers, compare one material change in annual risk disclosures, and research one dated development from the last 90 days. Keep filing evidence separate from current web evidence and cite every part." title="AMD FY2024–FY2025 financials, calculations, filing drivers, risks and recent developments">Full company review</button>
+          <button type="button" data-question="What has happened at NVIDIA since its latest filing? Cite dated sources.">Current developments</button>
           <button type="button" data-question="recent developments at apple" title="Apple news from web sources; outside filing coverage">Other company update</button>
-          <button type="button" data-question="Is the export-control risk in the latest annual filing still current? Check for an official update.">Check an official update</button>
-          <button type="button" data-question="Compare the material risk changes across the selected fiscal years. Include focused post-filing context for each finding.">Compare risk changes</button>
+          <button type="button" data-question="Is the export-control risk in NVIDIA's latest annual filing still current? Check for an official update.">Check an official update</button>
+          <button type="button" data-question="Compare the material risk changes in NVIDIA's FY2024 and FY2025 annual filings. Include focused post-filing context for each finding.">Compare risk changes</button>
           <button type="button" data-question="What can this system do, and what does each agent do?">System capabilities</button>
         </div>
         <label for="generation-profile">Models</label>
@@ -412,8 +373,7 @@ What has NVIDIA announced in the last 30 days? Cite dated sources.</textarea
     <script src="/static/agent-activity.js"></script>
     <script>
       const $ = (id) => document.getElementById(id);
-      let coverage = {},
-        controller, terminalComplete = false, requestOutputs = [];
+      let controller, terminalComplete = false, requestOutputs = [];
       async function prepareEngine() {
         performance.mark("research-warmup-start");
         try {
@@ -491,55 +451,6 @@ What has NVIDIA announced in the last 30 days? Cite dated sources.</textarea
       function scheduleAnswer() {
         if (!renderFrame) renderFrame = requestAnimationFrame(renderAnswer);
       }
-      const selected = (id) =>
-        Array.from($(id).selectedOptions, (o) => o.value);
-      function years(preferred = selected("year")) {
-        const companies = selected("company"),
-          available = [...new Set(companies.flatMap((c) => coverage[c] || []))]
-            .filter((y) =>
-              companies.every((c) => (coverage[c] || []).includes(y)),
-            )
-            .sort();
-        $("year").replaceChildren(
-          ...available.map((y) => {
-            const o = document.createElement("option");
-            o.value = y;
-            o.textContent = "FY" + y;
-            o.selected = preferred.includes(String(y));
-            return o;
-          }),
-        );
-        if (!selected("year").length && $("year").options.length)
-          $("year").options[$("year").options.length - 1].selected = true;
-        $("coverage").textContent = companies
-          .map(
-            (c) =>
-              c + ": " + (coverage[c] || []).map((y) => "FY" + y).join(", "),
-          )
-          .join(" · ");
-        showSelection();
-      }
-      function showSelection() {
-        $("selection").textContent =
-          "Selected: " +
-          Array.from($("company").selectedOptions, (o) => o.textContent).join(
-            ", ",
-          ) +
-          " · " +
-          selected("year")
-            .map((y) => "FY" + y)
-            .join(", ");
-      }
-      fetch("/api/coverage")
-        .then((r) => r.json())
-        .then((data) => {
-          coverage = data;
-          years();
-          for (const button of document.querySelectorAll("#examples [data-company]")) button.disabled = false;
-        })
-        .catch(() => {
-          $("status").textContent = "Coverage unavailable";
-        });
       fetch("/api/documents")
         .then((r) => { if (!r.ok) throw Error(); return r.json(); })
         .then((data) => {
@@ -551,7 +462,7 @@ What has NVIDIA announced in the last 30 days? Cite dated sources.</textarea
             }
             return tr;
           }));
-        }).catch(() => { $("corpus-summary").textContent = "Document summary unavailable; company/year coverage remains visible in Advanced scope."; });
+        }).catch(() => { $("corpus-summary").textContent = "Document summary unavailable."; });
       fetch("/api/runtime")
         .then((r) => { if (!r.ok) throw Error(); return r.json(); })
         .then((runtime) => {
@@ -576,17 +487,9 @@ What has NVIDIA announced in the last 30 days? Cite dated sources.</textarea
           control.disabled = false;
         })
         .catch(() => { $("status").textContent = "Model settings unavailable"; });
-      $("company").addEventListener("change", () => { $("scope-override").checked = true; years(); });
-      $("year").addEventListener("change", () => { $("scope-override").checked = true; showSelection(); });
       for (const button of document.querySelectorAll("[data-question]")) {
         button.addEventListener("click", () => {
           if (controller) return;
-          if (button.dataset.company) {
-            $("scope-override").checked = true;
-            for (const option of $("company").options) option.selected = option.value === button.dataset.company;
-            years((button.dataset.years || "").split(","));
-          }
-          if (/selected companies|selected fiscal years|latest annual filing/.test(button.dataset.question)) $("scope-override").checked = true;
           $("question").value = button.dataset.question;
           $("question").focus();
         });
@@ -741,7 +644,7 @@ What has NVIDIA announced in the last 30 days? Cite dated sources.</textarea
           const scopes = requestOutputs.filter((o) => !o.external && ["financial_inputs", "checked_calculations", "filing_explanation", "risk_changes"].includes(o.kind))
             .map((o) => `${(o.companies || data.companies).join(", ")} · ${(o.year ? [o.year] : data.years).map((y) => "FY" + y).join(", ")}`);
           $("interpreted-scope").textContent = data.decision === "coverage_gap" ? "Requested filing scope is unavailable; see the coverage gap."
-            : hasFilings ? `Interpreted filing scope: ${[...new Set(scopes)].join("; ") || data.companies.join(", ")}. Web outputs use their own company/date windows.`
+            : hasFilings ? `Interpreted filing scope: ${[...new Set(scopes)].join("; ") || data.companies.join(", ") + " · " + data.years.map((y) => "FY" + y).join(", ")}. Web outputs use their own company/date windows.`
             : "Web research uses per-output companies and dates; no filing-year filter. Historical gaps are listed separately.";
         }
         if (type === "trace" && (data.node === "provider_route" || data.node === "provider_fallback") && data.provider && data.agent) noteRoute(data);
@@ -766,29 +669,7 @@ What has NVIDIA announced in the last 30 days? Cite dated sources.</textarea
         else if (type === "answer") { answerMarkdown = data; scheduleAnswer(); }
         else if (type === "sources") displaySources(data);
         else if (type === "scope") {
-          const button = document.createElement("button");
-          button.type = "button";
-          button.textContent =
-            "Select " +
-            data.suggested_companies
-              .map(
-                (c) =>
-                  Array.from($("company").options).find((o) => o.value === c)
-                    ?.textContent || c,
-              )
-              .join(", ");
-          button.onclick = () => {
-            const retainedYears = selected("year");
-            for (const option of $("company").options)
-              option.selected = data.suggested_companies.includes(option.value);
-            years(retainedYears);
-            $("scope-help").textContent =
-              "Selection updated. Submit your question again.";
-          };
-          $("scope-help").replaceChildren(
-            document.createTextNode(data.message + " "),
-            button,
-          );
+          $("scope-help").textContent = data.message;
           $("trace").textContent +=
             JSON.stringify({ event: type, data }, null, 2) + "\n";
         } else if (type === "artifacts") displayArtifacts(data);
@@ -851,8 +732,6 @@ What has NVIDIA announced in the last 30 days? Cite dated sources.</textarea
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
               question: $("question").value,
-              ...($("scope-override").checked && selected("company").length ? { companies: selected("company") } : {}),
-              ...($("scope-override").checked && selected("year").length ? { years: selected("year").map(Number) } : {}),
               // Without runtime metadata, omit the field so the server default applies.
               ...($("generation-profile").dataset.ready
                 ? { generation_profile: $("generation-profile").value }

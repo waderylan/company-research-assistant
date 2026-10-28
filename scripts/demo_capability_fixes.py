@@ -145,25 +145,14 @@ async def browser_case(url):
         page = await browser.new_page()
         await page.goto(url)
         await page.wait_for_function(
-            "document.querySelector('#year').options.length > 0"
+            "document.querySelector('#generation-profile').dataset.ready"
         )
-        await page.select_option("#company", ["NVDA", "AMD", "INTC", "QCOM"])
-        assert await page.locator("#year").evaluate(
-            "e=>Array.from(e.options,o=>o.value)"
-        ) == ["2024", "2025"]
-        await page.select_option("#company", ["AMD"])
-        await page.select_option("#year", ["2024", "2025"])
         await page.fill("#question", COMPARISON)
         await page.click("#ask")
-        await page.get_by_role("button", name="Select Qualcomm", exact=True).wait_for()
-        await page.get_by_role("button", name="Select Qualcomm", exact=True).click()
-        assert await page.locator("#year").evaluate(
-            "e=>Array.from(e.selectedOptions,o=>o.value)"
-        ) == ["2024", "2025"]
-        assert await page.locator("#company").evaluate(
-            "e=>Array.from(e.selectedOptions,o=>o.value)"
-        ) == ["QCOM"]
-        await page.select_option("#year", ["2025"])
+        await page.wait_for_function("!document.querySelector('#ask').disabled", timeout=240000)
+        assert (await page.locator("#status").inner_text()).startswith("Complete")
+        scope = await page.locator("#interpreted-scope").inner_text()
+        assert "QCOM" in scope and "FY2024" in scope and "FY2025" in scope
         await page.fill("#question", AUTOMOTIVE)
         await page.click("#ask")
         await page.wait_for_function(
@@ -190,15 +179,13 @@ async def browser_case(url):
             path="artifacts/capability-fixes-browser.png", full_page=True
         )
         result = {
-            "common_year_selection": True,
-            "company_correction_preserves_years": True,
+            "question_fiscal_scope": True,
+            "question_company_scope": True,
             "automotive_share": True,
             "chart_loaded": True,
             "frozen_filing_input_inspected": True,
             "status": await page.locator("#status").inner_text(),
         }
-        await page.select_option("#company", ["NVDA", "AMD", "INTC", "QCOM"])
-        await page.select_option("#year", ["2024", "2025"])
         await page.fill("#question", EARNINGS)
         await page.click("#ask")
         await page.wait_for_function(

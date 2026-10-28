@@ -60,18 +60,16 @@ async def browser_checks(url, output):
         page = await browser.new_page()
         page.on("pageerror", lambda e: errors.append(str(e)))
         await page.goto(url)
-        await page.wait_for_function("document.getElementById('year').options.length > 0")
+        await page.wait_for_function("document.querySelector('#generation-profile').dataset.ready")
         assert not await page.get_by_role("button", name="Stock prices", exact=True).count()
         for name in ("nvda", "verify", "mixed"):
             question, companies, years, _ = CASES[name]
-            await page.locator("#company").select_option(companies)
-            await page.locator("#year").select_option(list(map(str, years)))
-            if name != "mixed":
-                await page.get_by_role("button", name="Current developments" if name == "nvda" else "Check an official update", exact=True).click()
-                assert await page.locator("#company").evaluate("e=>Array.from(e.selectedOptions,o=>o.value)") == companies
+            if name == "nvda":
+                await page.get_by_role("button", name="Current developments", exact=True).click()
                 question = await page.locator("#question").input_value()
             else:
-                question = "Calculate Qualcomm FY2024 to FY2025 revenue growth with actual dates."
+                if name == "mixed":
+                    question = "Calculate Qualcomm FY2024 to FY2025 revenue growth with actual dates."
                 await page.locator("#question").fill(question)
             async with page.expect_response(lambda r: r.request.method == "POST" and r.url.endswith("/api/chat"), timeout=600000) as response_info:
                 await page.locator("#ask").click()

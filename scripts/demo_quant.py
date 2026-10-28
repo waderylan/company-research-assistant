@@ -321,10 +321,8 @@ async def main(args):
         page.on("pageerror", lambda error: errors.append(str(error)))
         await page.goto(args.url)
         await page.wait_for_function(
-            "document.getElementById('year').options.length > 0"
+            "document.querySelector('#generation-profile').dataset.ready"
         )
-        await page.locator("#company").select_option("AMD")
-        await page.locator("#year").select_option(["2024", "2025"])
         await page.locator("#question").fill(annual_question("AMD", [2024, 2025]))
         await page.locator("#ask").click()
         await page.wait_for_function(

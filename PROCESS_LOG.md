@@ -12,6 +12,8 @@ I started with RAG to make company filings easier to understand, then added spec
 
 Warm requests were still slow because the system repeated retrieval work and made extra model calls before answering. I asked Codex to cache scoped retrieval results, batch source inspections and combine completion reporting with answer generation on Nebius while keeping the agents, provider routing and verification checks. In three warm repeats of the AMD amendment question on Cloud Run, median time to the first answer token fell from 23.9 to 12.4 seconds and total response time from 28.1 to 15.9 seconds.
 
+For the submission, I wanted the company and fiscal years inferred from each question so graders could use the assistant without managing extra UI controls.
+
 ## Verification narrative
 
 I tested full requests through the application and checked the deployed Cloud Run service. A Qualcomm automotive-revenue question reached Financial Data, which lacked that metric, although Research could find it in the filing. The fix added a bounded Research follow-up when structured data was insufficient. I also used independent agents to compare generated answers with source passages. That review found two unsupported interpretations despite RAGAS faithfulness scores of 1. Those errors stayed in the evaluation report because the scores did not establish factual accuracy.

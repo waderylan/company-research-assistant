@@ -23,9 +23,7 @@ async def browser_check(url, question, company, years):
         errors = []
         page.on("pageerror", lambda e: errors.append(str(e)))
         await page.goto(url)
-        await page.wait_for_function("document.getElementById('year').options.length > 0")
-        await page.locator("#company").select_option(company)
-        await page.locator("#year").select_option([str(y) for y in years])
+        await page.wait_for_function("document.querySelector('#generation-profile').dataset.ready")
         await page.locator("#question").fill(question)
         await page.locator("#ask").click()
         await page.wait_for_function("!document.getElementById('ask').disabled", timeout=240000)

@@ -186,23 +186,44 @@ async def test_clean_eof_without_complete_retains_text_and_freezes_activity(page
 
 
 @pytest.mark.asyncio
-async def test_question_inference_and_explicit_advanced_scope_are_both_submitted(page):
-    import json
-    requests = []
+async def test_browser_question_alone_sets_each_agent_request_scope(page, monkeypatch, tmp_path):
+    import asyncio
+    from types import SimpleNamespace
+    import httpx
+    import main
+    monkeypatch.setattr(main.app.state, "turns", asyncio.Semaphore(2), raising=False)
+    monkeypatch.setattr(main.app.state, "index", SimpleNamespace(coverage=lambda: {
+        "NVDA": [2024, 2025, 2026], "AMD": [2024, 2025], "INTC": [2024, 2025], "QCOM": [2024, 2025]}), raising=False)
+    monkeypatch.setattr(main.app.state, "financials", SimpleNamespace(path=tmp_path / "absent"), raising=False)
+    requests, scopes = [], []
+    async def worker(index, question, companies, years, **kwargs):
+        scopes.append((companies, years))
+        yield {"type": "trace", "data": {"node": "task_selection", "companies": companies, "years": years,
+            "decision": "Filings Research", "task": {"plan": [{"worker": "research"}]}}}
+        yield {"type": "answer", "data": "Request scope reaches the worker."}
+        yield {"type": "complete", "data": {"status": "completed"}}
+    monkeypatch.setattr(main, "events", worker)
     async def chat(route):
         requests.append(route.request.post_data_json)
-        await route.fulfill(content_type="text/event-stream", body='event: complete\ndata: {"status":"completed"}\n\n')
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=main.app), base_url="http://fixture") as client:
+            response = await client.post("/api/chat", json=requests[-1])
+        await route.fulfill(status=response.status_code, content_type="text/event-stream", body=response.text)
     await page.route("**/api/chat", chat)
-    await page.locator("#question").fill("Show AMD FY2025 revenue")
-    await page.locator("#ask").click()
-    await page.wait_for_function("!document.getElementById('ask').disabled")
-    assert "companies" not in requests[0] and "years" not in requests[0]
-    await page.locator("#advanced-scope summary").click()
-    await page.locator("#scope-override").check()
-    await page.locator("#company").select_option("QCOM")
-    await page.locator("#ask").click()
-    await page.wait_for_function("!document.getElementById('ask').disabled")
-    assert requests[1]["companies"] == ["QCOM"] and requests[1]["years"] == [2025]
+    for preset, question, companies, years in (
+        ("Company research brief", "Show Qualcomm FY2025 annual revenue", ["QCOM"], [2025]),
+        ("Full company review", "Compare NVIDIA and Intel FY2024 annual risks", ["NVDA", "INTC"], [2024]),
+        ("Compare risk changes", "Explain AMD FY2025 Q1 acquisition disclosure", ["AMD"], [2025]),
+    ):
+        await page.get_by_role("button", name=preset, exact=True).click()
+        await page.locator("#question").fill(question)
+        await page.locator("#ask").click()
+        await page.wait_for_function("!document.getElementById('ask').disabled")
+        assert scopes[-1] == (companies, years)
+        assert requests[-1]["question"] == question
+        assert "companies" not in requests[-1] and "years" not in requests[-1]
+        label = await page.locator("#interpreted-scope").inner_text()
+        assert all(company in label for company in companies) and f"FY{years[0]}" in label
+    assert not await page.locator('input[type="checkbox"], #company, #year').count()
 
 
 @pytest.mark.asyncio

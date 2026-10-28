@@ -28,12 +28,10 @@ async def main(args):
             page = await browser.new_page()
             await page.goto(args.url)
             await page.wait_for_function(
-                "document.querySelector('#year').options.length > 0"
+                "document.querySelector('#generation-profile').dataset.ready"
             )
             for identity in ["P11", "P13", "P24", "P25", "P17", "P18", "P19", "P22"]:
                 case = cases[identity]
-                await page.select_option("#company", case["companies"])
-                await page.select_option("#year", [str(year) for year in case["years"]])
                 await page.fill("#question", case["question"])
                 await page.click("#ask")
                 await page.wait_for_function(
@@ -86,9 +84,8 @@ async def main(args):
                     assert "Broadcom" in answer
                 elif identity == "P19":
                     assert "AMD" in answer and "Intel" in answer
-                    assert await page.locator("#company").evaluate(
-                        "e=>Array.from(e.selectedOptions,o=>o.value)"
-                    ) == ["AMD", "INTC"]
+                    scope = await page.locator("#interpreted-scope").inner_text()
+                    assert "AMD" in scope and "INTC" in scope
                 if identity not in ("P17", "P18", "P22"):
                     await page.wait_for_function(
                         "document.querySelector('#artifacts img')?.naturalWidth > 0"

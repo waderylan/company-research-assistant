@@ -26,10 +26,8 @@ async def browser_check(url):
         page.on("pageerror", lambda e: errors.append(str(e)))
         await page.goto(url)
         await page.wait_for_function(
-            "document.getElementById('year').options.length > 0"
+            "document.querySelector('#generation-profile').dataset.ready"
         )
-        await page.locator("#company").select_option("QCOM")
-        await page.locator("#year").select_option(["2024", "2025"])
         await page.locator("#question").fill(FULL)
         await page.locator("#ask").click()
         await page.wait_for_function(

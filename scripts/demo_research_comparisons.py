@@ -26,10 +26,8 @@ async def browser_case(url):
             page = await browser.new_page()
             await page.goto(url)
             await page.wait_for_function(
-                "document.querySelector('#year').options.length > 0"
+                "document.querySelector('#generation-profile').dataset.ready"
             )
-            await page.select_option("#company", ["NVDA", "AMD", "INTC", "QCOM"])
-            await page.select_option("#year", ["2024", "2025"])
             await page.fill("#question", QUESTIONS[0])
             await page.click("#ask")
             await page.wait_for_function(

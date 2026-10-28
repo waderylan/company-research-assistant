@@ -10,7 +10,7 @@ The [documentation map](docs/README.md) links architecture, evaluation, and subm
 
 ## Research workflows
 
-The [branch deployment](docs/milestones/deployment/README.md#deployment) runs the code documented here. Each request includes semantic planning and answer review; the [routing table](docs/architecture.md#generation-routing) defines provider selection.
+The [deployment record](docs/milestones/deployment/README.md#deployment) identifies the hosted image used for evaluation. Each request includes semantic planning and answer review; the [routing table](docs/architecture.md#generation-routing) defines provider selection.
 
 | Example question | Specialists | Output |
 | --- | --- | --- |
@@ -19,9 +19,9 @@ The [branch deployment](docs/milestones/deployment/README.md#deployment) runs th
 | Compare one material change in Intel's FY2024/FY2025 annual risks. Quote both versions; do not browse. | Risk Summary | Source-supported before/after quotations and a distinction between changed wording and new exposure. |
 | Explain AMD's filed correction, check for an official update, and summarize one dated recent development. | Filings Research; Current Developments | Filing and web evidence with separate source identities and explicit gaps. |
 
-Company research brief selects NVIDIA FY2024–FY2025 and requests all five specialists. Full company review selects AMD FY2024–FY2025. Other company update fills an Apple question for labeled web-only research. Presets fill the form; select Research to submit.
+Company research brief asks about NVIDIA FY2024–FY2025 and requests all five specialists. Full company review asks about AMD FY2024–FY2025. Other company update fills an Apple question for labeled web-only research. Presets fill only the question; select Research to submit.
 
-Each question is self-contained, with no conversation memory. Advanced scope optionally overrides company/year selection; web research follows the question's timeframe. Trading, personal portfolio advice, live prices and valuation are outside scope. [Evaluation](docs/evaluation.md#behavior-checks-and-limits) records current answer-quality limits.
+Each question is self-contained, with no conversation memory. The question determines company and fiscal-year scope; the interface displays the interpreted scope without manual filters. Web research follows the question's dates. Trading, personal portfolio advice, live prices and valuation are outside scope. [Evaluation](docs/evaluation.md#behavior-checks-and-limits) records current answer-quality limits.
 
 ## System design
 
