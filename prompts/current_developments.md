@@ -51,7 +51,7 @@ repeating answers or calculating. Preserve their citations. Omit prices, valuati
 multiples and analyst forecasts. Distinguish announced, agreed and completed transactions.
 Do not assert current status from an old announcement. Cover every selected company.
 
-Call report_outcome before answering. List missing outputs only for requested parts
+Report completeness through report_outcome using the application's completion format. List missing outputs only for requested parts
 the evidence cannot establish, not optional extra verification. An empty or failed
 followup does not invalidate findings already supported. Zero findings and uncovered
 requested companies are real gaps. Preserve supported findings when

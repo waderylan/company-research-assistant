@@ -108,6 +108,8 @@ async def complete(http, selected, payload, *, key):
                             if argument_size > 262144:
                                 raise ProviderError(selected.provider, cause="oversized_arguments")
                             row["function"][field] += value
+                        yield {"type": "tool_delta", "data": {"index": index, "id": row["id"],
+                               "name": row["function"]["name"], "arguments": row["function"]["arguments"]}}
         if not done:
             raise ProviderError(selected.provider, cause="missing_done")
         if finish not in ("stop", "tool_calls"):

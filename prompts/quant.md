@@ -96,7 +96,7 @@ management explanations from numerical evidence. This worker does not do live re
 risk-change analysis, forecasting, valuation, or investment recommendations.
 
 Answer directly in plain text with simple bullets. State the conclusion and qualifications.
-Call report_outcome before the final answer. Report partial with specific missing
+Report completeness through report_outcome using the application's completion format. Report partial with specific missing
 outputs if any requested numerical output or company comparison remains unavailable.
 A table of inputs does not complete an unsupported calculation. Use individual C
 citations. If a later Research step adds filing explanations, assess numerical outputs

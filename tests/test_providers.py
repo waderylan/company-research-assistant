@@ -340,7 +340,7 @@ async def test_completion_waits_until_the_model_reads_its_tool_results():
     report = {"id": "report", "type": "function", "function": {"name": "report_outcome", "arguments": '{"status":"complete","missing":[]}'}}
     messages = []
     _ = [e async for e in conversation.execute([search, report], messages, "", conversation.available())]
-    assert outcome.status is None and outcome.handler.executed == [("search", {"query": "x"})]
+    assert outcome.status is None and outcome.handler.executed == []
     assert "Submit report_outcome alone" in messages[-1]["content"]
     report["id"] = "confirmed"
     _ = [e async for e in conversation.execute([report], messages, "", conversation.available())]

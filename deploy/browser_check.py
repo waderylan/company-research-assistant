@@ -10,8 +10,8 @@ from pathlib import Path
 from playwright.async_api import async_playwright
 
 
-async def main(output=Path("artifacts/m14"), headless=False):
-    base = Path(".cloud-run-url").read_text().strip()
+async def main(output=Path("artifacts/m14"), headless=False, base=None):
+    base = base or Path(".cloud-run-url").read_text().strip()
     output.mkdir(parents=True, exist_ok=True)
     errors, responses = [], []
     async with async_playwright() as p:
@@ -22,6 +22,7 @@ async def main(output=Path("artifacts/m14"), headless=False):
         response = await page.goto(base, wait_until="networkidle")
         assert response.status == 200
         await page.wait_for_function("document.querySelector('#year').options.length > 0")
+        await page.locator("#advanced-scope summary").click()
         await page.locator("#company").select_option(["AMD"])
         await page.locator("#year").select_option(["2025"])
         await page.locator("#question").fill("What does AMD's FY2025 10-K/A amendment correct? Use only the local filing corpus; do not browse.")
@@ -77,10 +78,12 @@ async def main(output=Path("artifacts/m14"), headless=False):
 
 
 if __name__ == "__main__":
-    sys.excepthook = lambda kind, error, tb: print("".join(traceback.format_exception(kind, error, tb)).replace(
-        Path(".cloud-run-url").read_text().strip(), "[URL REDACTED]"), file=sys.stderr)
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--headless", action="store_true")
+    parser.add_argument("--base-url", help="Override the ignored .cloud-run-url file")
     parser.add_argument("--output-dir", type=Path, default=Path("artifacts/m14"))
     args = parser.parse_args()
-    asyncio.run(main(args.output_dir, args.headless))
+    base = args.base_url or Path(".cloud-run-url").read_text().strip()
+    sys.excepthook = lambda kind, error, tb: print("".join(traceback.format_exception(kind, error, tb)).replace(
+        base, "[URL REDACTED]"), file=sys.stderr)
+    asyncio.run(main(args.output_dir, args.headless, base))

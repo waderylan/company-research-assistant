@@ -2,6 +2,8 @@
 
 Owner: Rylan Wade. The [milestone index](../README.md) owns status and order. The [README](../../../README.md#container-image-and-cloud-run) owns portable deployment commands; [evaluation](../../evaluation.md#latency) owns measured results. Recorded evidence below retains its original source and runtime identity.
 
+The [worker-latency experiment](evidence/WORKER_LATENCY_2026-10-27.md) compares main with `perf/worker-latency` on test-only revisions. It records answer TTFT and full request time separately; public traffic remains on revision `csci599-a2-00016-geq`.
+
 ## Grading-readiness deployment (2026-10-27 UTC)
 
 [Release acceptance](evidence/GRADING_READINESS_RELEASE_2026-10-27.md) records runtime source `91d9618`, revision `csci599-a2-00016-geq` at 100% traffic, staged and public requests, real browser streaming, shared MCP and concurrent isolation. A10's missing after-quotation remains unfinished; Q4 calculations pass with a partial summary status. Resource settings and secret references are preserved. Reflection finalization, the final export after its commit and Brightspace submission remain required.

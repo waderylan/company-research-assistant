@@ -12,7 +12,7 @@ from typing import TypedDict
 from langchain_core.runnables import RunnableLambda
 
 from src.generation import stream as codex_stream
-from src.task_scope import assigned_question
+from src.task_scope import assigned_question, retrieval_question
 from src.source_collection import ROOT
 from src.filing_scope import filing_scope
 from src.response_contract import OUTCOME_TOOL, OutcomeTools, checked_answer
@@ -67,6 +67,13 @@ TOOLS = [
             "required": ["source_id"],
             "additionalProperties": False,
         },
+    },
+    {
+        "type": "function", "name": "inspect_sources",
+        "description": "Inspect 1–4 independent registered passages together, for example both sides of a comparison. Returns exact text and context with each original source ID.",
+        "inputSchema": {"type": "object", "properties": {
+            "source_ids": {"type": "array", "items": {"type": "string"}, "minItems": 1, "maxItems": 4, "uniqueItems": True}},
+            "required": ["source_ids"], "additionalProperties": False},
     },
 ]
 
@@ -146,18 +153,19 @@ class ResearchTools:
     def __call__(self, name, arguments):
         if not isinstance(arguments, dict):
             raise ValueError("Tool arguments must be a JSON object")
-        if name == "inspect_source":
-            if set(arguments) != {"source_id"} or not isinstance(
-                arguments["source_id"], str
-            ):
-                raise ValueError("Inspection requires a registered source_id")
-            source = self.sources[arguments["source_id"]]
-            inspected = {
-                "source_id": source["source_id"],
-                **self.index.inspect(source["chunk_id"]),
-            }
-            source.update(inspected)
-            return inspected
+        if name in ("inspect_source", "inspect_sources"):
+            key = "source_id" if name == "inspect_source" else "source_ids"
+            ids = [arguments.get(key)] if name == "inspect_source" else arguments.get(key)
+            if (set(arguments) != {key} or not isinstance(ids, list) or not 1 <= len(ids) <= 4
+                    or any(not isinstance(sid, str) for sid in ids) or len(set(ids)) != len(ids)):
+                raise ValueError("Inspection requires 1–4 distinct registered source IDs")
+            sources = [self.sources[sid] for sid in ids]
+            # Read the whole batch before updating the registry; a failed member
+            # cannot leave half of a comparison registered as inspected.
+            inspected = [{"source_id": source["source_id"], **self.index.inspect(source["chunk_id"])} for source in sources]
+            for source, passage in zip(sources, inspected):
+                source.update(passage)
+            return inspected[0] if name == "inspect_source" else {"sources": inspected}
         if name == "find_source_text":
             if set(arguments) - {"phrase", "company", "year", "form", "version"}:
                 raise ValueError("Unknown literal lookup argument")
@@ -292,6 +300,17 @@ async def research_turn(index, state, writer, *, model_stream=codex_stream, gate
             return getattr(sources, name)
 
         def __call__(self, name, arguments):
+            if name == "inspect_sources" and isinstance(arguments, dict) and set(arguments) == {"source_ids"}:
+                ids = arguments["source_ids"]
+                if (not isinstance(ids, list) or not 1 <= len(ids) <= 4
+                        or any(not isinstance(sid, str) for sid in ids) or len(set(ids)) != len(ids)):
+                    raise ValueError("Inspection requires 1–4 distinct registered source IDs")
+                if any(sid not in sources.sources and sid not in analysis_sources for sid in ids):
+                    raise KeyError("Inspection source is not registered")
+                local = [sid for sid in ids if sid not in analysis_sources]
+                inspected = sources("inspect_sources", {"source_ids": local})["sources"] if local else []
+                registered = {**{row["source_id"]: row for row in inspected}, **analysis_sources}
+                return {"sources": [registered[sid] for sid in ids]}
             if name == "inspect_source" and set(arguments) == {"source_id"} and arguments["source_id"] in analysis_sources:
                 return {"source": analysis_sources[arguments["source_id"]],
                         "use": "Verified handoff evidence; preserve its identity and assigned specialist scope"}
@@ -388,7 +407,7 @@ async def research_turn(index, state, writer, *, model_stream=codex_stream, gate
 
     pipeline = RunnableLambda(retrieve) | RunnableLambda(augment)
     writer({"type": "tool", "data": {"name": "initial_retrieval", "arguments": {k: state[k] for k in ("question", "companies", "years")}}})
-    prompt = await pipeline.ainvoke({**state, "question": assigned_question(state, "filing_explanation", "official_update")})
+    prompt = await pipeline.ainvoke({**state, "question": retrieval_question(state)})
     if live:
         prompt += "\nLive verification: Use at most one search_web call with topic=general to check whether an official company or SEC source updates the specific filed statement. Report the filed statement with its S citation first, then the update or absence of a found official update with a W citation. Only official-tier W sources establish an update; if results are third-party only, say no official update found. W never replaces S for filed content. Do not list developments or calculate. Omit market prices, multiples and analyst estimates even if returned."
     writer({"type": "evidence", "data": {"sources": list(sources.sources.values())}})

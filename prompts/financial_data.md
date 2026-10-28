@@ -7,7 +7,7 @@ arithmetic inputs. Cite both available provenances and keep the conflict explici
 Preserve explicit evidence-kind labels: synthetic or hypothetical observations are
 test inputs, never factual company results. Carry their warnings into the answer.
 
-Call report_outcome before answering. For an input-selection handoff, assess only
+Report completeness through report_outcome using the application's completion format. For an input-selection handoff, assess only
 whether required source inputs are present. For a direct answer, report missing
 companies, periods, or metrics as partial. A sourced subset is not a complete comparison.
 

@@ -2,6 +2,7 @@
 import asyncio
 import json
 import hashlib
+from copy import deepcopy
 
 from jsonschema import Draft202012Validator
 
@@ -21,7 +22,15 @@ def echoed(call):
 
 
 class ToolConversation:
-    def __init__(self, tools, handler, agent, *, supplied_prompt=""):
+    def __init__(self, tools, handler, agent, *, supplied_prompt="", combined_outcome=False):
+        tools = deepcopy(tools)
+        self.combined_outcome = combined_outcome and any(t["name"] == "report_outcome" for t in tools)
+        if self.combined_outcome:
+            outcome = next(t for t in tools if t["name"] == "report_outcome")
+            outcome["description"] = "Finish the assigned task: report status and missing outputs, then supply the complete cited final answer in answer. No separate prose round is needed."
+            outcome["inputSchema"]["properties"]["answer"] = {"type": "string", "minLength": 1, "maxLength": 262144,
+                "description": "Final answer text with the actual registered citations. Put this field LAST, after status and missing, to stream it to the user."}
+        self.final_answer = None
         self.handler, self.agent = handler, agent
         self.supplied_prompt = supplied_prompt
         self.limit = getattr(handler, "max_tool_calls", 8)
@@ -76,13 +85,15 @@ class ToolConversation:
         messages.append({"role": "assistant", "content": text or None,
                          "tool_calls": [echoed(call) for call in tool_calls]})
         remaining = self.limit-self.calls
-        violates_slot = self.reports_outcome and (("report_outcome" in names and names.index("report_outcome") != len(names)-1)
+        violates_slot = self.reports_outcome and (("report_outcome" in names and len(names) > 1)
                         or (len(names) == remaining and names[-1] != "report_outcome"))
         if len(names) > remaining or violates_slot or any(name not in permitted for name in names):
             self.denied += 1
             if self.denied > 2:
                 raise RuntimeError("Provider repeatedly exceeded the permitted tool budget")
-            reason = "Batch rejected without execution; preserve the reserved completion slot"
+            reason = ("Submit report_outcome alone, after reading the preceding tool results"
+                      if "report_outcome" in names and len(names) > 1 else
+                      "Batch rejected without execution; preserve the reserved completion slot")
             yield {"type": "trace", "data": {"node": "provider_tool_rejected", "agent": self.agent, "reason": reason}}
             for call in tool_calls:
                 messages.append({"role": "tool", "tool_call_id": call["id"], "content": json.dumps({
@@ -106,7 +117,13 @@ class ToolConversation:
                     raise ValueError("Tool schema violation: " + "; ".join(issues))
                 self.calls += 1
                 yield {"type": "tool", "data": {"name": name, "arguments": arguments}}
-                value = await asyncio.to_thread(self.handler, name, arguments)
+                answer = arguments.get("answer") if self.combined_outcome and name == "report_outcome" else None
+                if answer is not None and not answer.strip():
+                    raise ValueError("A combined completion requires nonempty answer text")
+                handler_args = {k: v for k, v in arguments.items() if k != "answer"} if answer is not None else arguments
+                value = await asyncio.to_thread(self.handler, name, handler_args)
+                if answer is not None:
+                    self.final_answer = answer
                 yield {"type": "evidence", "data": value}
                 self.submitted = self.structured
                 self.denied = 0

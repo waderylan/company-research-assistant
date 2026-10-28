@@ -14,6 +14,7 @@ from tokenizers import Tokenizer
 
 from src.source_collection import DEFAULT_OUTPUT, ROOT, digest, write_json
 from src.index_metadata import read_manifest
+from src.retrieval_cache import RetrievalCache
 
 INDEX = ROOT / "chroma_index"
 CONFIG = {
@@ -101,6 +102,14 @@ def chunks(text, document, tokenizer):
 
 
 class ResearchIndex:
+    @cached_property
+    def query_vectors(self):
+        return RetrievalCache(256)
+
+    @cached_property
+    def search_results(self):
+        return RetrievalCache(128)
+
     def __init__(self, corpus: Path = DEFAULT_OUTPUT, index: Path = INDEX):
         self.corpus, self.path = corpus, index
         documents, self.fingerprint = read_manifest(corpus, CONFIG)
@@ -204,12 +213,16 @@ class ResearchIndex:
         for name, value in (("section", section), ("version", version), ("form", form)):
             if value:
                 filters.append({name: value})
-        found = self.collection().query(
-            query_embeddings=self.embedding([query]),
+        # Validate active.json even on a hit; cached rows never hide a stale index.
+        collection = self.collection()
+        where = json.dumps(filters, sort_keys=True)
+        key = (self.fingerprint, collection.name, query, where, k)
+        found = self.search_results.get(key, lambda: collection.query(
+            query_embeddings=self.query_vectors.get((self.fingerprint, query), lambda: self.embedding([query])),
             n_results=k,
             where={"$and": filters},
             include=["documents", "metadatas", "distances"],
-        )
+        ))
         return [
             {"chunk_id": cid, "text": text, **metadata, "distance": distance}
             for cid, text, metadata, distance in zip(

@@ -37,9 +37,13 @@ Five requests were measured against Cloud Run revision `csci599-a2-00016-geq` on
 
 **TTFT** runs from submission until the SSE client receives the first answer token; planner/tool traces do not count. **Total time** ends when the response stream completes, including answer review. **LLM API time** sums reported planner, worker, repair, and review rounds, including network time.
 
+Intermediate agent responses arrive earlier: the planner returns its plan at about **1.9 seconds** in the second identical AMD query, before answer TTFT reaches **8.117 seconds**.
+
 The retrieval column measures the SSE interval from `initial_retrieval` to its evidence event. It includes augmentation and delivery overhead; adaptive lookup time is not separately instrumented. These stages do not sum to total time, which also includes startup, tools, and orchestration.
 
 The cold request follows a logged natural idle shutdown and new instance startup. Warm 1 is the second identical query, matching the instructor's warm-test definition: **8.117 s TTFT and 10.981 s total**. Warm 2 and 3 repeat it again with the engine initialized. The three-repeat median is **9.597 s TTFT and 12.772 s total**. One cold sample and three warm repeats do not establish population percentiles.
+
+The separate [worker-latency experiment](milestones/deployment/evidence/WORKER_LATENCY_2026-10-27.md) compares a development branch with main on test-only revisions; public deployment measurements above remain unchanged.
 
 ## Cost per query
 
