@@ -22,7 +22,7 @@ All 16 values reproduce from recorded judgments and embeddings within `1e-6`, wi
 
 ## Latency
 
-The [branch deployment](milestones/deployment/README.md#deployment) runs API models on Cloud Run revision `csci599-a2-00022-wis`. Eight measured requests cover AMD's FY2025 amendment and Qualcomm's FY2025 annual revenue. The [measurement record](milestones/deployment/evidence/BRANCH_EVALUATION_2026-10-28.json) contains requests, answers, API usage, source evidence and startup logs.
+These API measurements use Cloud Run revision `csci599-a2-00022-wis`. Eight measured requests cover AMD's FY2025 amendment and Qualcomm's FY2025 annual revenue. The [measurement record](milestones/deployment/evidence/BRANCH_EVALUATION_2026-10-28.json) contains requests, answers, API usage, source evidence and startup logs. [Deployment](milestones/deployment/README.md#deployment) identifies the current production revision and its smoke check.
 
 | Request | Initial RAG + augmentation (s) | LLM API time (s) | Answer TTFT (s) | Total (s) |
 | --- | ---: | ---: | ---: | ---: |
@@ -87,7 +87,7 @@ The [README](../README.md#static-filing-ragas) supplies setup and RAGAS commands
 
 ```powershell
 uv run --locked python scripts/verify_ragas_report.py docs/milestones/deployment/evidence/CORRECTNESS_RAGAS_2026-10-27.json --output artifacts/ragas/verification.json
-uv run --locked python deploy/browser_check.py --headless --base-url https://latency-candidate---csci599-a2-s44x3gjlia-uw.a.run.app --output-dir artifacts/browser-check
+uv run --locked python deploy/browser_check.py --headless --base-url https://csci599-a2-s44x3gjlia-uw.a.run.app --output-dir artifacts/browser-check
 ```
 
 Request bodies in the measurement record reproduce the filing-only queries through `POST /api/chat`. Cold measurement requires a logged natural idle shutdown without HTTP keepalive polling; repeated identical queries measure warm behavior. New output belongs under ignored `artifacts/`.

@@ -1,10 +1,10 @@
 # Submission checklist
 
-The [assignment](reference/assignment/Assignment_2_Description.md), section 5, requires six deliverables. This page tracks submission packaging; the [milestone index](milestones/README.md) owns implementation status. The branch deployment and evaluation identify the code under review; measured checks do not guarantee that every research question succeeds.
+The [assignment](reference/assignment/Assignment_2_Description.md), section 5, requires six deliverables. This page tracks submission packaging; the [milestone index](milestones/README.md) owns implementation status. Deployment and evaluation identify the production code and measured results; measured checks do not guarantee that every research question succeeds.
 
 | Deliverable | State | Evidence or remaining action |
 | --- | --- | --- |
-| Public Cloud Run URL | Branch URL deployed and verified; submission URL selection pending | [Deployment](milestones/deployment/README.md#deployment) identifies the branch URL, image and revision. The default service URL points to a different revision until traffic is promoted. |
+| Public Cloud Run URL | Production URL selected, deployed and verified | [Deployment](milestones/deployment/README.md#deployment) identifies the default URL, image and revision. Default traffic runs the merged `main` implementation. |
 | Source ZIP | Export and verify the intended submission revision | Use the [README export command](../README.md#submission-archive). The archive includes committed files only; verify its revision manifest and payload before submission. |
 | Architecture | Documented | [architecture.md](architecture.md) covers diagram, state, distinct agent tools, routing dimensions, RAG settings/prompt, and the single-turn state contract. |
 | Evaluation | Measured and documented | [evaluation.md](evaluation.md) reports the four RAGAS metrics, fixed questions, retrieval/model/total timing, TTFT, cold/warm samples, provider comparisons, costs, and limits. |
@@ -23,7 +23,7 @@ The source archive includes selected verified corpus inputs and rebuilds only it
 
 ## Verification and limits
 
-[Evaluation](evaluation.md) owns current RAGAS scores, deployed timings, costs, provider comparisons and answer-quality limits. [Deployment](milestones/deployment/README.md) owns the active branch URL, image identity and runtime settings. The required docs and finalized reflection are present.
+[Evaluation](evaluation.md) owns current RAGAS scores, deployed timings, costs, provider comparisons and answer-quality limits. [Deployment](milestones/deployment/README.md) owns the production URL, image identity and runtime settings. The required docs and finalized reflection are present.
 
 The exporter includes committed source plus verified corpus inputs and hashes. Export the intended submission commit after final edits, then verify the ZIP outside Git using the README setup. A final ZIP containing all current branch changes is not yet verified. A separate TA-owned GCP deployment and Brightspace receipt are not recorded.
 
