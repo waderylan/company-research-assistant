@@ -6,18 +6,18 @@ Owner: Rylan Wade. The [milestone index](../README.md) owns status; [evaluation]
 
 | Item | Production |
 | --- | --- |
-| URL | [Cloud Run application](https://csci599-a2-s44x3gjlia-uw.a.run.app) |
-| Revision | `csci599-a2-main-41ee8c1` |
-| Application source | `41ee8c1` on `main` |
-| Image digest | `sha256:9763b771bce7be19f94707a052ef736f06dd50455e491559f0767e504ea0b438` |
+| URL | Provided separately; stored locally in ignored `.cloud-run-url` |
+| Revision | `csci599-a2-main-e9332e0` |
+| Application source | `e9332e0` on `main` |
+| Image digest | `sha256:868fcf30757de8d05fbf1a9a9b34bf33eb784c11948e7c4081f7b4231b2705b6` |
 | Generation | API profile; NVIDIA, Nebius and optional capped Gemini review |
 | Resources | One CPU, 2 GiB, concurrency four, 900-second timeout, minimum zero, maximum one instance |
 | Live checks | Tavily enabled; automatic Risk Summary searches off |
 | Credentials | Runtime Secret Manager bindings; no local CLI authentication |
 
-The default service URL routes 100% of traffic to this revision. The `latency-candidate` tag points to the same revision. The `latency-baseline` and `grading-readiness` tags retain separate comparison revisions; use the default URL for the submission.
+The default service URL routes 100% of traffic to this revision. Revision tags are removed, leaving one application URL for use and submission. `.cloud-run-url` stores this URL locally and remains ignored by Git.
 
-All 59 packaged runtime files match application commit `41ee8c1` byte for byte. Downloaded image layers and the OCI revision label verify independently of local Docker. The [measurement record](evidence/BRANCH_EVALUATION_2026-10-28.json) identifies the evaluated image separately; the production deployment smoke check is not a new latency or RAGAS evaluation.
+All 59 packaged runtime files match application commit `e9332e0` byte for byte. Downloaded image layers and the OCI revision label verify independently of local Docker. The [measurement record](evidence/BRANCH_EVALUATION_2026-10-28.json) identifies the evaluated image separately; the production deployment smoke check is not a new latency or RAGAS evaluation.
 
 ## Runtime contracts
 
@@ -33,4 +33,4 @@ The full regression suite passes 485 tests and four subtests. A Chrome smoke che
 
 ## Submission actions
 
-The [submission checklist](../../submission.md) owns the required deliverables. The personal reflection is committed and the production URL is selected. Final archive export, revision/payload verification, and Brightspace upload remain required. A separate TA-owned project deployment is not verified.
+The [submission checklist](../../submission.md) owns the required deliverables. The personal reflection is committed, the production URL is selected, and the source archive is exported and hash-verified. Re-export after further commits; Brightspace upload remains required. A separate TA-owned project deployment is not verified.

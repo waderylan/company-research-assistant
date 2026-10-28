@@ -5,7 +5,7 @@ The [assignment](reference/assignment/Assignment_2_Description.md), section 5, r
 | Deliverable | State | Evidence or remaining action |
 | --- | --- | --- |
 | Public Cloud Run URL | Production URL selected, deployed and verified | [Deployment](milestones/deployment/README.md#deployment) identifies the default URL, image and revision. Default traffic runs the merged `main` implementation. |
-| Source ZIP | Export and verify the intended submission revision | Use the [README export command](../README.md#submission-archive). The archive includes committed files only; verify its revision manifest and payload before submission. |
+| Source ZIP | Exported and verified; regenerate after any further commit | Use the [README export command](../README.md#submission-archive). `artifacts/submission.zip` and its external manifest identify the source revision and payload hashes. Required documents, `.env.example`, corpus inputs and financial snapshots are included. |
 | Architecture | Documented | [architecture.md](architecture.md) covers diagram, state, distinct agent tools, routing dimensions, RAG settings/prompt, and the single-turn state contract. |
 | Evaluation | Measured and documented | [evaluation.md](evaluation.md) reports the four RAGAS metrics, fixed questions, retrieval/model/total timing, TTFT, cold/warm samples, provider comparisons, costs, and limits. |
 | Personal process log | Finalized and committed | [PROCESS_LOG.md](../PROCESS_LOG.md) contains Rylan Wade's personal reflection across the four required sections. |
@@ -25,6 +25,6 @@ The source archive includes selected verified corpus inputs and rebuilds only it
 
 [Evaluation](evaluation.md) owns current RAGAS scores, deployed timings, costs, provider comparisons and answer-quality limits. [Deployment](milestones/deployment/README.md) owns the production URL, image identity and runtime settings. The required docs and finalized reflection are present.
 
-The exporter includes committed source plus verified corpus inputs and hashes. Export the intended submission commit after final edits, then verify the ZIP outside Git using the README setup. A final ZIP containing all current branch changes is not yet verified. A separate TA-owned GCP deployment and Brightspace receipt are not recorded.
+The exporter includes committed source plus verified corpus inputs and hashes. Re-export after any further commit and check the resulting manifest against the intended submission revision. Archive checks verify every payload hash, the required files, corpus counts, runtime content and local documentation links. A fresh index rebuild is a separate reproduction check described in the README. A separate TA-owned GCP deployment and Brightspace receipt are not recorded.
 
 Static RAGAS covers Filings Research, not all specialist handoffs or live-web factual accuracy. The application is single-turn, so durable conversation persistence is not claimed. Shared MCP tools satisfy the protocol path; A2A is not an additional deliverable.

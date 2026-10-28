@@ -9,7 +9,7 @@
     "baseline": {
       "label": "baseline",
       "revision": "csci599-a2-00018-xev",
-      "url": "https://latency-baseline---csci599-a2-s44x3gjlia-uw.a.run.app",
+      "url": "[URL REDACTED]",
       "image": "us-west1-docker.pkg.dev/csci-599-hw2/hw2/csci599-a2:latency-baseline-3839576",
       "public_traffic": {
         "csci599-a2-00016-geq": 100
@@ -19,7 +19,7 @@
     "candidate": {
       "label": "candidate",
       "revision": "csci599-a2-00022-wis",
-      "url": "https://latency-candidate---csci599-a2-s44x3gjlia-uw.a.run.app",
+      "url": "[URL REDACTED]",
       "image": "us-west1-docker.pkg.dev/csci-599-hw2/hw2/csci599-a2:latency-candidate-b0189bc9-v4",
       "public_traffic": {
         "csci599-a2-00016-geq": 100

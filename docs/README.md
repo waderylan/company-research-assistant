@@ -8,7 +8,7 @@ The root README explains the product and owns setup, runnable commands, provider
 | Change a worker, tool, source, or API | [Architecture](architecture.md) |
 | Check implementation status and dated evidence | [Milestones](milestones/README.md) |
 | Prepare the final archive and submission | [Submission checklist](submission.md) |
-| Inspect the branch deployment and operational limits | [Deployment](milestones/deployment/README.md) |
+| Inspect production deployment and operational limits | [Deployment](milestones/deployment/README.md) |
 | Inspect live research and its acceptance evidence | [Current Developments](milestones/current-developments/README.md) |
 | Assess RAGAS, deployed latency, query cost, providers and limits | [Evaluation](evaluation.md) |
 | Review the pre-deployment probe results, image checks and spend | [M15](milestones/pre-deploy-hardening/README.md) |

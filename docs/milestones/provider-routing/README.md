@@ -104,7 +104,7 @@ No code blocks provider or Tavily spend. Credit limits are operating instruction
 
 ## Verification and handoff
 
-[Evaluation](../../evaluation.md) owns the current deployed provider measurements. The [branch deployment](../deployment/README.md#deployment) identifies the tested runtime and URL. Provider-boundary tests isolate calls from hosted spend; actual deployment records demonstrate the configured providers running.
+[Evaluation](../../evaluation.md) owns the deployed provider measurements and their runtime identity. [Deployment](../deployment/README.md#deployment) identifies the production runtime and URL. Provider-boundary tests isolate calls from hosted spend; actual deployment records demonstrate the configured providers running.
 
 Provider-boundary behavior covered by regression tests:
 

@@ -92,7 +92,7 @@ The adapter assembles tool fragments, validates JSON Schema/Pydantic arguments, 
 
 If an API worker returns prose before its required completion report, that prose stays hidden. One corrective request forces `report_outcome` with the existing evidence and validators. Repeated omission fails the worker; the graph retains other results and reports the gap. The trace records this retry.
 
-An advisory per-instance SQLite ledger records usage and paces NVIDIA at 40 RPM; reaching that pace reroutes to Nebius. Unwritable ledgers fall back to memory with one warning; calls continue. Dashboards record spend; [account limits](milestones/provider-routing/README.md#account-limits-and-usage) are instructions, not code-enforced cutoffs. Runtime-only credentials use fixed endpoints. [Deployment](milestones/deployment/README.md) identifies the branch runtime; [evaluation](evaluation.md) owns measured results.
+An advisory per-instance SQLite ledger records usage and paces NVIDIA at 40 RPM; reaching that pace reroutes to Nebius. Unwritable ledgers fall back to memory with one warning; calls continue. Dashboards record spend; [account limits](milestones/provider-routing/README.md#account-limits-and-usage) are instructions, not code-enforced cutoffs. Runtime-only credentials use fixed endpoints. [Deployment](milestones/deployment/README.md) identifies the production runtime; [evaluation](evaluation.md) owns measured results.
 
 ## RAG pipeline
 

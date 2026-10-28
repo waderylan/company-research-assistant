@@ -17,7 +17,7 @@ This is the authoritative implementation order and status. Architecture owns cur
 | M11 | [Provider routing](provider-routing/README.md) | Policy m11-v3: Nebius, NVIDIA and optional capped Gemini review |
 | M12 | [Risk Summary live check: implement and compare](risk-live-check/README.md) | Verified locally; matched comparison complete; caller decision made in M15 (Risk Summary search off by default) |
 | M13 | [Experience and evaluation](experience-evaluation/README.md) | Fixed static RAGAS and deployed API evaluation documented with their scopes |
-| M14 | [Deployment and submission](deployment/README.md) | Branch revision `csci599-a2-00022-wis` verified; [deployment](deployment/README.md) owns URL/traffic state; archive and submission remain |
+| M14 | [Deployment and submission](deployment/README.md) | Merged `main` deployed with 100% default traffic and no revision tags; source archive exported and verified; [deployment](deployment/README.md) owns URL/revision state; Brightspace upload remains |
 | M15 | [Pre-deploy hardening](pre-deploy-hardening/README.md) | Verified locally; probes, image, routing, RAGAS rerun and documents in [FINAL_REPORT](pre-deploy-hardening/evidence/FINAL_REPORT.md) |
 | M16 | [Deploy-safety cleanup](deploy-safety/README.md) | Verified locally: read-only container starts and answers |
 | M17 | [Submission documentation audit](documentation-audit/README.md) | Verified locally: two independent audits and fixes |

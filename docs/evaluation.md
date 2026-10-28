@@ -87,7 +87,8 @@ The [README](../README.md#static-filing-ragas) supplies setup and RAGAS commands
 
 ```powershell
 uv run --locked python scripts/verify_ragas_report.py docs/milestones/deployment/evidence/CORRECTNESS_RAGAS_2026-10-27.json --output artifacts/ragas/verification.json
-uv run --locked python deploy/browser_check.py --headless --base-url https://csci599-a2-s44x3gjlia-uw.a.run.app --output-dir artifacts/browser-check
+$serviceUrl = (Get-Content -LiteralPath .cloud-run-url -Raw).Trim()
+uv run --locked python deploy/browser_check.py --headless --base-url $serviceUrl --output-dir artifacts/browser-check
 ```
 
 Request bodies in the measurement record reproduce the filing-only queries through `POST /api/chat`. Cold measurement requires a logged natural idle shutdown without HTTP keepalive polling; repeated identical queries measure warm behavior. New output belongs under ignored `artifacts/`.

@@ -72,8 +72,8 @@ Nine uncached Tavily calls reserve an estimated **18 credits**, below the 100-cr
 Build and deploy the baseline and candidate from their respective checkouts using the [README](../../../../README.md#container-image-and-cloud-run), with matching prepared data and settings. Then run:
 
 ```powershell
-uv run --locked python scripts/compare_latency.py --baseline-url "https://latency-baseline---csci599-a2-s44x3gjlia-uw.a.run.app" --candidate-url "https://latency-candidate---csci599-a2-s44x3gjlia-uw.a.run.app" --output artifacts/latency-recheck.json
-uv run --locked python deploy/browser_check.py --headless --base-url "https://latency-candidate---csci599-a2-s44x3gjlia-uw.a.run.app" --output-dir artifacts/latency-browser
+uv run --locked python scripts/compare_latency.py --baseline-url $env:BASELINE_URL --candidate-url $env:CANDIDATE_URL --output artifacts/latency-recheck.json
+uv run --locked python deploy/browser_check.py --headless --base-url $env:CANDIDATE_URL --output-dir artifacts/latency-browser
 ```
 
 The command makes 22 filings-only requests and preserves answers, SSE timing and usage. It refuses to overwrite existing output. Tag URLs can later move; the revision and image digest above identify this run. New raw output remains under ignored `artifacts/`.
