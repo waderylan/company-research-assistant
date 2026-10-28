@@ -6,7 +6,7 @@ from copy import deepcopy
 
 from jsonschema import Draft202012Validator
 
-from src.tool_arguments import normalize
+from src.tool_arguments import normalize, repair_envelope
 
 
 class ToolArgumentError(RuntimeError):
@@ -109,6 +109,8 @@ class ToolConversation:
                     raise ValueError("Submit report_outcome alone, after reading the preceding tool results")
                 arguments = json.loads(call["function"]["arguments"])
                 schema = self.schemas[name]
+                if self.structured:
+                    arguments = repair_envelope(arguments, schema)
                 arguments = normalize(arguments, schema)
                 errors = list(self.validators[name].iter_errors(arguments))[:3]
                 issues = [error.json_path + ": " + error.message[:300] for error in errors]

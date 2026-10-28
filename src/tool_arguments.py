@@ -48,3 +48,34 @@ def absent_values(value, schema, root):
 def normalize(arguments, schema):
     """Normalize one tool call's arguments against its JSON Schema."""
     return absent_values(arguments, schema, schema)
+
+
+def _prune(value, schema, root):
+    schema = resolve(schema, root)
+    for branch in schema.get("anyOf", []) + schema.get("oneOf", []):
+        branch = resolve(branch, root)
+        if (isinstance(value, dict) and branch.get("type") == "object") or (isinstance(value, list) and branch.get("type") == "array"):
+            schema = branch
+            break
+    if isinstance(value, list) and "items" in schema:
+        return [_prune(item, schema["items"], root) for item in value]
+    if not isinstance(value, dict):
+        return value
+    properties = schema.get("properties", {})
+    strict = schema.get("additionalProperties") is False
+    return {key: _prune(item, properties[key], root) if key in properties else item
+            for key, item in value.items() if key in properties or not strict}
+
+
+def repair_envelope(arguments, schema):
+    """Unwrap a single wrapper key and drop unknown keys for closed structured schemas.
+
+    Hosted models sometimes submit {"plan": {...}} or echo input fields. Missing or
+    invalid required values are left for schema validation to report.
+    """
+    properties = schema.get("properties", {})
+    if isinstance(arguments, dict) and len(arguments) == 1:
+        (key, inner), = arguments.items()
+        if key not in properties and isinstance(inner, dict):
+            arguments = inner
+    return _prune(arguments, schema, schema)

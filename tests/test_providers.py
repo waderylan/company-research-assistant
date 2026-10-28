@@ -415,14 +415,13 @@ async def test_nested_schema_feedback_locates_output_fields_without_removing_val
     from src.request_plan import RequestPlan
     handler = Handler()
     conversation = ToolConversation([{"name": "submit_plan", "inputSchema": RequestPlan.model_json_schema()}], handler, "Request Planner")
-    args = {"scope": "in_scope", "needs_prior_year": True, "outputs": [{"kind": "risk_changes", "description": "Compare annual risks", "needs_prior_year": True}]}
+    args = {"scope": "in_scope", "needs_prior_year": True, "outputs": [{"kind": "not_a_kind", "description": "Compare annual risks"}]}
     messages = []
     call = {"id": "bad", "function": {"name": "submit_plan", "arguments": json.dumps(args)}}
     _ = [e async for e in conversation.execute([call], messages, "", conversation.available())]
     feedback = json.loads(messages[-1]["content"])
-    assert "$.outputs[0]" in feedback["error"]
-    assert "needs_prior_year" not in feedback["schema_locations"][0]["allowed_fields"]
-    del args["outputs"][0]["needs_prior_year"]
+    assert "$.outputs[0].kind" in feedback["error"]
+    args["outputs"][0]["kind"] = "risk_changes"
     call = {"id": "corrected", "function": {"name": "submit_plan", "arguments": json.dumps(args)}}
     _ = [e async for e in conversation.execute([call], messages, "", conversation.available())]
     assert handler.executed[0][1]["needs_prior_year"] is True
@@ -620,3 +619,31 @@ async def test_gemini_review_that_hits_its_output_limit_is_still_recorded_before
     gemini_api(respond)
     _ = [e async for e in generation.stream("question", [REVIEW], Handler(), **REVIEWER)]
     assert ProviderLedger().status()["gemini"]["calls"] == 1
+
+
+def test_structured_plan_repairs_wrapper_and_stray_keys_but_not_missing_required():
+    from src.request_plan import RequestPlan
+    from src.tool_arguments import repair_envelope
+    schema = RequestPlan.model_json_schema()
+    plan = {"scope": "in_scope", "outputs": [{"kind": "financial_inputs", "description": "Revenue", "needs_prior_year": True}], "companies_named_in_question": ["AMD"]}
+    for key in ("plan", "request_plan", "request"):
+        fixed = repair_envelope({key: plan}, schema)
+        assert fixed == {"scope": "in_scope", "outputs": [{"kind": "financial_inputs", "description": "Revenue"}]}
+        RequestPlan.model_validate(fixed)
+    assert "description" not in repair_envelope({"plan": {"outputs": [{}]}}, schema)["outputs"][0]
+
+
+@pytest.mark.asyncio
+async def test_structured_call_executes_wrapped_plan_but_worker_unknown_argument_is_rejected():
+    from src.generation_tools import ToolConversation
+    from src.request_plan import RequestPlan
+    plan = {"name": "submit_plan", "inputSchema": RequestPlan.model_json_schema()}
+    seen = []
+    conversation = ToolConversation([plan], lambda n, a: seen.append(a) or {"accepted": True}, "Request Planner")
+    call = {"id": "p1", "function": {"name": "submit_plan", "arguments": '{"plan": {"scope": "in_scope", "companies_named_in_question": ["AMD"]}}'}}
+    events = [e async for e in conversation.execute([call], [], "", conversation.available())]
+    assert any(e["type"] == "tool" for e in events) and seen == [{"scope": "in_scope"}]
+    worker = ToolConversation([SEARCH], lambda n, a: {}, "Research")
+    bad = {"id": "w1", "function": {"name": "search", "arguments": '{"query": "risk", "extra": 1}'}}
+    events = [e async for e in worker.execute([bad], [], "", worker.available())]
+    assert not any(e["type"] == "tool" for e in events)
