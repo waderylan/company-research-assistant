@@ -10,20 +10,18 @@ The [documentation map](docs/README.md) links architecture, evaluation, and subm
 
 ## Research workflows
 
-Calls and responses below abbreviate [public checks from October 25, 2026](docs/milestones/deployment/evidence/RELIABILITY_2026-10-25.json). Citation IDs belong to those requests; web results and routing can vary.
+The [branch deployment](docs/milestones/deployment/README.md#deployment) runs the code documented here. Each request includes semantic planning and answer review; the [routing table](docs/architecture.md#generation-routing) defines provider selection.
 
-Recorded models: **NVIDIA** = `nvidia/nemotron-3.5-super-vl-120b-a12b`; **Nebius** = `deepseek-ai/DeepSeek-V4-Flash-0731`; **Gemini** = `gemini-3.8-flash`. Each row also uses Nebius planning and Gemini review; the table lists specialist routes.
+| Example question | Specialists | Output |
+| --- | --- | --- |
+| What does AMD's FY2025 10-K/A correct? Use filings only. | Filings Research | The transposed Client revenue drivers: 15% unit-shipment growth and 31% average-selling-price growth. |
+| Report NVIDIA FY2024/FY2025 revenue and calculate growth. Use annual filings only. | Financial Data; Financial Analysis / Quant | $60.922B and $130.497B revenue, 114.20% growth, cited inputs and checked downloads. |
+| Compare one material change in Intel's FY2024/FY2025 annual risks. Quote both versions; do not browse. | Risk Summary | Source-supported before/after quotations and a distinction between changed wording and new exposure. |
+| Explain AMD's filed correction, check for an official update, and summarize one dated recent development. | Filings Research; Current Developments | Filing and web evidence with separate source identities and explicit gaps. |
 
-| Sample call | Specialists used | Recorded models | Shortened recorded response |
-| --- | --- | --- | --- |
-| **Company research brief preset:** Compare NVIDIA FY2024–FY2025 revenue and growth; explain one filed driver; quote before/after export-control risk paragraphs; summarize one dated development from the last 90 days. Cite filings and web evidence separately; keep each part to one or two sentences. | Financial Data; Financial Analysis / Quant; Risk Summary; Filings Research; Current Developments | Financial Data: NVIDIA. Other specialists: Nebius. | Revenue rises from $60.922 billion to $130.497 billion, or 114.20% `[F1][F2][C1]`. Export-control wording expands to Tier 2 countries and potential inventory charges under worldwide licensing requirements `[S256][S257]`. |
-| **Full company review preset:** Compare AMD FY2024–FY2025 revenue, gross profit, revenue growth, and gross margin; explain filed drivers; compare one annual risk change; research one dated development from the last 90 days. Cite each part, separating filings from web evidence. | Financial Data; Financial Analysis / Quant; Risk Summary; Filings Research; Current Developments | Financial Data: NVIDIA. Other specialists: Nebius. | Revenue rises from $25.785 billion to $34.639 billion, or 34.34% `[F1][F3][C1]`. Gross margin is 49.35% in FY2024 and 49.52% in FY2025 `[C2][C3]`. |
-| **Other company update preset:** recent developments at apple | Current Developments | Nebius | Web-only update, not filing-grounded. September 9, 2026: Apple's product event covers new iPhones, Apple Watch models, AirPods, and Siri capabilities, according to Wired and CBS News `[W3][W5]`. |
-| Summarize one dated recent development at Microsoft from the last 90 days, with a source. | Current Developments | Nebius | Web-only update, not filing-grounded. October 22, 2026: Microsoft announces Copilot Studio capabilities including agent accounts, business process memory, and event or schedule triggers `[W2]`. |
+Company research brief selects NVIDIA FY2024–FY2025 and requests all five specialists. Full company review selects AMD FY2024–FY2025. Other company update fills an Apple question for labeled web-only research. Presets fill the form; select Research to submit.
 
-Company research brief selects NVIDIA FY2024–FY2025; Full company review selects AMD FY2024–FY2025. Other company update fills the Apple question without changing filing controls. Enter other public-company names directly. Select Research to submit.
-
-Each question is self-contained, with no conversation memory. Advanced scope optionally overrides company/year selection; web research follows the question's timeframe. Trading, personal portfolio advice, live prices, and valuation are outside scope. Reasonable questions can still fail or remain incomplete; see [recorded limitations](docs/milestones/deployment/evidence/PROBE_REVIEW.md).
+Each question is self-contained, with no conversation memory. Advanced scope optionally overrides company/year selection; web research follows the question's timeframe. Trading, personal portfolio advice, live prices and valuation are outside scope. [Evaluation](docs/evaluation.md#behavior-checks-and-limits) records current answer-quality limits.
 
 ## System design
 
@@ -35,22 +33,11 @@ Chroma holds 11,764 chunks from 46 verified documents, using local ONNX embeddin
 
 ## Cost estimate
 
-These token-based USD estimates come from October 24–25, 2026 runs, not invoices or guaranteed prices. [Recorded usage](docs/milestones/deployment/evidence/USAGE.md) preserves the cost basis; [evaluation](docs/evaluation.md#cost-per-query) gives per-query Cloud Run measurements.
+[Evaluation](docs/evaluation.md#cost-per-query) owns measured per-query generation estimates and the provider comparison. Local ONNX embeddings and Chroma have no hosted embedding charge. Uncached Tavily calls reserve about two credits each; web-heavy questions cost more than filing-only requests.
 
-| Workload | Generation estimate per request | Additional retrieval cost |
-| --- | ---: | --- |
-| Greeting or scope reply | About $0.0005 | No Tavily call when no web task runs |
-| Direct filing question | $0.009–$0.018 | Local embeddings and Chroma |
-| Checked financial analysis | $0.004–$0.020 | Local observations and calculation execution |
-| News or web-only update | $0.008–$0.016 | About 4–8 Tavily credits in the recorded local examples |
-| Four-section risk comparison | $0.013–$0.064 | Extra credits if automatic live risk checks are enabled |
-| Mixed public Cloud Run probe set, 55 attempts | $0.00380 median; $0.01402 mean; $0.10746 maximum | Web use varies; the set includes two rejected empty requests |
+The token estimator uses Nebius at $0.14/M input and $0.28/M output, Gemini at $0.75/M input and $3.75/M output through 2026-12-31, and NVIDIA developer access at zero token charge with 40 requests/minute. Context size, tool rounds and retries increase cost. These are configured estimation rates, not invoices or guaranteed access terms.
 
-For 100 requests at the recorded public-set mean, generation costs about **$1.40**. One vCPU and 2 GiB in `us-west1` costs **$0.000029 per billable second** at the recorded request-based list rates. Assuming 30 seconds per isolated request adds **$0.09**, totaling **$1.49 before Tavily and other charges**. The 30-second assumption is illustrative; concurrency shares allocation, while startup boost and shutdown can add billable time.
-
-Estimates exclude free allowances, credits, subscriptions, request fees, image storage, secrets, builds, egress, and Tavily charges. Scale-to-zero does not eliminate storage charges. Check [Cloud Run pricing](https://cloud.google.com/run/pricing) and [provider dashboards](docs/milestones/provider-routing/README.md#provider-dashboards) before budgeting.
-
-Recorded rates: Nebius $0.14/M input and $0.28/M output; Gemini $0.75/M input and $3.75/M output through 2026-12-31; NVIDIA developer access has no recorded token charge and allows 40 requests/minute. Terms can change. Context size, tool rounds, and retries increase cost. The service has no spend cutoff; set billing alerts and monitor usage.
+Cloud Run, images, secrets, builds, storage, egress and subscriptions are additional costs. Scale-to-zero does not remove storage charges. Check [Cloud Run pricing](https://cloud.google.com/run/pricing) and [provider dashboards](docs/milestones/provider-routing/README.md#provider-dashboards). The application has no spend cutoff; monitor usage and configure billing alerts.
 
 ## Run locally
 
@@ -96,7 +83,7 @@ uv run --locked uvicorn main:app --host 127.0.0.1 --port 8080
 
 Open `http://127.0.0.1:8080`; the page loads while the engine initializes. Timeline/cards show invocations, citations open the inspector, and Stop cancels requests. Collection generates ignored `data/corpus/`, `data/financials/`, and `chroma_index/` directories; ZIP setup rebuilds only the index.
 
-Older cached installations need `uv run --locked python scripts/collect_sources.py collect --offline`, then ingest and restart for the `m2-v2` section-boundary correction. Fresh collection includes it. The [reliability report](docs/milestones/deployment/evidence/RELIABILITY_2026-10-25.md) records answer checks and timings.
+`uv run --locked python scripts/collect_sources.py collect --offline` prepares cached originals with the `m2-v2` extractor. Run ingest and restart after changing prepared sources.
 
 Company/year controls are optional in API requests:
 
@@ -122,7 +109,7 @@ uv run --locked pytest -q tests
 uv run --locked python scripts/collect_sources.py verify
 ```
 
-Target `tests/` to avoid historical checkouts under `artifacts/`. Tests block provider HTTP and Tavily; source verification checks originals and hashes. [Evaluation](docs/evaluation.md) separates local, Docker, hosted-worker, and Cloud Run results. Passing tests or HTTP requests do not establish universal answer correctness.
+Target `tests/` to avoid historical checkouts under `artifacts/`. Tests block provider HTTP and Tavily; source verification checks originals and hashes. [Evaluation](docs/evaluation.md) reports static RAGAS and deployed API measurements with their scopes. Passing tests or HTTP requests do not establish universal answer correctness.
 
 ### Static filing RAGAS
 
@@ -131,15 +118,15 @@ RAGAS evaluates Research on fixed source-reviewed questions with web disabled. L
 `uv sync --locked` installs pinned evaluation dependencies. With pip, install `requirements.txt`, then `requirements-evaluation.txt`; Docker installs only runtime requirements.
 
 ```powershell
-uv run --locked python scripts/evaluate_ragas.py capture --dataset tests/fixtures/ragas_development.json --output artifacts/ragas/development.json
-uv run --locked python scripts/evaluate_ragas.py score --dataset tests/fixtures/ragas_development.json --capture artifacts/ragas/development.json --output artifacts/ragas/development-scores.json
+uv run --locked python scripts/evaluate_ragas.py capture --dataset tests/fixtures/ragas_heldout.json --output artifacts/ragas/capture.json
+uv run --locked python scripts/evaluate_ragas.py score --dataset tests/fixtures/ragas_heldout.json --capture artifacts/ragas/capture.json --reference-errata tests/fixtures/ragas_reference_errata.json --output artifacts/ragas/scores.json
 ```
 
 [Evaluation](docs/evaluation.md#reproduction-and-verification) links captures, metrics, held-out questions, the reference erratum, and arithmetic replay. Published questions are regression cases; further tuning needs fresh held-out questions.
 
 ## Container image and Cloud Run
 
-This recipe builds from source in a TA-owned GCP project using its provider credentials and Secret Manager. No private image or service-account JSON key is required. Account-specific helpers under `deploy/` reproduce the original release separately.
+This recipe builds from source in a TA-owned GCP project using its provider credentials and Secret Manager. No private image or service-account JSON key is required. Helpers under `deploy/` support deployment verification and measurement.
 
 Prerequisites: authenticated [Google Cloud CLI](https://cloud.google.com/sdk/docs/install), Docker with Linux containers, a billing-enabled project, and prepared data from **Run locally**. The deploying identity needs permission to enable APIs, create the repository/runtime identity/secrets, deploy Cloud Run, grant public invocation, and act as the runtime identity. Organization policies must permit a public service.
 
@@ -196,7 +183,7 @@ gcloud run deploy $service --project $projectId --region $region --image $image 
 
 Deployment passes secret references, not credentials. Two GiB covers observed memory samples of about 1.1 GiB. Concurrency four supports overlapping requests; the app admits two worker turns per process. Maximum one instance keeps inspection links on their creating instance; minimum zero permits cold starts.
 
-This follows the measured release's build, secret, and service configuration. Syntax/source references are checked; a second-project deployment has not been performed. [M14](docs/milestones/deployment/README.md) records historical measurements and limits.
+This recipe uses the branch's runtime configuration. Syntax and source references are checked; provisioning a separate TA-owned project remains an unperformed check. [Deployment](docs/milestones/deployment/README.md) owns the active revision and operating limits.
 
 ### 4. Verify and operate
 
@@ -216,7 +203,7 @@ Monitor Cloud Logging for errors, Cloud Monitoring for startup/memory, and provi
 
 ## Submission archive
 
-The [submission checklist](docs/submission.md) maps required deliverables: public URL, source ZIP, architecture, evaluation, README, and a 200–300-word [personal process log](PROCESS_LOG.md). The reflection is finalized.
+The [submission checklist](docs/submission.md) maps required deliverables: public URL, source ZIP, architecture, evaluation, README, and the [personal process log](PROCESS_LOG.md). The reflection is finalized.
 
 Commit final edits before exporting: the exporter reads `git archive HEAD`, so uncommitted changes are excluded.
 

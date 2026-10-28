@@ -1,10 +1,10 @@
 # Submission checklist
 
-The [assignment](reference/assignment/Assignment_2_Description.md), section 5, requires six deliverables. This page tracks submission packaging; the [milestone index](milestones/README.md) owns implementation status. Recorded verification is evidence for specific releases, not a guarantee that every research question succeeds.
+The [assignment](reference/assignment/Assignment_2_Description.md), section 5, requires six deliverables. This page tracks submission packaging; the [milestone index](milestones/README.md) owns implementation status. The branch deployment and evaluation identify the code under review; measured checks do not guarantee that every research question succeeds.
 
 | Deliverable | State | Evidence or remaining action |
 | --- | --- | --- |
-| Public Cloud Run URL | Updated service deployed and verified | The ignored `.cloud-run-url` contains the address. [Release checks](milestones/deployment/evidence/GRADING_READINESS_RELEASE_2026-10-27.md) verify revision `csci599-a2-00016-geq` at 100% traffic, with the A10 quotation failure retained. |
+| Public Cloud Run URL | Branch URL deployed and verified; submission URL selection pending | [Deployment](milestones/deployment/README.md#deployment) identifies the branch URL, image and revision. The default service URL points to a different revision until traffic is promoted. |
 | Source ZIP | Export and verify the intended submission revision | Use the [README export command](../README.md#submission-archive). The archive includes committed files only; verify its revision manifest and payload before submission. |
 | Architecture | Documented | [architecture.md](architecture.md) covers diagram, state, distinct agent tools, routing dimensions, RAG settings/prompt, and the single-turn state contract. |
 | Evaluation | Measured and documented | [evaluation.md](evaluation.md) reports the four RAGAS metrics, fixed questions, retrieval/model/total timing, TTFT, cold/warm samples, provider comparisons, costs, and limits. |
@@ -21,22 +21,10 @@ The [assignment](reference/assignment/Assignment_2_Description.md), section 5, r
 
 The source archive includes selected verified corpus inputs and rebuilds only its active Chroma index through the documented setup. The deployed image contains prepared runtime data. Neither deployment nor a saved ZIP completes the Brightspace submission.
 
-## Local reproduction evidence
+## Verification and limits
 
-[Archive checks](milestones/deployment/evidence/GRADING_READINESS_ARCHIVE.json) record locked setup outside Git, a genuinely fresh 11,764-chunk build with exact chunk/text/metadata equivalence, archive-owned evaluation revision and reference setup, saved-score arithmetic replay, and a Linux image with 16 successful source/observation/snapshot/calculation/download checks. Runtime hashes match normalized workspace source. The intermediate reproduction uses a prospective source overlay; subsequent exports use committed source. The [Cloud Run release](milestones/deployment/evidence/GRADING_READINESS_RELEASE_2026-10-27.md) is verified in the existing project; no independent TA-owned project is provisioned.
+[Evaluation](evaluation.md) owns current RAGAS scores, deployed timings, costs, provider comparisons and answer-quality limits. [Deployment](milestones/deployment/README.md) owns the active branch URL, image identity and runtime settings. The required docs and finalized reflection are present.
 
-| Release/submission action | Current state |
-| --- | --- |
-| Local implementation, tests and reproduction | Completed; [release-preparation report](milestones/deployment/evidence/GRADING_READINESS.md) records measured checks. |
-| Deploy updated service | Completed; revision `csci599-a2-00016-geq` receives 100% traffic. |
-| Verify the updated service on Cloud Run | Completed bounded release pass: browser streaming, citations, providers/shared MCP, Stop and overlapping requests. A10 before/after quotation acceptance remains unfinished. |
-| Finalize personal reflection | Completed; Rylan Wade's reflection is committed. |
-| Generate and inspect final submission ZIP | Export the intended submission commit and verify its revision manifest and required contents. |
-| Submit ZIP plus public URL to Brightspace | Still required; retain the submission receipt. |
+The exporter includes committed source plus verified corpus inputs and hashes. Export the intended submission commit after final edits, then verify the ZIP outside Git using the README setup. A final ZIP containing all current branch changes is not yet verified. A separate TA-owned GCP deployment and Brightspace receipt are not recorded.
 
-## Evaluation boundaries
-
-- The deployed application has measured filing, web, Quant, browser, cancellation, and concurrent-request behavior. Partial and failed answers remain in dated evidence.
-- Static RAGAS covers Filings Research. It does not score every supervisor handoff, live-web claim, financial interpretation, or risk classification.
-- The portable deployment recipe uses the measured service configuration and standard CLI flags. Provisioning an independent second GCP project has not been performed as part of the documentation review.
-- Durable conversation persistence and A2A are not additional missing deliverables: the application is single-turn and satisfies the protocol criterion through shared MCP tools.
+Static RAGAS covers Filings Research, not all specialist handoffs or live-web factual accuracy. The application is single-turn, so durable conversation persistence is not claimed. Shared MCP tools satisfy the protocol path; A2A is not an additional deliverable.

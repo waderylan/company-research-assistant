@@ -1,6 +1,6 @@
 # Documentation
 
-The root README explains the product and owns setup, runnable commands, cost estimates, and the portable deployment recipe. These pages own the detailed contracts and results:
+The root README explains the product and owns setup, runnable commands, provider requirements and the portable deployment recipe. These pages own the detailed contracts and results:
 
 | Task | Start here |
 | --- | --- |
@@ -8,9 +8,9 @@ The root README explains the product and owns setup, runnable commands, cost est
 | Change a worker, tool, source, or API | [Architecture](architecture.md) |
 | Check implementation status and dated evidence | [Milestones](milestones/README.md) |
 | Prepare the final archive and submission | [Submission checklist](submission.md) |
-| Inspect the deployed release and operational limits | [Deployment](milestones/deployment/README.md) |
+| Inspect the branch deployment and operational limits | [Deployment](milestones/deployment/README.md) |
 | Inspect live research and its acceptance evidence | [Current Developments](milestones/current-developments/README.md) |
-| Assess measured results, methodology, and limits | [Evaluation](evaluation.md) |
+| Assess RAGAS, deployed latency, query cost, providers and limits | [Evaluation](evaluation.md) |
 | Review the pre-deployment probe results, image checks and spend | [M15](milestones/pre-deploy-hardening/README.md) |
 | Review exploratory questions or data-source options | [Research](research/README.md) |
 | Check assignment rules or supplied guidance | [Reference](reference/README.md) |
