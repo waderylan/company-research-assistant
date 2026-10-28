@@ -177,3 +177,19 @@ def test_coverage_gap_names_covered_years_and_the_nearest_year():
     from src.research_workflow import scope_error
     message = scope_error("Compare gross margin from FY2024 to FY2026", ["AMD", "INTC"], [2024], {"AMD": [2024, 2025], "INTC": [2024, 2025]})
     assert "AMD: 2024, 2025" in message and "FY2025 (nearest to FY2026)" in message
+
+
+@pytest.mark.asyncio
+async def test_unusable_planner_result_is_traced_before_rules_fallback(monkeypatch):
+    monkeypatch.setenv("REQUEST_PLANNER", "semantic")
+    async def model(prompt, tools, handler, **kwargs):
+        handler("submit_plan", {"scope": "in_scope", "start_date": "2026-05-01", "end_date": "2026-01-01",
+                                "outputs": [{"kind": "filing_explanation", "description": "Qualcomm revenue drivers"}]})
+        yield {"type": "token", "data": ""}
+
+    async def research(state, writer):
+        return {"answer": "Qualcomm revenue grew [S1].", "research_sources": {"S1": {"source_id": "S1", "kind": "filing_passage", "company": "QCOM", "fiscal_year": 2025, "text": "Revenue grew.", "chunk_id": "c1", "inspection_url": "/api/sources/c1"}}}
+    result = [e async for e in events(Index(), "Explain Qualcomm revenue drivers", ["QCOM"], [2025], model_stream=model,
+                                      worker_overrides={"research": research})]
+    fallback = [e["data"] for e in result if e["type"] == "trace" and e["data"].get("node") == "planner_fallback"]
+    assert len(fallback) == 1 and "Research dates are reversed" in fallback[0]["error"]

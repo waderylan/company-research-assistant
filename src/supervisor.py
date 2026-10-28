@@ -361,8 +361,9 @@ def cooperative_graph(
             from src.request_plan import decompose
             try:
                 early = await decompose({**state, "question": original_question, "companies": companies}, model_stream, writer, index.coverage())
-            except Exception:
+            except Exception as exc:
                 early_failed = True
+                writer({"type": "trace", "data": {"agent": "Supervisor", "node": "planner_fallback", "stage": "request_plan", "error": f"{type(exc).__name__}: {exc}"[:400], "reason": "Request Planner result unusable; falling back to rules routing"}})
         if early and early["scope"] not in ("in_scope", "web_only"):
             task = TaskState(plan=[], requested_outputs=[early["scope"]], required_workers=[], completed_outputs=[early["scope"]])
             writer({"type": "trace", "data": {"agent": "Supervisor", "node": "request_scope", "decision": early["scope"], "reason": "Request Planner replied directly from the application fact sheet; no worker runs", "task": task.model_dump()}})
@@ -429,7 +430,9 @@ def cooperative_graph(
                     step.depends_on = [worker for worker in step.depends_on if any(t.worker == worker for t in tasks)]
                 planning_gap.extend(o["description"] for o in semantic["outputs"] if o["kind"] == "unsupported" and not price_gap)
                 writer({"type": "trace", "data": {"agent": "Supervisor", "node": "request_understanding", "plan": semantic, "reason": "Preserve every requested output independently of worker selection"}})
-            except Exception:
+            except Exception as exc:
+                if not early_failed:
+                    writer({"type": "trace", "data": {"agent": "Supervisor", "node": "planner_fallback", "stage": "task_selection", "error": f"{type(exc).__name__}: {exc}"[:400], "reason": "Semantic plan could not be applied; falling back to rules routing"}})
                 planning_gap.append("The complete request could not be checked; the answer covers the recognized filing tasks only.")
         # A bare question gets one fiscal year by default; a plan that compares years needs the prior one too.
         if state.get("years_inferred") and semantic.get("needs_prior_year") and len(state["years"]) < 2:
