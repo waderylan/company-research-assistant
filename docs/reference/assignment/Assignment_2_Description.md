@@ -687,3 +687,53 @@ No credit: - No A2A messaging and no MCP tool sharing between agents
 
 Per syllabus. Grace days apply. Regrade requests via the Piazza form within the syllabus-
 specified window.
+
+## Piazza announcements
+
+The following course clarifications were supplied by Rylan Wade. Instructor answers
+are quoted verbatim. Other students' corpus sizes, domains, files, and architectures
+are examples, not additional implementation requirements. Original Piazza links
+were not supplied.
+
+### Source documents and reproducible corpus packaging
+
+Student context: an approximately 3 MB archive contains code, documentation,
+evaluation results, chunked text, a metadata database, and an arXiv ID list. Source
+PDFs total approximately 350 MB; a prebuilt Chroma index totals approximately 60 MB.
+The README documents scripts to download the PDFs in approximately 25 minutes and
+rebuild the index using approximately $0.02 in embeddings.
+
+Instructor answer — Aryan Sindhu:
+
+> Yes, excluding the PDFs is fine. The submission rules don't require shipping the source documents, and 350 MB is impractical. What matters is that a TA can reproduce your corpus: keep the arXiv ID list and the re-download script, and state in the README the exact corpus version/date and how long rebuilding takes. Also keep your chunked text and metadata in the zip, as you planned. The deployed service must still work against your index, since we grade against the live URL.
+
+### Including a prebuilt index and generated data
+
+Student context: the Dockerfile copies a generated Chroma index and a generated
+SQLite glossary database into the image read-only. Rebuilding requires downloading
+the corpus and spending embedding API credits. The README documents regeneration.
+
+Instructor answer — Aryan Sindhu:
+
+> Including them is fine. "Where appropriate" means exclude an index when it can easily be rebuilt, but a prebuilt index is reasonable here since your Dockerfile copies it into the image and rebuilding would cost the TA embedding credits. Keep the README instructions for regenerating both files, and make sure the shipped index matches the submitted corpus and code, since a stale index is something we check for.
+
+### State-driven supervisor routing
+
+Student context: an LLM creates an ordered worker plan at the start of a request.
+After each worker, supervisor code reads state to stop, recover from a failure, or
+select the next planned worker. Each hop records its reason and relevant state.
+The student asks whether another supervisor LLM call is required after every worker.
+
+Instructor answer — Aryan Sindhu:
+
+> Yes, this meets the full-credit line. "State-driven" means the next step is chosen from inspectable state, not fixed in advance regardless of what the workers return. Your design does this: the plan comes from the LLM, and after each worker the code reads the state (no candidates, a worker failure, the next planned worker) and decides what happens next, with each hop traced along with its reason. Consulting the LLM again after every worker is not required. The partial-credit case is a fixed worker sequence that ignores state. For full credit, also make sure that a worker failure doesn't crash the graph and that your docs/architecture.md documents the state fields the supervisor reads.
+
+### Fixed providers per agent and inspectable LLM routing
+
+Student context: the student asks whether each specialized agent may have a fixed
+provider, or whether each agent must dynamically choose among providers for every
+call.
+
+Instructor answer — Aryan Sindhu; endorsed by instructor Marco Papa:
+
+> Assigning a fixed provider to each agent is fine, as long as the system as a whole uses at least two different providers. The reference configuration works this way, and description §6 explicitly allows different providers for different agents. Routing then happens through which agent the supervisor sends the task to, so different queries reach different providers. To get full credit: (1) both providers must actually run during normal use, so don't put the second provider on an agent that's rarely invoked; (2) the trace log or UI must show, for each turn, which provider handled each agent's call and why; and (3) docs/architecture.md must explain the reason for each agent's provider, whether cost-based, capability-based or hybrid (for example, a fast and cheap model for the supervisor's classification, a more capable one for long-context synthesis). Choosing a provider dynamically for every call is allowed but not required.

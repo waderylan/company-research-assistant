@@ -2,7 +2,7 @@
 
 This assistant combines three company-research tasks in one cited answer: what the filings say, whether the numbers support the explanation, and what happened afterward. It compares disclosures, retrieves reported financial observations, runs checked calculations, and adds dated web research when requested.
 
-It serves finance students, junior analysts, and self-directed investors researching semiconductor stocks: NVIDIA, AMD, Intel, and Qualcomm. Filings cover FY2024–FY2025 for all four and FY2026 for NVIDIA; other public companies receive labeled web-only updates. The [coverage record](docs/project.md) lists fiscal dates and source boundaries.
+It serves finance students, junior analysts, and self-directed investors researching semiconductor stocks: NVIDIA, AMD, Intel, and Qualcomm. Filings cover FY2024–FY2025 for all four and FY2026 for NVIDIA. It also answers questions about current developments at other public companies, with cited web-only research. The [coverage record](docs/project.md) lists fiscal dates and source boundaries.
 
 Filing citations open source passages; financial citations open reported observations; calculation links open frozen inputs, code, results, and downloads. An answer reviewer checks requested outputs and removes unsupported claims. Missing evidence produces an explicit partial answer.
 
@@ -72,7 +72,9 @@ uv sync --locked
 Copy-Item .env.example .env
 ```
 
-Configure the ignored `.env` under **Generation providers**, then collect data and start the server:
+To create the dataset from scratch, run `scripts/collect_sources.py collect`. It downloads the source documents listed in `data/source_inventory.json`, extracts their text and metadata, and saves the prepared corpus in `data/corpus/`. Then run `scripts/research.py ingest` to split the text into chunks, generate vectors with the local MiniLM embedding model, and store them in `chroma_index/` for semantic search. The model downloads automatically on first use. `scripts/financials.py collect` separately downloads the SEC financial data used by the Financial Data agent. The submitted ZIP already includes the prepared corpus and financial snapshots, so ZIP users only need the ingest step.
+
+Configure the ignored `.env` under **Generation providers**, then create the dataset, build the index, and start the server:
 
 ```powershell
 uv run --locked python scripts/collect_sources.py collect
