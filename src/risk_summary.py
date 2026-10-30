@@ -203,7 +203,7 @@ class RiskTools:
             offset = args.get("offset", 0)
             if type(offset) is not int or not 0 <= offset <= len(pairs):
                 raise ValueError("Invalid comparison offset")
-            return {"pairs": [{**p, "before_text": self.sources[p["before"]]["text"] if p["before"] else None, "after_text": self.sources[p["after"]]["text"] if p["after"] else None} for p in pairs[offset:offset + 12]], "total": len(pairs), "next_offset": offset + 12 if offset + 12 < len(pairs) else None}
+            return {"pairs": [{**p, "before_text": self.sources[p["before"]]["text"] if p["before"] else None, "after_text": self.sources[p["after"]]["text"] if p["after"] else None} for p in pairs[offset:offset + 6]], "total": len(pairs), "next_offset": offset + 6 if offset + 6 < len(pairs) else None}
         if name == "record_risk_change":
             change: RiskChange = args
             if set(args) != {"classification", "before", "after", "rationale"} or args["classification"] not in ("added", "removed", "changed", "relocated", "unchanged"):
