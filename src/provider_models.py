@@ -4,7 +4,7 @@ from datetime import date
 from decimal import Decimal
 
 NVIDIA_SUPER = "nvidia/nemotron-3.5-super-vl-120b-a12b"
-NEBIUS_DEEPSEEK = "deepseek-ai/DeepSeek-V4-Flash-0731"
+NEBIUS_DEEPSEEK = "deepseek-ai/DeepSeek-V4.1-Flash-1017"
 GEMINI = "gemini-3.8-flash"
 
 

@@ -98,6 +98,8 @@ $body | curl.exe -N http://127.0.0.1:8080/api/chat -H 'Content-Type: application
 
 The authenticated Codex subscription (`GENERATION_PROFILE=codex`, the local default) supported inexpensive development experiments before switching to API models. This profile requires a separately installed, authenticated Codex CLI. For `GENERATION_PROFILE=api`, set `NEBIUS_API_KEY`, `NVIDIA_API_KEY`, and `TAVILY_API_KEY`; optional `GEMINI_API_KEY` enables small-input review, otherwise Nebius reviews. Deployment uses API keys only. The Models control selects a profile per request; `/api/runtime` lists availability. Exact IDs are pinned in `src/provider_models.py` and `.env.example`.
 
+**Late model change (2026-10-30, after submission):** Nebius deprecates `deepseek-ai/DeepSeek-V4-Flash-0731` on Token Factory Serverless on 2026-11-09. The Nebius model is now `deepseek-ai/DeepSeek-V4.1-Flash-1017`, Nebius's recommended replacement, and the deployed service runs it. Only the model ID changed: routing, prompts, limits and cost-estimate prices are unchanged, so Nebius cost estimates use the old model's prices. The evaluation results and documentation elsewhere in this repository were recorded with, and still name, `DeepSeek-V4-Flash-0731`.
+
 ### Live Tavily
 
 `TAVILY_API_KEY` enables Tavily Remote MCP over Streamable HTTP; no-web instructions suppress acquisition. Filings Research and Current Developments share `tavily_search`; the latter also extracts pages. Risk Summary's per-finding searches require `RISK_LIVE_CHECK=on` (default off). Caches and advisory usage ledgers are per instance, lost on replacement.
