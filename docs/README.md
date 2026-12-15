@@ -1,6 +1,6 @@
 # Documentation
 
-The root README explains the product, selected evaluation results, and local quick start. [COURSEWORK.md](../COURSEWORK.md) preserves the previous course README and owns the detailed deployment and archive-reproduction recipes. These pages own the detailed contracts and results:
+The root README describes the product, research workflows, and coverage. [AGENTS.md](../AGENTS.md#development-setup) owns development setup, run commands, environment configuration, and checks. [COURSEWORK.md](../COURSEWORK.md) preserves the previous course README and owns the detailed deployment and archive-reproduction recipes. These pages own the detailed contracts and results:
 
 | Task | Start here |
 | --- | --- |

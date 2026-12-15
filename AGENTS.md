@@ -2,8 +2,9 @@
 
 ## Portfolio documentation
 
-- Grading is complete. `README.md` owns the public project overview, selected results, and local quick start.
-- `COURSEWORK.md` preserves the previous course README, grading maps, and detailed course setup/deployment recipes. Original assignment documents remain in their existing paths.
+- Grading is complete. `README.md` describes the product: its purpose, audience, capabilities, examples, and demo. Keep architecture diagrams, stack lists, benchmarks, implementation details, setup commands, and course requirements in supporting documentation.
+- `AGENTS.md` owns development setup, environment configuration, run commands, and verification procedures. Keep executable setup and test instructions out of the portfolio README.
+- `COURSEWORK.md` preserves the previous course README, grading maps, and historical setup/deployment recipes. Original assignment documents remain in their existing paths.
 - Keep the archived README content and recorded evidence intact. Link to it when moving grading-oriented material out of the portfolio README.
 - The portfolio documentation rules here supersede older instructions below that require grading maps or full deployment recipes in `README.md`.
 
@@ -115,7 +116,7 @@ For every qualifying event entry:
 
 - Address the user as **rwade** in chat; use **Rylan Wade** in documents. Give short, direct bullet updates and final reports: outcome, verification, and decisions that need review. Cut filler.
 - Write concise, plain technical English. State current behavior in the present tense. Keep the facts needed to understand or verify it; remove repetition, speculative detail, superseded plans, chat-history explanations, and pointers to obsolete paths. Preserve dates and version relationships needed to interpret evidence.
-- Follow the [documentation map](docs/README.md). Keep the root README for setup and runnable commands; `docs/project.md` for scope; `docs/architecture.md` for current contracts; `docs/evaluation.md` for measured results. Put each fact in one owning page and link to it elsewhere.
+- Follow the [documentation map](docs/README.md). Keep the root README for the product description and demo; this file owns setup and runnable commands; `docs/project.md` for scope; `docs/architecture.md` for current contracts; `docs/evaluation.md` for measured results. Put each fact in one owning page and link to it elsewhere.
 - Keep every milestone (M1–M17) in [one milestone index](docs/milestones/README.md), which alone owns order and status. Each milestone has one `README.md`. Future briefs specify the outcome, dependencies, scope, handoffs, acceptance checks, and decisions to verify; keep them concrete and concise. As work completes, replace the brief with verified behavior, decisions, commands, limits, and evidence.
 - Keep research decisions in `docs/research/`, supplied material in `docs/reference/`, reusable cases in `tests/fixtures/`, and dated results under the owning milestone's `evidence/`. Preserve recorded evidence; write new local run output to ignored `artifacts/`.
 - After changing docs, check local links, milestone coverage, runnable commands, referenced paths, and consistency with verified code and results. Update scripts that consume moved files. Documentation-only work does not trigger a transcript event under §3.
@@ -135,3 +136,47 @@ For every qualifying event entry:
 ## 8. Product Ideas
 
 - The company project is selected. [Law and ski concepts](docs/reference/alternatives/README.md) remain unselected; revisions to them do not authorize implementation.
+
+## Development setup
+
+### Run locally
+
+Requires Python 3.13, [uv](https://docs.astral.sh/uv/), and network access for the initial source and embedding-model downloads. Commands below use PowerShell.
+
+```powershell
+git clone https://github.com/waderylan/company-research-assistant.git
+cd company-research-assistant
+uv sync --locked
+Copy-Item .env.example .env
+```
+
+Set `GENERATION_PROFILE=api`, `NEBIUS_API_KEY`, `NVIDIA_API_KEY`, and `TAVILY_API_KEY` in the ignored `.env`. `GEMINI_API_KEY` is optional for small-input answer review; otherwise Nebius reviews.
+
+```powershell
+uv run --locked python scripts/collect_sources.py collect
+uv run --locked python scripts/research.py ingest
+uv run --locked python scripts/financials.py collect
+uv run --locked uvicorn main:app --host 127.0.0.1 --port 8080
+```
+
+Open `http://127.0.0.1:8080`. Source collection creates the corpus; ingest creates the local Chroma index using ONNX MiniLM embeddings. A recorded index build took 18.17 minutes with model and package downloads cached; fresh download time was not measured. See the [reproduction record](docs/milestones/deployment/evidence/GRADING_READINESS.md#archive-reproduction).
+
+The local default profile is `codex`, which requires a separately installed and authenticated Codex CLI. Use the explicit API profile above for provider-key setup. Exact model IDs and configuration are in [.env.example](.env.example) and [src/provider_models.py](src/provider_models.py).
+
+### Verification
+
+```powershell
+uv run --locked pytest -q tests
+uv run --locked python scripts/collect_sources.py verify
+```
+
+The tests block provider HTTP and Tavily calls. Source verification checks originals and hashes; downloaded sources are needed for that check.
+
+### Technical documentation
+
+- [Architecture, tools, retrieval, and provider routing](docs/architecture.md)
+- [Corpus coverage and fiscal periods](docs/project.md)
+- [Evaluation and recorded costs](docs/evaluation.md)
+- [Documentation map](docs/README.md)
+- [Full deployment recipe and original course README](COURSEWORK.md)
+- [Assignment requirements](docs/reference/assignment/Assignment_2_Description.md)
