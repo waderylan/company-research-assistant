@@ -5,7 +5,7 @@ The [assignment](reference/assignment/Assignment_2_Description.md), section 5, r
 | Deliverable | State | Evidence or remaining action |
 | --- | --- | --- |
 | Public Cloud Run URL | Production URL selected, deployed and verified | [Deployment](milestones/deployment/README.md#deployment) identifies the default URL, image and revision. Default traffic runs the merged `main` implementation. |
-| Source ZIP | Exported and verified; regenerate after any further commit | Use the [README export command](../README.md#submission-archive). `artifacts/submission.zip` and its external manifest identify the source revision and payload hashes. Required documents, `.env.example`, corpus inputs and financial snapshots are included. |
+| Source ZIP | Exported and verified; regenerate after any further commit | Use the [README export command](../COURSEWORK.md#submission-archive). `artifacts/submission.zip` and its external manifest identify the source revision and payload hashes. Required documents, `.env.example`, corpus inputs and financial snapshots are included. |
 | Architecture | Documented | [architecture.md](architecture.md) covers diagram, state, distinct agent tools, routing dimensions, RAG settings/prompt, and the single-turn state contract. |
 | Evaluation | Measured and documented | [evaluation.md](evaluation.md) reports the four RAGAS metrics, fixed questions, retrieval/model/total timing, TTFT, cold/warm samples, provider comparisons, costs, and limits. |
 | Personal process log | Finalized and committed | [PROCESS_LOG.md](../PROCESS_LOG.md) contains Rylan Wade's personal reflection across the four required sections. |

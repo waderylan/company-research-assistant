@@ -67,7 +67,7 @@ These are totals from the local ledgers, not provider billing. Provider dashboar
 | Created | 2026-10-28T02:38:23+00:00 |
 | Files | 582 |
 
-The [README export command](../README.md#submission-archive) creates a new archive. A byte-identical rebuild has not been checked.
+The [README export command](../COURSEWORK.md#submission-archive) creates a new archive. A byte-identical rebuild has not been checked.
 
 ## Removed worktree evidence
 

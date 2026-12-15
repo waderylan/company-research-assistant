@@ -1,5 +1,12 @@
 # AGENTS.md
 
+## Portfolio documentation
+
+- Grading is complete. `README.md` owns the public project overview, selected results, and local quick start.
+- `COURSEWORK.md` preserves the previous course README, grading maps, and detailed course setup/deployment recipes. Original assignment documents remain in their existing paths.
+- Keep the archived README content and recorded evidence intact. Link to it when moving grading-oriented material out of the portfolio README.
+- The portfolio documentation rules here supersede older instructions below that require grading maps or full deployment recipes in `README.md`.
+
 CSCI 599 Assignment 2 — canonical shared instructions.
 
 ## 1. Assignment Ground Truth

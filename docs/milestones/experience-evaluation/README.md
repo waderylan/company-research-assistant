@@ -12,7 +12,7 @@ Owner: Rylan Wade. The [milestone index](../README.md) owns order and status. St
 
 ## Verification and reproduction
 
-Use the [root README](../../../README.md#static-filing-ragas) for setup and commands. [Evaluation](../../evaluation.md) identifies generation/judge models and the measured deployment. Runtime tests, RAGAS scoring and browser checks retain distinct scopes.
+Use the [root README](../../../COURSEWORK.md#static-filing-ragas) for setup and commands. [Evaluation](../../evaluation.md) identifies generation/judge models and the measured deployment. Runtime tests, RAGAS scoring and browser checks retain distinct scopes.
 
 The fixed question set is now published. Further tuning on its held-out cases requires fresh held-out questions. Hosted semantic defects remain visible even where model-judged faithfulness reaches its ceiling.
 

@@ -83,7 +83,7 @@ The Intel answer incorrectly attributes a skipped web check to unavailable searc
 
 ## Reproduction and verification
 
-The [README](../README.md#static-filing-ragas) supplies setup and RAGAS commands. Saved scores replay without generation or judging:
+The [README](../COURSEWORK.md#static-filing-ragas) supplies setup and RAGAS commands. Saved scores replay without generation or judging:
 
 ```powershell
 uv run --locked python scripts/verify_ragas_report.py docs/milestones/deployment/evidence/CORRECTNESS_RAGAS_2026-10-27.json --output artifacts/ragas/verification.json

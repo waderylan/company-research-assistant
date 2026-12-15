@@ -1,6 +1,6 @@
 # Documentation
 
-The root README explains the product and owns setup, runnable commands, provider requirements and the portable deployment recipe. These pages own the detailed contracts and results:
+The root README explains the product, selected evaluation results, and local quick start. [COURSEWORK.md](../COURSEWORK.md) preserves the previous course README and owns the detailed deployment and archive-reproduction recipes. These pages own the detailed contracts and results:
 
 | Task | Start here |
 | --- | --- |

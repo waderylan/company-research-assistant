@@ -1,6 +1,6 @@
 # M14 — Deployment and submission
 
-Owner: Rylan Wade. The [milestone index](../README.md) owns status; [evaluation](../../evaluation.md) owns measured results. The [README](../../../README.md#container-image-and-cloud-run) owns the portable TA deployment recipe.
+Owner: Rylan Wade. The [milestone index](../README.md) owns status; [evaluation](../../evaluation.md) owns measured results. The [README](../../../COURSEWORK.md#container-image-and-cloud-run) owns the portable TA deployment recipe.
 
 ## Deployment
 

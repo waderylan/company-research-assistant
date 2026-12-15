@@ -2,7 +2,7 @@
 
 Owner: Rylan Wade.
 
-The original M4 verification covers the mounted local Codex profile at commit `66e5517`: a digest-pinned Python 3.13 image, UID 10001, injected `PORT`, read-only source/model mounts, and a separate writable index. An authenticated host bridge owns local Codex app-server children; container users do not receive the CLI login. The current standard image instead bakes prepared data and the model into the image and defaults to API generation; the [README](../../../README.md#container-image-and-cloud-run) owns that deployment path.
+The original M4 verification covers the mounted local Codex profile at commit `66e5517`: a digest-pinned Python 3.13 image, UID 10001, injected `PORT`, read-only source/model mounts, and a separate writable index. An authenticated host bridge owns local Codex app-server children; container users do not receive the CLI login. The current standard image instead bakes prepared data and the model into the image and defaults to API generation; the [README](../../../COURSEWORK.md#container-image-and-cloud-run) owns that deployment path.
 
 ## Runtime boundary
 
